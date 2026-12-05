@@ -1,7 +1,6 @@
 ---
 title: Aspect Ratio
-description:
-  Maintain a consistent aspect ratio for embedding videos, images, maps, etc.
+description: 動画、画像、地図などを埋め込むときに、一定のアスペクト比を保ちます。
 links:
   source: components/aspect-ratio
   storybook: layout-aspectratio--responsive
@@ -9,10 +8,9 @@ links:
 
 <ExampleTabs name="aspect-ratio-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `ratio` prop overrides the original aspect ratios of `AspectRatio`'s child
-content, accepting only numeric values, not strings.
+`ratio` prop は `AspectRatio` の子コンテンツが持つ元のアスペクト比を上書きします。値には数値のみを指定でき、文字列は指定できません。
 
 ```jsx
 import { AspectRatio } from "@chakra-ui/react"
@@ -28,45 +26,41 @@ import { AspectRatio } from "@chakra-ui/react"
 </AspectRatio>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Image {/* #image */}
+### 画像 {/* #image */}
 
-Here's how to embed an image that has a 4 by 3 aspect ratio.
+アスペクト比が 4:3 の画像を埋め込む方法です。
 
 <ExampleTabs name="aspect-ratio-with-image" />
 
-### Video {/* #video */}
+### 動画 {/* #video */}
 
-Embed a video using an iframe, and use the `ratio` prop to override the video's
-original aspect ratio.
+iframe を使って動画を埋め込み、`ratio` prop で動画の元のアスペクト比を上書きします。
 
 <ExampleTabs name="aspect-ratio-with-video" />
 
-### Google Map {/* #google-map */}
+### Google マップ {/* #google-map */}
 
-Here's how to embed a responsive Google map using `AspectRatio`.
+`AspectRatio` を使って、レスポンシブな Google マップを埋め込む方法です。
 
 <ExampleTabs name="aspect-ratio-with-map" />
 
-### Responsive {/* #responsive */}
+### レスポンシブ {/* #responsive */}
 
-Here's an example of applying a responsive aspect ratio to a box.
+ボックスにレスポンシブなアスペクト比を適用する例です。
 
 <ExampleTabs name="aspect-ratio-responsive" />
 
-## Guide {/* #guide */}
+## ガイド {/* #guide */}
 
-### Aspect Ratio Token {/* #aspect-ratio-token */}
+### アスペクト比のトークン {/* #aspect-ratio-token */}
 
-Chakra UI also provides
-[predefined aspect ratio tokens](/docs/theming/aspect-ratios) out of the box,
-including `square`, `landscape`, `portrait`, `wide`, `ultrawide`, and `golden`
-that can only be used in the `aspectRatio` CSS prop.
+Chakra UI には、`square`、`landscape`、`portrait`、`wide`、`ultrawide`、`golden` などの[定義済みのアスペクト比トークン](/docs/theming/aspect-ratios)も最初から用意されています。これらは CSS の `aspectRatio` prop でのみ使えます。
 
 :::note
 
-They cannot be used with the `ratio` prop that `AspectRatio` accepts.
+`AspectRatio` が受け取る `ratio` prop では使えません。
 
 :::
 
@@ -76,6 +70,6 @@ They cannot be used with the `ratio` prop that `AspectRatio` accepts.
 
 ## Props {/* #props */}
 
-These props can be passed to the `AspectRatio` component.
+`AspectRatio` コンポーネントには、次の props を渡せます。
 
 <PropTable component="AspectRatio" part="AspectRatio" />

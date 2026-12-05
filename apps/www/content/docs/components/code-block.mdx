@@ -1,6 +1,6 @@
 ---
 title: Code Block
-description: Used to display and highlight dynamic code blocks
+description: 動的なコードブロックを表示し、シンタックスハイライトします
 links:
   source: components/code-block
   storybook: code-block--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="code-block-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```js
 import { CodeBlock } from "@chakra-ui/react"
@@ -34,29 +34,27 @@ import { CodeBlock } from "@chakra-ui/react"
 </CodeBlock.AdapterProvider>
 ```
 
-## Adapters {/* #adapters */}
+## アダプター {/* #adapters */}
 
-The CodeBlock component works for [Shiki](https://shiki.style/) and
-[Highlight.js](https://highlightjs.org/) highlighting engines.
+CodeBlock コンポーネントは、[Shiki](https://shiki.style/) と [Highlight.js](https://highlightjs.org/) のハイライトエンジンで動作します。
 
-> The docs assumes **Shiki** by default.
+> このドキュメントでは、デフォルトで **Shiki** を使う前提で説明します。
 
-To setup the code block component, you need to:
+コードブロックコンポーネントをセットアップするには、次のようにします。
 
-- Configure your preferred adapter (**Shiki** or **Highlight.js**).
-- Provide the adapter to the `CodeBlock.AdapterProvider` at the top level.
-- Render the `CodeBlock.Root` component within the `CodeBlock.AdapterProvider`.
+- 使いたいアダプター（ **Shiki** または **Highlight.js** ）を設定します。
+- 最上位の `CodeBlock.AdapterProvider` にアダプターを渡します。
+- `CodeBlock.AdapterProvider` の中で `CodeBlock.Root` コンポーネントをレンダリングします。
 
 ### Shiki {/* #shiki */}
 
-Install the `shiki` package.
+`shiki` パッケージをインストールします。
 
 ```bash
 npm install shiki
 ```
 
-Then, create the shiki adapter that dynamically loads the shiki highlighter for
-the selected languages.
+次に、選択した言語用の shiki のハイライターを動的に読み込む shiki アダプターを作ります。
 
 ```tsx
 import type { HighlighterGeneric } from "shiki"
@@ -79,14 +77,13 @@ const shikiAdapter = createShikiAdapter<HighlighterGeneric<any, any>>({
 
 ### Highlight.js {/* #highlightjs */}
 
-Install the `highlight.js` package.
+`highlight.js` パッケージをインストールします。
 
 ```bash
 npm install highlight.js
 ```
 
-Then, create the highlight.js adapter that dynamically loads the selected
-languages.
+次に、選択した言語を動的に読み込む highlight.js アダプターを作ります。
 
 ```tsx
 import { createHighlightJsAdapter } from "@chakra-ui/react"
@@ -109,125 +106,109 @@ const highlightJsAdapter = createHighlightJsAdapter<typeof hljs>({
 })
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the code block component.
+`size` prop を使って、コードブロックコンポーネントのサイズを変更します。
 
 <ExampleTabs name="code-block-with-sizes" />
 
-### Title {/* #title */}
+### タイトル {/* #title */}
 
-Render the `CodeBlock.Title` component within the `CodeBlock.Header` component
-to add a title to the code block component.
+`CodeBlock.Header` コンポーネントの中に `CodeBlock.Title` コンポーネントをレンダリングして、コードブロックコンポーネントにタイトルを追加します。
 
 <ExampleTabs name="code-block-with-title" />
 
-### Copy button {/* #copy-button */}
+### コピーボタン {/* #copy-button */}
 
-Use the `copyButton` prop to add a copy button to the code block component.
+`copyButton` prop を使って、コードブロックコンポーネントにコピーボタンを追加します。
 
 <ExampleTabs name="code-block-with-copy-button" />
 
-### Line numbers {/* #line-numbers */}
+### 行番号 {/* #line-numbers */}
 
-Line numbers make it easier to reference specific lines of code. Pass the
-`meta.showLineNumbers` prop to show line numbers in the code block component.
+行番号があると、コードの特定の行を参照しやすくなります。`meta.showLineNumbers` prop を渡すと、コードブロックコンポーネントに行番号を表示します。
 
 <ExampleTabs name="code-block-with-line-numbers" />
 
-### Line highlighting {/* #line-highlighting */}
+### 行のハイライト {/* #line-highlighting */}
 
-Pass the `meta.highlightLines` prop to the `CodeBlock.Root` component to
-highlight specific lines of code. The prop accepts an array of line numbers.
+`CodeBlock.Root` コンポーネントに `meta.highlightLines` prop を渡すと、コードの特定の行をハイライトします。この prop には行番号の配列を指定します。
 
 <ExampleTabs name="code-block-with-line-highlight" />
 
-### Line focus {/* #line-focus */}
+### 行のフォーカス {/* #line-focus */}
 
-Pass the `meta.focusedLineNumbers` prop to the `CodeBlock.Root` component to
-focus specific lines of code. The prop accepts an array of line numbers. The
-line numbers.
+`CodeBlock.Root` コンポーネントに `meta.focusedLineNumbers` prop を渡すと、コードの特定の行にフォーカスします。この prop には行番号の配列を指定します。
 
 <ExampleTabs name="code-block-with-line-focus" />
 
-### Diff {/* #diff */}
+### 差分 {/* #diff */}
 
-Diffs are useful for highlighting source code changes. Use the
-`meta.addedLineNumbers` and `meta.removedLineNumbers` props to add line numbers
-to the code block component.
+差分は、ソースコードの変更箇所を強調するのに便利です。`meta.addedLineNumbers` と `meta.removedLineNumbers` props を使って、コードブロックコンポーネントに追加行と削除行の行番号を指定します。
 
-> The prop accepts an array of line numbers. The line numbers are 1-based.
+> この prop には行番号の配列を指定します。行番号は 1 から始まります。
 
 <ExampleTabs name="code-block-with-diff" />
 
-### Max lines {/* #max-lines */}
+### 最大行数 {/* #max-lines */}
 
-Use the `meta.maxLines` prop to limit the number of lines in the code block
-component. By default, the code block component will expand to fit the content.
+`meta.maxLines` prop を使って、コードブロックコンポーネントに表示する行数を制限します。デフォルトでは、コードブロックコンポーネントはコンテンツに合わせて広がります。
 
 <ExampleTabs name="code-block-with-max-lines" />
 
-### Language switcher {/* #language-switcher */}
+### 言語の切り替え {/* #language-switcher */}
 
-Here's an example that re-creates an API endpoint request component by composing
-the `CodeBlock` and `Select` components.
+`CodeBlock` と `Select` コンポーネントを組み合わせて、API エンドポイントへのリクエストを示すコンポーネントを再現する例です。
 
 <ExampleTabs name="code-block-with-language-switcher" />
 
-### Floating copy button {/* #floating-copy-button */}
+### フローティングのコピーボタン {/* #floating-copy-button */}
 
-Here's an example that adds a floating copy button to the code block component.
+コードブロックコンポーネントにフローティングのコピーボタンを追加する例です。
 
 <ExampleTabs name="code-block-with-floating-copy-button" />
 
-### Tabs {/* #tabs */}
+### タブ {/* #tabs */}
 
-Here's an example that composes the `CodeBlock` component with the `Tabs`
-component to create a code block with tabs.
+`CodeBlock` コンポーネントと `Tabs` コンポーネントを組み合わせて、タブ付きのコードブロックを作る例です。
 
 <ExampleTabs name="code-block-with-tabs" />
 
-### Tabs sync {/* #tabs-sync */}
+### タブの同期 {/* #tabs-sync */}
 
-Here's an example that automatically syncs all code blocks that share the same
-storage key. Useful for package manager or framework specific code blocks in a
-documentation site.
+同じストレージキーを共有するすべてのコードブロックを自動的に同期する例です。ドキュメントサイトで、パッケージマネージャーやフレームワークごとのコードブロックを表示するときに便利です。
 
 <ExampleTabs name="code-block-with-tabs-sync" />
 
-### Themes {/* #themes */}
+### テーマ {/* #themes */}
 
-Use the `meta.colorScheme` prop to add a theme to the code block component. In
-this example, the colorScheme is set to color mode from the `useColorMode` hook.
+`meta.colorScheme` prop を使って、コードブロックコンポーネントにテーマを適用します。この例では、`useColorMode` フックから取得したカラーモードを colorScheme に設定しています。
 
 <ExampleTabs name="code-block-with-themes" />
 
-### Wrap overflow {/* #wrap-overflow */}
+### 折り返し {/* #wrap-overflow */}
 
-Use the `meta.wordWrap` prop to wrap the code block component.
+`meta.wordWrap` prop を使って、コードブロックコンポーネントの内容を折り返します。
 
 <ExampleTabs name="code-block-with-word-wrap" />
 
-### Line numbers with word wrap {/* #line-numbers-with-word-wrap */}
+### 行番号と折り返し {/* #line-numbers-with-word-wrap */}
 
-You can combine line numbers with word wrapping by setting both
-`meta.showLineNumbers` and `meta.wordWrap` to `true`. The line numbers will
-properly align with wrapped text.
+`meta.showLineNumbers` と `meta.wordWrap` の両方を `true` に設定すると、行番号と折り返しを組み合わせられます。行番号は折り返されたテキストに正しく揃います。
 
 <ExampleTabs name="code-block-with-line-numbers-word-wrap" />
 
 ### Highlight.js {/* #highlightjs-1 */}
 
-Here's an example that uses highlight.js to highlight the code block.
+highlight.js を使ってコードブロックをハイライトする例です。
 
 <ExampleTabs name="code-block-with-highlight-js" />
 
-### Plain text {/* #plain-text */}
+### プレーンテキスト {/* #plain-text */}
 
-The code block falls back to a plain text by default. To create a plain text
-code block, remove the use of `CodeBlock.AdapterProvider`.
+コードブロックは、デフォルトではプレーンテキストとして表示されます。プレーンテキストのコードブロックを作るには、`CodeBlock.AdapterProvider` を使わないようにします。
 
 <ExampleTabs name="code-block-plain-text" />
 

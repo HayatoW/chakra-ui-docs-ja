@@ -1,7 +1,6 @@
 ---
 title: Checkbox
-description:
-  Used in forms when a user needs to select multiple values from several options
+description: フォームで、ユーザーが複数の選択肢から複数の値を選ぶときに使います
 links:
   source: components/checkbox
   storybook: components-checkbox--basic
@@ -11,7 +10,7 @@ links:
 
 <ExampleTabs name="checkbox-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Checkbox } from "@chakra-ui/react"
@@ -29,20 +28,19 @@ import { Checkbox } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Checkbox` component also provides a set of shortcuts for common use cases.
+`Checkbox` コンポーネントには、よくあるユースケースのためのショートカットも用意されています。
 
 ### CheckboxControl {/* #checkboxcontrol */}
 
-This component renders the `Checkbox.Indicator` within it by default.
+このコンポーネントは、デフォルトで内部に `Checkbox.Indicator` をレンダリングします。
 
-This works:
+次のように書けますが、
 
 ```tsx
 <Checkbox.Control>
@@ -50,153 +48,136 @@ This works:
 </Checkbox.Control>
 ```
 
-This might be more concise, if you don't need to customize the indicator:
+インジケーターをカスタマイズする必要がなければ、次のように簡潔に書けます。
 
 ```tsx
 <Checkbox.Control />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Pass the `variant` prop to the `Checkbox.Root` component to change the visual
-style of the checkbox.
+`Checkbox.Root` コンポーネントに `variant` prop を渡して、チェックボックスの見た目のスタイルを変更します。
 
 <ExampleTabs name="checkbox-with-variants" />
 
-### Colors {/* #colors */}
+### 色 {/* #colors */}
 
-Pass the `colorPalette` prop to the `Checkbox.Root` component to change the
-color of the checkbox.
+`Checkbox.Root` コンポーネントに `colorPalette` prop を渡して、チェックボックスの色を変更します。
 
 <ExampleTabs name="checkbox-with-colors" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `Checkbox.Root` component to change the size of the
-checkbox.
+`Checkbox.Root` コンポーネントに `size` prop を渡して、チェックボックスのサイズを変更します。
 
 <ExampleTabs name="checkbox-with-sizes" />
 
-### States {/* #states */}
+### 状態 {/* #states */}
 
-Pass the `disabled` or `invalid` prop to the `Checkbox.Root` component to change
-the visual state of the checkbox.
+`Checkbox.Root` コンポーネントに `disabled` または `invalid` prop を渡して、チェックボックスの見た目の状態を変更します。
 
 <ExampleTabs name="checkbox-with-states" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `checked` and `onCheckedChange` props to control the state of the
-checkbox.
+`checked` と `onCheckedChange` props を使って、チェックボックスの状態を制御します。
 
 <ExampleTabs name="checkbox-controlled" />
 
-### Label Position {/* #label-position */}
+### ラベルの位置 {/* #label-position */}
 
-Here's an example of how to change the label position to the right.
+ラベルの位置を右側に変更する例です。
 
 <ExampleTabs name="checkbox-with-label-position" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the checkbox is to use the `RootProvider`
-component and the `useCheckbox` store hook.
+チェックボックスを制御する別の方法として、`RootProvider` コンポーネントと `useCheckbox` ストアフックを使えます。
 
-This way you can access the checkbox state and methods from outside the
-checkbox.
+この方法では、チェックボックスの外からチェックボックスの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="checkbox-with-store" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's an example of how to compose a checkbox with a field component.
+チェックボックスとフィールドコンポーネントを組み合わせる例です。
 
 <ExampleTabs name="checkbox-with-form" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to use the `Checkbox` component with the
-`react-hook-form` library.
+`Checkbox` コンポーネントを `react-hook-form` ライブラリと一緒に使う例です。
 
 <ExampleTabs name="checkbox-with-hook-form" />
 
-### Group {/* #group */}
+### グループ {/* #group */}
 
-Use the `CheckboxGroup` component to group multiple checkboxes together.
+`CheckboxGroup` コンポーネントを使って、複数のチェックボックスをまとめます。
 
 <ExampleTabs name="checkbox-with-group" />
 
-### Group Hook Form {/* #group-hook-form */}
+### グループと Hook Form {/* #group-hook-form */}
 
-Here's an example of how to use the `CheckboxGroup` component with the
-`react-hook-form` library.
+`CheckboxGroup` コンポーネントを `react-hook-form` ライブラリと一緒に使う例です。
 
 <ExampleTabs name="checkbox-with-group-hook-form" />
 
-### Custom Icon {/* #custom-icon */}
+### カスタムアイコン {/* #custom-icon */}
 
-Render a custom icon within `Checkbox.Control` to change the icon of the
-checkbox.
+`Checkbox.Control` の中にカスタムアイコンをレンダリングして、チェックボックスのアイコンを変更します。
 
 <ExampleTabs name="checkbox-with-custom-icon" />
 
-### Indeterminate {/* #indeterminate */}
+### 中間状態 {/* #indeterminate */}
 
-Set the `checked` prop to `indeterminate` to show the checkbox in an
-indeterminate state.
+`checked` prop に `indeterminate` を指定すると、チェックボックスを中間状態で表示します。
 
 <ExampleTabs name="checkbox-indeterminate" />
 
-### Description {/* #description */}
+### 説明 {/* #description */}
 
-Here's an example of how to add some further description to the checkbox.
+チェックボックスに補足の説明を追加する例です。
 
 <ExampleTabs name="checkbox-with-description" />
 
-### Link {/* #link */}
+### リンク {/* #link */}
 
-Render an anchor tag within the `Checkbox.Label` to add a link to the label.
+`Checkbox.Label` の中にアンカータグをレンダリングして、ラベルにリンクを追加します。
 
 <ExampleTabs name="checkbox-with-link" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Checkbox for a closed component composition.
+クローズドなコンポーネントコンポジションとして Checkbox をセットアップする方法です。
 
 <ExampleCode name="checkbox-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add checkbox
 ```
 
-Here's how to use the it
+使い方は次のとおりです。
 
 ```tsx
 <Checkbox>Accept terms and conditions</Checkbox>
 ```
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### CheckboxGroup + Field vs Fieldset {/* #checkboxgroup--field-vs-fieldset */}
+### CheckboxGroup + Field と Fieldset の違い {/* #checkboxgroup--field-vs-fieldset */}
 
-When working with multiple checkboxes, it's important to understand the semantic
-difference between `Field` and `Fieldset`:
+複数のチェックボックスを扱うときは、`Field` と `Fieldset` の意味の違いを理解しておくことが重要です。
 
-- **Single Checkbox**: Wrap with `Field.Root` for proper form field structure
-  with labels and helper text
-- **CheckboxGroup**: Wrap with `Fieldset.Root`, not `Field.Root`
+- **単一の Checkbox**: ラベルやヘルパーテキストを含む適切なフォームフィールドの構造にするため、`Field.Root` で囲みます
+- **CheckboxGroup**: `Field.Root` ではなく、`Fieldset.Root` で囲みます
 
-A checkbox group represents a collection of related options and should be marked
-up as a fieldset with a legend, not as a single field. Wrapping `CheckboxGroup`
-in `Field.Root` can cause interaction issues where only the first checkbox
-responds to clicks.
+チェックボックスのグループは関連する選択肢の集まりを表すため、単一のフィールドではなく、legend を持つ fieldset としてマークアップする必要があります。`CheckboxGroup` を `Field.Root` で囲むと、最初のチェックボックスしかクリックに反応しないといった操作上の問題が起きることがあります。
 
-**✅ Correct Usage:**
+**✅ 正しい使い方:**
 
 ```tsx
 <Fieldset.Root>
@@ -207,7 +188,7 @@ responds to clicks.
 </Fieldset.Root>
 ```
 
-**❌ Incorrect Usage:**
+**❌ 誤った使い方:**
 
 ```tsx
 // Don't wrap CheckboxGroup with Field.Root
@@ -222,9 +203,8 @@ responds to clicks.
 
 <PropTable component="Checkbox" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Checkbox` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Checkbox` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="checkbox-explorer-demo" />

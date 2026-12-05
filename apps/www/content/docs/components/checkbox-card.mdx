@@ -1,6 +1,6 @@
 ---
 title: Checkbox Card
-description: Used to select or deselect options displayed within cards.
+description: カード内に表示された選択肢を選択・選択解除します。
 links:
   source: components/checkbox-card
   storybook: components-checkbox-card--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="checkbox-card-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { CheckboxCard } from "@chakra-ui/react"
@@ -31,102 +31,90 @@ import { CheckboxCard } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Description {/* #description */}
+### 説明 {/* #description */}
 
-Use the `CheckboxCard.Description` component to add a description to the
-checkbox card.
+`CheckboxCard.Description` コンポーネントを使って、チェックボックスカードに説明を追加します。
 
 <ExampleTabs name="checkbox-card-with-description" />
 
-### Group {/* #group */}
+### グループ {/* #group */}
 
-Use the `CheckboxGroup` component to group multiple checkbox cards.
+`CheckboxGroup` コンポーネントを使って、複数のチェックボックスカードをまとめます。
 
 <ExampleTabs name="checkbox-card-with-group" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `CheckboxCard.Root` component to change the size of
-the checkbox card.
+`CheckboxCard.Root` コンポーネントに `size` prop を渡して、チェックボックスカードのサイズを変更します。
 
 <ExampleTabs name="checkbox-card-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to Pass the `variant` prop to the `CheckboxCard.Root`
-component to change the variant of the checkbox card.
+`CheckboxCard.Root` コンポーネントに `variant` prop を渡して、チェックボックスカードのバリアントを変更します。
 
 <ExampleTabs name="checkbox-card-with-variants" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Pass the `disabled` prop to the `CheckboxCard.Root` component to make the
-checkbox card disabled.
+`CheckboxCard.Root` コンポーネントに `disabled` prop を渡して、チェックボックスカードを無効にします。
 
 <ExampleTabs name="checkbox-card-disabled" />
 
-### Addon {/* #addon */}
+### アドオン {/* #addon */}
 
-Render additional content within the `CheckboxCard.Addon` component to add some
-more context to the checkbox card.
+`CheckboxCard.Addon` コンポーネントの中に追加のコンテンツをレンダリングして、チェックボックスカードに補足情報を加えます。
 
 <ExampleTabs name="checkbox-card-with-addon" />
 
-### No Indicator {/* #no-indicator */}
+### インジケーターなし {/* #no-indicator */}
 
-Here's an example of how to use the checkbox card without an indicator.
+インジケーターなしでチェックボックスカードを使う例です。
 
 <ExampleTabs name="checkbox-card-no-indicator" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Here's an example of how to render custom icons within the checkbox card.
+チェックボックスカードの中にカスタムアイコンをレンダリングする例です。
 
 <ExampleTabs name="checkbox-card-with-icon" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Checkbox card for a closed component composition.
+クローズドなコンポーネントコンポジションとして Checkbox Card をセットアップする方法です。
 
 <ExampleCode name="checkbox-card-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add checkbox-card
 ```
 
-Here's how to use the it
+使い方は次のとおりです。
 
 ```tsx
 <CheckboxCard label="Checkbox Card" />
 ```
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### CheckboxGroup + Field vs Fieldset {/* #checkboxgroup--field-vs-fieldset */}
+### CheckboxGroup + Field と Fieldset の違い {/* #checkboxgroup--field-vs-fieldset */}
 
-When working with multiple checkbox cards, it's important to understand the
-semantic difference between `Field` and `Fieldset`:
+複数のチェックボックスカードを扱うときは、`Field` と `Fieldset` の意味の違いを理解しておくことが重要です。
 
-- **Single CheckboxCard**: Can be wrapped with `Field.Root` for proper form
-  field structure with labels and helper text
-- **CheckboxGroup**: Should be wrapped with `Fieldset.Root`, not `Field.Root`
+- **単一の CheckboxCard**: ラベルやヘルパーテキストを含む適切なフォームフィールドの構造にするため、`Field.Root` で囲むことができます
+- **CheckboxGroup**: `Field.Root` ではなく、`Fieldset.Root` で囲む必要があります
 
-A group of checkbox cards represents a collection of related options and should
-be marked up as a fieldset with a legend, not as a single field. Wrapping
-`CheckboxGroup` in `Field.Root` can cause interaction issues where only the
-first checkbox card responds to clicks.
+チェックボックスカードのグループは関連する選択肢の集まりを表すため、単一のフィールドではなく、legend を持つ fieldset としてマークアップする必要があります。`CheckboxGroup` を `Field.Root` で囲むと、最初のチェックボックスカードしかクリックに反応しないといった操作上の問題が起きることがあります。
 
-**✅ Correct Usage:**
+**✅ 正しい使い方:**
 
 ```tsx
 <Fieldset.Root>
@@ -137,7 +125,7 @@ first checkbox card responds to clicks.
 </Fieldset.Root>
 ```
 
-**❌ Incorrect Usage:**
+**❌ 誤った使い方:**
 
 ```tsx
 // Don't wrap CheckboxGroup with Field.Root
@@ -152,9 +140,8 @@ first checkbox card responds to clicks.
 
 <PropTable component="CheckboxCard" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Checkbox Card` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Checkbox Card` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="checkbox-card-explorer-demo" />

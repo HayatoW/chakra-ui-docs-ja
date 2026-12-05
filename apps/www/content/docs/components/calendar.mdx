@@ -1,7 +1,6 @@
 ---
 title: Calendar
-description:
-  Used to display an inline calendar for selecting dates or date ranges.
+description: 日付や日付の範囲を選択するためのインラインのカレンダーを表示します。
 links:
   source: components/date-picker
   storybook: components-date-picker--basic
@@ -10,11 +9,9 @@ links:
 
 <ExampleTabs name="date-picker-calendar-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The calendar is an inline variant of the `DatePicker` component. Set the
-`inline` prop on `DatePicker.Root` to render the calendar directly on the page
-without the input, positioner, and content parts.
+カレンダーは `DatePicker` コンポーネントのインライン版です。`DatePicker.Root` に `inline` prop を指定すると、入力欄、ポジショナー、コンテンツのパーツなしで、カレンダーをページに直接レンダリングします。
 
 ```tsx
 import { DatePicker } from "@chakra-ui/react"
@@ -37,93 +34,86 @@ import { DatePicker } from "@chakra-ui/react"
 </DatePicker.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to control the calendar cell and control sizes.
+`size` prop を使って、カレンダーのセルと操作部品のサイズを指定します。
 
 <ExampleTabs name="date-picker-calendar-with-sizes" />
 
-### Hide Outside Days {/* #hide-outside-days */}
+### 当月以外の日を隠す {/* #hide-outside-days */}
 
-Set the `hideOutsideDays` prop to hide dates that fall outside the current
-month.
+`hideOutsideDays` prop を指定すると、表示中の月に含まれない日付を隠します。
 
 <ExampleTabs name="date-picker-calendar-hide-outside-days" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` props to control the inline calendar.
+`value` と `onValueChange` props を使って、インラインのカレンダーを制御します。
 
 <ExampleTabs name="date-picker-calendar-controlled" />
 
-### Default Value {/* #default-value */}
+### デフォルト値 {/* #default-value */}
 
-Use the `defaultValue` prop to set the initially selected date.
+`defaultValue` prop を使って、最初に選択されている日付を設定します。
 
 <ExampleTabs name="date-picker-calendar-default-value" />
 
-### Range Selection {/* #range-selection */}
+### 範囲選択 {/* #range-selection */}
 
-Set the `selectionMode` prop to `"range"` to allow selecting a date range.
+`selectionMode` prop に `"range"` を指定すると、日付の範囲を選択できます。
 
 <ExampleTabs name="date-picker-calendar-range-selection" />
 
-### Multi Selection {/* #multi-selection */}
+### 複数選択 {/* #multi-selection */}
 
-Set the `selectionMode` prop to `"multiple"` to allow selecting multiple dates.
+`selectionMode` prop に `"multiple"` を指定すると、複数の日付を選択できます。
 
 <ExampleTabs name="date-picker-calendar-multi-selection" />
 
-### Min and Max {/* #min-and-max */}
+### 最小値と最大値 {/* #min-and-max */}
 
-Use the `min` and `max` props to restrict the selectable date range.
+`min` と `max` props を使って、選択できる日付の範囲を制限します。
 
 <ExampleTabs name="date-picker-calendar-min-max" />
 
-### Unavailable Dates {/* #unavailable-dates */}
+### 選択できない日付 {/* #unavailable-dates */}
 
-Use the `isDateUnavailable` prop to disable specific dates based on custom
-logic.
+`isDateUnavailable` prop を使うと、独自のロジックに基づいて特定の日付を無効にできます。
 
 <ExampleTabs name="date-picker-calendar-unavailable" />
 
-### Multiple Months {/* #multiple-months */}
+### 複数の月 {/* #multiple-months */}
 
-Use the `numOfMonths` prop to display multiple months side by side.
+`numOfMonths` prop を使うと、複数の月を横に並べて表示できます。
 
 <ExampleTabs name="date-picker-calendar-multiple-months" />
 
-### Locale {/* #locale */}
+### ロケール {/* #locale */}
 
-Use the `locale` prop to customize for different languages and regional formats.
+`locale` prop を使って、言語や地域ごとの書式に合わせてカスタマイズします。
 
 <ExampleTabs name="date-picker-calendar-locale" />
 
-### Max Selected Dates {/* #max-selected-dates */}
+### 選択できる日付の最大数 {/* #max-selected-dates */}
 
-Use the `maxSelectedDates` prop with `selectionMode="multiple"` to limit the
-number of dates that can be selected.
+`selectionMode="multiple"` と一緒に `maxSelectedDates` prop を使うと、選択できる日付の数を制限できます。
 
 <ExampleTabs name="date-picker-calendar-max-selected" />
 
-### Week Numbers {/* #week-numbers */}
+### 週番号 {/* #week-numbers */}
 
-Use the `showWeekNumbers` prop to display ISO week numbers alongside the
-calendar rows.
+`showWeekNumbers` prop を使うと、カレンダーの各行の横に ISO 週番号を表示します。
 
 <ExampleTabs name="date-picker-calendar-week-numbers" />
 
-### Booking Time Grid {/* #booking-time-grid */}
+### 予約用の時間グリッド {/* #booking-time-grid */}
 
-Here's an example of a Calendly-style booking interface with an inline calendar
-and a scrollable time slot grid.
+インラインのカレンダーとスクロールできる時間枠のグリッドを組み合わせた、Calendly 風の予約画面の例です。
 
 <ExampleTabs name="date-picker-with-time-grid" />
 
 ## Props {/* #props */}
 
-The Calendar shares the same props and anatomy as the
-[DatePicker](/docs/components/date-picker). Refer to the DatePicker docs for the
-full prop reference.
+Calendar の props と構成は [DatePicker](/docs/components/date-picker) と同じです。props の完全なリファレンスは DatePicker のドキュメントを参照してください。

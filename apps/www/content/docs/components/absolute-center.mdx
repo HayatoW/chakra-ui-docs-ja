@@ -1,8 +1,6 @@
 ---
 title: AbsoluteCenter
-description:
-  Used to horizontally and vertically center an element relative to its parent
-  dimensions using absolute positioning.
+description: 絶対配置を使って、親要素のサイズを基準に要素を水平・垂直方向の中央に配置します。
 links:
   source: components/absolute-center
   storybook: layout-absolutecenter--basic
@@ -10,12 +8,11 @@ links:
 
 <ExampleTabs name="absolute-center-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `AbsoluteCenter` component uses the `position: absolute` strategy to center
-its child element relative to its parent.
+`AbsoluteCenter` コンポーネントは `position: absolute` を使って、子要素を親要素を基準に中央に配置します。
 
-> The parent element must have `position: relative` for proper positioning.
+> 正しく配置するには、親要素に `position: relative` が必要です。
 
 ```jsx
 import { AbsoluteCenter } from "@chakra-ui/react"
@@ -27,33 +24,29 @@ import { AbsoluteCenter } from "@chakra-ui/react"
 </Box>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Axis Control {/* #axis-control */}
+### 軸の指定 {/* #axis-control */}
 
-Control which axis to center on using the `axis` prop. Options are `horizontal`,
-`vertical`, or `both` (default).
+`axis` prop で、どの軸で中央に配置するかを指定します。指定できる値は `horizontal`、`vertical`、`both`（デフォルト）です。
 
 <ExampleTabs name="absolute-center-with-axis" />
 
-### With Content {/* #with-content */}
+### コンテンツと組み合わせる {/* #with-content */}
 
-Use `AbsoluteCenter` with various content types like icons, badges, and status
-indicators.
+`AbsoluteCenter` は、アイコン、バッジ、ステータスインジケーターなど、さまざまなコンテンツと組み合わせて使えます。
 
 <ExampleTabs name="absolute-center-with-content" />
 
-### Overlay Usage {/* #overlay-usage */}
+### オーバーレイとして使う {/* #overlay-usage */}
 
-Perfect for creating loading overlays or modal-like content that needs to be
-centered over existing content.
+読み込み中のオーバーレイや、既存のコンテンツの上に中央揃えで表示するモーダルのようなコンテンツを作るのに最適です。
 
 <ExampleTabs name="absolute-center-with-overlay" />
 
-### RTL Support {/* #rtl-support */}
+### RTL のサポート {/* #rtl-support */}
 
-`AbsoluteCenter` automatically handles right-to-left (RTL) layouts by adjusting
-the horizontal positioning and transforms appropriately.
+`AbsoluteCenter` は右から左（RTL）のレイアウトを自動的に扱い、水平方向の位置と transform を適切に調整します。
 
 <ExampleTabs name="absolute-center-with-rtl" />
 

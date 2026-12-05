@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Used to communicate a state that affects a system, feature or page.
+description: システム、機能、ページに影響する状態を伝えます。
 links:
   source: components/alert
   storybook: components-alert--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="alert-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Alert } from "@chakra-ui/react"
@@ -27,75 +27,67 @@ import { Alert } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Description {/* #description */}
+### 説明 {/* #description */}
 
-Render the `Alert.Description` component to provide additional context to the
-alert.
+`Alert.Description` コンポーネントをレンダリングして、アラートに補足情報を加えます。
 
 <ExampleTabs name="alert-with-description" />
 
-### Status {/* #status */}
+### ステータス {/* #status */}
 
-Change the status of the alerts by passing the `status` prop. This affects the
-color scheme and icon used. Alert supports `error`, `success`, `warning`, and
-`info` statuses.
+`status` prop を渡して、アラートのステータスを変更します。これにより、使われる配色とアイコンが変わります。Alert は `error`、`success`、`warning`、`info` のステータスをサポートしています。
 
 <ExampleTabs name="alert-with-status" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the alert. Values can be
-either `subtle`, `solid`, `outline`, `surface`
+`variant` prop を使って、アラートの見た目のスタイルを変更します。値は `subtle`、`solid`、`outline`、`surface` のいずれかです。
 
 <ExampleTabs name="alert-with-variants" />
 
-### With Close Button {/* #with-close-button */}
+### 閉じるボタン付き {/* #with-close-button */}
 
-Here's and example of how to compose the `Alert` with a close button.
+`Alert` と閉じるボタンを組み合わせる例です。
 
 <ExampleTabs name="alert-with-close-button" />
 
-### With Spinner {/* #with-spinner */}
+### スピナー付き {/* #with-spinner */}
 
-Here's and example of how to compose the `Alert` with a spinner.
+`Alert` とスピナーを組み合わせる例です。
 
 <ExampleTabs name="alert-with-spinner" />
 
-### Custom Icon {/* #custom-icon */}
+### カスタムアイコン {/* #custom-icon */}
 
-Use the `icon` prop to pass a custom icon to the alert. This will override the
-default icon for the alert status.
+`icon` prop を使って、アラートにカスタムアイコンを渡します。これはアラートのステータスに応じたデフォルトのアイコンを上書きします。
 
 <ExampleTabs name="alert-with-custom-icon" />
 
-### Color Palette Override {/* #color-palette-override */}
+### カラーパレットの上書き {/* #color-palette-override */}
 
-The default colorPalette is inferred from the `status` prop. To override the
-color palette, pass the `colorPalette` prop.
+デフォルトの colorPalette は `status` prop から決まります。カラーパレットを上書きするには、`colorPalette` prop を渡します。
 
 <ExampleTabs name="alert-with-color-palette-override" />
 
-### Customization {/* #customization */}
+### カスタマイズ {/* #customization */}
 
-You can style the `Alert` component using style props.
+スタイル props を使って `Alert` コンポーネントのスタイルを設定できます。
 
 <ExampleTabs name="alert-with-customization" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the `Alert` for a closed component composition.
+クローズドなコンポーネントコンポジションとして `Alert` をセットアップする方法です。
 
 <ExampleCode name="alert-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add alert
@@ -107,9 +99,8 @@ npx @chakra-ui/cli snippet add alert
 
 <PropTable component="Alert" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Alert` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Alert` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="alert-explorer-demo" />

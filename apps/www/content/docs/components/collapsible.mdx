@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: Used to expand and collapse additional content.
+description: 追加のコンテンツを展開・折りたたみします。
 links:
   source: components/collapsible
   storybook: components-collapsible--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="collapsible-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Collapsible } from "@chakra-ui/react"
@@ -25,64 +25,57 @@ import { Collapsible } from "@chakra-ui/react"
 </Collapsible.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Initial Open {/* #initial-open */}
+### 最初から開く {/* #initial-open */}
 
-Use the `defaultOpen` prop to render the collapsible in an open state by
-default.
+`defaultOpen` prop を使うと、コラプシブルをデフォルトで開いた状態でレンダリングします。
 
 <ExampleTabs name="collapsible-initial-open" />
 
-### Partial Height {/* #partial-height */}
+### 一部の高さだけ表示する {/* #partial-height */}
 
-Use the `collapsedHeight` prop to show a preview of the content when collapsed.
+`collapsedHeight` prop を使うと、折りたたんだときにコンテンツの一部をプレビューとして表示します。
 
 <ExampleTabs name="collapsible-partial-height" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to prevent the collapsible from being toggled.
+`disabled` prop を使うと、コラプシブルを開閉できなくなります。
 
 <ExampleTabs name="collapsible-with-disabled" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` props to control the collapsible state.
+`open` と `onOpenChange` props を使って、コラプシブルの状態を制御します。
 
 <ExampleTabs name="collapsible-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the collapsible is to use the `RootProvider`
-component and the `useCollapsible` store hook.
+コラプシブルを制御する別の方法として、`RootProvider` コンポーネントと `useCollapsible` ストアフックを使えます。
 
 <ExampleTabs name="collapsible-with-store" />
 
-### Lazy Mounted {/* #lazy-mounted */}
+### 遅延マウント {/* #lazy-mounted */}
 
-Use the `unmountOnExit` prop to make the content unmount when collapsed.
+`unmountOnExit` prop を使うと、折りたたんだときにコンテンツをアンマウントします。
 
 <ExampleTabs name="collapsible-lazy-mounted" />
 
-### Hide Mode {/* #hide-mode */}
+### 非表示モード {/* #hide-mode */}
 
-Use `hideMode="activity"` to keep collapsed content mounted while React pauses
-the effects in its subtree. The default, `display-none`, hides the content but
-leaves its effects running.
+`hideMode="activity"` を使うと、折りたたんだコンテンツをマウントしたまま、そのサブツリーのエフェクトを React に一時停止させます。デフォルトの `display-none` は、コンテンツを非表示にしますが、エフェクトは実行されたままです。
 
 <ExampleTabs name="collapsible-with-hide-mode" />
 
-This mode requires React 19.2 or later and falls back to `display-none` on
-earlier versions. It also has no effect alongside `unmountOnExit`, which removes
-the subtree instead of hiding it.
+このモードには React 19.2 以降が必要で、それより前のバージョンでは `display-none` にフォールバックします。また、`unmountOnExit` と一緒に使った場合は効果がありません。`unmountOnExit` はサブツリーを非表示にする代わりに削除するためです。
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Accessing collapsible context {/* #accessing-collapsible-context */}
+### コラプシブルのコンテキストにアクセスする {/* #accessing-collapsible-context */}
 
-Use `useCollapsibleContext` to access the collapsible's state and methods from
-any component inside the collapsible.
+`useCollapsibleContext` を使うと、コラプシブル内のどのコンポーネントからでも、コラプシブルの状態やメソッドにアクセスできます。
 
 ```tsx
 import { useCollapsibleContext } from "@chakra-ui/react"
@@ -103,9 +96,9 @@ const MyCollapsible = () => (
 )
 ```
 
-### Closing programmatically {/* #closing-programmatically */}
+### プログラムから閉じる {/* #closing-programmatically */}
 
-Use `setOpen(false)` from the context to close the collapsible programmatically.
+コンテキストの `setOpen(false)` を使うと、プログラムからコラプシブルを閉じられます。
 
 ```tsx
 import { useCollapsibleContext } from "@chakra-ui/react"
@@ -130,13 +123,11 @@ const MyCollapsible = () => (
 )
 ```
 
-### Content Padding {/* #content-padding */}
+### コンテンツのパディング {/* #content-padding */}
 
-To prevent janky animations when the collapsible expands or collapses, apply
-padding to the inner content element rather than directly on
-`Collapsible.Content` to prevent visual stuttering as its animations.
+コラプシブルの展開・折りたたみ時にアニメーションがカクつかないように、パディングは `Collapsible.Content` に直接ではなく、内側のコンテンツ要素に適用します。こうすることで、アニメーション中の表示のガタつきを防げます。
 
-**DO THIS:**
+**良い例:**
 
 ```tsx
 <Collapsible.Root>
@@ -149,7 +140,7 @@ padding to the inner content element rather than directly on
 </Collapsible.Root>
 ```
 
-**NOT THIS:**
+**悪い例:**
 
 ```tsx
 <Collapsible.Root>
@@ -167,9 +158,8 @@ padding to the inner content element rather than directly on
 
 <PropTable component="Collapsible" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Collapsible` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Collapsible` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="collapsible-initial-open" />

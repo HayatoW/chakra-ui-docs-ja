@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: Used to represent user profile picture or initials
+description: ユーザーのプロフィール画像やイニシャルを表示します
 links:
   source: components/avatar
   storybook: components-avatar--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="avatar-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Avatar, AvatarGroup } from "@chakra-ui/react"
@@ -27,95 +27,87 @@ import { Avatar, AvatarGroup } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the avatar
+`size` prop を使って、アバターのサイズを変更します。
 
 <ExampleTabs name="avatar-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the variant of the avatar
+`variant` prop を使って、アバターのバリアントを変更します。
 
 <ExampleTabs name="avatar-with-variants" />
 
-### Shape {/* #shape */}
+### 形 {/* #shape */}
 
-Use the `shape` prop to change the shape of the avatar, from `rounded` to
-`square`
+`shape` prop を使って、アバターの形を `rounded` から `square` まで変更します。
 
 <ExampleTabs name="avatar-with-shape" />
 
-### Colors {/* #colors */}
+### 色 {/* #colors */}
 
-Use the `colorPalette` prop to change the color of the avatar
+`colorPalette` prop を使って、アバターの色を変更します。
 
 <ExampleTabs name="avatar-with-colors" />
 
-### Fallback {/* #fallback */}
+### フォールバック {/* #fallback */}
 
-Render `Avatar.Icon` as the fallback when the name is not provided or when the
-image fails to load.
+名前が指定されていない場合や画像の読み込みに失敗した場合のフォールバックとして、`Avatar.Icon` をレンダリングします。
 
 <ExampleTabs name="avatar-with-fallback" />
 
-### Random Color {/* #random-color */}
+### ランダムな色 {/* #random-color */}
 
-Combine the `colorPalette` prop with some custom logic to dynamically change the
-color of the avatar
+`colorPalette` prop と独自のロジックを組み合わせて、アバターの色を動的に変更します。
 
 <ExampleTabs name="avatar-with-random-color" />
 
-### Ring {/* #ring */}
+### リング {/* #ring */}
 
-Use the `outline*` props to add a ring around the avatar
+`outline*` props を使って、アバターの周りにリングを追加します。
 
 <ExampleTabs name="avatar-with-ring" />
 
-### Group {/* #group */}
+### グループ {/* #group */}
 
-Use the `Group` component to group multiple avatars together
+`Group` コンポーネントを使って、複数のアバターをまとめます。
 
 <ExampleTabs name="avatar-with-group" />
 
-### Stacking {/* #stacking */}
+### 重なり順 {/* #stacking */}
 
-When using the `AvatarGroup` component, you can use the `stacking` prop to
-change the stacking order of the avatars
+`AvatarGroup` コンポーネントを使う場合は、`stacking` prop でアバターの重なり順を変更できます。
 
 <ExampleTabs name="avatar-group-with-stacking" />
 
-### Persona {/* #persona */}
+### ペルソナ {/* #persona */}
 
-Here's an example of how to use the `Avatar` component to display a user
-persona.
+`Avatar` コンポーネントを使ってユーザーのペルソナを表示する例です。
 
 <ExampleTabs name="avatar-persona" />
 
-### Badge {/* #badge */}
+### バッジ {/* #badge */}
 
-Show a badge on the right corner of the avatar by composing the `Float` and
-`Circle` components
+`Float` コンポーネントと `Circle` コンポーネントを組み合わせて、アバターの右隅にバッジを表示します。
 
 <ExampleTabs name="avatar-with-badge" />
 
-### Overflow {/* #overflow */}
+### あふれた分の表示 {/* #overflow */}
 
-Here's an example of how to handle an overflow of avatars by composing the
-`Menu` and `Avatar` components.
+`Menu` コンポーネントと `Avatar` コンポーネントを組み合わせて、表示しきれないアバターを扱う例です。
 
 <ExampleTabs name="avatar-with-overflow" />
 
 ### Next.js {/* #nextjs */}
 
-Here's an example of how to compose the avatar with Next.js Image.
+アバターと Next.js の Image を組み合わせる例です。
 
 ```tsx
 import { getImageProps } from "next/image"
@@ -133,21 +125,19 @@ function Demo() {
 }
 ```
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to access the avatar state and methods is to use the
-`RootProvider` component and the `useAvatar` store hook.
+アバターの状態やメソッドにアクセスする別の方法として、`RootProvider` コンポーネントと `useAvatar` ストアフックを使えます。
 
 <ExampleTabs name="avatar-with-store" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Avatar for a closed component composition.
+クローズドなコンポーネントコンポジションとして Avatar をセットアップする方法です。
 
 <ExampleCode name="avatar-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add avatar
@@ -167,9 +157,8 @@ npx @chakra-ui/cli snippet add avatar
 
 <PropTable component="Avatar" part="Image" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Avatar` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Avatar` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="avatar-explorer-demo" />

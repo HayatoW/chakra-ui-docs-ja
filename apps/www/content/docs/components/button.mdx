@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Used to trigger an action or event
+description: アクションやイベントを実行します
 links:
   source: components/button
   storybook: components-button--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="button-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Button, ButtonGroup } from "@chakra-ui/react"
@@ -19,108 +19,103 @@ import { Button, ButtonGroup } from "@chakra-ui/react"
 <Button>Click me</Button>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the button.
+`size` prop を使って、ボタンのサイズを変更します。
 
 <ExampleTabs name="button-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the Button.
+`variant` prop を使って、Button の見た目のスタイルを変更します。
 
 <ExampleTabs name="button-with-variants" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Use icons within a button
+ボタンの中でアイコンを使います。
 
 <ExampleTabs name="button-with-icons" />
 
-### Color {/* #color */}
+### 色 {/* #color */}
 
-Use the `colorPalette` prop to change the color of the button
+`colorPalette` prop を使って、ボタンの色を変更します。
 
 <ExampleTabs name="button-with-colors" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to disable the button.
+`disabled` prop を使って、ボタンを無効にします。
 
 <ExampleTabs name="button-with-disabled" />
 
-### Disabled Link {/* #disabled-link */}
+### 無効なリンク {/* #disabled-link */}
 
-When using the `disabled` prop with a link, you need to prevent the default
-behavior of the link and add the `data-disabled` attribute.
+リンクで `disabled` prop を使う場合は、リンクのデフォルトの動作を止め、`data-disabled` 属性を追加する必要があります。
 
 <ExampleTabs name="button-with-disabled-link" />
 
-### Loading {/* #loading */}
+### 読み込み中 {/* #loading */}
 
-Pass the `loading` and `loadingText` props to the `Button` component to show a
-loading spinner and add a loading text.
+`Button` コンポーネントに `loading` と `loadingText` props を渡すと、読み込み中のスピナーとテキストを表示できます。
 
 <ExampleTabs name="button-with-loading" />
 
-Here's an example of how to toggle the loading state of a button while keeping
-the width of the button the same.
+ボタンの幅を変えずに、ボタンの読み込み状態を切り替える例です。
 
 <ExampleTabs name="button-with-loading-toggle" />
 
-### Spinner Placement {/* #spinner-placement */}
+### スピナーの位置 {/* #spinner-placement */}
 
-Use the `spinnerPlacement` prop to change the placement of the spinner.
+`spinnerPlacement` prop を使って、スピナーの位置を変更します。
 
 <ExampleTabs name="button-with-spinner-placement" />
 
-### Custom Spinner {/* #custom-spinner */}
+### カスタムスピナー {/* #custom-spinner */}
 
-Use the `spinner` prop to change the spinner.
+`spinner` prop を使って、スピナーを変更します。
 
 <ExampleTabs name="button-with-custom-spinner" />
 
-### Group {/* #group */}
+### グループ {/* #group */}
 
-Use the `ButtonGroup` component to group buttons together. This component allows
-you pass common recipe properties to inner buttons.
+`ButtonGroup` コンポーネントを使って、ボタンをまとめます。このコンポーネントを使うと、内側のボタンに共通のレシピのプロパティを渡せます。
 
 <ExampleTabs name="button-with-group" />
 
-To flush the buttons, pass the `attached` prop.
+ボタン同士を隙間なくくっつけるには、`attached` prop を渡します。
 
 <ExampleTabs name="button-with-group-flushed" />
 
-### Split Menu {/* #split-menu */}
+### スプリットメニュー {/* #split-menu */}
 
-Combine a `Button` and `Menu` with an attached `Group` to create a split button
-with a dropdown menu.
+`Button` と `Menu` を `attached` な `Group` で組み合わせて、ドロップダウンメニュー付きのスプリットボタンを作ります。
 
 <ExampleTabs name="button-with-split-menu" />
 
-### Responsive Size {/* #responsive-size */}
+### レスポンシブなサイズ {/* #responsive-size */}
 
-Use the object syntax on the `size` prop to make the button size responsive.
+`size` prop にオブジェクト構文を使うと、ボタンのサイズをレスポンシブにできます。
 
 <ExampleTabs name="button-with-responsive-size" />
 
-### Radius {/* #radius */}
+### 角丸 {/* #radius */}
 
-Use the `rounded` prop to change the radius of the button.
+`rounded` prop を使って、ボタンの角丸を変更します。
 
 <ExampleTabs name="button-with-radius" />
 
-### As Link {/* #as-link */}
+### リンクとして使う {/* #as-link */}
 
-Use the `asChild` prop to render a button as a link.
+`asChild` prop を使うと、ボタンをリンクとしてレンダリングできます。
 
 <ExampleTabs name="button-as-link" />
 
 ### Ref {/* #ref */}
 
-Here's how to access the underlying element reference
+内部の要素への参照にアクセスする方法です。
 
 ```tsx
 const Demo = () => {
@@ -129,13 +124,11 @@ const Demo = () => {
 }
 ```
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
 :::info
 
-After customizing the recipe, run the CLI typegen command to regenerate the
-types. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run
-typegen in postinstall, CI, and monorepos.
+レシピをカスタマイズしたら、CLI の typegen コマンドを実行して型を再生成します。postinstall、CI、モノレポで typegen を実行する方法は [CLI のドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen
@@ -143,10 +136,9 @@ npx @chakra-ui/cli typegen
 
 :::
 
-### Adding a new variant {/* #adding-a-new-variant */}
+### 新しいバリアントを追加する {/* #adding-a-new-variant */}
 
-Use the `defineRecipe` function to add a new variant to the button. In this
-example, we add a `pill` variant that respects the `colorPalette` prop.
+`defineRecipe` 関数を使って、ボタンに新しいバリアントを追加します。この例では、`colorPalette` prop に従う `pill` バリアントを追加しています。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineRecipe } from "@chakra-ui/react"
@@ -174,7 +166,7 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-Then use the `pill` variant in your button:
+あとは、ボタンで `pill` バリアントを使います。
 
 ```tsx
 <Button variant="pill" colorPalette="blue">
@@ -182,9 +174,9 @@ Then use the `pill` variant in your button:
 </Button>
 ```
 
-### Adding a new size {/* #adding-a-new-size */}
+### 新しいサイズを追加する {/* #adding-a-new-size */}
 
-Use the `defineRecipe` function to add a new size to the button.
+`defineRecipe` 関数を使って、ボタンに新しいサイズを追加します。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineRecipe } from "@chakra-ui/react"
@@ -209,15 +201,15 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-Then use the `xxl` size in your button:
+あとは、ボタンで `xxl` サイズを使います。
 
 ```tsx
 <Button size="xxl">XXL Button</Button>
 ```
 
-### Changing the default size {/* #changing-the-default-size */}
+### デフォルトのサイズを変更する {/* #changing-the-default-size */}
 
-Use the `defaultVariants` property to change the default button size.
+`defaultVariants` プロパティを使って、ボタンのデフォルトのサイズを変更します。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineRecipe } from "@chakra-ui/react"
@@ -235,9 +227,9 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-### Changing the default variant {/* #changing-the-default-variant */}
+### デフォルトのバリアントを変更する {/* #changing-the-default-variant */}
 
-Use the `defaultVariants` property to change the default button variant.
+`defaultVariants` プロパティを使って、ボタンのデフォルトのバリアントを変更します。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineRecipe } from "@chakra-ui/react"
