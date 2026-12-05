@@ -1,31 +1,24 @@
 ---
-title: Add a Floating Label to an Input
-description: To add a floating label to an input component in Chakra UI...
+title: Input にフローティングラベルを追加する
+description: Chakra UI の Input コンポーネントにフローティングラベルを追加する方法
 publishedAt: "2024-10-19"
 collection: components
 ---
 
-Floating labels conserve space in forms, particularly on mobile devices where
-screen space is limited.
+フローティングラベルは、特に画面スペースが限られているモバイルデバイスにおいて、フォーム内のスペースを節約します。
 
-To add a floating label to an input component in Chakra UI, create a styled
-input field using the `Field`, `Input`, and `Box` components with React state
-management for reliable cross-device compatibility.
+Chakra UI の Input コンポーネントにフローティングラベルを追加するには、`Field`、`Input`、`Box` コンポーネントと React の状態管理を組み合わせてスタイル付き入力フィールドを作成し、デバイス間で確実に動作するようにします。
 
 <ExampleTabs name="input-with-floating-label" />
 
-> For more details on Chakra UI's input component, refer to the
-> [documentation](/docs/components/input).
+> Chakra UI の Input コンポーネントの詳細は、[ドキュメント](/docs/components/input) を参照してください。
 
-## How it works {/* #how-it-works */}
+## 仕組み {/* #how-it-works */}
 
-This implementation uses:
+この実装では以下を使用しています。
 
-- **React state management**: Tracks focus and value states for consistent
-  behavior
-- **`data-float` attribute**: Applied conditionally for CSS-based styling
-- **CSS attribute selectors**: `&[data-float]` for hardware-accelerated style
-  changes
+- **React の状態管理**: 一貫した動作のためにフォーカス状態と値の状態を追跡します
+- **`data-float` 属性**: CSS ベースのスタイリングのために条件付きで付与します
+- **CSS 属性セレクター**: ハードウェアアクセラレーションが効くスタイル変更のために `&[data-float]` を使用します
 
-The state approach ensures the label floats correctly on all devices, including
-mobile browsers where CSS-only solutions may fail due to autofill behavior.
+状態を使うアプローチにより、オートフィル動作によって CSS のみの解決策が失敗することがあるモバイルブラウザを含め、すべてのデバイスでラベルが正しくフローティング表示されます。

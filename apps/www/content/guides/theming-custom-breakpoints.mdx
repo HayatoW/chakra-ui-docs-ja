@@ -1,11 +1,11 @@
 ---
-title: Creating custom breakpoints
-description: Learn how to create custom breakpoints in Chakra UI
+title: カスタムブレークポイントを作成する
+description: Chakra UI でカスタムブレークポイントを作成する方法を学びます
 publishedAt: "2024-11-15"
 collection: theming
 ---
 
-Custom breakpoints are defined in the `breakpoints` property of your theme.
+カスタムブレークポイントは、テーマの `breakpoints` プロパティで定義します。
 
 ```tsx title="components/theme.ts" /breakpoints: {/
 const config = defineConfig({
@@ -22,7 +22,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-Next, you add the new `system` to your `components/ui/provider.tsx` files
+次に、新しい `system` を `components/ui/provider.tsx` ファイルに追加します。
 
 ```tsx {3} /value={system}/
 "use client"
@@ -43,20 +43,17 @@ export function Provider(props: ColorModeProviderProps) {
 }
 ```
 
-Next, run the CLI typegen command to generate the types. See the
-[CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen in
-postinstall, CI, and monorepos.
+次に、CLI の typegen コマンドを実行して型を生成します。postinstall・CI・モノレポでの typegen の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen) を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./components/theme.ts
 ```
 
-> Note: You might need to restart your TypeScript server for the types to be
-> picked up.
+> 注意: 型が反映されるように、TypeScript サーバーの再起動が必要になる場合があります。
 
-## Using the breakpoint {/* #using-the-breakpoint */}
+## ブレークポイントを使用する {/* #using-the-breakpoint */}
 
-With that in place, you can use the breakpoints when writing responsive styles.
+設定が完了すると、レスポンシブスタイルを記述する際にそのブレークポイントを使用できます。
 
 ```tsx /"4xl"/
 <Box fontSize={{ base: "sm", "4xl": "lg" }}>Hello world</Box>

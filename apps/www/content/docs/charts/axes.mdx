@@ -1,125 +1,122 @@
 ---
 title: Axis
-description: How to customize the axis of the charts component
+description: チャートコンポーネントの軸をカスタマイズする方法
 ---
 
-This guide will show you how to customize the x and y axis of the charts
-component.
+このガイドでは、チャートコンポーネントの X 軸および Y 軸をカスタマイズする方法を説明します。
 
 :::note
 
-The charts component is built on top of [Recharts](https://recharts.org). For
-advanced usage, refer to their documentation.
+チャートコンポーネントは [Recharts](https://recharts.org) をベースに構築されています。高度な使い方については、Recharts のドキュメントを参照してください。
 
 :::
 
-## X-Axis {/* #x-axis */}
+## X 軸 {/* #x-axis */}
 
-### Custom Tick Formatting {/* #custom-tick-formatting */}
+### 目盛りのカスタムフォーマット {/* #custom-tick-formatting */}
 
-To format the labels on the X-axis (e.g., abbreviate months from `January` to
-`Jan` based on locale):
+X 軸のラベルをフォーマットします（例: ロケールに基づいて月を `January` から `Jan` に省略する）。
 
 ```tsx
 <XAxis dataKey="date" tickFormatter={chart.formatDate({ month: "short" })} />
 ```
 
-### Rotate X-Axis Labels {/* #rotate-x-axis-labels */}
+### X 軸ラベルの回転 {/* #rotate-x-axis-labels */}
 
-If labels overlap, rotate them for better readability:
+ラベルが重なる場合は、読みやすくするために回転させます。
 
 ```tsx
 <XAxis dataKey="name" angle={-45} textAnchor="end" />
 ```
 
-### Adjust X-Axis Padding {/* #adjust-x-axis-padding */}
+### X 軸パディングの調整 {/* #adjust-x-axis-padding */}
 
-Control the spacing between the first and last tick labels:
+最初と最後の目盛りラベルの間隔を制御します。
 
 ```tsx
 <XAxis dataKey="name" padding={{ left: 20, right: 20 }} />
 ```
 
-### Hide X-Axis {/* #hide-x-axis */}
+### X 軸の非表示 {/* #hide-x-axis */}
 
-If you need to remove the X-axis completely:
+X 軸を完全に非表示にする場合は次のようにします。
 
 ```tsx
 <XAxis hide />
 ```
 
-### Custom X-Axis Labels {/* #custom-x-axis-labels */}
+### X 軸のカスタムラベル {/* #custom-x-axis-labels */}
 
-Render custom labels using a function:
+関数を使ってカスタムラベルを描画します。
 
 ```tsx
 <XAxis dataKey="name" tick={{ fontSize: 12, fill: "blue" }} />
 ```
 
-## Y-Axis {/* #y-axis */}
+## Y 軸 {/* #y-axis */}
 
-### Set Domain {/* #set-domain */}
+### 値域の設定 {/* #set-domain */}
 
-Define the minimum and maximum values manually:
+最小値と最大値を手動で定義します。
 
 ```tsx
 <YAxis domain={[0, "dataMax + 100"]} />
 ```
 
-### Format Labels {/* #format-labels */}
+### ラベルのフォーマット {/* #format-labels */}
 
-For example, converting values to percentages:
+たとえば、値をパーセンテージに変換します。
 
 ```tsx
 <YAxis tickFormatter={(value) => `${value}%`} />
 ```
 
-### Adjust Width {/* #adjust-width */}
+### 幅の調整 {/* #adjust-width */}
 
-Control the space allocated to Y-axis labels:
+Y 軸ラベルに割り当てるスペースを制御します。
 
 ```tsx
 <YAxis width={50} />
 ```
 
-### Hide Y-Axis {/* #hide-y-axis */}
+### Y 軸の非表示 {/* #hide-y-axis */}
 
-To remove the Y-axis from the chart:
+チャートから Y 軸を削除するには次のようにします。
 
 ```tsx
 <YAxis hide />
 ```
 
-### Custom Grid Lines {/* #custom-grid-lines */}
+### カスタムグリッド線 {/* #custom-grid-lines */}
 
-Enable or remove grid lines tied to the Y-axis:
+Y 軸に紐づくグリッド線を有効または無効にします。
 
 ```tsx
 <YAxis tickLine={false} axisLine={false} />
 ```
 
-## Additional Customizations {/* #additional-customizations */}
+## その他のカスタマイズ {/* #additional-customizations */}
 
-### Multiple X or Y Axes {/* #multiple-x-or-y-axes */}
+### 複数の X 軸または Y 軸 {/* #multiple-x-or-y-axes */}
 
-Overlay multiple axes in a single chart:
+1 つのチャートに複数の軸を重ねて表示します。
 
 ```tsx
 <YAxis yAxisId="left" orientation="left" stroke="#8884d8" />
 <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" />
 ```
 
-### Reference Lines {/* #reference-lines */}
+### 基準線 {/* #reference-lines */}
 
-Highlight a specific value with a reference line:
+基準線を使って特定の値を強調表示します。
 
 ```tsx
 <ReferenceLine y={1000} stroke="red" label="Threshold" />
 ```
 
-### Axis Ticks and Lines {/* #axis-ticks-and-lines */}
+### 軸の目盛りと線 {/* #axis-ticks-and-lines */}
 
-Remove the tick and axis lines by setting them to false.
+false を設定して、目盛りと軸線を非表示にします。
 
 ```tsx
 <XAxis tickLine={false} axisLine={false} />

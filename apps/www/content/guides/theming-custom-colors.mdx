@@ -1,18 +1,16 @@
 ---
-title: Creating custom colors
-description: Learn how to create custom colors in Chakra UI
+title: カスタムカラーを作成する
+description: Chakra UI でカスタムカラーを作成する方法を学びます
 publishedAt: "2024-11-15"
 collection: theming
 ---
 
-To create custom colors in Chakra UI, you want to define two things:
+Chakra UI でカスタムカラーを作成するには、次の 2 つを定義します。
 
-- **tokens**: For the 50-950 color palette
-- **semanticTokens**: For the `solid`, `contrast`, `fg`, `muted`, `subtle`,
-  `emphasized`, and `focusRing` color keys
+- **tokens**: 50〜950 のカラーパレット用
+- **semanticTokens**: `solid`、`contrast`、`fg`、`muted`、`subtle`、`emphasized`、`focusRing` の各カラーキー用
 
-> To learn more about tokens and semantic tokens, refer to the
-> [theming guide](/docs/theming/customization/colors#semantic-tokens).
+> トークンとセマンティックトークンの詳細は、[テーマガイド](/docs/theming/customization/colors#semantic-tokens) を参照してください。
 
 ```tsx title="components/theme.ts" /brand: {/
 const config = defineConfig({
@@ -48,7 +46,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-Next, you add the new `system` to your `components/ui/provider.tsx` files
+次に、新しい `system` を `components/ui/provider.tsx` ファイルに追加します。
 
 ```tsx /value={system}/
 "use client"
@@ -69,24 +67,21 @@ export function Provider(props: ColorModeProviderProps) {
 }
 ```
 
-Next, run the CLI typegen command to generate the types. See the
-[CLI docs](/docs/get-started/cli#chakra-typegen) for how to run `typegen` in
-postinstall, CI, and monorepos.
+次に、CLI の typegen コマンドを実行して型を生成します。postinstall・CI・モノレポでの `typegen` の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen) を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-## Using the color {/* #using-the-color */}
+## カラーを使用する {/* #using-the-color */}
 
-With that in place, you can use the color in components as well as
-`colorPalette` utilities.
+設定が完了すると、コンポーネントや `colorPalette` ユーティリティでそのカラーを使用できます。
 
 ```tsx /brand/
 <Button colorPalette="brand">Click me</Button>
 ```
 
-You can also use the semantic token directly.
+セマンティックトークンを直接使用することもできます。
 
 ```tsx /brand./
 <Box color="brand.contrast" bg="brand.solid">
@@ -94,7 +89,7 @@ You can also use the semantic token directly.
 </Box>
 ```
 
-Alternatively, you can use the raw token value.
+あるいは、生のトークン値を使用することもできます。
 
 ```tsx /brand.500/
 <Box color="brand.500">Hello world</Box>

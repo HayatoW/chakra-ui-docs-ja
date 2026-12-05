@@ -1,8 +1,6 @@
 ---
 title: Bar Chart
-description:
-  Used to display categorical data using rectangular bars of varying heights or
-  lengths
+description: 高さや長さの異なる長方形のバーを使ってカテゴリデータを表示するために使用します
 links:
   storybook: charts-bar-chart--basic
   recharts: https://recharts.github.io/en-US/api/BarChart
@@ -10,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/bar-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -28,14 +26,13 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Bar color {/* #bar-color */}
+### バーの色 {/* #bar-color */}
 
-Here's an example of coloring the bars based on the data.
+データに基づいてバーに色を付ける例です。
 
-> Use the `shape` prop on the `Bar` component to customize the fill color for
-> each bar.
+> 各バーの塗りつぶし色をカスタマイズするには、`Bar` コンポーネントの `shape` prop を使用します。
 
 ```tsx
 <Bar
@@ -46,16 +43,15 @@ Here's an example of coloring the bars based on the data.
 
 <ExampleTabs name="charts/bar-chart-bar-color" />
 
-### Bar Label {/* #bar-label */}
+### バーラベル {/* #bar-label */}
 
-Render the `LabelList` component from `recharts` to display the label of the
-bar.
+バーのラベルを表示するには、`recharts` の `LabelList` コンポーネントを描画します。
 
 <ExampleTabs name="charts/bar-chart-with-bar-label" />
 
-### Formatter {/* #formatter */}
+### フォーマッター {/* #formatter */}
 
-Use the formatter provided from the `useChart` hook to format the value axis.
+値軸をフォーマットするには、`useChart` フックから提供されるフォーマッターを使用します。
 
 ```tsx
 <YAxis
@@ -69,17 +65,15 @@ Use the formatter provided from the `useChart` hook to format the value axis.
 
 <ExampleTabs name="charts/bar-chart-with-formatter" />
 
-### No Gap {/* #no-gap */}
+### 間隔なし {/* #no-gap */}
 
-To remove the gap between the bars, set the `barCategoryGap` prop to `0` on the
-`BarChart` component.
+バー間の間隔をなくすには、`BarChart` コンポーネントの `barCategoryGap` prop に `0` を設定します。
 
 <ExampleTabs name="charts/bar-chart-with-no-gap" />
 
-### Fill With Value {/* #fill-with-value */}
+### 値に応じた塗りつぶし {/* #fill-with-value */}
 
-Compose the `LabelList` and `shape` prop to render bars upward or downward based
-on the value.
+`LabelList` と `shape` prop を組み合わせることで、値に応じて上向きまたは下向きのバーを描画できます。
 
 ```tsx /fill={props.payload.views > 0 ? "green.solid" : "red.solid"}/
 <Bar
@@ -97,24 +91,21 @@ on the value.
 
 <ExampleTabs name="charts/bar-chart-fill-with-value" />
 
-### Horizontal {/* #horizontal */}
+### 横向き {/* #horizontal */}
 
-Pass the `layout="vertical"` prop to the `BarChart` component to render the bars
-horizontally.
+バーを横向きに描画するには、`BarChart` コンポーネントに `layout="vertical"` prop を渡します。
 
 <ExampleTabs name="charts/bar-chart-horizontal" />
 
-### Rounded {/* #rounded */}
+### 角丸 {/* #rounded */}
 
-Pass the `radius` prop to the `Bar` component to render the bars with rounded
-corners.
+バーの角を丸く描画するには、`Bar` コンポーネントに `radius` prop を渡します。
 
 <ExampleTabs name="charts/bar-chart-rounded" />
 
-### Range {/* #range */}
+### 範囲 {/* #range */}
 
-Passing an array of values to the `dataKey` prop will render a range bar that
-indicates the lower and upper bounds of the values.
+`dataKey` prop に値の配列を渡すと、値の下限と上限を示す範囲バーが描画されます。
 
 ```ts /value: [10, 20]/
 const chart = useChart({
@@ -127,70 +118,62 @@ const chart = useChart({
 
 <ExampleTabs name="charts/bar-chart-range" />
 
-### Multiple {/* #multiple */}
+### 複数系列 {/* #multiple */}
 
-Render multiple `Bar` components to create a bar chart with multiple series.
+複数の `Bar` コンポーネントを描画して、複数系列を持つバーチャートを作成します。
 
 <ExampleTabs name="charts/bar-chart-multiple" />
 
-### Legend Position {/* #legend-position */}
+### 凡例の位置 {/* #legend-position */}
 
-Pass the `layout` prop to the `Legend` component from `recharts` to configure
-the position of the legend.
+凡例の位置を設定するには、`recharts` の `Legend` コンポーネントに `layout` prop を渡します。
 
 <ExampleTabs name="charts/bar-chart-legend-position" />
 
-### Percent {/* #percent */}
+### パーセント {/* #percent */}
 
-Set the `stackOffset` prop to `expand` on the `BarChart` component to render the
-bars with value normalized to 100%.
+値を 100% に正規化してバーを描画するには、`BarChart` コンポーネントの `stackOffset` prop に `expand` を設定します。
 
 <ExampleTabs name="charts/bar-chart-percent" />
 
-### Stacked {/* #stacked */}
+### 積み上げ {/* #stacked */}
 
-Render multiple `Bar` components and set their `stackId` prop to the same value
-to stack them.
+複数の `Bar` コンポーネントを描画し、それぞれの `stackId` prop に同じ値を設定することで積み上げバーチャートを作成します。
 
 <ExampleTabs name="charts/bar-chart-stacked" />
 
-### Stacked Mix {/* #stacked-mix */}
+### 積み上げミックス {/* #stacked-mix */}
 
-Render multiple `Bar` components with different `stackId` props to create a bar
-chart with some series stacked and some not.
+異なる `stackId` prop を持つ複数の `Bar` コンポーネントを描画することで、一部の系列だけを積み上げたバーチャートを作成できます。
 
 <ExampleTabs name="charts/bar-chart-stacked-mix" />
 
-### Reference Lines {/* #reference-lines */}
+### 基準線 {/* #reference-lines */}
 
-Use the `ReferenceLine` component from `recharts` to make reference to a
-specific value on the chart.
+チャート上の特定の値を参照するには、`recharts` の `ReferenceLine` コンポーネントを使用します。
 
 <ExampleTabs name="charts/bar-chart-with-reference-lines" />
 
-### Histogram {/* #histogram */}
+### ヒストグラム {/* #histogram */}
 
-For those mathematics wiz, you can compose the barchart to create a histogram.
+数学が得意な方向けに、バーチャートを組み合わせてヒストグラムを作成することもできます。
 
 <ExampleTabs name="charts/bar-chart-histogram" />
 
-### Avatar Ticks {/* #avatar-ticks */}
+### アバター目盛り {/* #avatar-ticks */}
 
-Here's an example of rendering images as the `XAxis` tick by leveraging svg
-`foreignObject`.
+SVG の `foreignObject` を活用して、`XAxis` の目盛りとして画像を描画する例です。
 
 <ExampleTabs name="charts/bar-chart-with-avatar-ticks" />
 
-### Candlestick {/* #candlestick */}
+### ローソク足 {/* #candlestick */}
 
-Combine the bar chart with the `ErrorBar` and `Bar` components to create a
-candlestick chart.
+バーチャートを `ErrorBar` および `Bar` コンポーネントと組み合わせて、ローソク足チャートを作成します。
 
 <ExampleTabs name="charts/bar-chart-candlestick" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's an example of composing the `BarChart`, `Card` and `SegmentGroup`
-components.
+`BarChart`、`Card`、`SegmentGroup` コンポーネントを組み合わせたコンポジションの例です。
 
 <ExampleTabs name="charts/bar-chart-composition" />
