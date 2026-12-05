@@ -1,13 +1,13 @@
 ---
 title: Client Only
-description: Used to render content only on the client side.
+description: コンテンツをクライアント側でのみレンダリングします。
 links:
   source: components/client-only
 ---
 
 <ExampleTabs name="client-only-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { ClientOnly, Skeleton } from "@chakra-ui/react"
@@ -19,33 +19,27 @@ import { ClientOnly, Skeleton } from "@chakra-ui/react"
 </ClientOnly>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Fallback {/* #fallback */}
+### フォールバック {/* #fallback */}
 
-Use the `fallback` prop to render a loading state while the client-side content
-is being prepared.
+`fallback` prop を使うと、クライアント側のコンテンツを準備している間に読み込み中の状態をレンダリングできます。
 
 <ExampleTabs name="client-only-with-fallback" />
 
-### Render Prop (Recommended) {/* #render-prop-recommended */}
+### render prop（推奨） {/* #render-prop-recommended */}
 
-When your component accesses browser-only APIs (like `window`, `document`, or
-`localStorage`), use the render prop pattern to prevent server-side rendering
-issues:
+コンポーネントがブラウザー専用の API（`window`、`document`、`localStorage` など）にアクセスする場合は、サーバーサイドレンダリングでの問題を防ぐために render prop パターンを使います。
 
 <ExampleTabs name="client-only-render-prop" />
 
-This pattern ensures that components accessing browser APIs are only evaluated
-on the client side, preventing hydration mismatches and server-side errors.
+このパターンでは、ブラウザーの API にアクセスするコンポーネントがクライアント側でのみ評価されるため、ハイドレーションの不一致やサーバー側でのエラーを防げます。
 
-> It can also be used for rendering heavy components that are not needed on the
-> server side.
+> サーバー側では不要な重いコンポーネントをレンダリングするのにも使えます。
 
-### Direct Children (Use with Caution) {/* #direct-children-use-with-caution */}
+### 子要素として直接渡す（注意して使う） {/* #direct-children-use-with-caution */}
 
-While you can pass components directly as children, be careful with components
-that access browser APIs:
+コンポーネントを子要素として直接渡すこともできますが、ブラウザーの API にアクセスするコンポーネントには注意が必要です。
 
 ```tsx
 /* ❌ This may cause server-side errors */
@@ -61,6 +55,6 @@ that access browser APIs:
 
 ## Props {/* #props */}
 
-These props can be passed to the `ClientOnly` component.
+`ClientOnly` コンポーネントには、次の props を渡せます。
 
 <PropTable component="ClientOnly" part="ClientOnly" />

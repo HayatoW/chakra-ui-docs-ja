@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: Used to render a placeholder while the content is loading.
+description: コンテンツの読み込み中にプレースホルダーを表示するために使います。
 links:
   source: components/skeleton
   storybook: components-skeleton--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="skeleton-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Skeleton, SkeletonCircle, SkeletonText } from "@chakra-ui/react"
@@ -25,42 +25,41 @@ import { Skeleton, SkeletonCircle, SkeletonText } from "@chakra-ui/react"
 </Stack>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Feed {/* #feed */}
+### フィード {/* #feed */}
 
-Use the `Skeleton` component to create a feed skeleton.
+フィードのスケルトンを作るには `Skeleton` コンポーネントを使います。
 
 <ExampleTabs name="skeleton-for-feed" />
 
-### Text {/* #text */}
+### テキスト {/* #text */}
 
-Use the `SkeletonText` component to create a skeleton for text.
+テキストのスケルトンを作るには `SkeletonText` コンポーネントを使います。
 
 <ExampleTabs name="skeleton-for-text" />
 
-### With Children {/* #with-children */}
+### 子要素あり {/* #with-children */}
 
-Use the `loading` prop to show the skeleton while the content is loading.
+コンテンツの読み込み中にスケルトンを表示するには `loading` prop を使います。
 
 <ExampleTabs name="skeleton-with-children" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the Skeleton.
+Skeleton の見た目のスタイルを変えるには `variant` prop を使います。
 
 <ExampleTabs name="skeleton-with-variants" />
 
-### Content Loading {/* #content-loading */}
+### コンテンツの読み込み {/* #content-loading */}
 
-When `loading` is changed to `false`, the Skeleton component will fade in.
+`loading` が `false` に変わると、Skeleton コンポーネントはフェードインします。
 
 <ExampleTabs name="skeleton-with-loaded" />
 
-### Start and End Color {/* #start-and-end-color */}
+### 開始色と終了色 {/* #start-and-end-color */}
 
-Use the `--start-color` and `--end-color` CSS variables to change the start and
-end color of the skeleton.
+スケルトンの開始色と終了色を変えるには、`--start-color` と `--end-color` CSS 変数を使います。
 
 <ExampleTabs name="skeleton-with-start-end-color" />
 

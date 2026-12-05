@@ -1,15 +1,13 @@
 ---
 title: Bar List
-description:
-  Used to display categorical data with horizontal bars, showing comparisons
-  between different categories or items
+description: 横向きのバーでカテゴリデータを表示し、異なるカテゴリや項目間の比較を示すために使用します
 links:
   storybook: charts-bar-list--basic
 ---
 
 <ExampleTabs name="charts/bar-list-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { BarList, Chart, useChart } from "@chakra-ui/charts"
@@ -24,12 +22,11 @@ import { BarList, Chart, useChart } from "@chakra-ui/charts"
 </BarList.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sort Order {/* #sort-order */}
+### 並び順 {/* #sort-order */}
 
-Set the `sort` key to `{ by: "value", direction: "asc" }` to sort the bars in
-ascending order.
+バーを昇順に並べ替えるには、`sort` キーに `{ by: "value", direction: "asc" }` を設定します。
 
 ```ts
 const chart = useChart<BarListData>({
@@ -40,10 +37,9 @@ const chart = useChart<BarListData>({
 
 <ExampleTabs name="charts/bar-list-ascending" />
 
-### Format Value {/* #format-value */}
+### 値のフォーマット {/* #format-value */}
 
-Pass the `valueFormatter` prop to the `BarList.Value` component to format the
-value of the bars.
+バーの値をフォーマットするには、`BarList.Value` コンポーネントに `valueFormatter` prop を渡します。
 
 ```tsx /valueFormatter={(value) => value.toLocaleString()}/
 <BarList.Value valueFormatter={(value) => value.toLocaleString()} />
@@ -51,9 +47,9 @@ value of the bars.
 
 <ExampleTabs name="charts/bar-list-with-formatter" />
 
-### Labels {/* #labels */}
+### ラベル {/* #labels */}
 
-To add name and value labels to the bars, use the `BarList.Label` component.
+バーに名前と値のラベルを追加するには、`BarList.Label` コンポーネントを使用します。
 
 ```tsx
 <BarList.Label title="Search Engine" flex="1">
@@ -63,10 +59,9 @@ To add name and value labels to the bars, use the `BarList.Label` component.
 
 <ExampleTabs name="charts/bar-list-with-label" />
 
-### Link {/* #link */}
+### リンク {/* #link */}
 
-To make the bars render a link, pass the `label` prop to the `BarList.Bar`
-component.
+バーにリンクを描画するには、`BarList.Bar` コンポーネントに `label` prop を渡します。
 
 ```tsx
 <BarList.Bar
@@ -76,15 +71,14 @@ component.
 
 <ExampleTabs name="charts/bar-list-with-link" />
 
-### Tooltip {/* #tooltip */}
+### ツールチップ {/* #tooltip */}
 
-Pass the `tooltip` prop to the `BarList.Bar` component to show a tooltip when
-hovering over the bar.
+バーにホバーしたときにツールチップを表示するには、`BarList.Bar` コンポーネントに `tooltip` prop を渡します。
 
 <ExampleTabs name="charts/bar-list-with-tooltip" />
 
-### Multiple values {/* #multiple-values */}
+### 複数の値 {/* #multiple-values */}
 
-Here's an example of how to render the value and percent of the bars.
+バーの値とパーセントの両方を描画する例です。
 
 <ExampleTabs name="charts/bar-list-with-multi-value" />

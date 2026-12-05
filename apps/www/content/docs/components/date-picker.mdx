@@ -1,6 +1,6 @@
 ---
 title: Date Picker
-description: Used to select dates or date ranges from a calendar.
+description: カレンダーから日付や日付の範囲を選択するために使います。
 links:
   source: components/date-picker
   storybook: components-date-picker--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="date-picker-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { DatePicker } from "@chakra-ui/react"
@@ -47,252 +47,227 @@ import { DatePicker } from "@chakra-ui/react"
 </DatePicker.Root>
 ```
 
-## Date Value {/* #date-value */}
+## 日付の値 {/* #date-value */}
 
-Date values are provided using objects from
-[`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/),
-which handles timezone-safe, locale-aware date handling.
+日付の値は [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) のオブジェクトで渡します。このライブラリは、タイムゾーンに対して安全で、ロケールを考慮した日付の扱いを提供します。
 
-This will be replaced by the
-[Temporal API](https://tc39.es/proposal-temporal/docs/) when it's widely
-supported in browsers.
+[Temporal API](https://tc39.es/proposal-temporal/docs/) がブラウザで広くサポートされるようになったら、これに置き換えられる予定です。
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the date picker.
+日付ピッカーのサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="date-picker-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the date picker.
+日付ピッカーの見た目のスタイルを変更するには `variant` prop を使います。
 
 <ExampleTabs name="date-picker-with-variants" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to prevent user interaction with the date picker.
+日付ピッカーに対するユーザーの操作を防ぐには `disabled` prop を使います。
 
 <ExampleTabs name="date-picker-disabled" />
 
-### Read Only {/* #read-only */}
+### 読み取り専用 {/* #read-only */}
 
-Use the `readOnly` prop to prevent modification while keeping the value visible.
+値を表示したまま変更を防ぐには `readOnly` prop を使います。
 
 <ExampleTabs name="date-picker-read-only" />
 
-### Default View {/* #default-view */}
+### デフォルトのビュー {/* #default-view */}
 
-Use the `defaultView` prop to set the initial calendar view to `"day"`,
-`"month"`, or `"year"`.
+カレンダーの初期ビューを `"day"`、`"month"`、`"year"` のいずれかに設定するには `defaultView` prop を使います。
 
 <ExampleTabs name="date-picker-default-view" />
 
-### Default Value {/* #default-value */}
+### デフォルト値 {/* #default-value */}
 
-Use the `defaultValue` prop to set the initially selected date.
+初期状態で選択される日付を設定するには `defaultValue` prop を使います。
 
 <ExampleTabs name="date-picker-default-value" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` props to control the selected date.
+選択された日付を制御するには `value` と `onValueChange` props を使います。
 
 <ExampleTabs name="date-picker-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the date picker is to use the `RootProvider`
-component and the `useDatePicker` store hook.
+日付ピッカーを制御する別の方法として、`RootProvider` コンポーネントと `useDatePicker` ストアフックを使う方法があります。
 
 <ExampleTabs name="date-picker-root-provider" />
 
-### Range Selection {/* #range-selection */}
+### 範囲選択 {/* #range-selection */}
 
-Set the `selectionMode` prop to `"range"` to allow selecting a start and end
-date.
+開始日と終了日を選択できるようにするには、`selectionMode` prop を `"range"` に設定します。
 
 <ExampleTabs name="date-picker-range-selection" />
 
-### Multiple Selection {/* #multiple-selection */}
+### 複数選択 {/* #multiple-selection */}
 
-Set the `selectionMode` prop to `"multiple"` to allow selecting multiple dates.
+複数の日付を選択できるようにするには、`selectionMode` prop を `"multiple"` に設定します。
 
 <ExampleTabs name="date-picker-multi-selection" />
 
-### Month Picker {/* #month-picker */}
+### 月の選択 {/* #month-picker */}
 
-Set the `defaultView` and `minView` props to `"month"` to restrict the picker to
-month selection only.
+ピッカーを月の選択だけに制限するには、`defaultView` と `minView` props を `"month"` に設定します。
 
 <ExampleTabs name="date-picker-month-picker" />
 
-### Month Range {/* #month-range */}
+### 月の範囲 {/* #month-range */}
 
-Set the `selectionMode` prop to `"range"` and `minView` to `"month"` to select a
-month range.
+月の範囲を選択するには、`selectionMode` prop を `"range"` に、`minView` を `"month"` に設定します。
 
 <ExampleTabs name="date-picker-month-range" />
 
-### Year Picker {/* #year-picker */}
+### 年の選択 {/* #year-picker */}
 
-Set the `defaultView` and `minView` props to `"year"` to restrict the picker to
-year selection only.
+ピッカーを年の選択だけに制限するには、`defaultView` と `minView` props を `"year"` に設定します。
 
 <ExampleTabs name="date-picker-year-picker" />
 
-### Year Range {/* #year-range */}
+### 年の範囲 {/* #year-range */}
 
-Set the `selectionMode` prop to `"range"` and `minView` to `"year"` to select a
-year range.
+年の範囲を選択するには、`selectionMode` prop を `"range"` に、`minView` を `"year"` に設定します。
 
 <ExampleTabs name="date-picker-year-picker-range" />
 
-### Min/Max {/* #minmax */}
+### 最小値 / 最大値 {/* #minmax */}
 
-Use the `min` and `max` props to restrict date selection to a specific range.
+日付の選択を特定の範囲に制限するには `min` と `max` props を使います。
 
 <ExampleTabs name="date-picker-min-max" />
 
-### Unavailable Dates {/* #unavailable-dates */}
+### 選択できない日付 {/* #unavailable-dates */}
 
-Use the `isDateUnavailable` prop to disable specific dates (e.g., weekends,
-holidays).
+特定の日付（週末や祝日など）を無効にするには `isDateUnavailable` prop を使います。
 
 <ExampleTabs name="date-picker-unavailable" />
 
-### Formatting & Parsing {/* #formatting--parsing */}
+### フォーマットとパース {/* #formatting--parsing */}
 
-Use the `format` and `parse` props to control how dates are displayed and
-interpreted.
+日付の表示方法と解釈方法を制御するには `format` と `parse` props を使います。
 
 <ExampleTabs name="date-picker-format-parse" />
 
-### Localization {/* #localization */}
+### ローカライズ {/* #localization */}
 
-Use the `locale` prop to display the calendar in different languages and
-regional formats.
+さまざまな言語や地域の形式でカレンダーを表示するには `locale` prop を使います。
 
 <ExampleTabs name="date-picker-locale" />
 
-### Persian (Jalali) Calendar {/* #persian-jalali-calendar */}
+### ペルシア暦（ジャラーリー暦） {/* #persian-jalali-calendar */}
 
-Use the `createCalendar` prop with `locale="fa-IR"` to render the Persian
-(Jalali) calendar.
+ペルシア暦（ジャラーリー暦）のカレンダーをレンダリングするには、`createCalendar` prop を `locale="fa-IR"` と一緒に使います。
 
 <ExampleTabs name="date-picker-persian-calendar" />
 
-### Button Trigger {/* #button-trigger */}
+### ボタンのトリガー {/* #button-trigger */}
 
-Replace the default trigger with a styled custom button.
+デフォルトのトリガーを、スタイルを指定したカスタムボタンに置き換えます。
 
 <ExampleTabs name="date-picker-with-button" />
 
-### Outside Icon {/* #outside-icon */}
+### 外側のアイコン {/* #outside-icon */}
 
-Place the trigger icon outside the input field.
+トリガーのアイコンを入力欄の外側に配置します。
 
 <ExampleTabs name="date-picker-with-outside-icon" />
 
 ### Input Group {/* #input-group */}
 
-Integrate with InputGroup for custom input layouts with start/end elements.
+InputGroup と組み合わせて、先頭や末尾に要素を置いたカスタムの入力レイアウトを作成します。
 
 <ExampleTabs name="date-picker-with-input-group" />
 
-### Clear Icon {/* #clear-icon */}
+### クリアアイコン {/* #clear-icon */}
 
-Add a clear trigger to reset the selection.
+選択をリセットするクリアトリガーを追加します。
 
 <ExampleTabs name="date-picker-with-clear" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `positioning` prop to control the placement of the calendar popover.
+カレンダーのポップオーバーの配置を制御するには `positioning` prop を使います。
 
 <ExampleTabs name="date-picker-with-placement" />
 
-### Header Layout {/* #header-layout */}
+### ヘッダーのレイアウト {/* #header-layout */}
 
-Here's an example of customizing the header layout with `RangeText` and
-navigation buttons.
+`RangeText` とナビゲーションボタンを使ってヘッダーのレイアウトをカスタマイズする例です。
 
 <ExampleTabs name="date-picker-with-header-layout" />
 
-### Month and Year Select {/* #month-and-year-select */}
+### 月と年のセレクト {/* #month-and-year-select */}
 
-Render the `DatePicker.MonthSelect` and `DatePicker.YearSelect` components for
-quick month/year navigation.
+月や年をすばやく移動できるように、`DatePicker.MonthSelect` と `DatePicker.YearSelect` コンポーネントをレンダリングします。
 
 <ExampleTabs name="date-picker-with-month-year-select" />
 
-### Multiple Months {/* #multiple-months */}
+### 複数の月 {/* #multiple-months */}
 
-Use the `numOfMonths` prop to display multiple months side by side.
+複数の月を並べて表示するには `numOfMonths` prop を使います。
 
 <ExampleTabs name="date-picker-multiple-months" />
 
-### Presets {/* #presets */}
+### プリセット {/* #presets */}
 
-Render the `DatePicker.PresetTrigger` component to provide quick date selection
-options.
+日付をすばやく選択できる選択肢を用意するには、`DatePicker.PresetTrigger` コンポーネントをレンダリングします。
 
 <ExampleTabs name="date-picker-presets" />
 
-### Presets Sidebar {/* #presets-sidebar */}
+### プリセットのサイドバー {/* #presets-sidebar */}
 
-Here's an example of a task-management style picker with presets sidebar and
-calendar side by side.
+プリセットのサイドバーとカレンダーを並べた、タスク管理ツール風のピッカーの例です。
 
 <ExampleTabs name="date-picker-with-presets-sidebar" />
 
-### Today Button {/* #today-button */}
+### 今日ボタン {/* #today-button */}
 
-Here's an example of adding a footer button to quickly jump to today's date.
+今日の日付にすばやく移動するためのボタンをフッターに追加する例です。
 
 <ExampleTabs name="date-picker-with-today-button" />
 
-### With Time {/* #with-time */}
+### 時刻付き {/* #with-time */}
 
-Here's an example of combining date selection with a time input for datetime
-picking.
+日付の選択と時刻の入力を組み合わせて、日時を選択する例です。
 
 <ExampleTabs name="date-picker-with-time" />
 
-### Form {/* #form */}
+### フォーム {/* #form */}
 
-Here's an example of integrating with native form validation.
+ネイティブのフォームバリデーションと統合する例です。
 
 <ExampleTabs name="date-picker-form" />
 
 ### React Hook Form {/* #react-hook-form */}
 
-Here's an example of integrating with `react-hook-form` using the Controller
-pattern.
+Controller パターンを使って `react-hook-form` と統合する例です。
 
 <ExampleTabs name="date-picker-with-hook-form" />
 
-### Fixed Weeks {/* #fixed-weeks */}
+### 固定の週数 {/* #fixed-weeks */}
 
-Use the `fixedWeeks` prop to always display 6 weeks in the calendar, ensuring a
-consistent height regardless of the month.
+カレンダーに常に 6 週を表示して、月に関係なく高さを一定に保つには `fixedWeeks` prop を使います。
 
 <ExampleTabs name="date-picker-fixed-weeks" />
 
-### Open on Click {/* #open-on-click */}
+### クリックで開く {/* #open-on-click */}
 
-Use the `openOnClick` prop to open the calendar when clicking the input field,
-removing the need for a separate trigger button.
+入力欄をクリックしたときにカレンダーを開くには `openOnClick` prop を使います。これにより、別のトリガーボタンが不要になります。
 
 <ExampleTabs name="date-picker-open-on-click" />
 
 ### Field {/* #field */}
 
-The `DatePicker` does not natively integrate with the `Field` component yet. Use
-`Field.Context` to wire up the field state manually. Native support will be
-added in a future version.
+`DatePicker` は、まだ `Field` コンポーネントとネイティブには統合されていません。`Field.Context` を使って、フィールドの状態を手動で接続してください。ネイティブのサポートは今後のバージョンで追加される予定です。
 
 <ExampleTabs name="date-picker-with-field" />
 
@@ -318,9 +293,8 @@ added in a future version.
 
 <PropTable component="DatePicker" part="PresetTrigger" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `DatePicker` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`DatePicker` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="date-picker-explorer-demo" />

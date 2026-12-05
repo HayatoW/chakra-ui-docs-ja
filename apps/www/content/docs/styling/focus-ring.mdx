@@ -1,21 +1,17 @@
 ---
-title: Focus Ring
-description: How to style focus states in Chakra UI
+title: フォーカスリング
+description: Chakra UI でフォーカス状態にスタイルを設定する方法
 ---
 
-The focus ring is used to identify the currently focused element on your page.
-While this is important for accessibility, styling every component to have a
-focus ring can be tedious.
+フォーカスリングは、ページ上で現在フォーカスされている要素を示すために使われます。これはアクセシビリティにとって重要ですが、すべてのコンポーネントにフォーカスリングのスタイルを設定するのは手間がかかります。
 
-Chakra UI provides the `focusRing` and `focusVisibleRing` style props to style
-focus ring with ease. The value of the `focusRing` prop can be "outside",
-"inside", or "mixed".
+Chakra UI には、フォーカスリングに手軽にスタイルを設定できる `focusRing` と `focusVisibleRing` のスタイル props が用意されています。`focusRing` prop の値には "outside"、"inside"、"mixed" のいずれかを指定できます。
 
-## Focus Ring {/* #focus-ring */}
+## フォーカスリング {/* #focus-ring */}
 
-This focus ring maps to the `&:is(:focus, [data-focus])` CSS selector.
+このフォーカスリングは、`&:is(:focus, [data-focus])` という CSS セレクターに対応します。
 
-Here's how to style a button from scratch with a focus ring:
+フォーカスリング付きのボタンを一からスタイリングする方法は次のとおりです。
 
 ```tsx
 <chakra.button px="4" py="2" focusRing="outside">
@@ -23,10 +19,9 @@ Here's how to style a button from scratch with a focus ring:
 </chakra.button>
 ```
 
-## Focus Visible Ring {/* #focus-visible-ring */}
+## フォーカスビジブルリング {/* #focus-visible-ring */}
 
-This focus ring maps to the `&:is(:focus-visible, [data-focus-visible])` CSS
-selector.
+このフォーカスリングは、`&:is(:focus-visible, [data-focus-visible])` という CSS セレクターに対応します。
 
 ```tsx
 <chakra.button px="4" py="2" focusVisibleRing="outside">
@@ -34,34 +29,31 @@ selector.
 </chakra.button>
 ```
 
-### Difference between Focus Ring and Focus Visible Ring {/* #difference-between-focus-ring-and-focus-visible-ring */}
+### フォーカスリングとフォーカスビジブルリングの違い {/* #difference-between-focus-ring-and-focus-visible-ring */}
 
-The Focus Visible Ring functions similarly to the Focus Ring, but with a key
-difference: it only applies focus indicator styles when an element receives
-keyboard focus.
+フォーカスビジブルリングはフォーカスリングと同様に機能しますが、重要な違いがあります。要素がキーボードでフォーカスされたときにだけ、フォーカスインジケーターのスタイルを適用する点です。
 
-This ensures that the focus ring is visible only when navigating via keyboard,
-improving accessibility without affecting mouse interactions.
+これにより、フォーカスリングはキーボードで操作しているときにだけ表示されるので、マウス操作に影響を与えずにアクセシビリティを向上できます。
 
-## Built-in Focus Ring {/* #built-in-focus-ring */}
+## 組み込みのフォーカスリング {/* #built-in-focus-ring */}
 
-Here's a preview of the supported focus ring.
+サポートされているフォーカスリングのプレビューです。
 
 <ExampleTabs name="tokens/focus-ring" />
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-### Ring Color {/* #ring-color */}
+### リングの色 {/* #ring-color */}
 
-There are three ways to customize the focus ring color:
+フォーカスリングの色をカスタマイズする方法は 3 つあります。
 
-**1. Per component** - Use the `focusRingColor` prop:
+**1. コンポーネントごと** - `focusRingColor` prop を使います。
 
 ```tsx
 <Button focusRingColor="red.500">Click me</Button>
 ```
 
-**2. Globally** - Set it in global CSS:
+**2. グローバル** - グローバル CSS で設定します。
 
 ```tsx title="theme.ts"
 const config = defineConfig({
@@ -75,7 +67,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-**3. Per color palette** - Define semantic tokens for each palette:
+**3. カラーパレットごと** - パレットごとにセマンティックトークンを定義します。
 
 ```tsx title="theme.ts"
 const config = defineConfig({
@@ -96,19 +88,17 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-### Ring Width {/* #ring-width */}
+### リングの幅 {/* #ring-width */}
 
-To change the focus ring width for a specific component, you can use the
-`focusRingWidth` prop.
+特定のコンポーネントのフォーカスリングの幅を変えるには、`focusRingWidth` prop を使えます。
 
 ```tsx
 <Button focusRingWidth="2px">Click me</Button>
 ```
 
-### Ring Style {/* #ring-style */}
+### リングのスタイル {/* #ring-style */}
 
-To change the focus ring style for a specific component, you can use the
-`focusRingStyle` prop.
+特定のコンポーネントのフォーカスリングのスタイルを変えるには、`focusRingStyle` prop を使えます。
 
 ```tsx
 <Button focusRingStyle="dashed">Click me</Button>

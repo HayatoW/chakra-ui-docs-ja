@@ -1,18 +1,17 @@
 ---
-title: Sizes
-description: Learn how to customize sizes in Chakra UI
+title: サイズ
+description: Chakra UI でサイズをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Example {/* #example */}
+## 例 {/* #example */}
 
-Here's an example of how to customize sizes in Chakra UI.
+Chakra UI でサイズをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -32,10 +31,9 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Set the value of any size related properties, like `width`, `height`,
-`minWidth`, `minHeight`, `maxWidth`, `maxHeight`, etc. to the `sizes` token.
+`width`、`height`、`minWidth`、`minHeight`、`maxWidth`、`maxHeight` などのサイズ関連プロパティの値に `sizes` トークンを指定します。
 
 ```tsx
 <Box width="1/7" height="2/7" />

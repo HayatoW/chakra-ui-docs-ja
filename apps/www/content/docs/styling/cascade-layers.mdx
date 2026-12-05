@@ -1,48 +1,37 @@
 ---
-title: Cascade Layers
-description:
-  CSS cascade layers refer to the order in which CSS rules are applied to an
-  HTML element.
+title: カスケードレイヤー
+description: CSS のカスケードレイヤーとは、HTML 要素に CSS ルールが適用される順序のことです。
 ---
 
-Chakra UI relies on CSS cascade layers to provide a predictable, performant way
-to override components. The layers are defined to match that of
-[Panda CSS](https://panda-css.com).
+Chakra UI は、予測しやすくパフォーマンスの良い方法でコンポーネントを上書きできるように、CSS のカスケードレイヤーを利用しています。レイヤーは [Panda CSS](https://panda-css.com) のものと一致するように定義されています。
 
-> **Good to know**: This plays a major role in the faster reconciliation times
-> in v3.x
+> **知っておくと便利**: これは v3.x でリコンシリエーションが速くなったことに大きく貢献しています
 
-## Layer Types {/* #layer-types */}
+## レイヤーの種類 {/* #layer-types */}
 
-Chakra supports these cascade layer types:
+Chakra は次のカスケードレイヤーをサポートしています。
 
-- `@layer reset`: Where the preflight or css resets styles are defined.
+- `@layer reset`: preflight（CSS リセット）のスタイルが定義される場所です。
 
-- `@layer base`: Where global styles are placed when defined in `globalCss`
-  config property.
+- `@layer base`: `globalCss` 設定プロパティで定義したグローバルスタイルが置かれる場所です。
 
-- `@layer recipes`: Where styles for recipes are placed when defined in
-  `theme.recipes` or `theme.slotRecipes`
+- `@layer recipes`: `theme.recipes` または `theme.slotRecipes` で定義したレシピのスタイルが置かれる場所です。
 
-- `@layer tokens`: Where styles for design tokens are placed when defined in
-  `theme.tokens` or `theme.semanticTokens`
+- `@layer tokens`: `theme.tokens` または `theme.semanticTokens` で定義したデザイントークンのスタイルが置かれる場所です。
 
-## Layer Order {/* #layer-order */}
+## レイヤーの順序 {/* #layer-order */}
 
-Chakra appends the following layers to the top of the generated emotion
-stylesheet:
+Chakra は、生成される Emotion のスタイルシートの先頭に次のレイヤーを追加します。
 
 ```css
 @layer reset, base, tokens, recipes;
 ```
 
-This structure allows for smoother experience when combining Chakra and Panda
-CSS in the same project.
+この構成により、同じプロジェクトで Chakra と Panda CSS を組み合わせて使うときに、よりスムーズに扱えます。
 
-## Disabling Layers {/* #disabling-layers */}
+## レイヤーを無効にする {/* #disabling-layers */}
 
-Cascade layers are enabled by default. If you want to disable them, you can do
-so by setting the `disableLayers` option to `true`
+カスケードレイヤーはデフォルトで有効になっています。無効にしたい場合は、`disableLayers` オプションを `true` に設定します。
 
 ```js title="theme.ts"
 export const system = createSystem(defaultConfig, {
@@ -50,7 +39,7 @@ export const system = createSystem(defaultConfig, {
 })
 ```
 
-Next, edit the `components/ui/provider` file to use the new system
+次に、`components/ui/provider` ファイルを編集して新しいシステムを使うようにします。
 
 ```tsx title="provider.tsx" {3} /value={system}/
 import { ColorModeProvider } from "@/components/ui/color-mode"

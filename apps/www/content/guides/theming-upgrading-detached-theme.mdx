@@ -1,61 +1,50 @@
 ---
-title: Upgrading with a detached theme
-description:
-  Learn how to upgrade Chakra UI when you've ejected the theme into your
-  project.
+title: 分離したテーマがある場合のアップグレード
+description: プロジェクトにテーマをイジェクトしている場合の Chakra UI のアップグレード方法を学びます。
 publishedAt: "2025-02-22"
 collection: theming
 ---
 
-## What's a Detached Theme? {/* #whats-a-detached-theme */}
+## 分離したテーマとは？ {/* #whats-a-detached-theme */}
 
-When you run `npx @chakra-ui/cli eject`, the CLI copies the entire Chakra theme
-into your project so you can customize it directly. This gives you full control,
-but it also means you're on your own when it comes to keeping up with upstream
-changes.
+`npx @chakra-ui/cli eject` を実行すると、CLI は Chakra テーマ全体をプロジェクトにコピーするため、直接カスタマイズできるようになります。これにより完全に制御できるようになりますが、本家の変更に追従する作業も自分で行う必要があります。
 
-## Upgrading the Package {/* #upgrading-the-package */}
+## パッケージをアップグレードする {/* #upgrading-the-package */}
 
-You can safely upgrade `@chakra-ui/react` to the latest version — the package
-will work fine. But your ejected theme stays frozen at the version you copied it
-from.
+`@chakra-ui/react` は安全に最新バージョンへアップグレードでき、パッケージ自体は問題なく動作します。ただし、イジェクトしたテーマはコピー元のバージョンのまま固定されます。
 
-Here's what that means in practice:
+実際には次のようになります。
 
-- **New component recipes** won't exist in your theme unless you add them
-- **Token updates** (new semantic tokens, adjusted values) won't apply
-- **Styled-system bug fixes** will still apply automatically since they live in
-  the package, not in your theme files
+- **新しいコンポーネントレシピ** は、自分で追加しない限りテーマに存在しません
+- **トークンの更新**（新しいセマンティックトークンや調整された値）は適用されません
+- **styled-system のバグ修正** はテーマファイルではなくパッケージ側にあるため、自動的に適用されます
 
-The runtime upgrades, but your theme data stays behind.
+ランタイムはアップグレードされますが、テーマデータは古いまま残ります。
 
-## Upgrade Strategies {/* #upgrade-strategies */}
+## アップグレード戦略 {/* #upgrade-strategies */}
 
-### Minimal Upgrade {/* #minimal-upgrade */}
+### 最小限のアップグレード {/* #minimal-upgrade */}
 
-If you just want to move fast and fix what's broken:
+素早く進めて壊れた箇所だけ直したい場合の手順です。
 
-1. Upgrade the package: `pnpm add @chakra-ui/react@latest`
-2. Run your app and check for visual regressions
-3. Add missing tokens or recipes only if something isn't rendering correctly
+1. パッケージをアップグレードします: `pnpm add @chakra-ui/react@latest`
+2. アプリを実行し、見た目のリグレッションがないか確認します
+3. 正しく描画されていない箇所がある場合のみ、不足しているトークンやレシピを追加します
 
-### Full Sync {/* #full-sync */}
+### 完全同期 {/* #full-sync */}
 
-If you want to stay close to upstream for long-term maintenance:
+長期的なメンテナンスのために本家に近づけておきたい場合の手順です。
 
-1. Upgrade the package: `pnpm add @chakra-ui/react@latest`
-2. Diff your theme against the
-   [current source](https://github.com/chakra-ui/chakra-ui/tree/main/packages/react/src/theme)
-3. Cherry-pick the changes you need — new tokens, updated values, new recipes
-4. Run your app and visually verify everything looks right
+1. パッケージをアップグレードします: `pnpm add @chakra-ui/react@latest`
+2. 自分のテーマと [現在のソース](https://github.com/chakra-ui/chakra-ui/tree/main/packages/react/src/theme) の差分を確認します
+3. 必要な変更（新しいトークン、更新された値、新しいレシピ）をチェリーピックします
+4. アプリを実行し、すべてが正しく表示されることを目視で確認します
 
-### Switch to Overrides (Recommended) {/* #switch-to-overrides-recommended */}
+### オーバーライド方式へ切り替える（推奨） {/* #switch-to-overrides-recommended */}
 
-If your theme has drifted far from upstream, or you'd rather stop syncing
-manually, this is the way to go.
+テーマが本家から大きく乖離している場合や、手動での同期をやめたい場合は、この方法が適しています。
 
-Instead of maintaining a full copy of the theme, use `createSystem()` with the
-default config as a base and only override what you need:
+テーマ全体のコピーを維持する代わりに、デフォルト設定をベースに `createSystem()` を使用し、必要な部分だけを上書きします。
 
 ```tsx
 import { createSystem, defaultConfig } from "@chakra-ui/react"
@@ -75,13 +64,12 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-You inherit upstream changes automatically and only maintain your deltas. This
-is the most maintainable approach and eliminates manual syncing entirely.
+本家の変更を自動的に引き継ぎながら、自分の差分だけを管理できます。これが最も保守性の高いアプローチであり、手動同期が一切不要になります。
 
-## Summary {/* #summary */}
+## まとめ {/* #summary */}
 
-| Question                          | Answer                                                            |
-| --------------------------------- | ----------------------------------------------------------------- |
-| Can I upgrade the package alone?  | Yes. Your frozen theme just won't have new additions.             |
-| Do I need to manually sync?       | Yes, for new tokens/recipes/styles. Runtime fixes are automatic.  |
-| What's the best long-term option? | Use `createSystem()` with overrides instead of a full theme fork. |
+| 質問                                 | 回答                                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------------------- |
+| パッケージだけアップグレードできる？ | はい。固定されたテーマに新しい追加分が入らないだけです。                                |
+| 手動で同期する必要がある？           | はい、新しいトークン・レシピ・スタイルについては必要です。ランタイム修正は自動です。    |
+| 長期的に最適な選択肢は？             | テーマ全体をフォークする代わりに、`createSystem()` によるオーバーライドを使うことです。 |

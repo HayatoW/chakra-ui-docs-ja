@@ -1,21 +1,20 @@
 ---
-title: Semantic Tokens
-description: Leveraging semantic tokens for design decisions in your app.
+title: セマンティックトークン
+description: アプリの設計上の決定にセマンティックトークンを活用する方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Semantic tokens are tokens that are designed to be used in a specific context. A
-semantic token consists of the following properties:
+セマンティックトークンは、特定のコンテキストで使用されることを前提に設計されたトークンです。セマンティックトークンは次のプロパティで構成されます。
 
-- `value`: The value of the token or a reference to an existing token.
-- `description`: An optional description of what the token can be used for.
+- `value`: トークンの値、または既存トークンへの参照。
+- `description`: トークンの用途に関する任意の説明。
 
-## Defining Semantic Tokens {/* #defining-semantic-tokens */}
+## セマンティックトークンを定義する {/* #defining-semantic-tokens */}
 
-In most cases, the value of a semantic token references to an existing token.
+ほとんどの場合、セマンティックトークンの値は既存のトークンを参照します。
 
-> To reference a value in a semantic token, use the token reference `{}` syntax.
+> セマンティックトークン内で値を参照するには、トークン参照構文 `{}` を使用します。
 
 ```js title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -38,29 +37,25 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-## Using Semantic Tokens {/* #using-semantic-tokens */}
+## セマンティックトークンを使う {/* #using-semantic-tokens */}
 
-After defining semantic tokens, run the Chakra CLI to generate theme typings.
-See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen
-in postinstall, CI, and monorepos.
+セマンティックトークンを定義したら、Chakra CLI を実行してテーマの型定義を生成します。postinstall、CI、モノレポでの typegen の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./src/theme.ts
 ```
 
-This provides autocompletion for your tokens in the editor
+これにより、エディターでトークンの自動補完が利用できるようになります。
 
 ```tsx
 <Box color="danger">Hello World</Box>
 ```
 
-## Conditional Token {/* #conditional-token */}
+## 条件付きトークン {/* #conditional-token */}
 
-Semantic tokens can also be changed based on the conditions like light and dark
-modes.
+セマンティックトークンは、ライトモードやダークモードなどの条件に応じて変更することもできます。
 
-For example, if you want a color to change automatically based on light or dark
-mode.
+たとえば、ライトモードまたはダークモードに応じて色が自動的に変わるようにしたい場合は次のようにします。
 
 ```js title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -85,19 +80,17 @@ export default createSystem(defaultConfig, config)
 
 :::info
 
-The conditions used in semantic tokens must be an at-rule or parent selector
-[condition](/docs/styling/conditional-styles#reference).
+セマンティックトークンで使用する条件は、アットルールまたは親セレクターの[条件](/docs/styling/conditional-styles#reference)である必要があります。
 
 :::
 
-## Semantic Token Nesting {/* #semantic-token-nesting */}
+## セマンティックトークンのネスト {/* #semantic-token-nesting */}
 
-Semantic tokens can be nested to create a hierarchy of tokens. This is useful
-when you want to group tokens together.
+セマンティックトークンはネストしてトークンの階層構造を作ることができます。これはトークンをグループ化したいときに便利です。
 
 :::info
 
-Use the `DEFAULT` key to define the default value of a nested token.
+ネストされたトークンのデフォルト値を定義するには、`DEFAULT` キーを使用します。
 
 :::
 
@@ -121,7 +114,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-This allows the use of the `bg` token in the following ways:
+これにより、`bg` トークンを次のように使用できます。
 
 ```tsx
 <Box bg="bg">
@@ -130,9 +123,9 @@ This allows the use of the `bg` token in the following ways:
 </Box>
 ```
 
-## Using in Recipes {/* #using-in-recipes */}
+## レシピで使用する {/* #using-in-recipes */}
 
-Semantic tokens are available in recipe definitions. Reference them by name.
+セマンティックトークンはレシピ定義の中でも利用できます。名前で参照してください。
 
 ```tsx
 import { defineRecipe } from "@chakra-ui/react"

@@ -1,28 +1,25 @@
 ---
-title: Customization
-description: Learn how to customize the Chakra UI theme
+title: 概要
+description: Chakra UI のテーマをカスタマイズする方法を学びます
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Chakra UI uses a system of configs to define the default styling system.
+Chakra UI は、デフォルトのスタイリングシステムを定義するために設定（config）の仕組みを使用しています。
 
-- `defaultBaseConfig`: contains the conditions and style properties (without
-  tokens and recipes).
-- `defaultConfig`: everything from `defaultBaseConfig` plus the built-in tokens
-  and recipes.
+- `defaultBaseConfig`: 条件とスタイルプロパティを含みます（トークンとレシピは含みません）。
+- `defaultConfig`: `defaultBaseConfig` のすべてに加えて、組み込みのトークンとレシピを含みます。
 
-The `defaultSystem` exported from Chakra UI uses the `defaultConfig` by default.
+Chakra UI からエクスポートされる `defaultSystem` は、デフォルトで `defaultConfig` を使用します。
 
-When customizing the theme, it's important to decide if you want to merge your
-config with `defaultConfig` or start from scratch with `defaultBaseConfig`.
+テーマをカスタマイズする際は、独自の設定を `defaultConfig` にマージするか、`defaultBaseConfig` から一から構築するかを決めることが重要です。
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-These are the key functions needed to customize the Chakra UI theme.
+Chakra UI のテーマをカスタマイズするために必要な主要な関数は次のとおりです。
 
-- `defineConfig`: used to define the system config
-- `createSystem`: used to create a styling engine from the config
+- `defineConfig`: システム設定を定義するために使用します
+- `createSystem`: 設定からスタイリングエンジンを作成するために使用します
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -42,7 +39,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-Next, update the `ChakraProvider` to use the custom system.
+次に、カスタムシステムを使用するように `ChakraProvider` を更新します。
 
 ```tsx title="provider.tsx"
 import { ChakraProvider } from "@chakra-ui/react"
@@ -58,26 +55,21 @@ export function Provider(props: { children: React.ReactNode }) {
 }
 ```
 
-## Complete Customization {/* #complete-customization */}
+## 完全なカスタマイズ {/* #complete-customization */}
 
-In most cases, we recommend starting with the default configuration and only
-specify the things you want to customize.
+ほとんどの場合、デフォルト設定から始めて、カスタマイズしたい箇所のみを指定することをおすすめします。
 
-However, if you prefer to start from scratch, scaffold the default tokens and
-recipes using the CLI.
+ただし、一から構築したい場合は、CLI を使用してデフォルトのトークンとレシピをスキャフォールドできます。
 
 ```bash
 npx @chakra-ui/cli eject --outdir ./theme
 ```
 
-This will generate a file that includes all the tokens and recipes in Chakra.
+これにより、Chakra のすべてのトークンとレシピを含むファイルが生成されます。
 
 ## TypeScript {/* #typescript */}
 
-After customizing the default config, you may need to update the types. Run the
-`typegen` command to generate the typings. See the
-[CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen in
-postinstall, CI, and monorepos.
+デフォルト設定をカスタマイズした後、型定義を更新する必要がある場合があります。`typegen` コマンドを実行して型定義を生成してください。postinstall、CI、モノレポでの typegen の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts

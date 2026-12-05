@@ -1,6 +1,6 @@
 ---
 title: Highlight
-description: Used to highlight substrings of a text.
+description: テキスト内の部分文字列をハイライトするために使用します。
 links:
   source: components/highlight
   storybook: typography-highlight--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="highlight-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Highlight } from "@chakra-ui/react"
@@ -20,30 +20,29 @@ import { Highlight } from "@chakra-ui/react"
 <Highlight query="Hello">Hello World</Highlight>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Multiple {/* #multiple */}
+### 複数指定 {/* #multiple */}
 
-Pass an array of strings to the `query` prop to highlight multiple substrings.
+複数の部分文字列をハイライトするには、`query` prop に文字列の配列を渡します。
 
 <ExampleTabs name="highlight-multiple" />
 
-### Custom Style {/* #custom-style */}
+### カスタムスタイル {/* #custom-style */}
 
-Use the `styles` prop to customize the style of the highlighted text.
+ハイライトされたテキストのスタイルをカスタマイズするには、`styles` prop を使用します。
 
 <ExampleTabs name="highlight-with-custom-style" />
 
-### Search Query {/* #search-query */}
+### 検索クエリ {/* #search-query */}
 
-Use the highlight component to highlight search query results.
+検索クエリの結果をハイライトするために Highlight コンポーネントを使用します。
 
 <ExampleTabs name="highlight-search-query" />
 
-### With Squiggle {/* #with-squiggle */}
+### 波線付き {/* #with-squiggle */}
 
-Here's an example of how to render a custom squiggle image around the
-highlighted text. Useful for a more fancy effect.
+ハイライトされたテキストの周囲にカスタムの波線画像を描画する例です。装飾的な演出に便利です。
 
 <ExampleTabs name="highlight-with-squiggle" />
 

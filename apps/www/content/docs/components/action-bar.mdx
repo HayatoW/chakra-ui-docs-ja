@@ -1,6 +1,6 @@
 ---
 title: Action Bar
-description: Used to display a bottom action bar with a set of actions
+description: 一連のアクションを含むアクションバーを画面下部に表示します
 links:
   source: components/action-bar
   storybook: components-action-bar--basic
@@ -9,10 +9,9 @@ links:
 
 <ExampleTabs name="action-bar-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The action bar is designed to be controlled by table or checkbox selections. It
-provides a set of actions that can be performed on the selected items.
+アクションバーは、テーブルやチェックボックスでの選択に応じて制御することを想定しています。選択されたアイテムに対して実行できる一連のアクションを提供します。
 
 ```tsx
 import { ActionBar } from "@chakra-ui/react"
@@ -30,31 +29,27 @@ import { ActionBar } from "@chakra-ui/react"
 </ActionBar.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Close Trigger {/* #close-trigger */}
+### 閉じるトリガー {/* #close-trigger */}
 
-Render the `ActionBar.CloseTrigger` to close the action bar, and pass the
-`onOpenChange` handler to control the visibility of the action bar.
+`ActionBar.CloseTrigger` をレンダリングしてアクションバーを閉じられるようにし、`onOpenChange` ハンドラーを渡してアクションバーの表示を制御します。
 
-> The `open` and `onOpenChange` props control the visibility of the action bar.
+> `open` と `onOpenChange` props で、アクションバーの表示を制御します。
 
 <ExampleTabs name="action-bar-with-close-trigger" />
 
-### Within Dialog {/* #within-dialog */}
+### ダイアログ内で使う {/* #within-dialog */}
 
-Here's an example of composing the `ActionBar` and the `Dialog` to perform a
-delete action on a set of selected items.
+`ActionBar` と `Dialog` を組み合わせて、選択した複数のアイテムを削除する例です。
 
-> Press the `Delete projects` button to open the dialog.
+> `Delete projects` ボタンを押すとダイアログが開きます。
 
 <ExampleTabs name="action-bar-with-dialog" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `placement` prop to control the position of the action bar. The action
-bar supports three placement options: `bottom` (default), `bottom-start`, and
-`bottom-end`.
+`placement` prop を使って、アクションバーの位置を指定します。アクションバーでは `bottom`（デフォルト）、`bottom-start`、`bottom-end` の 3 つの配置を指定できます。
 
 <ExampleTabs name="action-bar-placement" />
 

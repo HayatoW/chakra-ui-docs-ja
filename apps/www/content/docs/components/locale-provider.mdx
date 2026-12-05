@@ -1,14 +1,13 @@
 ---
 title: Locale Provider
-description: Used for globally setting the locale
+description: アプリ全体のロケールをグローバルに設定するために使用します。
 ---
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `LocaleProvider` component sets the locale for your app, formatting dates,
-numbers, and other locale-specific data.
+`LocaleProvider` コンポーネントはアプリのロケールを設定し、日付、数値、その他のロケール固有データをフォーマットします。
 
-> Most Chakra UI components that read the locale set by the `LocaleProvider`.
+> ほとんどの Chakra UI コンポーネントは、`LocaleProvider` で設定されたロケールを参照します。
 
 ```jsx
 import { LocaleProvider, useLocaleContext } from "@chakra-ui/react"
@@ -18,11 +17,11 @@ import { LocaleProvider, useLocaleContext } from "@chakra-ui/react"
 <LocaleProvider locale="...">{/* Your App */}</LocaleProvider>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Setting Locale {/* #setting-locale */}
+### ロケールの設定 {/* #setting-locale */}
 
-Set the `locale` prop to the locale you want to use.
+使用したいロケールを `locale` prop に設定します。
 
 ```jsx
 <LocaleProvider locale="ar-BH">
@@ -30,7 +29,7 @@ Set the `locale` prop to the locale you want to use.
 </LocaleProvider>
 ```
 
-### Reading Locale {/* #reading-locale */}
+### ロケールの読み取り {/* #reading-locale */}
 
 ```jsx
 export const Usage = () => {

@@ -1,7 +1,6 @@
 ---
 title: Breadcrumb
-description:
-  Used to display a page's location within a site's hierarchical structure
+description: サイトの階層構造の中で、ページの現在位置を表示します
 links:
   source: components/breadcrumb
   storybook: components-breadcrumb--basic
@@ -10,7 +9,7 @@ links:
 
 <ExampleTabs name="breadcrumb-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Breadcrumb } from "@chakra-ui/react"
@@ -29,54 +28,51 @@ import { Breadcrumb } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the breadcrumb component
+`size` prop を使って、パンくずリストコンポーネントのサイズを変更します。
 
 <ExampleTabs name="breadcrumb-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the breadcrumb component
+`variant` prop を使って、パンくずリストコンポーネントの見た目を変更します。
 
 <ExampleTabs name="breadcrumb-with-variants" />
 
-### With Separator {/* #with-separator */}
+### 区切り文字付き {/* #with-separator */}
 
-Use the `Breadcrumb.Separator` component to add a custom separator
+`Breadcrumb.Separator` コンポーネントを使って、カスタムの区切り文字を追加します。
 
 <ExampleTabs name="breadcrumb-with-separator" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Add a custom icon to the breadcrumb by rendering it within `Breadcrumb.Link`
+`Breadcrumb.Link` の中にアイコンをレンダリングして、パンくずリストにカスタムアイコンを追加します。
 
 <ExampleTabs name="breadcrumb-with-icon" />
 
-### Menu {/* #menu */}
+### メニュー {/* #menu */}
 
-Wrap the `Breadcrumb.Link` inside the `MenuTrigger` to ensure it works correctly
-within the menu component
+メニューコンポーネントの中で正しく動作するように、`Breadcrumb.Link` を `MenuTrigger` で囲みます。
 
 <ExampleTabs name="breadcrumb-with-menu" />
 
-### Ellipsis {/* #ellipsis */}
+### 省略記号 {/* #ellipsis */}
 
-Render the `Breadcrumb.Ellipsis` component to show an ellipsis after a
-breadcrumb item
+`Breadcrumb.Ellipsis` コンポーネントをレンダリングして、パンくずリストのアイテムの後ろに省略記号を表示します。
 
 <ExampleTabs name="breadcrumb-with-ellipsis" />
 
-### Routing Library {/* #routing-library */}
+### ルーティングライブラリ {/* #routing-library */}
 
-Use the `asChild` prop to change the underlying breadcrumb link
+`asChild` prop を使って、パンくずリストのリンクの実体となる要素を変更します。
 
 ```tsx
 import { Breadcrumb } from "@chakra-ui/react"
@@ -98,14 +94,13 @@ export const Example = () => {
 }
 ```
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Breadcrumb for a closed component composition.
+クローズドなコンポーネントコンポジションとして Breadcrumb をセットアップする方法です。
 
 <ExampleCode name="breadcrumb-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add breadcrumb
@@ -117,9 +112,8 @@ npx @chakra-ui/cli snippet add breadcrumb
 
 <PropTable component="Breadcrumb" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Breadcrumb` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Breadcrumb` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="breadcrumb-basic" />

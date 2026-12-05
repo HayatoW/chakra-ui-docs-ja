@@ -1,8 +1,6 @@
 ---
 title: Line Chart
-description:
-  Used to display data points connected by straight line segments, showing
-  trends and patterns in continuous data over time or sequences
+description: 直線セグメントで結ばれたデータポイントを表示し、時間や順序に沿った連続データの傾向やパターンを示すために使用します
 links:
   storybook: charts-line-chart--basic
   recharts: https://recharts.github.io/en-US/api/LineChart
@@ -10,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/line-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -28,11 +26,11 @@ import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Axes Label {/* #axes-label */}
+### 軸ラベル {/* #axes-label */}
 
-To add labels to the x and y axes, use the `Label` component from `recharts`.
+X 軸と Y 軸にラベルを追加するには、`recharts` の `Label` コンポーネントを使用します。
 
 ```tsx
 <XAxis axisLine={false} label={{ value: "X Axis", position: "bottom" }} />
@@ -41,9 +39,9 @@ To add labels to the x and y axes, use the `Label` component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-axes-label" />
 
-### No Dots {/* #no-dots */}
+### ドットなし {/* #no-dots */}
 
-Set `dot` and `activeDot` to `false` to hide the dots completely.
+ドットを完全に非表示にするには、`dot` と `activeDot` を `false` に設定します。
 
 ```tsx
 <Line dot={false} activeDot={false} />
@@ -51,10 +49,9 @@ Set `dot` and `activeDot` to `false` to hide the dots completely.
 
 <ExampleTabs name="charts/line-chart-no-dots" />
 
-### Point Labels {/* #point-labels */}
+### ポイントラベル {/* #point-labels */}
 
-Render the `LabelList` component from `recharts` inside the `Line` component to
-show labels at each data point.
+各データポイントにラベルを表示するには、`Line` コンポーネント内で `recharts` の `LabelList` コンポーネントを描画します。
 
 ```tsx
 <Line>
@@ -64,10 +61,9 @@ show labels at each data point.
 
 <ExampleTabs name="charts/line-chart-with-point-label" />
 
-### Gradient {/* #gradient */}
+### グラデーション {/* #gradient */}
 
-Use the `Chart.Gradient` component to create a gradient. Ensure the `id` is
-unique and used in the `stroke` prop of the `Line` component.
+グラデーションを作成するには、`Chart.Gradient` コンポーネントを使用します。`id` が一意であることを確認し、`Line` コンポーネントの `stroke` prop で参照してください。
 
 ```tsx
 <defs>
@@ -78,9 +74,9 @@ unique and used in the `stroke` prop of the `Line` component.
 
 <ExampleTabs name="charts/line-chart-with-gradient" />
 
-### Dashed {/* #dashed */}
+### 破線 {/* #dashed */}
 
-Set the `strokeDasharray` prop in the `series` object to create a dashed line.
+破線を作成するには、`series` オブジェクトに `strokeDasharray` prop を設定します。
 
 ```ts /strokeDasharray: "5 5"/
 const chart = useChart({
@@ -97,17 +93,15 @@ const chart = useChart({
 
 <ExampleTabs name="charts/line-chart-with-dashed" />
 
-### Multiple {/* #multiple */}
+### 複数系列 {/* #multiple */}
 
-Here's an example of a line chart with multiple series.
+複数系列を持つ折れ線グラフの例です。
 
 <ExampleTabs name="charts/line-chart-multiple" />
 
-### Legend Interaction {/* #legend-interaction */}
+### 凡例のインタラクション {/* #legend-interaction */}
 
-Adding interactivity to the chart legends make it come to life. To enable this
-feature, set the `interaction` prop to `"hover"` or `"click"` in the
-`Chart.Legend` component.
+チャートの凡例にインタラクティビティを追加すると、表現力が高まります。この機能を有効にするには、`Chart.Legend` コンポーネントの `interaction` prop に `"hover"` または `"click"` を設定します。
 
 ```tsx
 <Chart.Legend interaction="hover" />
@@ -115,13 +109,11 @@ feature, set the `interaction` prop to `"hover"` or `"click"` in the
 
 <ExampleTabs name="charts/line-chart-legend-interaction" />
 
-### Start and End Tick {/* #start-and-end-tick */}
+### 開始・終了の目盛り {/* #start-and-end-tick */}
 
-By default, the chart shows the label for each tick. To show just the start and
-end ticks, pass the `ticks` prop to the `XAxis` component from `recharts`.
+デフォルトでは、チャートは各目盛りのラベルを表示します。最初と最後の目盛りだけを表示するには、`recharts` の `XAxis` コンポーネントに `ticks` prop を渡します。
 
-> You can optionally pass a `label` prop to the `XAxis` component to show a
-> label at the bottom of the axis.
+> 必要に応じて、`XAxis` コンポーネントに `label` prop を渡して軸の下部にラベルを表示することもできます。
 
 ```tsx
 <XAxis
@@ -132,10 +124,9 @@ end ticks, pass the `ticks` prop to the `XAxis` component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-start-end-tick" />
 
-### Value Formatter {/* #value-formatter */}
+### 値フォーマッター {/* #value-formatter */}
 
-To format the value axis ticks, pass the `tickFormatter` prop to the `YAxis`
-component from `recharts`.
+値軸の目盛りをフォーマットするには、`recharts` の `YAxis` コンポーネントに `tickFormatter` prop を渡します。
 
 ```tsx
 <YAxis
@@ -149,10 +140,9 @@ component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-value-formatter" />
 
-### Biaxial {/* #biaxial */}
+### 2 軸 {/* #biaxial */}
 
-Use the `yAxisId` prop in the `series` object and `YAxis` component to create a
-chart with two y-axes.
+2 つの Y 軸を持つチャートを作成するには、`series` オブジェクトと `YAxis` コンポーネントで `yAxisId` prop を使用します。
 
 ```tsx
 <YAxis yAxisId="left" />
@@ -161,10 +151,9 @@ chart with two y-axes.
 
 <ExampleTabs name="charts/line-chart-biaxial" />
 
-### Custom Tooltip {/* #custom-tooltip */}
+### カスタムツールチップ {/* #custom-tooltip */}
 
-In event you need to customize the tooltip entirely, replace the `Chart.Tooltip`
-component with your own. The basic signature of a custom tooltip looks like:
+ツールチップを完全にカスタマイズする必要がある場合は、`Chart.Tooltip` コンポーネントを独自のコンポーネントに置き換えます。カスタムツールチップの基本的なシグネチャは次のとおりです。
 
 ```tsx
 function CustomTooltip(props: TooltipProps<string, string>) {
@@ -177,10 +166,9 @@ function CustomTooltip(props: TooltipProps<string, string>) {
 
 <ExampleTabs name="charts/line-chart-custom-tooltip" />
 
-### Series Label {/* #series-label */}
+### 系列ラベル {/* #series-label */}
 
-To add a custom label to the series, set the `label` prop in the `series`
-object.
+系列にカスタムラベルを追加するには、`series` オブジェクトに `label` prop を設定します。
 
 ```tsx /label: "Mac sales"/ /label: "Linux sales"/
 const chart = useChart({
@@ -197,9 +185,9 @@ const chart = useChart({
 
 <ExampleTabs name="charts/line-chart-with-series-label" />
 
-### Reference Point {/* #reference-point */}
+### 基準点 {/* #reference-point */}
 
-Use the reference components from `recharts` to highlight a specific data point.
+特定のデータポイントを強調表示するには、`recharts` の基準コンポーネントを使用します。
 
 ```tsx
 <ReferenceDot x="August" y={110} r={6} />
@@ -208,10 +196,9 @@ Use the reference components from `recharts` to highlight a specific data point.
 
 <ExampleTabs name="charts/line-chart-with-reference-point" />
 
-### Value Domain {/* #value-domain */}
+### 値域 {/* #value-domain */}
 
-Pass the `domain` prop to the `YAxis` component to set the domain (upper and
-lower bounds) of the value axis.
+値軸の値域（上限と下限）を設定するには、`YAxis` コンポーネントに `domain` prop を渡します。
 
 ```tsx /domain: [0, 100]/
 <YAxis domain={[0, 100]} />
@@ -219,10 +206,9 @@ lower bounds) of the value axis.
 
 <ExampleTabs name="charts/line-chart-with-value-domain" />
 
-### Connect Nulls {/* #connect-nulls */}
+### null 値の接続 {/* #connect-nulls */}
 
-To connect the null values, set the `connectNulls` prop to `true` in the `Line`
-component.
+null 値同士を接続するには、`Line` コンポーネントの `connectNulls` prop を `true` に設定します。
 
 ```tsx
 <Line connectNulls />
@@ -230,18 +216,17 @@ component.
 
 <ExampleTabs name="charts/line-chart-with-nulls" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's an example of composing the `Card`, `State` and `Chart` components
-together to create a stunning visualization.
+`Card`、`State`、`Chart` コンポーネントを組み合わせて魅力的なビジュアライゼーションを作成する例です。
 
 <ExampleTabs name="charts/line-chart-composition" />
 
-### Line Types {/* #line-types */}
+### 線の種類 {/* #line-types */}
 
-Recharts provides flexible support for various kinds of line charts.
+Recharts は、さまざまな種類の折れ線グラフを柔軟にサポートしています。
 
-Below are the different types of line charts you can create:
+作成できる折れ線グラフの種類は以下のとおりです。
 
 <Box mt="12" borderWidth="1px" ps="3" pe="10" py="10" rounded="l2">
   <ExamplePreview name="charts/line-chart-with-types" />

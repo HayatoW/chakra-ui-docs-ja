@@ -1,6 +1,6 @@
 ---
 title: Radio Card
-description: Used to select an option from list
+description: リストから 1 つの選択肢を選ぶために使います。
 links:
   source: components/radio-card
   storybook: components-radio-card--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="radio-card-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { RadioCard } from "@chakra-ui/react"
@@ -34,113 +34,103 @@ import { RadioCard } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Description {/* #description */}
+### 説明 {/* #description */}
 
-Here's an example of how to add some further description to the radio card.
+ラジオカードに補足の説明を追加する例です。
 
 <ExampleTabs name="radio-card-with-description" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `RadioCard.Root` component to change the size of the
-radio card.
+ラジオカードのサイズを変えるには、`RadioCard.Root` コンポーネントに `size` prop を渡します。
 
 <ExampleTabs name="radio-card-with-sizes" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Pass the `colorPalette` prop to the `RadioCard.Root` component to change the
-color of the radio card.
+ラジオカードの色を変えるには、`RadioCard.Root` コンポーネントに `colorPalette` prop を渡します。
 
 <ExampleTabs name="radio-card-with-colors" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Pass the `variant` prop to the `RadioCard.Root` component to change the visual
-style of the radio card.
+ラジオカードの見た目のスタイルを変えるには、`RadioCard.Root` コンポーネントに `variant` prop を渡します。
 
 <ExampleTabs name="radio-card-with-variants" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Render a custom icon inside the radio card by placing it within
-`RadioCard.ItemContent`.
+ラジオカードの中にカスタムアイコンをレンダリングするには、アイコンを `RadioCard.ItemContent` の中に配置します。
 
 <ExampleTabs name="radio-card-with-icon" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Pass the `value` and `onValueChange` props to the RadioCard.Root component to
-control the selected radio card.
+選択されたラジオカードを制御するには、RadioCard.Root コンポーネントに `value` と `onValueChange` props を渡します。
 
 <ExampleTabs name="radio-card-controlled" />
 
-### No Indicator {/* #no-indicator */}
+### インジケーターなし {/* #no-indicator */}
 
-Here's an example of how to use the radio card without an indicator.
+インジケーターなしでラジオカードを使う例です。
 
 <ExampleTabs name="radio-card-without-indicator" />
 
-### No Indicator (Vertical) {/* #no-indicator-vertical */}
+### インジケーターなし（縦並び） {/* #no-indicator-vertical */}
 
-Here's an example of a radio card with no indicator and content aligned
-vertically.
+インジケーターがなく、コンテンツを縦に並べたラジオカードの例です。
 
 <ExampleTabs name="radio-card-without-indicator-vertical" />
 
-### Responsive Orientation {/* #responsive-orientation */}
+### レスポンシブな向き {/* #responsive-orientation */}
 
-Use `useBreakpointValue` for responsive orientation — the `orientation` prop
-doesn't support responsive object notation.
+`orientation` prop はレスポンシブのオブジェクト記法に対応していないため、レスポンシブな向きには `useBreakpointValue` を使います。
 
 :::note
 
-Alternatively, render two `RadioCard.Root` instances (one horizontal, one
-vertical) and show/hide based on breakpoint using CSS `display`.
+別の方法として、2 つの `RadioCard.Root` インスタンス（横向きと縦向き）をレンダリングし、CSS の `display` を使ってブレークポイントに応じて表示・非表示を切り替えることもできます。
 
 :::
 
 <ExampleTabs name="radio-card-with-responsive-orientation" />
 
-### Centered {/* #centered */}
+### 中央揃え {/* #centered */}
 
-Here's an example of a radio card with centered text.
+テキストを中央揃えにしたラジオカードの例です。
 
 <ExampleTabs name="radio-card-centered" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's an example of composing the RadioCard with the `Group` component.
+RadioCard を `Group` コンポーネントと組み合わせる例です。
 
 <ExampleTabs name="radio-card-composition" />
 
-### Addon {/* #addon */}
+### アドオン {/* #addon */}
 
-Use the `RadioCard.ItemAddon` component to add metadata to the radio card.
+ラジオカードにメタデータを追加するには `RadioCard.ItemAddon` コンポーネントを使います。
 
 <ExampleTabs name="radio-card-with-addon" />
 
-### Closed Component {/* #closed-component */}
+### クローズドなコンポーネント {/* #closed-component */}
 
-Here's how to setup the Radio card for a closed component composition.
+クローズドなコンポーネントコンポジションとして Radio Card をセットアップする方法です。
 
 <ExampleCode name="radio-card-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドなコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add radio-card
 ```
 
-Here's how to use the it
+使い方は次のとおりです。
 
 ```tsx
 <RadioCardRoot>
@@ -155,9 +145,8 @@ Here's how to use the it
 
 <PropTable component="RadioCard" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Radio Card` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Radio Card` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="radio-card-explorer-demo" />

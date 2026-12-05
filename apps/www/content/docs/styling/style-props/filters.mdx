@@ -1,26 +1,24 @@
 ---
-title: Filters
-description: JSX style props for applying various filters to elements.
+title: フィルター
+description: 要素にさまざまなフィルターを適用するための JSX スタイル props。
 ---
 
-## Filter {/* #filter */}
+## フィルター {/* #filter */}
 
-Use the `filter` prop to apply visual effects like blur or color shift to an
-element.
+要素にぼかしや色の変化などの視覚効果を適用するには、`filter` prop を使います。
 
 ```jsx
 <Box filter="blur(5px)" />
 <Box filter="grayscale(80%)" />
 ```
 
-| Prop     | CSS Property | Token Category |
-| -------- | ------------ | -------------- |
-| `filter` | `filter`     | -              |
+| Prop     | CSS プロパティ | トークンカテゴリ |
+| -------- | -------------- | ---------------- |
+| `filter` | `filter`       | -                |
 
-## Blur {/* #blur */}
+## ぼかし {/* #blur */}
 
-Use the `blur` prop to apply a blur effect to an element. The requirement for
-this prop is to set the `filter` prop to `auto`.
+要素にぼかし効果を適用するには、`blur` prop を使います。この prop を使うには、`filter` prop を `auto` に設定する必要があります。
 
 ```jsx
 // hardcoded value
@@ -30,120 +28,110 @@ this prop is to set the `filter` prop to `auto`.
 <Box filter="auto" blur="sm" />
 ```
 
-| Prop   | CSS Property | Token Category |
-| ------ | ------------ | -------------- |
-| `blur` | `--blur`     | `blurs`        |
+| Prop   | CSS プロパティ | トークンカテゴリ |
+| ------ | -------------- | ---------------- |
+| `blur` | `--blur`       | `blurs`          |
 
-## Contrast {/* #contrast */}
+## コントラスト {/* #contrast */}
 
-Use the `contrast` prop to apply a contrast effect to an element. The
-requirement for this prop is to use the `filter` prop and set it to `auto`.
+要素にコントラスト効果を適用するには、`contrast` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" contrast="0.3" />
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `contrast` | `--contrast` | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `contrast` | `--contrast`   | -                |
 
-## Drop Shadow {/* #drop-shadow */}
+## ドロップシャドウ {/* #drop-shadow */}
 
-Use the `dropShadow` prop to apply a drop shadow effect to an element. The
-requirement for this prop is to use the `filter` prop and set it to `auto`.
+要素にドロップシャドウ効果を適用するには、`dropShadow` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" dropShadow="0px 0px 10px rgba(0, 0, 0, 0.5)" />
 ```
 
-| Prop         | CSS Property    | Token Category |
-| ------------ | --------------- | -------------- |
-| `dropShadow` | `--drop-shadow` | -              |
+| Prop         | CSS プロパティ  | トークンカテゴリ |
+| ------------ | --------------- | ---------------- |
+| `dropShadow` | `--drop-shadow` | -                |
 
-## Grayscale {/* #grayscale */}
+## グレースケール {/* #grayscale */}
 
-Use the `grayscale` prop to apply a grayscale effect to an element. The
-requirement for this prop is to use the `filter` prop and set it to `auto`.
+要素にグレースケール効果を適用するには、`grayscale` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" grayscale="64%" />
 ```
 
-| Prop        | CSS Property  | Token Category |
-| ----------- | ------------- | -------------- |
-| `grayscale` | `--grayscale` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `grayscale` | `--grayscale`  | -                |
 
-## Hue Rotate {/* #hue-rotate */}
+## 色相の回転 {/* #hue-rotate */}
 
-Use the `hueRotate` prop to apply a hue rotate effect to an element. The
-requirement for this prop is to use the `filter` prop and set it to `auto`.
+要素に色相の回転効果を適用するには、`hueRotate` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" hueRotate="30deg" />
 ```
 
-| Prop        | CSS Property   | Token Category |
-| ----------- | -------------- | -------------- |
-| `hueRotate` | `--hue-rotate` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `hueRotate` | `--hue-rotate` | -                |
 
-## Invert {/* #invert */}
+## 色の反転 {/* #invert */}
 
-Use the `invert` prop to apply an invert effect to an element. The requirement
-for this prop is to use the `filter` prop and set it to `auto`.
+要素に色の反転効果を適用するには、`invert` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" invert="40%" />
 ```
 
-| Prop     | CSS Property | Token Category |
-| -------- | ------------ | -------------- |
-| `invert` | `--invert`   | -              |
+| Prop     | CSS プロパティ | トークンカテゴリ |
+| -------- | -------------- | ---------------- |
+| `invert` | `--invert`     | -                |
 
-## Saturate {/* #saturate */}
+## 彩度 {/* #saturate */}
 
-Use the `saturate` prop to apply a saturate effect to an element. The
-requirement for this prop is to use the `filter` prop and set it to `auto`.
+要素に彩度の効果を適用するには、`saturate` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" saturate="0.4" />
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `saturate` | `--saturate` | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `saturate` | `--saturate`   | -                |
 
-## Sepia {/* #sepia */}
+## セピア {/* #sepia */}
 
-Use the `sepia` prop to apply a sepia effect to an element. The requirement for
-this prop is to use the `filter` prop and set it to `auto`.
+要素にセピア効果を適用するには、`sepia` prop を使います。この prop を使うには、`filter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box filter="auto" sepia="0.4" />
 ```
 
-| Prop    | CSS Property | Token Category |
-| ------- | ------------ | -------------- |
-| `sepia` | `--sepia`    | -              |
+| Prop    | CSS プロパティ | トークンカテゴリ |
+| ------- | -------------- | ---------------- |
+| `sepia` | `--sepia`      | -                |
 
-## Backdrop Filter {/* #backdrop-filter */}
+## 背景フィルター {/* #backdrop-filter */}
 
-Use the `backdropFilter` prop to apply visual effects like blur or color shift
-to the area behind an element. This creates a translucent effect.
+要素の背後の領域にぼかしや色の変化などの視覚効果を適用するには、`backdropFilter` prop を使います。これにより、半透明の効果が得られます。
 
 ```jsx
 <Box backdropFilter="blur(5px)" />
 <Box backdropFilter="grayscale(80%)" />
 ```
 
-| Prop             | CSS Property      | Token Category |
-| ---------------- | ----------------- | -------------- |
-| `backdropFilter` | `backdrop-filter` | -              |
+| Prop             | CSS プロパティ    | トークンカテゴリ |
+| ---------------- | ----------------- | ---------------- |
+| `backdropFilter` | `backdrop-filter` | -                |
 
-## Backdrop Blur {/* #backdrop-blur */}
+## 背景のぼかし {/* #backdrop-blur */}
 
-Use the `backdropBlur` prop to apply a blur effect to the area behind an
-element. The requirement for this prop is to set the `backdropFilter` prop to
-`auto`.
+要素の背後の領域にぼかし効果を適用するには、`backdropBlur` prop を使います。この prop を使うには、`backdropFilter` prop を `auto` に設定する必要があります。
 
 ```jsx
 // hardcoded value
@@ -153,104 +141,90 @@ element. The requirement for this prop is to set the `backdropFilter` prop to
 <Box backdropFilter="auto" backdropBlur="sm" />
 ```
 
-| Prop           | CSS Property      | Token Category |
-| -------------- | ----------------- | -------------- |
-| `backdropBlur` | `--backdrop-blur` | `blurs`        |
+| Prop           | CSS プロパティ    | トークンカテゴリ |
+| -------------- | ----------------- | ---------------- |
+| `backdropBlur` | `--backdrop-blur` | `blurs`          |
 
-## Backdrop Contrast {/* #backdrop-contrast */}
+## 背景のコントラスト {/* #backdrop-contrast */}
 
-Use the `backdropContrast` prop to apply a contrast effect to the area behind an
-element. The requirement for this prop is to use the `backdropFilter` prop and
-set it to `auto`.
+要素の背後の領域にコントラスト効果を適用するには、`backdropContrast` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropContrast="0.3" />
 ```
 
-| Prop               | CSS Property          | Token Category |
-| ------------------ | --------------------- | -------------- |
-| `backdropContrast` | `--backdrop-contrast` | -              |
+| Prop               | CSS プロパティ        | トークンカテゴリ |
+| ------------------ | --------------------- | ---------------- |
+| `backdropContrast` | `--backdrop-contrast` | -                |
 
-## Backdrop Grayscale {/* #backdrop-grayscale */}
+## 背景のグレースケール {/* #backdrop-grayscale */}
 
-Use the `backdropGrayscale` prop to apply a grayscale effect to the area behind
-an element. The requirement for this prop is to use the `backdropFilter` prop
-and set it to `auto`.
+要素の背後の領域にグレースケール効果を適用するには、`backdropGrayscale` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropGrayscale="64%" />
 ```
 
-| Prop                | CSS Property           | Token Category |
-| ------------------- | ---------------------- | -------------- |
-| `backdropGrayscale` | `--backdrop-grayscale` | -              |
+| Prop                | CSS プロパティ         | トークンカテゴリ |
+| ------------------- | ---------------------- | ---------------- |
+| `backdropGrayscale` | `--backdrop-grayscale` | -                |
 
-## Backdrop Hue Rotate {/* #backdrop-hue-rotate */}
+## 背景の色相の回転 {/* #backdrop-hue-rotate */}
 
-Use the `backdropHueRotate` prop to apply a hue rotate effect to the area behind
-an element. The requirement for this prop is to use the `backdropFilter` prop
-and set it to `auto`.
+要素の背後の領域に色相の回転効果を適用するには、`backdropHueRotate` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropHueRotate="30deg" />
 ```
 
-| Prop                | CSS Property            | Token Category |
-| ------------------- | ----------------------- | -------------- |
-| `backdropHueRotate` | `--backdrop-hue-rotate` | -              |
+| Prop                | CSS プロパティ          | トークンカテゴリ |
+| ------------------- | ----------------------- | ---------------- |
+| `backdropHueRotate` | `--backdrop-hue-rotate` | -                |
 
-## Backdrop Invert {/* #backdrop-invert */}
+## 背景の色の反転 {/* #backdrop-invert */}
 
-Use the `backdropInvert` prop to apply an invert effect to the area behind an
-element. The requirement for this prop is to use the `backdropFilter` prop and
-set it to `auto`.
+要素の背後の領域に色の反転効果を適用するには、`backdropInvert` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropInvert="40%" />
 ```
 
-| Prop             | CSS Property        | Token Category |
-| ---------------- | ------------------- | -------------- |
-| `backdropInvert` | `--backdrop-invert` | -              |
+| Prop             | CSS プロパティ      | トークンカテゴリ |
+| ---------------- | ------------------- | ---------------- |
+| `backdropInvert` | `--backdrop-invert` | -                |
 
-## Backdrop Opacity {/* #backdrop-opacity */}
+## 背景の不透明度 {/* #backdrop-opacity */}
 
-Use the `backdropOpacity` prop to apply an opacity effect to the area behind an
-element. The requirement for this prop is to use the `backdropFilter` prop and
-set it to `auto`.
+要素の背後の領域に不透明度の効果を適用するには、`backdropOpacity` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropOpacity="0.4" />
 ```
 
-| Prop              | CSS Property         | Token Category |
-| ----------------- | -------------------- | -------------- |
-| `backdropOpacity` | `--backdrop-opacity` | -              |
+| Prop              | CSS プロパティ       | トークンカテゴリ |
+| ----------------- | -------------------- | ---------------- |
+| `backdropOpacity` | `--backdrop-opacity` | -                |
 
-## Backdrop Saturate {/* #backdrop-saturate */}
+## 背景の彩度 {/* #backdrop-saturate */}
 
-Use the `backdropSaturate` prop to apply a saturate effect to the area behind an
-element. The requirement for this prop is to use the `backdropFilter` prop and
-set it to `auto`.
+要素の背後の領域に彩度の効果を適用するには、`backdropSaturate` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropSaturate="0.4" />
 ```
 
-| Prop               | CSS Property          | Token Category |
-| ------------------ | --------------------- | -------------- |
-| `backdropSaturate` | `--backdrop-saturate` | -              |
+| Prop               | CSS プロパティ        | トークンカテゴリ |
+| ------------------ | --------------------- | ---------------- |
+| `backdropSaturate` | `--backdrop-saturate` | -                |
 
-## Backdrop Sepia {/* #backdrop-sepia */}
+## 背景のセピア {/* #backdrop-sepia */}
 
-Use the `backdropSepia` prop to apply a sepia effect to the area behind an
-element. The requirement for this prop is to use the `backdropFilter` prop and
-set it to `auto`.
+要素の背後の領域にセピア効果を適用するには、`backdropSepia` prop を使います。この prop を使うには、`backdropFilter` prop を使って `auto` に設定する必要があります。
 
 ```jsx
 <Box backdropFilter="auto" backdropSepia="0.4" />
 ```
 
-| Prop            | CSS Property       | Token Category |
-| --------------- | ------------------ | -------------- |
-| `backdropSepia` | `--backdrop-sepia` | -              |
+| Prop            | CSS プロパティ     | トークンカテゴリ |
+| --------------- | ------------------ | ---------------- |
+| `backdropSepia` | `--backdrop-sepia` | -                |

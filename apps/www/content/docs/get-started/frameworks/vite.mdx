@@ -1,47 +1,45 @@
 ---
-title: Using Chakra in Vite
-description: A guide for installing Chakra UI with Vite.js projects
+title: Vite
+description: Vite.js プロジェクトに Chakra UI をインストールするためのガイド
 ---
 
-## Templates {/* #templates */}
+## テンプレート {/* #templates */}
 
-Use the vite template below to get started quickly.
+すぐに使い始めるには、以下の Vite テンプレートを使用してください。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="Vite template"
+  title="Vite テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/vite-ts"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-> The minimum node version required is Node.20.x
+> 必要な最小 Node バージョンは Node 20.x です。
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, in the `tsconfig.app.json` file, make sure the
-`compilerOptions` includes the following:
+TypeScript を使用している場合は、`tsconfig.app.json` ファイルの `compilerOptions` に以下が含まれていることを確認してください。
 
 ```json title="tsconfig.app.json"
 {
@@ -57,18 +55,16 @@ If you're using TypeScript, in the `tsconfig.app.json` file, make sure the
 }
 ```
 
-> If you're using JavaScript, create a `jsconfig.json` file and add the above
-> code to the file.
+> JavaScript を使用している場合は、`jsconfig.json` ファイルを作成して上記のコードを追加してください。
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Wrap your application with the `Provider` component at the root of your
-application.
+アプリケーションのルートで、`Provider` コンポーネントでアプリケーションをラップします。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```tsx title="src/main.tsx" {1,8,10}
 import { Provider } from "@/components/ui/provider"
@@ -85,12 +81,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 )
 ```
 
-### Setup Vite Config Paths {/* #setup-vite-config-paths */}
+### Vite 設定パスのセットアップ {/* #setup-vite-config-paths */}
 
-In your project, set up a vite config path to automatically sync `tsconfig` with
-vite.
+プロジェクトで `tsconfig` と Vite を自動的に同期させるため、Vite の設定パスをセットアップします。
 
-Update the `vite.config.ts` file:
+`vite.config.ts` ファイルを更新します。
 
 ```ts title="vite.config.ts"
 import react from "@vitejs/plugin-react"
@@ -104,8 +99,7 @@ export default defineConfig({
 })
 ```
 
-If you're using Vite 7 or lower, install the `vite-tsconfig-paths` plugin
-instead of using `resolve.tsconfigPaths`.
+Vite 7 以下を使用している場合は、`resolve.tsconfigPaths` の代わりに `vite-tsconfig-paths` プラグインをインストールしてください。
 
 ```bash
 npm i -D vite-tsconfig-paths
@@ -121,10 +115,9 @@ export default defineConfig({
 })
 ```
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-With the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster.
+スニペットと Chakra UI のプリミティブコンポーネントを活用することで、UI をより速く構築できます。
 
 ```tsx
 import { Button, HStack } from "@chakra-ui/react"

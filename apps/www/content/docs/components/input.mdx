@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Used to get user input in a text field.
+description: テキストフィールドでユーザー入力を受け取るために使用します。
 links:
   source: components/input
   storybook: components-input--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="input-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Input } from "@chakra-ui/react"
@@ -19,59 +19,57 @@ import { Input } from "@chakra-ui/react"
 <Input />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the input.
+入力欄の見た目のスタイルを変更するには、`variant` prop を使用します。
 
 <ExampleTabs name="input-with-variants" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the input.
+入力欄のサイズを変更するには、`size` prop を使用します。
 
 <ExampleTabs name="input-with-sizes" />
 
-### Helper Text {/* #helper-text */}
+### ヘルパーテキスト {/* #helper-text */}
 
-Pair the input with the `Field` component to add helper text.
+ヘルパーテキストを追加するには、入力欄を `Field` コンポーネントと組み合わせます。
 
 <ExampleTabs name="input-with-helper-text" />
 
-### Error Text {/* #error-text */}
+### エラーテキスト {/* #error-text */}
 
-Pair the input with the `Field` component to add error text.
+エラーテキストを追加するには、入力欄を `Field` コンポーネントと組み合わせます。
 
 <ExampleTabs name="input-with-error-text" />
 
 ### Field {/* #field */}
 
-Compose the input with the `Field` component to add a label, helper text, and
-error text.
+ラベル、ヘルパーテキスト、エラーテキストを追加するには、入力欄を `Field` コンポーネントと組み合わせます。
 
 <ExampleTabs name="input-with-field" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to integrate the input with `react-hook-form`.
+入力欄を `react-hook-form` と統合する例です。
 
 <ExampleTabs name="input-with-hook-form" />
 
-### Element {/* #element */}
+### 要素 {/* #element */}
 
-Use the `startElement` and `endElement` on the `InputGroup` component to add an
-element to the start and end of the input.
+入力欄の先頭や末尾に要素を追加するには、`InputGroup` コンポーネントの `startElement` と `endElement` を使用します。
 
-#### Start Icon {/* #start-icon */}
+#### 先頭アイコン {/* #start-icon */}
 
 <ExampleTabs name="input-with-start-icon" />
 
-#### Start Text {/* #start-text */}
+#### 先頭テキスト {/* #start-text */}
 
 <ExampleTabs name="input-with-start-text" />
 
-#### Start and End Text {/* #start-and-end-text */}
+#### 先頭と末尾のテキスト {/* #start-and-end-text */}
 
 <ExampleTabs name="input-with-start-and-end-text" />
 
@@ -83,79 +81,77 @@ element to the start and end of the input.
 
 <ExampleTabs name="input-with-select" />
 
-### Addon {/* #addon */}
+### アドオン {/* #addon */}
 
-Use the `InputAddon` and `Group` components to add an addon to the input.
+入力欄にアドオンを追加するには、`InputAddon` と `Group` コンポーネントを使用します。
 
-#### Start Addon {/* #start-addon */}
+#### 先頭アドオン {/* #start-addon */}
 
 <ExampleTabs name="input-with-start-addon" />
 
-#### End Addon {/* #end-addon */}
+#### 末尾アドオン {/* #end-addon */}
 
 <ExampleTabs name="input-with-end-addon" />
 
-#### Start and End Addon {/* #start-and-end-addon */}
+#### 先頭と末尾のアドオン {/* #start-and-end-addon */}
 
 <ExampleTabs name="input-with-start-and-end-addon" />
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Use the `disabled` prop to disable the input.
+入力欄を無効にするには、`disabled` prop を使用します。
 
 <ExampleTabs name="input-with-disabled" />
 
 ### Button {/* #button */}
 
-Use the `Group` component to attach a button to the input.
+入力欄にボタンを連結するには、`Group` コンポーネントを使用します。
 
 <ExampleTabs name="input-with-end-button" />
 
-### Focus and Error Color {/* #focus-and-error-color */}
+### フォーカス色とエラー色 {/* #focus-and-error-color */}
 
-Use the `--focus-color` and `--error-color` CSS custom properties to change the
-color of the input when it is focused or in an error state.
+フォーカス時やエラー状態の入力欄の色を変更するには、`--focus-color` と `--error-color` の CSS カスタムプロパティを使用します。
 
 <ExampleTabs name="input-with-focus-error-color" />
 
-### Placeholder Style {/* #placeholder-style */}
+### プレースホルダーのスタイル {/* #placeholder-style */}
 
-Use the `_placeholder` prop to style the placeholder text.
+プレースホルダーテキストのスタイルを設定するには、`_placeholder` prop を使用します。
 
 <ExampleTabs name="input-with-placeholder-style" />
 
-### Floating Label {/* #floating-label */}
+### フローティングラベル {/* #floating-label */}
 
-Here's an example of how to build a floating label to the input.
+入力欄にフローティングラベルを実装する例です。
 
 <ExampleTabs name="input-with-floating-label" />
 
-### Mask {/* #mask */}
+### マスク {/* #mask */}
 
-Here's an example of using the `use-mask-input` library to mask the input shape.
+`use-mask-input` ライブラリを使って入力形式をマスクする例です。
 
 <ExampleTabs name="input-with-mask" />
 
-### Character Counter {/* #character-counter */}
+### 文字数カウンター {/* #character-counter */}
 
-Here's an example of how to add a character counter to the input.
+入力欄に文字数カウンターを追加する例です。
 
 <ExampleTabs name="input-with-character-counter" />
 
-### Card Number {/* #card-number */}
+### カード番号 {/* #card-number */}
 
-Here's an example of using `react-payment-inputs` to create a card number input.
+`react-payment-inputs` を使ってカード番号の入力欄を作成する例です。
 
 <ExampleTabs name="input-with-card-number" />
 
-You can create a full card inputs for a card number, expiry date, and CVC.
+カード番号、有効期限、CVC を含むカード情報入力欄一式を作成することもできます。
 
 <ExampleTabs name="input-with-card-details" />
 
-### Clear Button {/* #clear-button */}
+### クリアボタン {/* #clear-button */}
 
-Combine the `Input` and `CloseButton` components to create a clear button. This
-is useful for building search inputs.
+`Input` と `CloseButton` コンポーネントを組み合わせてクリアボタンを作成できます。検索入力欄の構築に便利です。
 
 <ExampleTabs name="input-with-clear-button" />
 

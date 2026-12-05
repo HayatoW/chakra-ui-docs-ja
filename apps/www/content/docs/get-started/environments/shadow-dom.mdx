@@ -1,55 +1,52 @@
 ---
-title: Using Chakra UI in Shadow DOM
-description: A guide for installing Chakra UI with Shadow DOM
+title: Shadow DOM
+description: Shadow DOM とともに Chakra UI をインストールするためのガイド
 ---
 
-When developing extensions for browsers or using Chakra as part of a large
-project, leveraging the Shadow DOM is useful for style and logic encapsulation.
+ブラウザ拡張機能を開発する場合や大規模プロジェクトの一部として Chakra を使用する場合、スタイルとロジックをカプセル化するために Shadow DOM を活用すると便利です。
 
-## Template {/* #template */}
+## テンプレート {/* #template */}
 
-Use the following template to get started quickly
+すぐに使い始めるには、以下のテンプレートを使用してください。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="Shadow DOM template"
+  title="Shadow DOM テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/shadow-dom"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-> The minimum node version required is Node.20.x
+> 必要な最小 Node バージョンは Node 20.x です。
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react @emotion/cache react-shadow
 ```
 
-The additional packages used are:
+追加で使用するパッケージは以下のとおりです。
 
-- `react-shadow` used to create a Shadow DOM easily
-- `@emotion/cache` used to create a custom insertion point for styles
+- `react-shadow`: Shadow DOM を簡単に作成するために使用します
+- `@emotion/cache`: スタイルのカスタム挿入ポイントを作成するために使用します
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, you need to update the `compilerOptions` in the
-tsconfig file to include the following options:
+TypeScript を使用している場合は、tsconfig ファイルの `compilerOptions` を更新して以下のオプションを含める必要があります。
 
 ```json
 {
@@ -64,10 +61,9 @@ tsconfig file to include the following options:
 }
 ```
 
-### Configure style engine {/* #configure-style-engine */}
+### スタイルエンジンの設定 {/* #configure-style-engine */}
 
-Create a `system.ts` file in the root of your project and configure the style
-engine.
+プロジェクトのルートに `system.ts` ファイルを作成し、スタイルエンジンを設定します。
 
 ```tsx title="components/ui/system.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -88,21 +84,18 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-> **Good to know**: The main purpose of the `system.ts` file is to configure the
-> style engine to target the Shadow DOM.
+> **補足**: `system.ts` ファイルの主な目的は、スタイルエンジンが Shadow DOM を対象とするように設定することです。
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Update the generated `components/ui/provider` component with the `Provider`
-component.
+生成された `components/ui/provider` コンポーネントを、以下の `Provider` コンポーネントで更新します。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `EnvironmentProvider` from `react-shadow` to ensure Chakra components query
-  the DOM correctly
-- `CacheProvider` from `@emotion/react` to provide the custom insertion point
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `react-shadow` の `EnvironmentProvider`（Chakra コンポーネントが DOM を正しくクエリできるようにするため）
+- `@emotion/react` の `CacheProvider`（カスタム挿入ポイントを提供するため）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```tsx title="components/ui/provider.tsx"
 "use client"
@@ -146,10 +139,9 @@ export function Provider(props: ThemeProviderProps) {
 }
 ```
 
-### Use the provider {/* #use-the-provider */}
+### プロバイダーの使用 {/* #use-the-provider */}
 
-Wrap your application with the `Provider` component generated in the
-`components/ui/provider` component at the root of your application.
+アプリケーションのルートで、`components/ui/provider` コンポーネントに生成された `Provider` コンポーネントでアプリケーションをラップします。
 
 ```tsx title="src/main.tsx" {1,8,10}
 import { Provider } from "@/components/ui/provider"
@@ -166,10 +158,9 @@ createRoot(document.getElementById("root")!).render(
 )
 ```
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-With the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster.
+スニペットと Chakra UI のプリミティブコンポーネントを活用することで、UI をより速く構築できます。
 
 ```tsx
 import { Button, HStack } from "@chakra-ui/react"

@@ -1,23 +1,21 @@
 ---
-title: Text Styles
-description:
-  Learn how to use text styles to define typography related properties.
+title: テキストスタイル
+description: テキストスタイルを使って、タイポグラフィに関するプロパティを定義する方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Text styles allows you to define textual css properties. The common properties
-are:
+テキストスタイルを使うと、テキストに関する CSS プロパティを定義できます。よく使われるプロパティは次のとおりです。
 
-- **Font**: font family, weight, size
-- **Line height**
-- **Letter spacing**
-- **Text decoration**
-- **Text transform**
+- **フォント**: フォントファミリー、ウェイト、サイズ
+- **行の高さ**
+- **文字間隔**
+- **テキストの装飾**
+- **テキストの変換**
 
-## Defining text styles {/* #defining-text-styles */}
+## テキストスタイルを定義する {/* #defining-text-styles */}
 
-Text styles are defined using the `defineTextStyles` function.
+テキストスタイルは `defineTextStyles` 関数を使って定義します。
 
 ```js filename="text-styles.ts"
 import { defineTextStyles } from "@chakra-ui/react"
@@ -38,16 +36,15 @@ export const textStyles = defineTextStyles({
 })
 ```
 
-## Built-in text styles {/* #built-in-text-styles */}
+## 組み込みのテキストスタイル {/* #built-in-text-styles */}
 
-Chakra UI provides a set of built-in text styles.
+Chakra UI には、組み込みのテキストスタイルが用意されています。
 
 <ExamplePreview name="tokens/text-styles" />
 
-## Update the theme {/* #update-the-theme */}
+## テーマを更新する {/* #update-the-theme */}
 
-To use the text styles, update the `theme` object with the `textStyles`
-property.
+テキストスタイルを使うには、`theme` オブジェクトに `textStyles` プロパティを追加して更新します。
 
 ```js filename="theme.ts"
 import { createSystem, defineConfig } from "@chakra-ui/react"
@@ -62,17 +59,15 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-After updating the theme, run the typegen command to generate the typings. See
-the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen in
-postinstall, CI, and monorepos.
+テーマを更新したら、typegen コマンドを実行して型定義を生成します。postinstall、CI、モノレポで typegen を実行する方法については、[CLI のドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen
 ```
 
-## Using text styles {/* #using-text-styles */}
+## テキストスタイルを使う {/* #using-text-styles */}
 
-Now you can use `textStyle` property in your components.
+これで、コンポーネントで `textStyle` プロパティを使えるようになります。
 
 ```jsx
 <Box textStyle="body">This is the body text style</Box>

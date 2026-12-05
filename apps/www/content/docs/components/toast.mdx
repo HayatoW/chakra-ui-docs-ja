@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Used to display a temporary message to the user
+description: ユーザーに一時的なメッセージを表示するために使います
 links:
   source: components/toast
   storybook: components-toast--basic
@@ -10,30 +10,29 @@ links:
 
 <ExampleTabs name="toaster-basic" />
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-If you don't already have the snippet, run the following command to add the
-`toaster` snippet
+まだスニペットがない場合は、次のコマンドを実行して `toaster` スニペットを追加します。
 
 ```sh
 npx @chakra-ui/cli snippet add toaster
 ```
 
-The snippet includes a closed component composition for the `Toast` component.
+このスニペットには、`Toast` コンポーネントのクローズドコンポーネントのコンポジションが含まれています。
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Toaster, toaster } from "@/components/ui/toaster"
 ```
 
-First, render the `Toaster` component in your app.
+まず、アプリで `Toaster` コンポーネントを描画します。
 
 ```jsx
 <Toaster />
 ```
 
-Then, create a toast by calling the `toaster` function.
+次に、`toaster` 関数を呼び出してトーストを作成します。
 
 ```jsx
 toaster.create({
@@ -42,87 +41,80 @@ toaster.create({
 })
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Closable Toast {/* #closable-toast */}
+### 閉じられるトースト {/* #closable-toast */}
 
-Set the `closable` prop to `true` to create a closable toast.
+閉じられるトーストを作成するには、`closable` prop を `true` に設定します。
 
 <ExampleTabs name="toaster-closable" />
 
-### External Close {/* #external-close */}
+### 外部から閉じる {/* #external-close */}
 
-Use the `toaster.dismiss` method to close a toast.
+トーストを閉じるには `toaster.dismiss` メソッドを使います。
 
-- `toaster.dismiss(id)`: Dismiss a toast by its id.
-- `toaster.dismiss()`: Dismiss all toasts.
+- `toaster.dismiss(id)`: ID を指定してトーストを閉じます。
+- `toaster.dismiss()`: すべてのトーストを閉じます。
 
 <ExampleTabs name="toaster-with-external-close" />
 
-### Types {/* #types */}
+### 種類 {/* #types */}
 
-Here's an example of each type of toast.
+トーストの種類ごとの例です。
 
 <ExampleTabs name="toaster-with-status" />
 
-### With Action {/* #with-action */}
+### アクション付き {/* #with-action */}
 
-Use the `action` and `actionLabel` prop to add an action to the toast.
+トーストにアクションを追加するには `action` と `actionLabel` prop を使います。
 
-> When the action trigger is clicked, the toast will be closed.
+> アクションのトリガーがクリックされると、トーストは閉じます。
 
 <ExampleTabs name="toaster-with-action" />
 
-### Persistent Toast {/* #persistent-toast */}
+### 消えないトースト {/* #persistent-toast */}
 
-Set the `type` prop to `"loading"` to create a persistent toast.
+消えないトーストを作成するには、`type` prop を `"loading"` に設定します。
 
 <ExampleTabs name="toaster-persistent" />
 
 ### Promise {/* #promise */}
 
-Use the `toaster.promise` to create a toast that resolves when the promise is
-resolved.
+`toaster.promise` を使うと、Promise が解決されたときに完了するトーストを作成できます。
 
-Next, you can define the toast options (title, description, etc.) for each state
-of the promise.
+さらに、Promise の状態ごとにトーストのオプション（タイトル、説明など）を定義できます。
 
 <ExampleTabs name="toaster-with-promise" />
 
-### Update {/* #update */}
+### 更新 {/* #update */}
 
-Use `toaster.update(...)` to modify a visible toast.
+表示中のトーストを変更するには `toaster.update(...)` を使います。
 
 <ExampleTabs name="toaster-with-update" />
 
-### Custom Duration {/* #custom-duration */}
+### 表示時間の指定 {/* #custom-duration */}
 
-Use the `duration` prop to set the duration of the toast.
+トーストの表示時間を設定するには `duration` prop を使います。
 
 <ExampleTabs name="toaster-with-duration" />
 
-### Pause and Play {/* #pause-and-play */}
+### 一時停止と再開 {/* #pause-and-play */}
 
-Use the `pause` and `resume` methods on the `toaster` object to pause and play
-the toast.
+トーストを一時停止・再開するには、`toaster` オブジェクトの `pause` と `resume` メソッドを使います。
 
-Pausing a toast prevents it from timing out, while resuming it will reenable the
-timeout using the remaining duration.
+トーストを一時停止するとタイムアウトしなくなり、再開すると残りの時間を使ってタイムアウトが再び有効になります。
 
 <ExampleTabs name="toaster-pause-and-play" />
 
-### Lifecycle {/* #lifecycle */}
+### ライフサイクル {/* #lifecycle */}
 
-Use the `onStatusChange` prop on the `toaster` function to listen for changes to
-the toast's status.
+トーストのステータスの変化を監視するには、`toaster` 関数で `onStatusChange` prop を使います。
 
 <ExampleTabs name="toaster-lifecycle" />
 
-### Maximum Visible Toasts {/* #maximum-visible-toasts */}
+### 同時に表示するトーストの最大数 {/* #maximum-visible-toasts */}
 
-Set the `max` prop on the `createToaster` function to define the maximum number
-of toasts that can be rendered at any one time. Any extra toasts will be queued
-and rendered when a toast has been dismissed.
+同時に描画できるトーストの最大数を定義するには、`createToaster` 関数に `max` prop を設定します。それを超えたトーストはキューに入り、トーストが閉じられたときに描画されます。
 
 ```jsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({
@@ -130,10 +122,9 @@ const toaster = createToaster({
 })
 ```
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Toasts can be displayed on all four corners of a page. We recommend picking one
-desired position and configure it in the `createToaster` function.
+トーストはページの四隅のどこにでも表示できます。表示したい位置を 1 つ選び、`createToaster` 関数で設定することをおすすめします。
 
 ```jsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({
@@ -141,10 +132,9 @@ const toaster = createToaster({
 })
 ```
 
-### Overlapping Toasts {/* #overlapping-toasts */}
+### トーストの重なり {/* #overlapping-toasts */}
 
-By default, toasts are stacked on top of each other. To make the toasts overlap
-each other, set the `overlap` prop to `true` in the `createToaster` function.
+デフォルトでは、トーストは積み重ねて並べられます。トーストを互いに重ねて表示するには、`createToaster` 関数で `overlap` prop を `true` に設定します。
 
 ```jsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({
@@ -153,9 +143,9 @@ const toaster = createToaster({
 })
 ```
 
-### Page Idle Behavior {/* #page-idle-behavior */}
+### ページがアイドル状態のときの動作 {/* #page-idle-behavior */}
 
-Pause toast timers when the page is idle/hidden.
+ページがアイドル状態または非表示のときに、トーストのタイマーを一時停止します。
 
 ```tsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({
@@ -163,10 +153,9 @@ const toaster = createToaster({
 })
 ```
 
-### Offset {/* #offset */}
+### オフセット {/* #offset */}
 
-Set the `offsets` prop in the `createToaster` function to offset the toasts from
-the edges of the screen.
+画面の端からトーストをずらすには、`createToaster` 関数で `offsets` prop を設定します。
 
 ```jsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({
@@ -174,8 +163,7 @@ const toaster = createToaster({
 })
 ```
 
-Alternatively, you can use the `offsets` prop to set the offset for each edge of
-the screen.
+または、`offsets` prop で画面の各辺ごとにオフセットを設定することもできます。
 
 ```jsx title="@/components/ui/toaster.tsx"
 const toaster = createToaster({

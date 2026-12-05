@@ -1,6 +1,6 @@
 ---
 title: Date Input
-description: Used to enter a specific date using segmented keyboard input.
+description: セグメントに分かれたキーボード入力で特定の日付を入力するために使います。
 links:
   source: components/date-input
   storybook: components-date-input--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="date-input-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { DateInput } from "@chakra-ui/react"
@@ -28,15 +28,13 @@ import { DateInput } from "@chakra-ui/react"
 </DateInput.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `DateInput` component also provides convenient shortcuts for common
-patterns.
+`DateInput` コンポーネントには、よくあるパターンのための便利なショートカットも用意されています。
 
 ### DateInput.Segments {/* #dateinputsegments */}
 
-The `DateInput.Segments` shortcut renders a segment group containing every
-segment produced by the current `granularity` and `formatter`.
+`DateInput.Segments` ショートカットは、現在の `granularity` と `formatter` から生成されるすべてのセグメントを含むセグメントグループをレンダリングします。
 
 ```tsx
 <DateInput.SegmentGroup>
@@ -46,139 +44,125 @@ segment produced by the current `granularity` and `formatter`.
 </DateInput.SegmentGroup>
 ```
 
-This might be more concise if you don't need to customize each segment:
+各セグメントをカスタマイズする必要がなければ、次のように書くとより簡潔です。
 
 ```tsx
 <DateInput.Segments />
 ```
 
-## Date Value {/* #date-value */}
+## 日付の値 {/* #date-value */}
 
-Date values are provided using objects from
-[`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/),
-which handles timezone-safe, locale-aware date handling.
+日付の値は [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) のオブジェクトで渡します。このライブラリは、タイムゾーンに対して安全で、ロケールを考慮した日付の扱いを提供します。
 
-This will be replaced by the
-[Temporal API](https://tc39.es/proposal-temporal/docs/) when it's widely
-supported in browsers.
+[Temporal API](https://tc39.es/proposal-temporal/docs/) がブラウザで広くサポートされるようになったら、これに置き換えられる予定です。
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the date input.
+日付入力のサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="date-input-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the date input.
+日付入力の見た目を変更するには `variant` prop を使います。
 
 <ExampleTabs name="date-input-with-variants" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to prevent user interaction with the date input.
+日付入力に対するユーザーの操作を防ぐには `disabled` prop を使います。
 
 <ExampleTabs name="date-input-disabled" />
 
-### Invalid {/* #invalid */}
+### 不正な値 {/* #invalid */}
 
-Use the `invalid` prop to indicate that the date input value is invalid.
+日付入力の値が不正であることを示すには `invalid` prop を使います。
 
 <ExampleTabs name="date-input-invalid" />
 
-### Read Only {/* #read-only */}
+### 読み取り専用 {/* #read-only */}
 
-Use the `readOnly` prop to prevent modification while keeping the value visible.
+値を表示したまま変更を防ぐには `readOnly` prop を使います。
 
 <ExampleTabs name="date-input-read-only" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` props to control the date value.
+日付の値を制御するには `value` と `onValueChange` props を使います。
 
 <ExampleTabs name="date-input-controlled" />
 
-### Default Value {/* #default-value */}
+### デフォルト値 {/* #default-value */}
 
-Use the `defaultValue` prop to set an initial date without controlling it.
+制御せずに初期の日付を設定するには `defaultValue` prop を使います。
 
 <ExampleTabs name="date-input-default-value" />
 
-### Min and Max {/* #min-and-max */}
+### 最小値と最大値 {/* #min-and-max */}
 
-Use the `min` and `max` props to restrict the range of accepted dates.
+受け付ける日付の範囲を制限するには `min` と `max` props を使います。
 
 <ExampleTabs name="date-input-min-max" />
 
-### Leading Zeros {/* #leading-zeros */}
+### 先頭のゼロ {/* #leading-zeros */}
 
-Use the `shouldForceLeadingZeros` prop to always render two-digit day and month
-segments.
+日と月のセグメントを常に 2 桁でレンダリングするには `shouldForceLeadingZeros` prop を使います。
 
 <ExampleTabs name="date-input-leading-zeros" />
 
-### Granularity {/* #granularity */}
+### 粒度 {/* #granularity */}
 
-Use the `granularity` prop to control which fields are shown. Set it to `hour`,
-`minute` or `second` to enter a time alongside the date.
+表示するフィールドを制御するには `granularity` prop を使います。`hour`、`minute`、`second` のいずれかに設定すると、日付と一緒に時刻も入力できます。
 
 <ExampleTabs name="date-input-granularity" />
 
-### Time Only {/* #time-only */}
+### 時刻のみ {/* #time-only */}
 
-Use the `granularity` and `formatter` props to compose a time-only input.
+`granularity` と `formatter` props を使って、時刻のみの入力を組み立てます。
 
 <ExampleTabs name="date-input-time-only" />
 
-### Time Zone {/* #time-zone */}
+### タイムゾーン {/* #time-zone */}
 
-A `ZonedDateTime` value renders a time zone segment. Use `hourCycle` to switch
-between 12 and 24 hour time, and `hideTimeZone` to hide the segment.
+`ZonedDateTime` の値を使うと、タイムゾーンのセグメントがレンダリングされます。12 時間制と 24 時間制を切り替えるには `hourCycle` を、このセグメントを非表示にするには `hideTimeZone` を使います。
 
 <ExampleTabs name="date-input-time-zone" />
 
-### Range {/* #range */}
+### 範囲 {/* #range */}
 
-Set the `selectionMode` prop to `"range"` to enter a start and end date. Pass
-the `index` prop to `DateInput.Segments` and `DateInput.HiddenInput` to target
-each date in the range.
+開始日と終了日を入力するには、`selectionMode` prop を `"range"` に設定します。範囲内のそれぞれの日付を対象にするには、`DateInput.Segments` と `DateInput.HiddenInput` に `index` prop を渡します。
 
 <ExampleTabs name="date-input-range" />
 
-### Clear Trigger {/* #clear-trigger */}
+### クリアトリガー {/* #clear-trigger */}
 
-Combine the `useDateInputContext` hook with the `clearValue` method to render a
-clear trigger when a value is present.
+`useDateInputContext` フックと `clearValue` メソッドを組み合わせて、値があるときにクリアトリガーをレンダリングします。
 
 <ExampleTabs name="date-input-with-clear-trigger" />
 
 ### Date Picker {/* #date-picker */}
 
-Compose the date input with the `DatePicker` component using the `useDateInput`
-hook and the `DateInput.RootProvider` component. This provides a segmented
-keyboard input alongside a calendar trigger.
+`useDateInput` フックと `DateInput.RootProvider` コンポーネントを使って、日付入力を `DatePicker` コンポーネントと組み合わせます。これにより、カレンダーのトリガーと一緒に、セグメントに分かれたキーボード入力を提供できます。
 
 <ExampleTabs name="date-input-with-date-picker" />
 
 ### React Hook Form {/* #react-hook-form */}
 
-Here's an example of integrating with `react-hook-form` using the Controller
-pattern.
+Controller パターンを使って `react-hook-form` と統合する例です。
 
 <ExampleTabs name="date-input-with-hook-form" />
 
-### Locale {/* #locale */}
+### ロケール {/* #locale */}
 
-Use the `locale` prop to change the order and format of the segments.
+セグメントの順序と形式を変更するには `locale` prop を使います。
 
 <ExampleTabs name="date-input-locale" />
 
 ### RTL {/* #rtl */}
 
-Wrap the date input in `LocaleProvider` to set the locale and text direction
-together. Pass `dir="rtl"` directly to override direction on its own.
+日付入力を `LocaleProvider` で囲むと、ロケールとテキストの方向をまとめて設定できます。方向だけを上書きするには、`dir="rtl"` を直接渡します。
 
 <ExampleTabs name="date-input-rtl" />
 

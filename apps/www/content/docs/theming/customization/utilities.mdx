@@ -1,21 +1,17 @@
 ---
-title: Utilities
-description:
-  The utility API is a way to create your own CSS properties, map existing
-  properties to a set of values or tokens.
+title: ユーティリティ
+description: ユーティリティ API を使用すると、独自の CSS プロパティを作成したり、既存のプロパティを値のセットやトークンにマッピングしたりできます。
 ---
 
-Here are the properties you need to define or customize a utility:
+ユーティリティを定義またはカスタマイズするために必要なプロパティは次のとおりです。
 
-- `shorthand`: The shorthand or alias version of the property
-- `values`: The possible values the property can have. Could be a token
-  category, or an enum of values, string, number, or boolean.
-- `transform`: A function that converts the value to a valid css object
+- `shorthand`: プロパティの短縮形またはエイリアス
+- `values`: プロパティが取り得る値。トークンカテゴリー、列挙値、文字列、数値、または真偽値を指定できます。
+- `transform`: 値を妥当な CSS オブジェクトに変換する関数
 
-## Creating a custom utility {/* #creating-a-custom-utility */}
+## カスタムユーティリティを作成する {/* #creating-a-custom-utility */}
 
-Let's say you want to create new property `br` that applies a border radius to
-an element.
+要素に角丸（border radius）を適用する新しいプロパティ `br` を作成したいとします。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -36,7 +32,7 @@ const customConfig = defineConfig({
 const system = createSystem(defaultConfig, customConfig)
 ```
 
-Now, you can use the `br` property in components.
+これで、コンポーネントで `br` プロパティを使用できるようになります。
 
 ```tsx title="app.tsx"
 import { Box } from "@chakra-ui/react"
@@ -46,10 +42,9 @@ function App() {
 }
 ```
 
-### Using enum values {/* #using-enum-values */}
+### 列挙値を使用する {/* #using-enum-values */}
 
-Let's say we want to create a new property `borderX` that applies a limited set
-of inline border to an element and automatically applies the border color.
+限られたインラインボーダーの幅を要素に適用し、ボーダーの色を自動的に適用する新しいプロパティ `borderX` を作成したいとします。
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -74,7 +69,7 @@ const customConfig = defineConfig({
 const system = createSystem(defaultConfig, customConfig)
 ```
 
-Now, you can use the `borderX` or `bx` property in components.
+これで、コンポーネントで `borderX` または `bx` プロパティを使用できるようになります。
 
 ```tsx title="app.tsx"
 import { Box } from "@chakra-ui/react"
@@ -84,7 +79,7 @@ function App() {
 }
 ```
 
-### Using mapped values {/* #using-mapped-values */}
+### マッピングされた値を使用する {/* #using-mapped-values */}
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -109,7 +104,7 @@ const customConfig = defineConfig({
 const system = createSystem(defaultConfig, customConfig)
 ```
 
-Now, you can use the `borderX` or `bx` property in components.
+これで、コンポーネントで `borderX` または `bx` プロパティを使用できるようになります。
 
 ```tsx title="app.tsx"
 import { Box } from "@chakra-ui/react"

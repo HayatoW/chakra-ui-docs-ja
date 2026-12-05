@@ -1,22 +1,19 @@
 ---
-title: Color Mode
-description: Adding support for light and dark color mode
+title: カラーモード
+description: ライトとダークのカラーモードに対応します。
 ---
 
-Chakra UI relies on [`next-themes`](https://github.com/pacocoursey/next-themes)
-to add support for light and dark color mode.
+Chakra UI は、ライトとダークのカラーモードへの対応に [`next-themes`](https://github.com/pacocoursey/next-themes) を利用しています。
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-In most cases, you have it installed and set up by the CLI in the `Provider`
-component. If not, you can install it manually.
+ほとんどの場合、CLI によって `Provider` コンポーネントの中にインストールとセットアップが済んでいます。そうでない場合は、手動でインストールできます。
 
 ```bash
 npx @chakra-ui/cli snippet add color-mode
 ```
 
-The snippet includes hooks and components that make it feel similar to Chakra
-v2.
+このスニペットには、Chakra v2 と同じような感覚で使えるフックとコンポーネントが含まれています。
 
 ```tsx
 import {
@@ -30,67 +27,57 @@ import {
 
 ## `useColorMode` {/* #usecolormode */}
 
-The `useColorMode` hook returns the current color mode and a function to toggle
-the color mode.
+`useColorMode` フックは、現在のカラーモードと、カラーモードを切り替える関数を返します。
 
 <ExampleTabs name="color-mode-basic" />
 
-Calling `toggleColorMode` or `setColorMode` anywhere in your app tree toggles
-the color mode from light or dark and vice versa.
+アプリのツリー内のどこで `toggleColorMode` や `setColorMode` を呼び出しても、カラーモードがライトからダーク、またはダークからライトに切り替わります。
 
 ## `useColorModeValue` {/* #usecolormodevalue */}
 
-The `useColorModeValue` hook returns a value based on the current color mode.
+`useColorModeValue` フックは、現在のカラーモードに応じた値を返します。
 
-Here's the signature:
+シグネチャは次のとおりです。
 
 ```tsx
 const result = useColorModeValue("<light-mode-value>", "<dark-mode-value>")
 ```
 
-The value returned will be the value of the light mode if the color mode is
-`light`, and the value of the dark mode if the color mode is `dark`.
+カラーモードが `light` の場合はライトモードの値が、`dark` の場合はダークモードの値が返されます。
 
 <ExampleTabs name="color-mode-value" />
 
-## Hydration Mismatch {/* #hydration-mismatch */}
+## ハイドレーションの不一致 {/* #hydration-mismatch */}
 
-When using `useColorModeValue` or `useColorMode` in SSR, you may notice a
-hydration mismatch when the page is mounted. This is because the color mode
-value is computed on the server side.
+SSR で `useColorModeValue` や `useColorMode` を使うと、ページのマウント時にハイドレーションの不一致が発生することがあります。これは、カラーモードの値がサーバー側で計算されるためです。
 
-To avoid this, use the `ClientOnly` component to wrap the component that uses
-`useColorModeValue` and render a skeleton until mounted on the client side.
+これを避けるには、`useColorModeValue` を使うコンポーネントを `ClientOnly` コンポーネントで囲み、クライアント側でマウントされるまでスケルトンをレンダリングします。
 
 <ExampleTabs name="color-mode-value-fallback" />
 
 ## ColorModeButton {/* #colormodebutton */}
 
-The color mode snippet comes with the `ColorModeButton` component built-in, you
-can import it to render an icon button that toggles the color mode.
+カラーモードのスニペットには `ColorModeButton` コンポーネントが組み込まれており、これをインポートするとカラーモードを切り替えるアイコンボタンをレンダリングできます。
 
-It renders a skeleton on the server side and the icon on the client side.
+サーバー側ではスケルトンを、クライアント側ではアイコンをレンダリングします。
 
 <ExampleTabs name="color-mode-icon-button" />
 
-## Forced Color Mode {/* #forced-color-mode */}
+## カラーモードの強制 {/* #forced-color-mode */}
 
-The color mode snippet comes with the `LightMode` and `DarkMode` components
-built-in, you can import it to force the color mode.
+カラーモードのスニペットには `LightMode` と `DarkMode` コンポーネントが組み込まれており、これらをインポートするとカラーモードを強制できます。
 
 <ExampleTabs name="color-mode-forced" />
 
-> You might need to update the `color-mode.tsx` snippet since the `LightMode`
-> and `DarkMode` components were recently added to the snippet.
+> `LightMode` と `DarkMode` コンポーネントは最近スニペットに追加されたため、`color-mode.tsx` スニペットを更新する必要があるかもしれません。
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Setting Default Color Mode {/* #setting-default-color-mode */}
+### デフォルトのカラーモードの設定 {/* #setting-default-color-mode */}
 
-To set the default color mode, update the `ColorModeProvider` in your
-`components/ui/color-mode.tsx` file.
+デフォルトのカラーモードを設定するには、`components/ui/color-mode.tsx` ファイルの `ColorModeProvider` を更新します。
 
-**Default to light mode:**
+**ライトモードをデフォルトにする:**
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -105,7 +92,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-**Default to dark mode:**
+**ダークモードをデフォルトにする:**
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -120,7 +107,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-**Respect system preference (default):**
+**システムの設定に従う（デフォルト）:**
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -135,10 +122,9 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Disabling System Preference {/* #disabling-system-preference */}
+### システムの設定を無効にする {/* #disabling-system-preference */}
 
-By default, the color mode respects the user's system preference. To disable
-this and only use `light` or `dark` mode, set `enableSystem` to `false`.
+デフォルトでは、カラーモードはユーザーのシステムの設定に従います。これを無効にして `light` または `dark` モードだけを使うには、`enableSystem` を `false` に設定します。
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -154,10 +140,9 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Using Custom Storage Key {/* #using-custom-storage-key */}
+### カスタムのストレージキーを使う {/* #using-custom-storage-key */}
 
-The color mode is stored in `localStorage` under the key `theme`. To use a
-custom key, set the `storageKey` prop.
+カラーモードは `localStorage` の `theme` というキーに保存されます。カスタムのキーを使うには、`storageKey` prop を設定します。
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -172,10 +157,9 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Forcing a Specific Page to Light/Dark Mode {/* #forcing-a-specific-page-to-lightdark-mode */}
+### 特定のページをライト / ダークモードに固定する {/* #forcing-a-specific-page-to-lightdark-mode */}
 
-To force a specific page to render in a specific color mode, set the
-`forcedTheme` prop in the provider.
+特定のページを特定のカラーモードでレンダリングさせるには、プロバイダーに `forcedTheme` prop を設定します。
 
 ```tsx
 export function ColorModeProvider(props: ColorModeProviderProps) {
@@ -190,13 +174,10 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-Alternatively, use the `LightMode` or `DarkMode` components to force specific
-parts of your UI to render in a specific color mode.
+または、`LightMode` や `DarkMode` コンポーネントを使って、UI の特定の部分を特定のカラーモードでレンダリングさせることもできます。
 
-## FAQ {/* #faq */}
+## よくある質問 {/* #faq */}
 
-### Does next-themes only work with Next.js? {/* #does-next-themes-only-work-with-nextjs */}
+### next-themes は Next.js でしか動作しませんか？ {/* #does-next-themes-only-work-with-nextjs */}
 
-No. Despite its name, `next-themes` is a general-purpose library that works with
-any React framework including Vite, Remix, Gatsby, and others. The name can be
-misleading, but it works great everywhere.
+いいえ。名前とは異なり、`next-themes` は汎用的なライブラリで、Vite、Remix、Gatsby などを含むあらゆる React フレームワークで動作します。名前は誤解を招くかもしれませんが、どこでも問題なく動作します。

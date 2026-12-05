@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: Used to visually separate content
+description: コンテンツを視覚的に区切るために使います。
 links:
   source: components/separator
   storybook: components-separator--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="separator-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Separator } from "@chakra-ui/react"
@@ -19,43 +19,41 @@ import { Separator } from "@chakra-ui/react"
 <Separator />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the separator.
+区切り線の見た目を変えるには `variant` prop を使います。
 
 <ExampleTabs name="separator-with-variants" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the separator.
+区切り線のサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="separator-with-sizes" />
 
-### Label {/* #label */}
+### ラベル {/* #label */}
 
-Use the `label` prop to add a label to the separator.
+区切り線にラベルを追加するには `label` prop を使います。
 
 <ExampleTabs name="separator-with-label" />
 
-### Vertical {/* #vertical */}
+### 縦向き {/* #vertical */}
 
-Use the `orientation` prop to change the orientation of the separator.
+区切り線の向きを変えるには `orientation` prop を使います。
 
 <ExampleTabs name="separator-vertical" />
 
-### Responsive Orientation {/* #responsive-orientation */}
+### レスポンシブな向き {/* #responsive-orientation */}
 
-Here's an example of how to change the `orientation` property based on the
-screen size.
+画面サイズに応じて `orientation` プロパティを変える例です。
 
 <ExampleTabs name="separator-with-responsive-orientation" />
 
 :::note
 
-When the `orientation` prop is a responsive value, the separator will be
-rendered without `aria-orientation` and the role is set to `presentation`.
+`orientation` prop がレスポンシブな値の場合、区切り線は `aria-orientation` なしでレンダリングされ、role は `presentation` に設定されます。
 
 :::
 

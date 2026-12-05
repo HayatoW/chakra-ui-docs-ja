@@ -1,20 +1,19 @@
 ---
-title: Global CSS
-description: Learn how to customize global CSS in Chakra UI
+title: グローバル CSS
+description: Chakra UI でグローバル CSS をカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Customize {/* #customize */}
+## カスタマイズ {/* #customize */}
 
-### Add global styles {/* #add-global-styles */}
+### グローバルスタイルを追加する {/* #add-global-styles */}
 
-Here's an example of how to customize the global CSS in Chakra UI.
+Chakra UI でグローバル CSS をカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -34,9 +33,9 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-### Change global font family {/* #change-global-font-family */}
+### グローバルなフォントファミリーを変更する {/* #change-global-font-family */}
 
-To change the font family globally, set it on the `html` element in globalCss:
+フォントファミリーをグローバルに変更するには、`globalCss` の `html` 要素に設定します。
 
 ```tsx title="theme.ts"
 const customConfig = defineConfig({
@@ -48,7 +47,7 @@ const customConfig = defineConfig({
 })
 ```
 
-Alternatively, define custom font tokens:
+あるいは、カスタムのフォントトークンを定義します。
 
 ```tsx title="theme.ts"
 const customConfig = defineConfig({
@@ -64,10 +63,9 @@ const customConfig = defineConfig({
 })
 ```
 
-### Remove global CSS {/* #remove-global-css */}
+### グローバル CSS を削除する {/* #remove-global-css */}
 
-If you don't need global CSS, you can remove it by destructuring the `globalCss`
-property from the default config.
+グローバル CSS が不要な場合は、デフォルト設定から `globalCss` プロパティを分割代入して除外できます。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig } from "@chakra-ui/react"
@@ -76,10 +74,9 @@ const { globalCss: _, ...restConfig } = defaultConfig
 export const system = createSystem(restConfig)
 ```
 
-## Update provider {/* #update-provider */}
+## プロバイダーを更新する {/* #update-provider */}
 
-After customizing the global CSS, make sure to update your provider component to
-use the new system.
+グローバル CSS をカスタマイズした後、新しいシステムを使用するようにプロバイダーコンポーネントを必ず更新してください。
 
 ```tsx title="components/ui/provider.tsx" /value={system}/
 "use client"

@@ -1,25 +1,23 @@
 ---
-title: Recipes
-description: Writing multi-variant styles with recipes in Chakra.
+title: レシピ
+description: Chakra のレシピを使って複数バリアントのスタイルを記述する方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Chakra provides a way to write CSS-in-JS with better performance, developer
-experience, and composability. One of its key features is the ability to create
-multi-variant styles with a type-safe runtime API.
+Chakra は、より優れたパフォーマンス、開発者体験、コンポジション性を備えた CSS-in-JS の記述方法を提供します。主な特徴の 1 つは、型安全なランタイム API を使って複数バリアントのスタイルを作成できることです。
 
-A recipe consists of these properties:
+レシピは次のプロパティで構成されます。
 
-- `className`: The className to attach to the component
-- `base`: The base styles for the component
-- `variants`: The different style variations for the component
-- `compoundVariants`: The different combinations of variants for the component
-- `defaultVariants`: The default variant values for the component
+- `className`: コンポーネントに付与する className
+- `base`: コンポーネントの基本スタイル
+- `variants`: コンポーネントの各種スタイルバリエーション
+- `compoundVariants`: コンポーネントのバリアントの組み合わせごとのスタイル
+- `defaultVariants`: コンポーネントのデフォルトのバリアント値
 
-## Defining the recipe {/* #defining-the-recipe */}
+## レシピを定義する {/* #defining-the-recipe */}
 
-Use the `defineRecipe` identity function to create a recipe.
+レシピを作成するには、`defineRecipe` アイデンティティ関数を使用します。
 
 ```tsx title="button.recipe.ts"
 import { defineRecipe } from "@chakra-ui/react"
@@ -41,24 +39,22 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-## Using the recipe {/* #using-the-recipe */}
+## レシピを使う {/* #using-the-recipe */}
 
-There are two ways to use the recipe in a component:
+コンポーネントでレシピを使用する方法は 2 つあります。
 
-- Directly in the component with `useRecipe`
-- Creating a component (recommended) with the `chakra` factory
+- `useRecipe` を使ってコンポーネント内で直接使用する
+- `chakra` ファクトリーを使ってコンポーネントを作成する（推奨）
 
 :::info
 
-**RSC Tip:** Adding the `"use client"` directive is required since it relies on
-react hooks like `useContext` and `useInsertionEffect` under the hood.
+**RSC のヒント**: 内部で `useContext` や `useInsertionEffect` などの React フックに依存しているため、`"use client"` ディレクティブの追加が必要です。
 
 :::
 
-### Directly in component {/* #directly-in-component */}
+### コンポーネント内で直接使用する {/* #directly-in-component */}
 
-Use the `useRecipe` hook to get the recipe for a component. Then, call the
-recipe with its variant props to get the styles.
+`useRecipe` フックを使用してコンポーネント用のレシピを取得します。その後、バリアント props を渡してレシピを呼び出し、スタイルを取得します。
 
 ```tsx title="button.tsx" {9}
 "use client"
@@ -78,12 +74,9 @@ export const Button = (props) => {
 
 #### splitVariantProps {/* #splitvariantprops */}
 
-Notice how the `variant` and `size` props were destructured from the props to be
-passed to the recipe. A smarter approach would be to automatically split the
-recipe props from the component props.
+上の例では、レシピに渡すために `variant` と `size` props を分割代入で取り出しています。よりスマートな方法として、コンポーネントの props からレシピの props を自動的に分離できます。
 
-To do that, use the `recipe.splitVariantProps` function to split the recipe
-props from the component props.
+これを行うには、`recipe.splitVariantProps` 関数を使用してコンポーネントの props からレシピの props を分離します。
 
 ```tsx title="button.tsx" {8}
 "use client"
@@ -102,8 +95,7 @@ export const Button = (props) => {
 
 #### TypeScript {/* #typescript */}
 
-To infer the recipe variant prop types, use the `RecipeVariantProps` type
-helper.
+レシピのバリアント props の型を推論するには、`RecipeVariantProps` 型ヘルパーを使用します。
 
 ```tsx title="button.tsx"
 import type { RecipeVariantProps } from "@chakra-ui/react"
@@ -114,11 +106,11 @@ type ButtonVariantProps = RecipeVariantProps<typeof buttonRecipe>
 export interface ButtonProps extends React.PropsWithChildren<ButtonVariantProps> {}
 ```
 
-### Creating a component {/* #creating-a-component */}
+### コンポーネントを作成する {/* #creating-a-component */}
 
-Use the `chakra` function to create a component from a recipe.
+レシピからコンポーネントを作成するには、`chakra` 関数を使用します。
 
-> **Note:** The recipe can also be inlined into the `chakra` function.
+> **注**: レシピは `chakra` 関数の中にインラインで記述することもできます。
 
 ```tsx title="button.tsx"
 "use client"
@@ -129,7 +121,7 @@ import { buttonRecipe } from "./button.recipe"
 export const Button = chakra("button", buttonRecipe)
 ```
 
-Next, use the component and pass recipe properties to it.
+次に、作成したコンポーネントを使用し、レシピのプロパティを渡します。
 
 ```tsx title="app.tsx"
 import { Button } from "./button"
@@ -143,10 +135,9 @@ const App = () => {
 }
 ```
 
-## Default Variants {/* #default-variants */}
+## デフォルトバリアント {/* #default-variants */}
 
-The `defaultVariants` property is used to set the default variant values for the
-recipe. This is useful when you want to apply a variant by default.
+`defaultVariants` プロパティは、レシピのデフォルトのバリアント値を設定するために使用します。デフォルトで特定のバリアントを適用したい場合に便利です。
 
 ```tsx title="button.tsx" {19-22}
 "use client"
@@ -174,10 +165,9 @@ const Button = chakra("button", {
 })
 ```
 
-## Compound Variants {/* #compound-variants */}
+## 複合バリアント {/* #compound-variants */}
 
-Use the `compoundVariants` property to define a set of variants that are applied
-based on a combination of other variants.
+`compoundVariants` プロパティは、他のバリアントの組み合わせに基づいて適用されるバリアントのセットを定義するために使用します。
 
 ```tsx title="button.tsx" /compoundVariants/
 "use client"
@@ -210,8 +200,7 @@ const button = cva({
 })
 ```
 
-When you use the `size="small"` and `variant="outline"` variants together, the
-`compoundVariants` will apply the `css` property to the component.
+`size="small"` と `variant="outline"` のバリアントを同時に使用すると、`compoundVariants` によって `css` プロパティがコンポーネントに適用されます。
 
 ```tsx title="app.tsx"
 <Button size="small" variant="outline">
@@ -219,12 +208,11 @@ When you use the `size="small"` and `variant="outline"` variants together, the
 </Button>
 ```
 
-### Caveat {/* #caveat */}
+### 注意点 {/* #caveat */}
 
-Due to the design constraints, using `compoundVariants` with responsive values
-doesn't work.
+設計上の制約により、`compoundVariants` とレスポンシブ値を組み合わせて使用することはできません。
 
-This means a code like this will not work:
+つまり、次のようなコードは動作しません。
 
 ```tsx
 <Button size={{ base: "sm", md: "lg" }} variant="outline">
@@ -232,13 +220,11 @@ This means a code like this will not work:
 </Button>
 ```
 
-For this cases, we recommend rendering multiple versions of the component with
-different breakpoints, then hide/show as needed.
+このような場合は、異なるブレークポイント向けに複数バージョンのコンポーネントをレンダリングし、必要に応じて表示・非表示を切り替えることをおすすめします。
 
-## Using Semantic Tokens {/* #using-semantic-tokens */}
+## セマンティックトークンを使う {/* #using-semantic-tokens */}
 
-Semantic tokens from your theme are available in recipes. Reference them by
-name.
+テーマのセマンティックトークンはレシピ内でも利用できます。名前で参照してください。
 
 ```tsx title="button.recipe.ts"
 import { defineRecipe } from "@chakra-ui/react"
@@ -260,12 +246,11 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-Common tokens: `bg`, `fg`, `border`, `colorPalette.*`
+よく使われるトークン: `bg`、`fg`、`border`、`colorPalette.*`
 
-## Theme Usage {/* #theme-usage */}
+## テーマでの使用 {/* #theme-usage */}
 
-To use the recipe in a reusable manner, move it to the system theme and add it
-to `theme.recipes` property.
+レシピを再利用可能な形で使うには、システムのテーマに移動して `theme.recipes` プロパティに追加します。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -284,15 +269,13 @@ export default createSystem(defaultConfig, config)
 
 ### TypeScript {/* #typescript-1 */}
 
-Use the CLI to generate types for the recipe, then import them in your
-component. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to
-run `typegen` in postinstall, CI, and monorepos.
+CLI を使用してレシピの型を生成し、コンポーネントでインポートします。postinstall、CI、モノレポでの `typegen` の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-Then, import the generated types in your component.
+次に、生成された型をコンポーネントでインポートします。
 
 ```tsx title="button.tsx"
 import type { RecipeVariantProps } from "@chakra-ui/react"
@@ -303,10 +286,9 @@ type ButtonVariantProps = RecipeVariantProps<typeof buttonRecipe>
 export interface ButtonProps extends React.PropsWithChildren<ButtonVariantProps> {}
 ```
 
-### Update code {/* #update-code */}
+### コードを更新する {/* #update-code */}
 
-If you use the recipe directly in your component, update the `useRecipe` to use
-the `key` property to get the recipe from the theme.
+コンポーネント内でレシピを直接使用している場合は、`key` プロパティを使ってテーマからレシピを取得するように `useRecipe` を更新します。
 
 ```diff title="button.tsx"
 const Button = () => {

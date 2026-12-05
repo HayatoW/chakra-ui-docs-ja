@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Used to display content in a tabbed interface
+description: タブ形式のインターフェースでコンテンツを表示するために使います
 links:
   source: components/tabs
   storybook: components-tabs--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="tabs-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Tabs } from "@chakra-ui/react"
@@ -26,44 +26,39 @@ import { Tabs } from "@chakra-ui/react"
 </Tabs.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the tabs.
+タブの見た目のスタイルを変えるには `variant` prop を使います。
 
 <ExampleTabs name="tabs-with-variants" />
 
-### Lazy Mounted {/* #lazy-mounted */}
+### 遅延マウント {/* #lazy-mounted */}
 
-Use the `lazyMount` and/or `unmountOnExit` prop to only render the tab content
-when it is active. This can be useful for performance optimization.
+タブのコンテンツをアクティブなときだけ描画するには、`lazyMount` と `unmountOnExit` prop のどちらか、または両方を使います。パフォーマンスの最適化に役立ちます。
 
 <ExampleTabs name="tabs-lazy-mounted" />
 
-### Indicator {/* #indicator */}
+### インジケーター {/* #indicator */}
 
-Render the `Tabs.Indicator` component to display a visual indicator of the
-active tab.
+アクティブなタブを視覚的に示すインジケーターを表示するには、`Tabs.Indicator` コンポーネントを描画します。
 
 <ExampleTabs name="tabs-with-indicator" />
 
-### Custom Indicator {/* #custom-indicator */}
+### カスタムインジケーター {/* #custom-indicator */}
 
-Customize the indicator appearance using CSS variables like
-`--tabs-indicator-bg` and `--tabs-indicator-shadow`.
+`--tabs-indicator-bg` や `--tabs-indicator-shadow` などの CSS 変数を使って、インジケーターの見た目をカスタマイズします。
 
 <ExampleTabs name="tabs-with-custom-indicator" />
 
-### Links {/* #links */}
+### リンク {/* #links */}
 
-Pass the `asChild` to the `Tabs.Trigger` component to render a link as a tab.
-When a tab is clicked, the link will be navigated to.
+`Tabs.Trigger` コンポーネントに `asChild` を渡すと、リンクをタブとして描画できます。タブをクリックすると、リンク先に移動します。
 
 <ExampleTabs name="tabs-with-links" />
 
-When using custom router links, you need to set the `navigate` prop on the
-`Tabs.Root` component.
+独自のルーターのリンクを使う場合は、`Tabs.Root` コンポーネントに `navigate` prop を設定する必要があります。
 
 ```tsx
 "use client"
@@ -81,72 +76,65 @@ const Demo = () => {
 }
 ```
 
-### Fitted {/* #fitted */}
+### 幅いっぱいに配置 {/* #fitted */}
 
-Use the `fitted` prop to make the tabs fit the width of the container.
+タブをコンテナーの幅いっぱいに配置するには `fitted` prop を使います。
 
 <ExampleTabs name="tabs-with-fitted" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` prop to control the active tab.
+アクティブなタブを制御するには `value` と `onValueChange` prop を使います。
 
 <ExampleTabs name="tabs-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the tabs is to use the `RootProvider` component
-and the `useTabs` store hook.
+タブを制御するもう 1 つの方法は、`RootProvider` コンポーネントと `useTabs` ストアフックを使うことです。
 
-This way you can access the tabs state and methods from outside the tabs.
+この方法では、タブの外側からタブの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="tabs-with-store" />
 
-### Disabled Tab {/* #disabled-tab */}
+### 無効なタブ {/* #disabled-tab */}
 
-Set the `disabled` prop on the `Tabs.Trigger` component to disable a tab.
+タブを無効にするには、`Tabs.Trigger` コンポーネントに `disabled` prop を設定します。
 
 <ExampleTabs name="tabs-with-disabled-tab" />
 
-### Manual activation {/* #manual-activation */}
+### 手動でのアクティブ化 {/* #manual-activation */}
 
-By default, the tabs are selected when the arrow keys are pressed. Disable this
-behavior by setting the `activationBehavior` prop to `manual`.
+デフォルトでは、矢印キーを押すとタブが選択されます。この動作を無効にするには、`activationBehavior` prop を `manual` に設定します。
 
-In this mode, the tabs will only be selected when clicked or the enter key is
-pressed.
+このモードでは、タブはクリックされたときか Enter キーが押されたときにだけ選択されます。
 
 <ExampleTabs name="tabs-with-manual-activation" />
 
-### Dynamic {/* #dynamic */}
+### 動的なタブ {/* #dynamic */}
 
-Here's an example of how to dynamically add and remove tabs.
+タブを動的に追加・削除する例です。
 
 <ExampleTabs name="tabs-with-dynamic-add" />
 
-### Responsive Orientation {/* #responsive-orientation */}
+### レスポンシブな向き {/* #responsive-orientation */}
 
-Responsive values are not supported for the `orientation` prop because it
-affects keyboard navigation and `aria-orientation` behavior, not just styling.
-The orientation changes how arrow keys work (horizontal uses left/right,
-vertical uses up/down).
+`orientation` prop はスタイルだけでなく、キーボードナビゲーションや `aria-orientation` の動作にも影響するため、レスポンシブな値には対応していません。向きによって矢印キーの動作が変わります（水平では左右、垂直では上下のキーを使います）。
 
-To achieve responsive orientation, use the `useBreakpointValue` hook to change
-the orientation based on the screen size.
+レスポンシブな向きを実現するには、`useBreakpointValue` フックを使って画面サイズに応じて向きを変えます。
 
 <ExampleTabs name="tabs-with-responsive-orientation" />
 
-### Animation {/* #animation */}
+### アニメーション {/* #animation */}
 
-Use the `_open` and `_close` conditional props to animate the tabs.
+タブをアニメーションさせるには、`_open` と `_close` の条件付き props を使います。
 
 <ExampleTabs name="tabs-with-animation" />
 
-## Guide {/* #guide */}
+## ガイド {/* #guide */}
 
-### Styling active tab {/* #styling-active-tab */}
+### アクティブなタブのスタイル {/* #styling-active-tab */}
 
-Use the `_selected` condition to style the active tab's text and background.
+アクティブなタブのテキストと背景にスタイルを付けるには `_selected` 条件を使います。
 
 ```tsx
 <Tabs.Trigger
@@ -173,9 +161,8 @@ Use the `_selected` condition to style the active tab's text and background.
 
 <PropTable component="Tabs" part="Content" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Tabs` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Tabs` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="tabs-basic" />

@@ -1,6 +1,6 @@
 ---
 title: Blockquote
-description: Used to quote text content from an external source
+description: 外部の情報源からテキストを引用します
 links:
   source: components/blockquote
   storybook: components-blockquote--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="blockquote-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Blockquote } from "@chakra-ui/react"
@@ -26,66 +26,62 @@ import { Blockquote } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### With Cite {/* #with-cite */}
+### 出典付き {/* #with-cite */}
 
-To provide reference about the blockquote:
+引用の出典を示すには、次のようにします。
 
-- pass the `cite` prop to `Blockquote.Content` pointing to the quote url
-- render the `Blockquote.Caption` component to display name of quote author
+- `Blockquote.Content` に、引用元の URL を指す `cite` prop を渡します
+- `Blockquote.Caption` コンポーネントをレンダリングして、引用の著者名を表示します
 
 <ExampleTabs name="blockquote-with-cite" />
 
-### Colors {/* #colors */}
+### 色 {/* #colors */}
 
-Use the `colorPalette` prop to change the color of the blockquote.
+`colorPalette` prop を使って、引用の色を変更します。
 
 <ExampleTabs name="blockquote-with-colors" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the blockquote.
+`variant` prop を使って、引用の見た目のスタイルを変更します。
 
 <ExampleTabs name="blockquote-with-variants" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Here's an example of how to compose the `Float` and `BlockquoteIcon` to show an
-icon on the blockquote. The default icon is a double quote.
+`Float` と `BlockquoteIcon` を組み合わせて、引用にアイコンを表示する例です。デフォルトのアイコンは二重引用符です。
 
 <ExampleTabs name="blockquote-with-icon" />
 
-Alternatively, you can render a custom icon.
+また、カスタムアイコンをレンダリングすることもできます。
 
 <ExampleTabs name="blockquote-with-custom-icon" />
 
-### Justify {/* #justify */}
+### 配置 {/* #justify */}
 
-Use the `justify` prop to change the alignment of the blockquote.
+`justify` prop を使って、引用の配置を変更します。
 
 <ExampleTabs name="blockquote-with-justify" />
 
-### With Avatar {/* #with-avatar */}
+### アバター付き {/* #with-avatar */}
 
-Here's an example of how to compose the `Blockquote`, `Avatar` and `Float`
-components to create a stunning testimonial component.
+`Blockquote`、`Avatar`、`Float` コンポーネントを組み合わせて、見栄えのよいお客様の声（テスティモニアル）コンポーネントを作る例です。
 
 <ExampleTabs name="blockquote-with-avatar" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's an example of how to create a closed component composition
+クローズドなコンポーネントコンポジションを作る例です。
 
 <ExampleCode name="blockquote-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add blockquote
@@ -97,9 +93,8 @@ npx @chakra-ui/cli snippet add blockquote
 
 <PropTable component="Blockquote" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Blockquote` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Blockquote` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="blockquote-explorer-demo" />

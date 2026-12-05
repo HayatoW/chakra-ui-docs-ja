@@ -1,6 +1,6 @@
 ---
 title: Download Trigger
-description: Used to trigger a download of a file.
+description: ファイルのダウンロードを開始するために使います。
 links:
   source: components/download-trigger
   storybook: components-download-trigger--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="download-trigger-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { DownloadTrigger } from "@chakra-ui/react"
@@ -19,32 +19,29 @@ import { DownloadTrigger } from "@chakra-ui/react"
 <DownloadTrigger data="..." fileName="x.png" mimeType="image/png" />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Basic {/* #basic */}
+### 基本 {/* #basic */}
 
-Pass the data you want to download to the `data` prop, and specify the
-`fileName` and `mimeType` of the file.
+ダウンロードしたいデータを `data` prop に渡し、ファイルの `fileName` と `mimeType` を指定します。
 
 <ExampleTabs name="download-trigger-basic" />
 
-### Download SVG {/* #download-svg */}
+### SVG のダウンロード {/* #download-svg */}
 
-Here's an example of how to download an SVG file.
+SVG ファイルをダウンロードする例です。
 
 <ExampleTabs name="download-trigger-svg" />
 
 ### Promise {/* #promise */}
 
-You can also trigger downloads from a promise that returns a `Blob`, `File`, or
-`string`.
+`Blob`、`File`、または `string` を返す Promise からダウンロードを開始することもできます。
 
 <ExampleTabs name="download-trigger-with-promise" />
 
-### File Size {/* #file-size */}
+### ファイルサイズ {/* #file-size */}
 
-Compose the `DownloadTrigger` with the `FormatByte` component to display the
-size of the file in a human-readable format.
+`DownloadTrigger` を `FormatByte` コンポーネントと組み合わせて、ファイルのサイズを人が読みやすい形式で表示します。
 
 <ExampleTabs name="download-trigger-with-file-size" />
 

@@ -1,6 +1,6 @@
 ---
 title: Center
-description: Used to center its child within itself.
+description: 子要素を自身の中央に配置します。
 links:
   source: components/center
   storybook: layout-center--basic
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="center-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Center, Circle, Square } from "@chakra-ui/react"
@@ -20,37 +20,29 @@ import { Center, Circle, Square } from "@chakra-ui/react"
 </Center>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Center can be used to create frames around icons or numbers.
+Center を使うと、アイコンや数字を囲む枠を作れます。
 
 <ExampleTabs name="center-with-icons" />
 
-### Center with Inline {/* #center-with-inline */}
+### インラインの Center {/* #center-with-inline */}
 
-Use the `inline` prop to make `Center` behave like an inline element
-(`display: inline-flex`) instead of a block-level element (`display: flex`).
-This makes `Center` only take up as much width as its content needs, allowing it
-to fit inside links, buttons, or other inline contexts without breaking the
-layout.
+`inline` prop を使うと、`Center` がブロックレベル要素（`display: flex`）ではなくインライン要素（`display: inline-flex`）として振る舞います。これにより `Center` はコンテンツに必要な幅だけを占めるようになり、レイアウトを崩さずにリンクやボタンなどのインラインの文脈に収められます。
 
 <ExampleTabs name="center-with-inline" />
 
 ### Square {/* #square */}
 
-`Square` centers its child within a fixed-size container of equal width and
-height. It accepts a `size` prop that sets both width and height to the same
-value.
+`Square` は、幅と高さが等しい固定サイズのコンテナーの中央に子要素を配置します。`size` prop を受け取り、幅と高さの両方を同じ値に設定します。
 
 <ExampleTabs name="center-with-square" />
 
 ### Circle {/* #circle */}
 
-`Circle` extends `Square` by adding `borderRadius="9999px"` to create a perfect
-circle. Like `Square`, it accepts a `size` prop that sets both width and height
-to the same value.
+`Circle` は `Square` を拡張し、`borderRadius="9999px"` を加えて正円を作ります。`Square` と同じく、幅と高さの両方を同じ値に設定する `size` prop を受け取ります。
 
 <ExampleTabs name="center-with-circle" />
 
@@ -66,7 +58,6 @@ to the same value.
 
 ### Circle {/* #circle-1 */}
 
-`Circle` extends `Square` and accepts all the same props. The only difference is
-that `Circle` applies `borderRadius="9999px"`.
+`Circle` は `Square` を拡張したもので、同じ props をすべて受け取ります。唯一の違いは、`Circle` が `borderRadius="9999px"` を適用することです。
 
 <PropTable component="Circle" part="Circle" />

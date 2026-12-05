@@ -1,6 +1,6 @@
 ---
 title: Fieldset
-description: A set of form controls optionally grouped under a common name.
+description: 共通の名前でまとめることもできる、フォームコントロールのセットです。
 links:
   source: components/fieldset
   storybook: components-fieldset--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="fieldset-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Fieldset } from "@chakra-ui/react"
@@ -23,22 +23,19 @@ import { Fieldset } from "@chakra-ui/react"
 </Fieldset.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to disable the fieldset to disable all input elements
-within the fieldset.
+`disabled` prop を使って fieldset を無効にすると、fieldset 内のすべての入力要素が無効になります。
 
 <ExampleTabs name="fieldset-with-disabled" />
 
-### Invalid {/* #invalid */}
+### 不正な値 {/* #invalid */}
 
-Use the `invalid` prop to mark the fieldset as invalid. This will show the error
-text.
+`invalid` prop を使って fieldset を不正な状態としてマークします。これによりエラーテキストが表示されます。
 
-> Note: You need to pass the `invalid` prop to the `Field` component within the
-> fieldset to make each input element invalid.
+> 注意: 各入力要素を不正な状態にするには、fieldset 内の `Field` コンポーネントに `invalid` prop を渡す必要があります。
 
 <ExampleTabs name="fieldset-with-invalid" />
 
@@ -46,9 +43,8 @@ text.
 
 <PropTable component="Fieldset" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Fieldset` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Fieldset` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="fieldset-explorer-demo" />

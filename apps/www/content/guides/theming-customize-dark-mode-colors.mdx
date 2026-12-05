@@ -1,19 +1,15 @@
 ---
-title: Customize dark mode colors
-description:
-  Learn how to customize the entire theme colors for dark mode in Chakra UI
+title: ダークモードのカラーをカスタマイズする
+description: Chakra UI でダークモード用のテーマカラー全体をカスタマイズする方法を学びます
 publishedAt: "2024-12-05"
 collection: theming
 ---
 
-You can customize the dark mode colors in Chakra UI by modifying the `_dark`
-values of the semantic color tokens. This guide will show you how to override
-the default dark mode colors.
+Chakra UI のダークモードカラーは、セマンティックカラートークンの `_dark` の値を変更することでカスタマイズできます。このガイドでは、デフォルトのダークモードカラーを上書きする方法を説明します。
 
-## Customizing dark mode colors {/* #customizing-dark-mode-colors */}
+## ダークモードカラーをカスタマイズする {/* #customizing-dark-mode-colors */}
 
-Use the `createSystem` method to override the dark mode colors in your theme
-configuration:
+`createSystem` メソッドを使用して、テーマ設定でダークモードカラーを上書きします。
 
 ```tsx title="components/theme.ts" /_dark/
 const config = defineConfig({
@@ -54,12 +50,11 @@ export const system = createSystem(defaultConfig, config)
 
 :::info
 
-To see the full list of semantic color tokens, see the
-[semantic tokens source code](https://github.com/chakra-ui/chakra-ui/blob/main/packages/react/src/theme/semantic-tokens/colors.ts).
+セマンティックカラートークンの全一覧については、[セマンティックトークンのソースコード](https://github.com/chakra-ui/chakra-ui/blob/main/packages/react/src/theme/semantic-tokens/colors.ts) を参照してください。
 
 :::
 
-Next, add the new `system` to your `components/ui/provider.tsx` file:
+次に、新しい `system` を `components/ui/provider.tsx` ファイルに追加します。
 
 ```tsx /value={system}/
 "use client"
@@ -76,9 +71,9 @@ export function Provider(props: ColorModeProviderProps) {
 }
 ```
 
-## Understanding semantic color tokens {/* #understanding-semantic-color-tokens */}
+## セマンティックカラートークンを理解する {/* #understanding-semantic-color-tokens */}
 
-The semantic color tokens in Chakra UI follow this pattern:
+Chakra UI のセマンティックカラートークンは次のパターンに従います。
 
 ```tsx
 {
@@ -93,22 +88,22 @@ The semantic color tokens in Chakra UI follow this pattern:
 }
 ```
 
-Common color keys include:
+よく使われるカラーキーは次のとおりです。
 
-- `bg` - Background colors
-- `fg` - Foreground/text colors
-- `border` - Border colors
+- `bg` - 背景色
+- `fg` - 前景色・テキスト色
+- `border` - ボーダー色
 
-Each color key has variants like:
+各カラーキーには次のようなバリアントがあります。
 
-- `DEFAULT` - Base color
-- `subtle` - Subtle variation
-- `muted` - Muted variation
-- `emphasized` - Emphasized variation
+- `DEFAULT` - ベースカラー
+- `subtle` - 控えめなバリエーション
+- `muted` - 落ち着いたバリエーション
+- `emphasized` - 強調されたバリエーション
 
-## Customizing specific color palettes {/* #customizing-specific-color-palettes */}
+## 特定のカラーパレットをカスタマイズする {/* #customizing-specific-color-palettes */}
 
-You can also customize specific color palettes for dark mode:
+ダークモード用に特定のカラーパレットをカスタマイズすることもできます。
 
 ```tsx
 const config = defineConfig({
@@ -130,16 +125,12 @@ const config = defineConfig({
 })
 ```
 
-## Best practices {/* #best-practices */}
+## ベストプラクティス {/* #best-practices */}
 
-1. **Color contrast**: Ensure your custom dark mode colors maintain sufficient
-   contrast for accessibility.
+1. **カラーコントラスト**: アクセシビリティのため、カスタムのダークモードカラーが十分なコントラストを維持していることを確認してください。
 
-2. **Consistent palette**: Keep your dark mode colors consistent across your
-   application by using a cohesive color palette.
+2. **一貫したパレット**: 統一感のあるカラーパレットを使用して、アプリケーション全体でダークモードカラーの一貫性を保ってください。
 
-3. **Testing**: Always test your custom colors in both light and dark modes to
-   ensure good readability and visual harmony.
+3. **テスト**: 良好な可読性と視覚的な調和を保つため、ライトモードとダークモードの両方でカスタムカラーを必ずテストしてください。
 
-> For more information about semantic tokens, see the
-> [semantic tokens guide](/docs/theming/semantic-tokens).
+> セマンティックトークンの詳細は、[セマンティックトークンガイド](/docs/theming/semantic-tokens) を参照してください。

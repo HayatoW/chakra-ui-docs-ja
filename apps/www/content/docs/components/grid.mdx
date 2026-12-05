@@ -1,6 +1,6 @@
 ---
 title: Grid
-description: Used to manage grid layouts
+description: グリッドレイアウトを管理するために使用します。
 links:
   source: components/grid
   storybook: components-grid--basic
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="grid-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Grid, GridItem } from "@chakra-ui/react"
@@ -21,18 +21,17 @@ import { Grid, GridItem } from "@chakra-ui/react"
 </Grid>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Col Span {/* #col-span */}
+### 列のスパン {/* #col-span */}
 
-Pass `colSpan` prop to `GridItem` to span across columns.
+列をまたいで配置するには、`GridItem` に `colSpan` prop を渡します。
 
 <ExampleTabs name="grid-with-col-span" />
 
-### Spanning Columns {/* #spanning-columns */}
+### 列・行のスパン {/* #spanning-columns */}
 
-In some layouts, you may need certain grid items to span specific amount of
-columns or rows instead of an even distribution
+レイアウトによっては、グリッドアイテムを均等に配置するのではなく、特定の数の列や行にまたがらせる必要がある場合があります。
 
 <ExampleTabs name="grid-spanning-columns" />
 

@@ -1,19 +1,17 @@
 ---
 title: Cartesian Grid
-description: How to customize the cartesian grid of the charts component
+description: チャートコンポーネントのデカルトグリッドをカスタマイズする方法
 ---
 
-This guide will show you how to customize the cartesian grid of the charts
-component.
+このガイドでは、チャートコンポーネントのデカルトグリッドをカスタマイズする方法を説明します。
 
 :::note
 
-The charts component is built on top of [Recharts](https://recharts.org). For
-advanced usage, refer to their documentation.
+チャートコンポーネントは [Recharts](https://recharts.org) をベースに構築されています。高度な使い方については、Recharts のドキュメントを参照してください。
 
 :::
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { CartesianGrid } from "recharts"
@@ -23,39 +21,37 @@ import { CartesianGrid } from "recharts"
 <CartesianGrid />
 ```
 
-This will render a default grid with light gray lines on both the X and Y axes.
+これにより、X 軸と Y 軸の両方に薄いグレーの線が引かれたデフォルトのグリッドが描画されます。
 
-## Customize Stroke {/* #customize-stroke */}
+## 線のカスタマイズ {/* #customize-stroke */}
 
-Modify the appearance of the grid lines using `stroke`, `strokeDasharray`, and
-`opacity`
+`stroke`、`strokeDasharray`、`opacity` を使ってグリッド線の見た目を変更します。
 
 ```tsx
 <CartesianGrid stroke="#ccc" strokeDasharray="3 3" opacity={0.5} />
 ```
 
-| Property          | Description                                              |
-| ----------------- | -------------------------------------------------------- |
-| `stroke`          | Changes the grid line color (e.g., `#ddd`, `red`, etc.). |
-| `strokeDasharray` | Defines the dash pattern (e.g., `5 5` for dashed lines). |
-| `opacity`         | Controls grid line transparency (0 to 1).                |
+| プロパティ        | 説明                                                   |
+| ----------------- | ------------------------------------------------------ |
+| `stroke`          | グリッド線の色を変更します（例: `#ddd`、`red` など）。 |
+| `strokeDasharray` | 破線パターンを定義します（例: 破線の場合は `5 5`）。   |
+| `opacity`         | グリッド線の透明度を制御します（0 から 1）。           |
 
-## Show/Hide Grid Lines {/* #showhide-grid-lines */}
+## グリッド線の表示・非表示 {/* #showhide-grid-lines */}
 
-To control whether horizontal or vertical lines are displayed:
+水平線または垂直線を表示するかどうかを制御するには次のようにします。
 
 ```tsx
 <CartesianGrid vertical={false} horizontal={true} />
 ```
 
-- `vertical={false}` → Hides vertical grid lines
-- `horizontal={false}` → Hides horizontal grid lines
-- `horizontal={true}` and `vertical={true}` → Shows both (default behavior)
+- `vertical={false}` → 垂直方向のグリッド線を非表示にします
+- `horizontal={false}` → 水平方向のグリッド線を非表示にします
+- `horizontal={true}` と `vertical={true}` → 両方を表示します（デフォルトの動作）
 
-## Remove Grid Lines {/* #remove-grid-lines */}
+## グリッド線の削除 {/* #remove-grid-lines */}
 
-To remove the grid completely, simply omit the `CartesianGrid` component or
-explicitly hide both horizontal and vertical lines:
+グリッドを完全に削除するには、`CartesianGrid` コンポーネントを省略するか、水平線と垂直線の両方を明示的に非表示にします。
 
 ```tsx
 <CartesianGrid horizontal={false} vertical={false} />

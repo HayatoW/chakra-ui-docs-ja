@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: Used to display a dialog prompt
+description: ダイアログを表示するために使います。
 links:
   source: components/dialog
   storybook: components-dialog--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="dialog-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Dialog } from "@chakra-ui/react"
@@ -33,35 +33,31 @@ import { Dialog } from "@chakra-ui/react"
 </Dialog.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the dialog component.
+ダイアログコンポーネントのサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="dialog-with-sizes" />
 
-### Cover {/* #cover */}
+### カバー {/* #cover */}
 
-Use the `size="cover"` prop to make the dialog component cover the entire screen
-while revealing a small portion of the page behind.
+`size="cover"` prop を使うと、背後のページを少しだけ見せつつ、ダイアログコンポーネントが画面全体を覆うようになります。
 
 <ExampleTabs name="dialog-with-cover" />
 
-### Fullscreen {/* #fullscreen */}
+### フルスクリーン {/* #fullscreen */}
 
-Use the `size="full"` prop to make the dialog component take up the entire
-screen.
+`size="full"` prop を使うと、ダイアログコンポーネントが画面全体を占めるようになります。
 
 <ExampleTabs name="dialog-with-fullscreen" />
 
-### Responsive Size {/* #responsive-size */}
+### レスポンシブなサイズ {/* #responsive-size */}
 
-Use responsive values for the `size` prop to make the dialog adapt to different
-screen sizes.
+`size` prop にレスポンシブな値を使うと、ダイアログを画面サイズに合わせられます。
 
-We recommend using exact breakpoints values instead of using a `base` to ensure
-styles are properly contained.
+スタイルが正しく閉じ込められるように、`base` を使うのではなく、厳密なブレークポイントの値を使うことをおすすめします。
 
 ```tsx
 // ❌ Might cause a style leak between the breakpoints
@@ -73,126 +69,111 @@ styles are properly contained.
 
 <ExampleTabs name="dialog-with-responsive-size" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `placement` prop to change the placement of the dialog component.
+ダイアログコンポーネントの配置を変更するには `placement` prop を使います。
 
 <ExampleTabs name="dialog-with-placement" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` prop to control the visibility of the dialog
-component.
+ダイアログコンポーネントの表示状態を制御するには `open` と `onOpenChange` prop を使います。
 
 <ExampleTabs name="dialog-controlled" />
 
-### Multiple Triggers {/* #multiple-triggers */}
+### 複数のトリガー {/* #multiple-triggers */}
 
-Don't mount a dialog per row. Put `value` on each `Trigger` under one `Root`.
-Read `triggerValue` from context to fill the title and body.
+行ごとにダイアログをマウントしないでください。1 つの `Root` の下で、各 `Trigger` に `value` を指定します。コンテキストから `triggerValue` を読み取って、タイトルと本文を埋めます。
 
 <ExampleTabs name="dialog-with-multiple-triggers" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the dialog is to use the `RootProvider` component
-and the `useDialog` store hook.
+ダイアログを制御する別の方法として、`RootProvider` コンポーネントと `useDialog` ストアフックを使う方法があります。
 
-This way you can access the dialog state and methods from outside the dialog.
+この方法では、ダイアログの外側からダイアログの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="dialog-with-store" />
 
-### Context {/* #context */}
+### コンテキスト {/* #context */}
 
-Use the `DialogContext` component to access the dialog state and methods from
-outside the dialog.
+ダイアログの外側からダイアログの状態やメソッドにアクセスするには `DialogContext` コンポーネントを使います。
 
 <ExampleTabs name="dialog-with-context" />
 
-### Nested Dialogs {/* #nested-dialogs */}
+### ネストしたダイアログ {/* #nested-dialogs */}
 
-You can nest dialogs by using the `Dialog.Root` component inside another
-`Dialog.Root` component.
+`Dialog.Root` コンポーネントを別の `Dialog.Root` コンポーネントの中で使うと、ダイアログをネストできます。
 
 <ExampleTabs name="dialog-nested" />
 
-### Open From Popover {/* #open-from-popover */}
+### ポップオーバーから開く {/* #open-from-popover */}
 
-Dialogs can be triggered from within a popover. The dialog will appear above the
-popover thanks to the unified z-index system.
+ダイアログはポップオーバーの中から開くことができます。統一された z-index の仕組みにより、ダイアログはポップオーバーの上に表示されます。
 
 <ExampleTabs name="dialog-open-from-popover" />
 
-### Open From Menu {/* #open-from-menu */}
+### メニューから開く {/* #open-from-menu */}
 
-Use a controlled dialog to open it from a menu item action, like a delete
-confirmation.
+削除の確認のように、メニュー項目のアクションからダイアログを開くには、制御されたダイアログを使います。
 
 <ExampleTabs name="dialog-open-from-menu" />
 
-### Initial Focus {/* #initial-focus */}
+### 初期フォーカス {/* #initial-focus */}
 
-Use the `initialFocusEl` prop to set the initial focus of the dialog component.
+ダイアログコンポーネントの初期フォーカスを設定するには `initialFocusEl` prop を使います。
 
 <ExampleTabs name="dialog-with-initial-focus" />
 
-Without `initialFocusEl`, focus moves to the first element marked
-`data-autofocus`, falling back to the first tabbable element that is not marked
-`data-no-autofocus`.
+`initialFocusEl` を指定しない場合、フォーカスは `data-autofocus` が付いた最初の要素に移動します。そのような要素がなければ、`data-no-autofocus` が付いていない最初のタブ移動可能な要素に移動します。
 
 ```tsx
 <Input data-autofocus />
 ```
 
-### Inside Scroll {/* #inside-scroll */}
+### 内側のスクロール {/* #inside-scroll */}
 
-Use the `scrollBehavior=inside` prop to change the scroll behavior of the dialog
-when its content overflows.
+コンテンツがはみ出したときのダイアログのスクロールの挙動を変更するには、`scrollBehavior=inside` prop を使います。
 
 <ExampleTabs name="dialog-with-inside-scroll" />
 
-### Outside Scroll {/* #outside-scroll */}
+### 外側のスクロール {/* #outside-scroll */}
 
-Use the `scrollBehavior=outside` prop to change the scroll behavior of the
-dialog when its content overflows.
+コンテンツがはみ出したときのダイアログのスクロールの挙動を変更するには、`scrollBehavior=outside` prop を使います。
 
 <ExampleTabs name="dialog-with-outside-scroll" />
 
-### Motion Preset {/* #motion-preset */}
+### モーションプリセット {/* #motion-preset */}
 
-Use the `motionPreset` prop to change the animation of the dialog component.
+ダイアログコンポーネントのアニメーションを変更するには `motionPreset` prop を使います。
 
 <ExampleTabs name="dialog-with-motion-preset" />
 
-### Alert Dialog {/* #alert-dialog */}
+### アラートダイアログ {/* #alert-dialog */}
 
-Set the `role: "alertdialog"` prop to change the dialog component to an alert
-dialog.
+`role: "alertdialog"` prop を設定すると、ダイアログコンポーネントがアラートダイアログになります。
 
 <ExampleTabs name="dialog-with-role" />
 
-### Close Button Outside {/* #close-button-outside */}
+### 外側の閉じるボタン {/* #close-button-outside */}
 
-Here's an example of how to customize the `Dialog.CloseTrigger` component to
-position the close button outside the dialog component.
+`Dialog.CloseTrigger` コンポーネントをカスタマイズして、閉じるボタンをダイアログコンポーネントの外側に配置する例です。
 
 <ExampleTabs name="dialog-with-close-outside" />
 
-### Non-Modal Dialog {/* #non-modal-dialog */}
+### 非モーダルダイアログ {/* #non-modal-dialog */}
 
-We don't recommend using a non-modal dialog due to the accessibility concerns
-they present. In event you need it, here's what you can do:
+非モーダルダイアログにはアクセシビリティ上の懸念があるため、使うことはおすすめしません。どうしても必要な場合は、次のようにします。
 
-- set the `modal` prop to `false`
-- set `pointerEvents` to `none` on the `Dialog.Positioner` component
-- (optional)set the `closeOnInteractOutside` prop to `false`
+- `modal` prop を `false` に設定する
+- `Dialog.Positioner` コンポーネントの `pointerEvents` を `none` に設定する
+- （任意）`closeOnInteractOutside` prop を `false` に設定する
 
 <ExampleTabs name="dialog-non-modal" />
 
 ### DataList {/* #datalist */}
 
-Here's an example of how to compose the dialog component with the `DataList`
-component.
+ダイアログコンポーネントを `DataList` コンポーネントと組み合わせる例です。
 
 <ExampleTabs name="dialog-with-datalist" />
 

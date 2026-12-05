@@ -1,6 +1,6 @@
 ---
 title: Format Number
-description: Used to format numbers to a specific locale and options
+description: 指定したロケールやオプションで数値をフォーマットするために使用します。
 links:
   storybook: components-format-number--basic
   ark: https://ark-ui.com/docs/utilities/format-number
@@ -8,11 +8,9 @@ links:
 
 <ExampleTabs name="format-number-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The number formatting logic is handled by the native `Intl.NumberFormat` API and
-smartly cached to avoid performance issues when using the same locale and
-options.
+数値のフォーマット処理はネイティブの `Intl.NumberFormat` API によって行われ、同じロケールとオプションを使用した場合のパフォーマンス低下を避けるために適切にキャッシュされます。
 
 ```jsx
 import { FormatNumber } from "@chakra-ui/react"
@@ -22,42 +20,40 @@ import { FormatNumber } from "@chakra-ui/react"
 <FormatNumber value={1000} />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Percentage {/* #percentage */}
+### パーセンテージ {/* #percentage */}
 
-Use the `style=percentage` prop to change the number format to percentage.
+数値形式をパーセンテージに変更するには、`style=percentage` prop を使用します。
 
 <ExampleTabs name="format-number-with-percentage" />
 
-### Currency {/* #currency */}
+### 通貨 {/* #currency */}
 
-Use the `style=currency` prop to change the number format to currency.
+数値形式を通貨に変更するには、`style=currency` prop を使用します。
 
 <ExampleTabs name="format-number-with-currency" />
 
-### Locale {/* #locale */}
+### ロケール {/* #locale */}
 
-Wrap the `FormatNumber` component within the `LocaleProvider` to change the
-locale.
+ロケールを変更するには、`FormatNumber` コンポーネントを `LocaleProvider` でラップします。
 
 <ExampleTabs name="format-number-with-locale" />
 
-### Unit {/* #unit */}
+### 単位 {/* #unit */}
 
-Use the `style=unit` prop to change the number format to unit.
+数値形式を単位に変更するには、`style=unit` prop を使用します。
 
 <ExampleTabs name="format-number-with-unit" />
 
-### Compact Notation {/* #compact-notation */}
+### 短縮表記 {/* #compact-notation */}
 
-Use the `notation=compact` prop to change the number format to compact notation.
+数値形式を短縮表記に変更するには、`notation=compact` prop を使用します。
 
 <ExampleTabs name="format-number-with-compact" />
 
 ## Props {/* #props */}
 
-The `FormatNumber` component supports all `Intl.NumberFormat` options in
-addition to the following props:
+`FormatNumber` コンポーネントは、以下の props に加えてすべての `Intl.NumberFormat` オプションをサポートしています:
 
 <PropTable component="Format" part="Number" />

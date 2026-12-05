@@ -1,7 +1,6 @@
 ---
 title: Tooltip
-description:
-  Used to display additional information when a user hovers over an element.
+description: ユーザーが要素にホバーしたときに補足情報を表示するために使います。
 links:
   source: components/tooltip
   storybook: components-tooltip--basic
@@ -11,20 +10,19 @@ links:
 
 <ExampleTabs name="tooltip-basic" />
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-For ease of use, create a closed component composition for the `Tooltip`
-component.
+使いやすくするために、`Tooltip` コンポーネントのクローズドコンポーネントのコンポジションを作成します。
 
 <SnippetCode name="tooltip" />
 
-Alternatively, you can add it to your project using the following command.
+または、次のコマンドを使ってプロジェクトに追加することもできます。
 
 ```sh
 npx @chakra-ui/cli snippet add tooltip
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Tooltip } from "@/components/ui/tooltip"
@@ -36,103 +34,97 @@ import { Tooltip } from "@/components/ui/tooltip"
 </Tooltip>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Arrow {/* #arrow */}
+### 矢印 {/* #arrow */}
 
-Use the `showArrow` prop to show an arrow on the tooltip.
+ツールチップに矢印を表示するには `showArrow` prop を使います。
 
 <ExampleTabs name="tooltip-with-arrow" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `positioning.placement` prop to change the position of the tooltip.
+ツールチップの位置を変えるには `positioning.placement` prop を使います。
 
 <ExampleTabs name="tooltip-with-placement" />
 
-### Offset {/* #offset */}
+### オフセット {/* #offset */}
 
-Use the `positioning.offset` prop to change the offset of the tooltip.
+ツールチップのオフセットを変えるには `positioning.offset` prop を使います。
 
 <ExampleTabs name="tooltip-with-offset" />
 
-### Delay {/* #delay */}
+### 遅延 {/* #delay */}
 
-Use the `openDelay` and `closeDelay` prop to change the delay of the tooltip.
+ツールチップの遅延時間を変えるには `openDelay` と `closeDelay` prop を使います。
 
 <ExampleTabs name="tooltip-with-delay" />
 
-### Custom Background {/* #custom-background */}
+### カスタム背景色 {/* #custom-background */}
 
-Use the `--tooltip-bg` CSS variable to change the background color of the
-tooltip.
+ツールチップの背景色を変えるには `--tooltip-bg` CSS 変数を使います。
 
 <ExampleTabs name="tooltip-with-custom-bg" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` prop to control the visibility of the tooltip.
+ツールチップの表示状態を制御するには `open` と `onOpenChange` prop を使います。
 
 <ExampleTabs name="tooltip-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the tooltip is to use the `RootProvider` component
-and the `useTooltip` store hook.
+ツールチップを制御するもう 1 つの方法は、`RootProvider` コンポーネントと `useTooltip` ストアフックを使うことです。
 
-This way you can access the tooltip state and methods from outside the tooltip.
+この方法では、ツールチップの外側からツールチップの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="tooltip-with-store" />
 
-### Interactive {/* #interactive */}
+### インタラクティブ {/* #interactive */}
 
-Use the `interactive` prop to keep the tooltip open when interacting with its
-content.
+ツールチップのコンテンツを操作している間ツールチップを開いたままにするには、`interactive` prop を使います。
 
 <ExampleTabs name="tooltip-with-interactive" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to disable the tooltip. When disabled, the tooltip will
-not be shown.
+ツールチップを無効にするには `disabled` prop を使います。無効にすると、ツールチップは表示されません。
 
 <ExampleTabs name="tooltip-with-disabled" />
 
-### With Avatar {/* #with-avatar */}
+### Avatar と組み合わせる {/* #with-avatar */}
 
-Here's an example of how to use the `Tooltip` component with an `Avatar`
-component.
+`Tooltip` コンポーネントを `Avatar` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="tooltip-with-avatar" />
 
-### With Checkbox {/* #with-checkbox */}
+### Checkbox と組み合わせる {/* #with-checkbox */}
 
-Here's an example of how to use the `Tooltip` component with a `Checkbox`
-component.
+`Tooltip` コンポーネントを `Checkbox` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="tooltip-with-checkbox" />
 
-### With MenuItem {/* #with-menuitem */}
+### MenuItem と組み合わせる {/* #with-menuitem */}
 
-Here's an example of how to use the `Tooltip` with a `MenuItem` component.
+`Tooltip` を `MenuItem` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="tooltip-with-menu-item" />
 
-### With MenuTrigger {/* #with-menutrigger */}
+### MenuTrigger と組み合わせる {/* #with-menutrigger */}
 
-Here's an example of how to use the `Tooltip` with a `MenuTrigger` component.
+`Tooltip` を `MenuTrigger` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="tooltip-with-menu-trigger" />
 
-### With Switch {/* #with-switch */}
+### Switch と組み合わせる {/* #with-switch */}
 
-Here's an example of how to wrap `Tooltip` around a `Switch` component.
+`Switch` コンポーネントを `Tooltip` で囲む例です。
 
 <ExampleTabs name="tooltip-with-switch" />
 
-### With Tabs {/* #with-tabs */}
+### Tabs と組み合わせる {/* #with-tabs */}
 
-Here's an example of how to wrap `Tooltip` around a `Tabs` component.
+`Tabs` コンポーネントを `Tooltip` で囲む例です。
 
 <ExampleTabs name="tooltip-with-tab" />
 
@@ -142,9 +134,8 @@ Here's an example of how to wrap `Tooltip` around a `Tabs` component.
 
 <PropTable component="Tooltip" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Tooltip` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Tooltip` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="tooltip-explorer-demo" />

@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Used to show detailed information inside a pop-up
+description: ポップアップの中に詳しい情報を表示するために使います。
 links:
   source: components/popover
   storybook: components-popover--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="popover-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Popover } from "@chakra-ui/react"
@@ -33,16 +33,15 @@ import { Popover } from "@chakra-ui/react"
 </Popover.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Popover` provides a shortcuts for common use cases.
+`Popover` には、よくある用途向けのショートカットが用意されています。
 
 ### Arrow {/* #arrow */}
 
-The `Popover.Arrow` renders the `Popover.ArrowTip` component within in by
-default.
+`Popover.Arrow` は、デフォルトでその中に `Popover.ArrowTip` コンポーネントをレンダリングします。
 
-This works:
+次のように書けますが、
 
 ```jsx
 <Popover.Arrow>
@@ -50,67 +49,61 @@ This works:
 </Popover.Arrow>
 ```
 
-This might be more concise, if you don't need to customize the arrow tip.
+矢印の先端をカスタマイズする必要がなければ、次のように書くほうが簡潔です。
 
 ```jsx
 <Popover.Arrow />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` to control the visibility of the popover.
+ポップオーバーの表示・非表示を制御するには `open` と `onOpenChange` を使います。
 
 <ExampleTabs name="popover-controlled" />
 
-### Multiple Triggers {/* #multiple-triggers */}
+### 複数のトリガー {/* #multiple-triggers */}
 
-Don't mount a popover per button. Put `value` on each `Trigger` under one
-`Root`. Click another trigger and the same popover moves to it.
+ボタンごとにポップオーバーをマウントしないでください。1 つの `Root` の下にある各 `Trigger` に `value` を指定します。別のトリガーをクリックすると、同じポップオーバーがそのトリガーに移動します。
 
-Track the active trigger with `triggerValue` and `onTriggerValueChange` on
-`Root`. If the target is not a button, use `positioning.getAnchorRect`.
+アクティブなトリガーを追跡するには、`Root` の `triggerValue` と `onTriggerValueChange` を使います。対象がボタンでない場合は `positioning.getAnchorRect` を使います。
 
 <ExampleTabs name="popover-with-multiple-triggers" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the popover component.
+Popover コンポーネントのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="popover-with-sizes" />
 
-### Lazy Mount {/* #lazy-mount */}
+### 遅延マウント {/* #lazy-mount */}
 
-Use the `lazyMounted` and/or `unmountOnExit` prop to defer the mounting of the
-popover content until it's opened.
+ポップオーバーのコンテンツのマウントを開くときまで遅らせるには、`lazyMounted` と `unmountOnExit` prop のどちらか、または両方を使います。
 
 <ExampleTabs name="popover-lazy-mounted" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `positioning.placement` prop to configure the underlying `floating-ui`
-positioning logic.
+内部で使われている `floating-ui` の配置ロジックを設定するには `positioning.placement` prop を使います。
 
 <ExampleTabs name="popover-with-placement" />
 
-### Offset {/* #offset */}
+### オフセット {/* #offset */}
 
-Use the `positioning.offset` prop to adjust the position of the popover content.
+ポップオーバーのコンテンツの位置を調整するには `positioning.offset` prop を使います。
 
 <ExampleTabs name="popover-with-offset" />
 
-### Same Width {/* #same-width */}
+### 同じ幅 {/* #same-width */}
 
-Use the `positioning.sameWidth` prop to make the popover content the same width
-as the trigger.
+ポップオーバーのコンテンツをトリガーと同じ幅にするには `positioning.sameWidth` prop を使います。
 
 <ExampleTabs name="popover-with-same-width" />
 
-### Nested Popover {/* #nested-popover */}
+### ネストしたポップオーバー {/* #nested-popover */}
 
-When nesting floating elements like popover, select, menu, inside of the
-popover, avoid portalling them to the document's body.
+ポップオーバーの中に Popover、Select、Menu などのフローティング要素をネストする場合は、それらをポータルで document の body に移動しないようにします。
 
 ```diff
 -<Portal>
@@ -124,29 +117,27 @@ popover, avoid portalling them to the document's body.
 
 <ExampleTabs name="popover-nested" />
 
-### Initial Focus {/* #initial-focus */}
+### 初期フォーカス {/* #initial-focus */}
 
-Use the `initialFocusEl` prop to set the initial focus of the popover content.
+ポップオーバーのコンテンツの初期フォーカスを設定するには `initialFocusEl` prop を使います。
 
 <ExampleTabs name="popover-with-initial-focus" />
 
-### Form {/* #form */}
+### フォーム {/* #form */}
 
-Here's an example of a popover with a form inside.
+フォームを含むポップオーバーの例です。
 
 <ExampleTabs name="popover-with-form" />
 
-### Custom Background {/* #custom-background */}
+### 背景のカスタマイズ {/* #custom-background */}
 
-Use the `--popover-bg` CSS variable to change the background color of the
-popover content and its arrow.
+ポップオーバーのコンテンツとその矢印の背景色を変えるには、`--popover-bg` CSS 変数を使います。
 
 <ExampleTabs name="popover-with-custom-bg" />
 
-### Open From Dialog {/* #open-from-dialog */}
+### Dialog から開く {/* #open-from-dialog */}
 
-To use the `Popover` within a `Dialog`, you need to avoid portalling the
-`Popover.Positioner` to the document's body.
+`Dialog` の中で `Popover` を使うには、`Popover.Positioner` をポータルで document の body に移動しないようにする必要があります。
 
 ```diff
 -<Portal>
@@ -158,12 +149,10 @@ To use the `Popover` within a `Dialog`, you need to avoid portalling the
 -</Portal>
 ```
 
-If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
+`Dialog` に `scrollBehavior="inside"` を指定している場合は、次のようにする必要があります。
 
-- Set the popover positioning to `fixed` to avoid the popover from being clipped
-  by the dialog.
-- Set `hideWhenDetached` to `true` to hide the popover when the trigger is
-  scrolled out of view.
+- ポップオーバーがダイアログに切り取られないように、ポップオーバーの配置を `fixed` にします。
+- トリガーがスクロールして見えなくなったときにポップオーバーを隠すため、`hideWhenDetached` を `true` にします。
 
 ```tsx
 <Popover.Root positioning={{ strategy: "fixed", hideWhenDetached: true }}>
@@ -173,12 +162,11 @@ If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
 
 <ExampleTabs name="popover-open-from-dialog" />
 
-## Guide {/* #guide */}
+## ガイド {/* #guide */}
 
-### Accessing popover context {/* #accessing-popover-context */}
+### ポップオーバーのコンテキストへのアクセス {/* #accessing-popover-context */}
 
-Use `usePopoverContext` to access the popover's state and methods from any
-component inside the popover.
+ポップオーバー内の任意のコンポーネントからポップオーバーの状態やメソッドにアクセスするには、`usePopoverContext` を使います。
 
 ```tsx
 import { usePopoverContext } from "@chakra-ui/react"
@@ -201,9 +189,9 @@ const MyPopover = () => (
 )
 ```
 
-### Closing programmatically {/* #closing-programmatically */}
+### プログラムから閉じる {/* #closing-programmatically */}
 
-Use `setOpen(false)` from the context to close the popover programmatically.
+ポップオーバーをプログラムから閉じるには、コンテキストの `setOpen(false)` を使います。
 
 ```tsx
 import { usePopoverContext } from "@chakra-ui/react"
@@ -226,10 +214,9 @@ const MyPopover = () => (
 )
 ```
 
-### Positioning based on ref {/* #positioning-based-on-ref */}
+### ref に基づく配置 {/* #positioning-based-on-ref */}
 
-Use `positioning.getAnchorRect()` to position the popover based on a custom
-element ref.
+カスタム要素の ref に基づいてポップオーバーを配置するには、`positioning.getAnchorRect()` を使います。
 
 ```tsx
 import { useRef } from "react"
@@ -272,9 +259,8 @@ const MyPopover = () => {
 
 <PropTable component="Popover" part="Trigger" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Popover` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Popover` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="popover-explorer-demo" />

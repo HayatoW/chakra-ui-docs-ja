@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Used to display content related to a single subject.
+description: 1 つの主題に関連するコンテンツを表示します。
 links:
   source: components/card
   storybook: components-card--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="card-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Card } from "@chakra-ui/react"
@@ -23,49 +23,49 @@ import { Card } from "@chakra-ui/react"
 </Card.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the Card.
+`variant` prop を使って、Card の見た目のスタイルを変更します。
 
 <ExampleTabs name="card-with-variants" />
 
-### Within Form {/* #within-form */}
+### フォーム内で使う {/* #within-form */}
 
-Use the Card component within a form to group related fields together.
+フォームの中で Card コンポーネントを使って、関連するフィールドをまとめます。
 
 <ExampleTabs name="card-with-form" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the Card.
+`size` prop を使って、Card のサイズを変更します。
 
 <ExampleTabs name="card-with-sizes" />
 
-### With Image {/* #with-image */}
+### 画像付き {/* #with-image */}
 
-Use the Card component to display an image.
+Card コンポーネントを使って画像を表示します。
 
 <ExampleTabs name="card-with-image" />
 
-### Horizontal {/* #horizontal */}
+### 横並び {/* #horizontal */}
 
-Use the Card component to display content horizontally.
+Card コンポーネントを使って、コンテンツを横並びに表示します。
 
 <ExampleTabs name="card-horizontal" />
 
-### With Avatar {/* #with-avatar */}
+### アバター付き {/* #with-avatar */}
 
-Use the Card component to display an avatar.
+Card コンポーネントを使ってアバターを表示します。
 
 <ExampleTabs name="card-with-avatar" />
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-### Adding new variants {/* #adding-new-variants */}
+### 新しいバリアントを追加する {/* #adding-new-variants */}
 
-Create a custom Card recipe to add new style variants:
+独自の Card レシピを作って、新しいスタイルのバリアントを追加します。
 
 ```tsx title="theme.ts"
 import { defineSlotRecipe } from "@chakra-ui/react"
@@ -88,9 +88,9 @@ const customCardRecipe = defineSlotRecipe({
 })
 ```
 
-### Adding new sizes {/* #adding-new-sizes */}
+### 新しいサイズを追加する {/* #adding-new-sizes */}
 
-Add custom size variants to the Card recipe:
+Card レシピに独自のサイズのバリアントを追加します。
 
 ```tsx title="theme.ts"
 const customCardRecipe = defineSlotRecipe({
@@ -107,9 +107,9 @@ const customCardRecipe = defineSlotRecipe({
 })
 ```
 
-### Changing defaults {/* #changing-defaults */}
+### デフォルトを変更する {/* #changing-defaults */}
 
-Set new default values for size and variant:
+サイズとバリアントに新しいデフォルト値を設定します。
 
 ```tsx title="theme.ts"
 const customCardRecipe = defineSlotRecipe({
@@ -121,9 +121,9 @@ const customCardRecipe = defineSlotRecipe({
 })
 ```
 
-### Updating the theme {/* #updating-the-theme */}
+### テーマを更新する {/* #updating-the-theme */}
 
-Add the custom recipe to your theme:
+独自のレシピをテーマに追加します。
 
 ```tsx title="components/ui/provider.tsx"
 const config = defineConfig({
@@ -141,9 +141,7 @@ export function Provider(props: { children: React.ReactNode }) {
 }
 ```
 
-View the
-[default Card recipe](https://github.com/chakra-ui/chakra-ui/blob/main/packages/react/src/theme/recipes/card.ts)
-for reference.
+参考として、[デフォルトの Card レシピ](https://github.com/chakra-ui/chakra-ui/blob/main/packages/react/src/theme/recipes/card.ts)を確認してください。
 
 ## Props {/* #props */}
 
@@ -151,10 +149,9 @@ for reference.
 
 <PropTable component="Card" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Card` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Card` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="card-explorer-demo" />
 ```

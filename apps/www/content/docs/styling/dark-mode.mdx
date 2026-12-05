@@ -1,40 +1,33 @@
 ---
-title: Dark Mode
-description: Learn how to use dark mode in Chakra UI applications
+title: ダークモード
+description: Chakra UI のアプリケーションでダークモードを使う方法を学びます
 ---
 
-Chakra relies on the `next-themes` library to provide dark mode support. During
-the installation process, the snippets required to get started are added to your
-project via the CLI.
+Chakra は、ダークモードのサポートを `next-themes` ライブラリに頼っています。インストールの過程で、使い始めるのに必要なスニペットが CLI によってプロジェクトに追加されます。
 
-To implement color mode in your components, you can use:
+コンポーネントにカラーモードを実装するには、次の方法を使えます。
 
-- **Semantic tokens** (recommended): Use Chakra's built-in semantic tokens like
-  `bg.subtle` that automatically adapt to light/dark mode.
-- **`_dark` overrides**: Manually specify dark mode styles for each color
-  property.
+- **セマンティックトークン** （推奨）: ライトモードとダークモードに自動で対応する、`bg.subtle` のような Chakra の組み込みのセマンティックトークンを使います。
+- **`_dark` による上書き**: 色のプロパティごとに、ダークモードのスタイルを手動で指定します。
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-If you haven't already, you can add the `next-themes` library to your project
-via the CLI.
+まだ追加していない場合は、CLI を使ってプロジェクトに `next-themes` ライブラリを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add color-mode
 ```
 
-The generated snippets consists of the following:
+生成されるスニペットは次のとおりです。
 
-- `ColorModeProvider`: composes the `next-themes` provider component
-- `useColorMode`: provides the current color mode and a function to toggle the
-  color mode
-- `useColorModeValue`: returns the correct value based on the current color mode
-- `ColorModeButton`: can be used to toggle the color mode
+- `ColorModeProvider`: `next-themes` のプロバイダーコンポーネントを組み込みます
+- `useColorMode`: 現在のカラーモードと、カラーモードを切り替える関数を提供します
+- `useColorModeValue`: 現在のカラーモードに応じた適切な値を返します
+- `ColorModeButton`: カラーモードの切り替えに使えます
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Wrap your app with the `ColorModeProvider` and use the `useColorMode` hook to
-access and toggle the color mode.
+アプリを `ColorModeProvider` で囲み、`useColorMode` フックを使ってカラーモードを取得したり切り替えたりします。
 
 ```tsx
 import { ColorModeProvider } from "@/components/ui/color-mode"
@@ -49,9 +42,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### Adding the dark mode toggle {/* #adding-the-dark-mode-toggle */}
+### ダークモードの切り替えボタンを追加する {/* #adding-the-dark-mode-toggle */}
 
-Use the `ColorModeButton` component to toggle the color mode.
+カラーモードを切り替えるには、`ColorModeButton` コンポーネントを使います。
 
 ```tsx
 import { ColorModeButton } from "@/components/ui/color-mode"
@@ -66,9 +59,9 @@ export default function Page({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### Styling dark mode {/* #styling-dark-mode */}
+### ダークモードのスタイル {/* #styling-dark-mode */}
 
-Use the `_dark` condition to style components for dark mode.
+ダークモード用にコンポーネントのスタイルを設定するには、`_dark` 条件を使います。
 
 ```tsx
 <Box bg={{ base: "white", _dark: "black" }}>
@@ -76,7 +69,7 @@ Use the `_dark` condition to style components for dark mode.
 </Box>
 ```
 
-or
+または
 
 ```tsx
 <Box bg="white" _dark={{ bg: "black" }}>
@@ -84,15 +77,11 @@ or
 </Box>
 ```
 
-## Using semantic tokens {/* #using-semantic-tokens */}
+## セマンティックトークンを使う {/* #using-semantic-tokens */}
 
-To reduce the amount of code you need to write, use semantic tokens to style
-components for dark mode. This ensures the light and dark mode styles are
-applied automatically and consistently.
+書く必要のあるコードの量を減らすには、セマンティックトークンを使ってダークモード用にコンポーネントのスタイルを設定します。これにより、ライトモードとダークモードのスタイルが自動的に、一貫して適用されます。
 
-Chakra provides a set of semantic tokens that you can use to style components
-for dark mode. Learn more about
-[semantic tokens](/docs/theming/semantic-tokens).
+Chakra には、ダークモード用にコンポーネントのスタイルを設定するのに使えるセマンティックトークンが用意されています。詳しくは [セマンティックトークン](/docs/theming/semantic-tokens) を参照してください。
 
 ```tsx
 <Box bg="bg.subtle">
@@ -100,12 +89,11 @@ for dark mode. Learn more about
 </Box>
 ```
 
-## Forcing dark mode {/* #forcing-dark-mode */}
+## ダークモードを強制する {/* #forcing-dark-mode */}
 
-### Element specific dark mode {/* #element-specific-dark-mode */}
+### 要素単位のダークモード {/* #element-specific-dark-mode */}
 
-To force dark mode, set the `dark` className on any parent element, or the root
-element of your application.
+ダークモードを強制するには、任意の親要素、またはアプリケーションのルート要素に `dark` クラス名を設定します。
 
 ```tsx /className="dark"/
 <Box bg="black" className="dark">
@@ -115,7 +103,7 @@ element of your application.
 </Box>
 ```
 
-The same applied to forcing light mode, use the `light` className.
+ライトモードを強制する場合も同様で、`light` クラス名を使います。
 
 ```tsx /className="light"/
 <Box bg="white" className="light">
@@ -125,9 +113,9 @@ The same applied to forcing light mode, use the `light` className.
 </Box>
 ```
 
-### Page specific dark mode {/* #page-specific-dark-mode */}
+### ページ単位のダークモード {/* #page-specific-dark-mode */}
 
-Use the `ColorModeProvider` component to set the dark mode for a page.
+ページのダークモードを設定するには、`ColorModeProvider` コンポーネントを使います。
 
 ```tsx
 <ColorModeProvider forcedTheme="dark">
@@ -139,5 +127,4 @@ Use the `ColorModeProvider` component to set the dark mode for a page.
 </ColorModeProvider>
 ```
 
-> Follow this `next-themes` guide to learn more about
-> [forcing color mode](https://github.com/pacocoursey/next-themes#force-page-to-a-theme).
+> [カラーモードの強制](https://github.com/pacocoursey/next-themes#force-page-to-a-theme) について詳しくは、`next-themes` のこのガイドを参照してください。

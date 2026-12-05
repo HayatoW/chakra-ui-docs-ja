@@ -1,16 +1,13 @@
 ---
 title: Box
-description:
-  The most abstract styling component in Chakra UI on top of which all other
-  Chakra UI components are built.
+description: Chakra UI で最も抽象的なスタイリング用コンポーネントで、ほかのすべての Chakra UI コンポーネントはこの上に構築されています。
 ---
 
 <ExampleTabs name="box-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `Box` component provides an easy way to write styles with ease. It provides
-access to design tokens and an unmatched DX when writing responsive styles.
+`Box` コンポーネントを使うと、スタイルを手軽に記述できます。デザイントークンにアクセスでき、レスポンシブなスタイルを書くときにも比類のない開発体験（DX）を提供します。
 
 ```jsx
 import { Box } from "@chakra-ui/react"
@@ -20,52 +17,48 @@ import { Box } from "@chakra-ui/react"
 <Box />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Shorthand {/* #shorthand */}
+### 省略記法 {/* #shorthand */}
 
-Use shorthand like `bg` instead of `backgroundColor`, `m` instead of `margin`,
-etc.
+`backgroundColor` の代わりに `bg`、`margin` の代わりに `m` のような省略記法を使えます。
 
 <ExampleTabs name="box-with-shorthand" />
 
-### Pseudo Props {/* #pseudo-props */}
+### 疑似 props {/* #pseudo-props */}
 
-Use pseudo props like `_hover` to apply styles on hover, `_focus` to apply
-styles on focus, etc.
+ホバー時にスタイルを適用する `_hover`、フォーカス時にスタイルを適用する `_focus` などの疑似 props を使えます。
 
 <ExampleTabs name="box-with-pseudo-props" />
 
-### Border {/* #border */}
+### ボーダー {/* #border */}
 
-Use the `borderWidth` and `borderColor` prop to apply border styles.
+`borderWidth` と `borderColor` prop を使って、ボーダーのスタイルを適用します。
 
-> **Good to know:** Chakra applies `borderStyle: solid` globally so you don't
-> have to.
+> **補足:** Chakra は `borderStyle: solid` をグローバルに適用しているため、自分で指定する必要はありません。
 
 <ExampleTabs name="box-with-border" />
 
-### As Prop {/* #as-prop */}
+### as prop {/* #as-prop */}
 
-Use the `as` prop to render a different component.
+`as` prop を使うと、別のコンポーネントとしてレンダリングできます。
 
-> Inspect the DOM to see the rendered component.
+> DOM を調べると、レンダリングされたコンポーネントを確認できます。
 
 <ExampleTabs name="box-with-as-prop" />
 
-### Shadow {/* #shadow */}
+### シャドウ {/* #shadow */}
 
-Use the `boxShadow` or `shadow` prop to apply shadow styles.
+`boxShadow` または `shadow` prop を使って、シャドウのスタイルを適用します。
 
 <ExampleTabs name="box-with-shadow" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's an example of a property card built with layout primitives in Chakra.
+Chakra のレイアウトプリミティブで作った物件カードの例です。
 
 <ExampleTabs name="box-property-card" />
 
 ## Props {/* #props */}
 
-The `Box` component supports all CSS properties as props, making it easy to
-style elements.
+`Box` コンポーネントはすべての CSS プロパティを props としてサポートしているため、要素のスタイルを簡単に設定できます。

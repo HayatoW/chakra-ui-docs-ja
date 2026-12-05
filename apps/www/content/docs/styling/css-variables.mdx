@@ -1,19 +1,17 @@
 ---
-title: CSS Variables
-description: Using token-aware CSS variables in Chakra UI
+title: CSS 変数
+description: Chakra UI でトークンを扱える CSS 変数を使う
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-CSS variables have become the defacto way to create shared values on the web.
-It's very useful to avoid prop interpolations, classname regeneration, and
-reduce runtime evaluation of token values.
+CSS 変数は、Web で共有する値を作るための事実上の標準的な方法になりました。props の補間やクラス名の再生成を避け、トークン値の実行時評価を減らすのにとても役立ちます。
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Basic {/* #basic */}
+### 基本 {/* #basic */}
 
-Use the `css` prop to create css variables
+`css` prop を使って CSS 変数を作成します
 
 ```jsx
 <Box css={{ "--font-size": "18px" }}>
@@ -22,9 +20,9 @@ Use the `css` prop to create css variables
 </Box>
 ```
 
-### Access tokens {/* #access-tokens */}
+### トークンにアクセスする {/* #access-tokens */}
 
-Use the full token path to access tokens
+トークンにアクセスするには、トークンのフルパスを使います
 
 ```jsx
 <Box css={{ "--color": "colors.red.500" }}>
@@ -32,7 +30,7 @@ Use the full token path to access tokens
 </Box>
 ```
 
-Here's an example of how to access size tokens
+サイズのトークンにアクセスする例を次に示します
 
 ```jsx
 <Box css={{ "--size": "sizes.10" }}>
@@ -40,9 +38,9 @@ Here's an example of how to access size tokens
 </Box>
 ```
 
-### Responsive Styles {/* #responsive-styles */}
+### レスポンシブなスタイル {/* #responsive-styles */}
 
-Use the responsive syntax to make css variables responsive
+レスポンシブ構文を使うと、CSS 変数をレスポンシブにできます
 
 ```jsx
 <Box css={{ "--font-size": { base: "18px", lg: "24px" } }}>
@@ -51,10 +49,9 @@ Use the responsive syntax to make css variables responsive
 </Box>
 ```
 
-### Color Opacity Modifier {/* #color-opacity-modifier */}
+### 色の不透明度修飾子 {/* #color-opacity-modifier */}
 
-When accessing color tokens, you can use the opacity modifier to access the
-color with an opacity. The requirement is to use the `{}` syntax.
+カラートークンにアクセスするときは、不透明度修飾子を使って不透明度付きの色を参照できます。その場合は `{}` 構文を使う必要があります。
 
 ```jsx
 <Box css={{ "--color": "{colors.red.500/40}" }}>
@@ -62,10 +59,9 @@ color with an opacity. The requirement is to use the `{}` syntax.
 </Box>
 ```
 
-### Virtual Color {/* #virtual-color */}
+### 仮想カラー {/* #virtual-color */}
 
-Variables can point to a virtual color via the `colors.colorPalette.*` value.
-This is useful for creating theme components.
+変数は `colors.colorPalette.*` という値を使って仮想カラーを参照できます。テーマ対応のコンポーネントを作るときに便利です。
 
 ```jsx
 <Box colorPalette="blue" css={{ "--color": "colors.colorPalette.400" }}>

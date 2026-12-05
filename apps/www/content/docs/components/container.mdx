@@ -1,8 +1,6 @@
 ---
 title: Container
-description:
-  Used to constrain a content's width to the current breakpoint, while keeping
-  it fluid.
+description: コンテンツの幅を現在のブレークポイントに合わせて制限しつつ、可変幅に保つために使います。
 links:
   source: components/container
   storybook: layout-container--basic
@@ -11,9 +9,9 @@ links:
 
 <ExampleTabs name="container-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The default `maxWidth` is `8xl` which maps to `90rem (1440px)`.
+デフォルトの `maxWidth` は `8xl` で、`90rem (1440px)` に対応します。
 
 ```jsx
 import { Container } from "@chakra-ui/react"
@@ -25,18 +23,17 @@ import { Container } from "@chakra-ui/react"
 </Container>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `maxWidth` prop to change the size of the container.
+コンテナのサイズを変更するには `maxWidth` prop を使います。
 
 <ExampleTabs name="container-with-sizes" />
 
-### Fluid {/* #fluid */}
+### 可変幅 {/* #fluid */}
 
-Use the `fluid` prop to make the container stretch to fill the width of its
-parent.
+コンテナを親要素の幅いっぱいに広げるには `fluid` prop を使います。
 
 <ExampleTabs name="container-with-fluid" />
 

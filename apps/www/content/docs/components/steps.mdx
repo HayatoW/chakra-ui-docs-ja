@@ -1,6 +1,6 @@
 ---
 title: Steps
-description: Used to indicate progress through a multi-step process
+description: 複数のステップからなるプロセスの進捗を示すために使います
 links:
   source: components/steps
   storybook: components-steps--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="steps-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Steps } from "@chakra-ui/react"
@@ -35,71 +35,67 @@ import { Steps } from "@chakra-ui/react"
 </Steps.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the steps component.
+Steps コンポーネントのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="steps-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the steps component.
+Steps コンポーネントの見た目を変えるには `variant` prop を使います。
 
 <ExampleTabs name="steps-with-variants" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color scheme of the component.
+コンポーネントの配色を変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="steps-with-colors" />
 
-### Trigger {/* #trigger */}
+### トリガー {/* #trigger */}
 
-Use the `Steps.Trigger` component to make the step clickable.
+ステップをクリックできるようにするには `Steps.Trigger` コンポーネントを使います。
 
 <ExampleTabs name="steps-with-trigger" />
 
-### Vertical {/* #vertical */}
+### 縦向き {/* #vertical */}
 
-Use the `orientation` prop to change the orientation of the steps component.
+Steps コンポーネントの向きを変えるには `orientation` prop を使います。
 
 <ExampleTabs name="steps-vertical" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `step` and `onStepChange` props to control the current step of the steps
-component.
+Steps コンポーネントの現在のステップを制御するには `step` と `onStepChange` props を使います。
 
 <ExampleTabs name="steps-controlled" />
 
-### Validation {/* #validation */}
+### バリデーション {/* #validation */}
 
-Use the `isStepValid` prop to validate each step before allowing navigation. Use
-the `onStepInvalid` prop to handle invalid step transitions.
+`isStepValid` prop を使うと、ナビゲーションを許可する前に各ステップを検証できます。無効なステップへの遷移を処理するには `onStepInvalid` prop を使います。
 
 <ExampleTabs name="steps-with-validation" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the steps is to use the `RootProvider` component
-and the `useSteps` store hook.
+ステップを制御するもう 1 つの方法は、`RootProvider` コンポーネントと `useSteps` ストアフックを使うことです。
 
-This way you can access the steps state and methods from outside the steps.
+この方法では、ステップの外側からステップの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="steps-with-store" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Pass the `icon` prop to the `StepsItem` component to display an icon.
+アイコンを表示するには、`StepsItem` コンポーネントに `icon` prop を渡します。
 
 <ExampleTabs name="steps-with-icon" />
 
-### Description {/* #description */}
+### 説明 {/* #description */}
 
-Pass the `description` prop to the `StepsItem` component to display a
-description.
+説明を表示するには、`StepsItem` コンポーネントに `description` prop を渡します。
 
 <ExampleTabs name="steps-with-description" />
 
@@ -109,9 +105,8 @@ description.
 
 <PropTable component="Steps" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Steps` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Steps` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="steps-explorer-demo" />

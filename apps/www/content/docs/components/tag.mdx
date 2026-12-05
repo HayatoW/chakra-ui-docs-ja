@@ -1,6 +1,6 @@
 ---
 title: Tag
-description: Used for categorizing or labeling content
+description: コンテンツを分類したりラベル付けしたりするために使います
 links:
   source: components/tag
   storybook: components-tag--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="tag-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Tag } from "@chakra-ui/react"
@@ -23,76 +23,71 @@ import { Tag } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドコンポーネントのコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Use the `Tag.StartElement` and `Tag.EndElement` components to add an icon to the
-start or end of the tag
+タグの先頭や末尾にアイコンを追加するには、`Tag.StartElement` と `Tag.EndElement` コンポーネントを使います。
 
 <ExampleTabs name="tag-with-icon" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the tag.
+タグの見た目を変えるには `variant` prop を使います。
 
 <ExampleTabs name="tag-with-variants" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the tag.
+タグのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="tag-with-sizes" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color of the tag.
+タグの色を変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="tag-with-colors" />
 
-### Closable {/* #closable */}
+### 閉じられるタグ {/* #closable */}
 
-Use the `Tag.CloseTrigger` within the `Tag.EndElement` to make the tag closable.
+タグを閉じられるようにするには、`Tag.EndElement` の中で `Tag.CloseTrigger` を使います。
 
 <ExampleTabs name="tag-with-close" />
 
-### Overflow {/* #overflow */}
+### オーバーフロー {/* #overflow */}
 
-Use the `maxWidth` prop to control the maximum width of the tag. When the
-content exceeds this width, it will be truncated with an ellipsis.
+タグの最大幅を制御するには `maxWidth` prop を使います。内容がこの幅を超えると、省略記号で切り詰められます。
 
-> This is particularly useful when dealing with dynamic or user-generated
-> content where the length might vary.
+> これは、長さが変わる可能性のある動的なコンテンツやユーザーが作成したコンテンツを扱う場合に特に便利です。
 
 <ExampleTabs name="tag-with-overflow" />
 
-### Avatar {/* #avatar */}
+### アバター {/* #avatar */}
 
-The tag component has been designed to work well with the `Avatar` component.
+Tag コンポーネントは、`Avatar` コンポーネントとうまく組み合わせられるように設計されています。
 
-> Note: Set the avatar size to `full` to ensure it's sized correctly.
+> 注: アバターのサイズが正しくなるように、アバターのサイズを `full` に設定してください。
 
 <ExampleTabs name="tag-with-avatar" />
 
-### Render as button {/* #render-as-button */}
+### ボタンとして描画 {/* #render-as-button */}
 
-Use the `asChild` prop to render the tag as a button.
+タグをボタンとして描画するには `asChild` prop を使います。
 
 <ExampleTabs name="tag-as-button" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Tag for a closed component composition.
+クローズドコンポーネントのコンポジションとして Tag をセットアップする方法です。
 
 <ExampleCode name="tag-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add tag
@@ -104,9 +99,8 @@ npx @chakra-ui/cli snippet add tag
 
 <PropTable component="Tag" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Tag` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Tag` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="tag-basic" />

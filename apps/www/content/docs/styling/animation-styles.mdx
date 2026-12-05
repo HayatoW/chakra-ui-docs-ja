@@ -1,28 +1,25 @@
 ---
-title: Animation Styles
-description:
-  Learn how to use animation styles to define reusable motion properties.
+title: アニメーションスタイル
+description: アニメーションスタイルを使って、再利用できるモーションのプロパティを定義する方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Animation styles allow you to define reusable animation properties. The goal is
-to reduce the amount of code needed to animate components.
+アニメーションスタイルを使うと、再利用できるアニメーションのプロパティを定義できます。コンポーネントをアニメーションさせるのに必要なコードの量を減らすことが目的です。
 
-The supported animation styles are:
+サポートされているアニメーションスタイルは次のとおりです。
 
-- **Animation**: animation composition, delay, direction, duration, fill mode,
-  iteration count, name, play state, timing function
+- **Animation**: アニメーションの合成（composition）、遅延（delay）、方向（direction）、時間（duration）、フィルモード（fill mode）、反復回数（iteration count）、名前（name）、再生状態（play state）、タイミング関数（timing function）
 
-- **Animation range**: animation range, start, end, timeline
+- **Animation range**: アニメーションの範囲（range）、開始（start）、終了（end）、タイムライン（timeline）
 
-- **Transform origin**: transform origin
+- **Transform origin**: 変形の原点（transform origin）
 
-## Defining animation styles {/* #defining-animation-styles */}
+## アニメーションスタイルを定義する {/* #defining-animation-styles */}
 
-Animation styles are defined using the `defineAnimationStyles` function.
+アニメーションスタイルは `defineAnimationStyles` 関数を使って定義します。
 
-Here's an example of an animation style:
+アニメーションスタイルの例を次に示します。
 
 ```js
 import { defineAnimationStyles } from "@chakra-ui/react"
@@ -39,16 +36,15 @@ const animationStyles = defineAnimationStyles({
 })
 ```
 
-## Built-in animation styles {/* #built-in-animation-styles */}
+## 組み込みのアニメーションスタイル {/* #built-in-animation-styles */}
 
-Chakra UI provides a set of built-in animation styles that you can use.
+Chakra UI には、そのまま使える組み込みのアニメーションスタイルが用意されています。
 
 <ExamplePreview name="tokens/animation-style" />
 
-## Update the theme {/* #update-the-theme */}
+## テーマを更新する {/* #update-the-theme */}
 
-To use the animation styles, update the `theme` object with the
-`animationStyles` property.
+アニメーションスタイルを使うには、`theme` オブジェクトの `animationStyles` プロパティを更新します。
 
 ```js filename="theme.ts"
 import { createSystem, defineConfig } from "@chakra-ui/react"
@@ -63,16 +59,13 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-After updating the theme, run the `typegen` command to generate the animation
-types. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run
-typegen in postinstall, CI, and monorepos.
+テーマを更新したら、`typegen` コマンドを実行してアニメーションの型を生成します。postinstall、CI、モノレポで typegen を実行する方法は [CLI のドキュメント](/docs/get-started/cli#chakra-typegen) を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-These animation styles can be composed with other styles like `_open` and
-`_closed` which map to the `data-state=open|closed` attribute.
+これらのアニメーションスタイルは、`data-state=open|closed` 属性に対応する `_open` や `_closed` などの他のスタイルと組み合わせられます。
 
 ```jsx
 <Box

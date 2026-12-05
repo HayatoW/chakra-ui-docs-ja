@@ -1,12 +1,11 @@
 ---
-title: Virtual Color
-description: Create color placeholders for better theming and customization.
+title: 仮想カラー
+description: テーマ設定やカスタマイズをしやすくするために、色のプレースホルダーを作成します。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Chakra allows you to create a virtual color or color placeholder in your
-project. The `colorPalette` property is how you create virtual color.
+Chakra では、プロジェクト内に仮想カラー（色のプレースホルダー）を作成できます。仮想カラーは `colorPalette` プロパティを使って作成します。
 
 ```js
 <Box
@@ -17,17 +16,13 @@ project. The `colorPalette` property is how you create virtual color.
 </Box>
 ```
 
-This will translate to the `blue.100` background color and `blue.200` background
-color on hover.
+これは、背景色が `blue.100` になり、ホバー時に背景色が `blue.200` になるように変換されます。
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The fundamental requirement for virtual colors is that your colors must have a
-consistent naming convention. By default, Chakra use `50-950` color values for
-each color we provide.
+仮想カラーを使うための基本的な条件は、色の命名規則が一貫していることです。デフォルトでは、Chakra が提供する各色には `50-950` の色の値が使われています。
 
-This makes it easier for you to create and use virtual colors. Let's say we need
-to create a themable outline button from scratch.
+これにより、仮想カラーを作成して使うのが簡単になります。たとえば、テーマに対応したアウトラインボタンを一から作成する必要があるとします。
 
 ```jsx
 <chakra.button
@@ -42,9 +37,9 @@ to create a themable outline button from scratch.
 </chakra.button>
 ```
 
-### Recipes {/* #recipes */}
+### レシピ {/* #recipes */}
 
-Virtual colors are most useful when used with recipes.
+仮想カラーは、レシピと組み合わせて使うと最も便利です。
 
 ```js
 const buttonRecipe = defineRecipe({
@@ -73,9 +68,9 @@ const buttonRecipe = defineRecipe({
 })
 ```
 
-### Components {/* #components */}
+### コンポーネント {/* #components */}
 
-Most built-in components in Chakra support virtual colors.
+Chakra の組み込みコンポーネントのほとんどは、仮想カラーに対応しています。
 
 ```jsx
 <Button colorPalette="blue">Click me</Button>
@@ -84,10 +79,9 @@ Most built-in components in Chakra support virtual colors.
 </Button>
 ```
 
-### Dark mode {/* #dark-mode */}
+### ダークモード {/* #dark-mode */}
 
-Another amazing thing you can do with virtual colors is to use them with dark
-mode.
+仮想カラーでできるもう 1 つの素晴らしいことは、ダークモードと組み合わせて使うことです。
 
 ```jsx
 <Box
@@ -98,5 +92,4 @@ mode.
 </Box>
 ```
 
-> This element will have a `blue.600` background color in light mode and a
-> `blue.400` background color in dark mode.
+> この要素の背景色は、ライトモードでは `blue.600`、ダークモードでは `blue.400` になります。

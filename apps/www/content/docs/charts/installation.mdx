@@ -1,45 +1,42 @@
 ---
 title: Charts
-description: Creating beautiful charts with recharts and Chakra UI
+description: Recharts と Chakra UI で美しいチャートを作成する
 ---
 
 <Iframe
-  title="Chakra UI Charts Dashboard"
+  title="Chakra UI チャートダッシュボード"
   src="https://www.youtube.com/embed/GYgqlv6DBs8?si=hBuIjDffeXUzZ1Qj?rel=0&modestbranding=1&showinfo=0"
   allowFullScreen
 />
 
-Charts are designed to look great out of the box, seamlessly integrating with
-other Chakra UI's theming system. The charts are built on top of
-[recharts](https://recharts.org)
+チャートはそのままでも美しい見た目になるように設計されており、Chakra UI のテーマシステムとシームレスに統合されます。チャートは [recharts](https://recharts.org) をベースに構築されています。
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-Run the following command to install the charts and its peer dependencies.
+次のコマンドを実行して、チャートパッケージとそのピア依存関係をインストールします。
 
 ```bash
 npm i @chakra-ui/charts recharts
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 :::steps
 
-### Import the charts component {/* #import-the-charts-component */}
+### チャートコンポーネントをインポートする {/* #import-the-charts-component */}
 
-In most cases, you need to import the `Chart` and `useChart` hook from the
-`@chakra-ui/charts` package, then combine them with the components `recharts`
+ほとんどの場合、`@chakra-ui/charts` パッケージから `Chart` と `useChart` フックをインポートし、`recharts` のコンポーネントと組み合わせて使用します。
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
 import { Bar, BarChart, XAxis, YAxis } from "recharts"
 ```
 
-### Define chart data {/* #define-chart-data */}
+### チャートデータを定義する {/* #define-chart-data */}
 
-Pass the chart data to the `useChart` hook to create a chart instance.
+`useChart` フックにチャートデータを渡して、チャートインスタンスを作成します。
 
-> Learn more about the [`useChart`](/docs/charts/use-chart) hook.
+> [`useChart`](/docs/charts/use-chart) フックについて詳しく見る。
 
 ```tsx
 const chart = useChart({
@@ -50,10 +47,9 @@ const chart = useChart({
 })
 ```
 
-### Render the chart {/* #render-the-chart */}
+### チャートを描画する {/* #render-the-chart */}
 
-Depending on the chart type you need from the `recharts` library, wrap the chart
-component within the `Chart.Root` component.
+必要なチャートタイプに応じて `recharts` ライブラリのチャートコンポーネントを選び、`Chart.Root` コンポーネントでラップします。
 
 ```tsx
 <Chart.Root chart={chart}>
@@ -71,25 +67,21 @@ component within the `Chart.Root` component.
 
 :::
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-The charts component is built on top of [Recharts](https://recharts.org), so you
-can use all the customization options that Recharts provides.
+チャートコンポーネントは [Recharts](https://recharts.org) をベースに構築されているため、Recharts が提供するすべてのカスタマイズオプションを利用できます。
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-The `useChart` hook provides a `color` function that you can use to query
-semantic colors for the chart component from `recharts`.
+`useChart` フックは `color` 関数を提供しており、`recharts` のチャートコンポーネント向けにセマンティックカラーを参照するために使用できます。
 
 ```tsx
 <CartesianGrid stroke={chart.color("border.muted")} />
 ```
 
-### Formatters {/* #formatters */}
+### フォーマッター {/* #formatters */}
 
-The `useChart` hook provides a `formatDate` and `formatNumber` function that you
-can use to format the date and number respectively. This is useful for
-formatting the x, y axis labels and tooltips.
+`useChart` フックは、それぞれ日付と数値をフォーマットするための `formatDate` 関数と `formatNumber` 関数を提供しています。X 軸・Y 軸のラベルやツールチップのフォーマットに便利です。
 
 ```tsx
 // format the x-axis labels
@@ -99,15 +91,13 @@ formatting the x, y axis labels and tooltips.
 <YAxis tickFormatter={chart.formatNumber({ maximumFractionDigits: 1 })} />
 ```
 
-## FAQ {/* #faq */}
+## よくある質問 {/* #faq */}
 
-### "lanes" is read-only error with React 19 {/* #lanes-is-read-only-error-with-react-19 */}
+### React 19 で「"lanes" is read-only」エラーが発生する {/* #lanes-is-read-only-error-with-react-19 */}
 
-This error occurs when using recharts 3.6+ with React 19 due to a bug in
-[immer](https://github.com/immerjs/immer) 11.0.0, which recharts uses via Redux.
-The fix is to ensure immer is resolved to version 11.0.1 or above.
+このエラーは、React 19 で recharts 3.6 以降を使用した場合に、recharts が Redux 経由で使用している [immer](https://github.com/immerjs/immer) 11.0.0 のバグによって発生します。解決するには、immer がバージョン 11.0.1 以上に解決されるようにします。
 
-Add an override to your `package.json`:
+`package.json` にオーバーライドを追加してください。
 
 :::code-group
 
@@ -139,14 +129,11 @@ Add an override to your `package.json`:
 
 :::
 
-Then run your package manager's install command to apply the change.
+その後、使用しているパッケージマネージャーのインストールコマンドを実行して変更を適用します。
 
-### ResponsiveContainer vs responsive prop {/* #responsivecontainer-vs-responsive-prop */}
+### ResponsiveContainer と responsive prop の違い {/* #responsivecontainer-vs-responsive-prop */}
 
-Use the `responsive` prop on the chart component instead of wrapping it in
-`ResponsiveContainer`. The `responsive` prop (available in recharts 3.3+) is the
-recommended approach and avoids React 19 compatibility issues that
-`ResponsiveContainer` can trigger due to its resize-based state updates.
+チャートコンポーネントを `ResponsiveContainer` でラップするのではなく、チャートコンポーネントの `responsive` prop を使用してください。`responsive` prop（recharts 3.3 以降で利用可能）が推奨されており、`ResponsiveContainer` のリサイズに基づく状態更新によって引き起こされる React 19 との互換性の問題を回避できます。
 
 ```tsx
 <Chart.Root chart={chart}>

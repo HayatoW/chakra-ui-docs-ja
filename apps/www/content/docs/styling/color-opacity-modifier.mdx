@@ -1,17 +1,15 @@
 ---
-title: Color opacity modifier
-description: How to dynamically set the opacity of a raw color or color token
+title: 色の不透明度修飾子
+description: 生の色やカラートークンの不透明度を動的に設定する方法
 ---
 
-Every color related style property can use the
-[`color-mix`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
-shortcut to apply opacity to a color.
+色に関するスタイルプロパティでは、どれでも [`color-mix`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix) のショートカットを使って色に不透明度を適用できます。
 
-## Syntax {/* #syntax */}
+## 構文 {/* #syntax */}
 
-The general syntax is `{color}/{opacity}`. For example: `bg="red.300/40"`.
+一般的な構文は `{color}/{opacity}` です。例: `bg="red.300/40"`
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 <Text bg="red.300/40" color="white">
@@ -19,7 +17,7 @@ The general syntax is `{color}/{opacity}`. For example: `bg="red.300/40"`.
 </Text>
 ```
 
-This will generate something like this:
+これにより、次のような CSS が生成されます。
 
 ```css {2,3}
 .css-sxdf {
@@ -29,12 +27,11 @@ This will generate something like this:
 }
 ```
 
-### CSS Variables {/* #css-variables */}
+### CSS 変数 {/* #css-variables */}
 
-This feature can be used in css variables as well. This is useful for creating
-one-off color token in a component.
+この機能は CSS 変数でも使えます。コンポーネント内で一度だけ使うカラートークンを作るときに便利です。
 
-The token reference syntax `{}` is required for this to work.
+これを機能させるには、トークン参照構文 `{}` が必要です。
 
 ```tsx
 <Box css={{ "--bg": "{colors.red.400/40}" }}>

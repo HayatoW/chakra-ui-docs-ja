@@ -1,25 +1,22 @@
 ---
-title: RTL Support
-description: How to use Chakra UI with RTL languages
+title: RTL サポート
+description: RTL 言語で Chakra UI を使用する方法
 publishedAt: "2025-01-03"
 collection: overview
 ---
 
-Chakra UI v3.0 supports RTL languages. The key things you need to know are:
+Chakra UI v3.0 は RTL 言語をサポートしています。押さえておくべき重要なポイントは以下のとおりです。
 
-- The `dir` prop on the `html` element or any parent element
-- The `LocaleProvider` component is used to set the `locale` and `dir` on logic
-  based components from Ark UI
+- `html` 要素または任意の親要素の `dir` prop
+- Ark UI のロジックベースコンポーネントに `locale` と `dir` を設定するために使用される `LocaleProvider` コンポーネント
 
-When these are set, the components will be rendered in the correct direction and
-the accessibility attributes will be set correctly.
+これらを設定すると、コンポーネントが正しい方向で描画され、アクセシビリティ属性も正しく設定されます。
 
 <ExampleTabs name="locale-provider-basic" />
 
-## Setting the `dir` prop {/* #setting-the-dir-prop */}
+## `dir` prop を設定する {/* #setting-the-dir-prop */}
 
-The `dir` prop on the `html` element or any parent element will set the
-direction of the component.
+`html` 要素または任意の親要素の `dir` prop によって、コンポーネントの方向が設定されます。
 
 ```tsx /dir="rtl"/
 <html dir="rtl">
@@ -28,10 +25,9 @@ direction of the component.
 </html>
 ```
 
-## Using the `LocaleProvider` component {/* #using-the-localeprovider-component */}
+## `LocaleProvider` コンポーネントを使用する {/* #using-the-localeprovider-component */}
 
-The `LocaleProvider` component is used to set the `locale` and `dir` on logic
-based components from Ark UI.
+`LocaleProvider` コンポーネントは、Ark UI のロジックベースコンポーネントに `locale` と `dir` を設定するために使用します。
 
 ```tsx {1}
 <LocaleProvider locale="ar-Ar">
@@ -40,11 +36,11 @@ based components from Ark UI.
 </LocaleProvider>
 ```
 
-> Ensure you wrap the root component in the `LocaleProvider` component.
+> ルートコンポーネントを必ず `LocaleProvider` コンポーネントでラップしてください。
 
-## Conclusion {/* #conclusion */}
+## まとめ {/* #conclusion */}
 
-Bringing it all together, here's how the RTL support works:
+すべてを組み合わせると、RTL サポートは次のように動作します。
 
 ```tsx {1} /dir="rtl"/
 <LocaleProvider locale="ar-Ar">

@@ -1,26 +1,20 @@
 ---
-title: Styling Performance
-description:
-  Optimize styling performance by avoiding dynamic conditional styles and using
-  data attributes, style attributes, and recipes
+title: スタイリングのパフォーマンス
+description: 動的な条件付きスタイルを避け、データ属性・style 属性・レシピを活用してスタイリングのパフォーマンスを最適化する
 publishedAt: "2025-11-19"
 collection: styling
 ---
 
-Optimizing styling performance is crucial for maintaining smooth user
-experiences, especially in complex applications. This guide covers best
-practices for styling components in Chakra UI with a focus on performance.
+スタイリングのパフォーマンスを最適化することは、特に複雑なアプリケーションにおいてスムーズなユーザー体験を維持するために不可欠です。このガイドでは、パフォーマンスに焦点を当てた Chakra UI コンポーネントのスタイリングのベストプラクティスを紹介します。
 
-## The Cost of Dynamic Styles {/* #the-cost-of-dynamic-styles */}
+## 動的スタイルのコスト {/* #the-cost-of-dynamic-styles */}
 
-Dynamic styling through inline CSS props can impact performance in several ways:
+インライン CSS props による動的なスタイリングは、いくつかの面でパフォーマンスに影響を与える可能性があります。
 
-- **Runtime calculations**: Dynamic styles require computation on every render
-- **CSS-in-JS overhead**: Processing style objects into CSS strings introduces
-  additional processing time
-- **Memory usage**: Creating new style objects causes garbage collection
-  pressure
-- **React reconciliation**: Changing inline styles triggers React re-renders
+- **ランタイム計算**: 動的スタイルはレンダーのたびに計算が必要になります
+- **CSS-in-JS のオーバーヘッド**: スタイルオブジェクトを CSS 文字列に変換する処理に追加の時間がかかります
+- **メモリ使用量**: 新しいスタイルオブジェクトを生成することでガベージコレクションの負荷が高まります
+- **React のリコンシリエーション**: インラインスタイルの変更が React の再レンダーを引き起こします
 
 ```tsx
 // ❌ Avoid: Dynamic styles recalculated on every render
@@ -37,11 +31,9 @@ const Component = ({ isActive, size }) => {
 }
 ```
 
-## Static vs Dynamic: The Key Rule {/* #static-vs-dynamic-the-key-rule */}
+## 静的と動的: 重要なルール {/* #static-vs-dynamic-the-key-rule */}
 
-Static styles are fine whether you write them as style props or in the `css`
-prop. The performance concern is primarily about **dynamic conditional style
-values during render**, not about style props in general.
+静的なスタイルは、スタイル props として書いても `css` prop に書いても問題ありません。パフォーマンス上の懸念は主に **レンダー時の動的な条件付きスタイル値** に関するものであり、スタイル props 一般の問題ではありません。
 
 ```tsx
 // ✅ Fine: static style props
@@ -71,16 +63,13 @@ const Component = () => {
 }
 ```
 
-Use whichever is more readable for your component. For simple static styles,
-style props are usually the clearest choice.
+コンポーネントにとって読みやすい方を選んでください。シンプルな静的スタイルであれば、通常はスタイル props が最も分かりやすい選択です。
 
-## Performance-First Patterns {/* #performance-first-patterns */}
+## パフォーマンス重視のパターン {/* #performance-first-patterns */}
 
-### 1. Use Data Attributes for State-Based Styling {/* #1-use-data-attributes-for-state-based-styling */}
+### 1. 状態ベースのスタイリングにはデータ属性を使う {/* #1-use-data-attributes-for-state-based-styling */}
 
-Data attributes provide a performant way to handle state-based styling without
-dynamic conditional style props. The styles are pre-compiled and don't change at
-runtime.
+データ属性を使うと、動的な条件付きスタイル props を使わずに、高パフォーマンスに状態ベースのスタイリングを扱えます。スタイルは事前にコンパイルされ、実行時に変化しません。
 
 ```tsx
 // ✅ Better: Keep static styles as style props, use css for selector logic
@@ -109,10 +98,9 @@ const Component = ({ isActive, isDisabled }) => {
 }
 ```
 
-### 2. Leverage CSS Variables for Dynamic Values {/* #2-leverage-css-variables-for-dynamic-values */}
+### 2. 動的な値には CSS 変数を活用する {/* #2-leverage-css-variables-for-dynamic-values */}
 
-For truly dynamic values (like animations or user-controlled properties), use
-CSS variables instead of inline styles.
+アニメーションやユーザーが制御するプロパティなど、真に動的な値にはインラインスタイルではなく CSS 変数を使用します。
 
 ```tsx
 // ✅ Better: CSS variables for dynamic values
@@ -138,10 +126,9 @@ const ProgressBar = ({ progress }) => {
 }
 ```
 
-### 3. Use Recipes for Variant-Based Styling {/* #3-use-recipes-for-variant-based-styling */}
+### 3. バリアントベースのスタイリングにはレシピを使う {/* #3-use-recipes-for-variant-based-styling */}
 
-Recipes provide the most performant way to handle variant-based styling. All
-styles are pre-compiled and optimized at build time.
+レシピは、バリアントベースのスタイリングを扱ううえで最もパフォーマンスに優れた方法です。すべてのスタイルはビルド時に事前コンパイルおよび最適化されます。
 
 ```tsx
 // ✅ Best: Use recipes for variants
@@ -203,10 +190,9 @@ const App = () => (
 )
 ```
 
-### 4. Use Style Attributes for One-Off Dynamic Values {/* #4-use-style-attributes-for-one-off-dynamic-values */}
+### 4. 単発の動的な値には style 属性を使う {/* #4-use-style-attributes-for-one-off-dynamic-values */}
 
-For single dynamic values that don't fit into variants, use the style attribute
-sparingly with CSS variables.
+バリアントに収まらない単発の動的な値には、CSS 変数と組み合わせて style 属性を控えめに使用します。
 
 ```tsx
 // ✅ OK for one-off dynamic values
@@ -223,30 +209,22 @@ const CustomComponent = ({ rotation, scale }) => {
 }
 ```
 
-## Performance Checklist {/* #performance-checklist */}
+## パフォーマンスチェックリスト {/* #performance-checklist */}
 
-Before shipping your component, consider:
+コンポーネントを出荷する前に、次の点を確認してください。
 
-- [ ] **Are all style variants handled by recipes?** Steer clear of inline
-      conditional styles.
-- [ ] **Is state styling managed through data attributes?** Refrain from using
-      dynamic props for state changes.
-- [ ] **Are any dynamic values applied as CSS variables?** Avoid setting
-      individual style objects inline.
-- [ ] **Are class names static and consistent?** Prevent className recreation
-      and style object allocation on each render.
+- [ ] **すべてのスタイルバリアントはレシピで扱われていますか？** インラインの条件付きスタイルは避けましょう。
+- [ ] **状態に応じたスタイリングはデータ属性で管理されていますか？** 状態変化に動的 props を使うのは控えましょう。
+- [ ] **動的な値は CSS 変数として適用されていますか？** 個別のスタイルオブジェクトをインラインで設定するのは避けましょう。
+- [ ] **クラス名は静的で一貫していますか？** レンダーごとの className の再生成やスタイルオブジェクトの割り当てを防ぎましょう。
 
-## Zero-Runtime Alternative {/* #zero-runtime-alternative */}
+## ゼロランタイムの代替手段 {/* #zero-runtime-alternative */}
 
-If your application requires absolute zero runtime CSS-in-JS overhead, consider
-using **Panda CSS** with **Ark UI** as an alternative stack:
+アプリケーションで CSS-in-JS のランタイムオーバーヘッドを完全にゼロにする必要がある場合は、代替スタックとして **Panda CSS** と **Ark UI** の組み合わせを検討してください。
 
-### Panda CSS + Chakra UI Preset {/* #panda-css--chakra-ui-preset */}
+### Panda CSS + Chakra UI プリセット {/* #panda-css--chakra-ui-preset */}
 
-[Panda CSS](https://panda-css.com) is a build-time CSS-in-JS solution that
-generates static CSS files with zero runtime overhead. You can use the
-`@chakra-ui/panda-preset` to get all of Chakra UI's design tokens, recipes, and
-patterns in a zero-runtime environment.
+[Panda CSS](https://panda-css.com) は、ランタイムオーバーヘッドなしで静的な CSS ファイルを生成するビルド時 CSS-in-JS ソリューションです。`@chakra-ui/panda-preset` を使用することで、ゼロランタイム環境でも Chakra UI のすべてのデザイントークン、レシピ、パターンを利用できます。
 
 ```bash
 # Install dependencies
@@ -284,8 +262,7 @@ function App() {
 
 ### Panda CSS + Ark UI {/* #panda-css--ark-ui */}
 
-For unstyled, accessible components with zero runtime, combine Panda CSS with
-[Ark UI](https://ark-ui.com):
+ゼロランタイムでスタイルなし・アクセシブルなコンポーネントを使う場合は、Panda CSS と [Ark UI](https://ark-ui.com) を組み合わせます。
 
 ```tsx
 import { Dialog } from "@ark-ui/react/dialog"
@@ -309,8 +286,6 @@ export const Modal = () => {
 }
 ```
 
-## Summary {/* #summary */}
+## まとめ {/* #summary */}
 
-By following these patterns, you'll create applications that are not only fast
-but also maintainable and scalable. The key is to **move styling logic from
-runtime to build time whenever possible**.
+これらのパターンに従うことで、高速であるだけでなく保守性と拡張性にも優れたアプリケーションを構築できます。鍵となるのは、**可能な限りスタイリングのロジックをランタイムからビルド時へ移すこと** です。

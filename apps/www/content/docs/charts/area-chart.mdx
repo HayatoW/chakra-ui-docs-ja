@@ -1,8 +1,6 @@
 ---
 title: Area Chart
-description:
-  Used to display quantitative data by filling the area between the line and
-  axis, showing trends and patterns over time
+description: 線と軸の間の領域を塗りつぶして定量データを表示し、時間の経過に伴う傾向やパターンを示すために使用します
 links:
   storybook: charts-area-chart--basic
   recharts: https://recharts.github.io/en-US/api/AreaChart
@@ -10,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/area-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -27,34 +25,31 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Value Axis {/* #value-axis */}
+### 値軸 {/* #value-axis */}
 
-Use the `YAxis` component from `recharts` to display the y-axis.
+Y 軸を表示するには、`recharts` の `YAxis` コンポーネントを使用します。
 
 <ExampleTabs name="charts/area-chart-with-value-axis" />
 
-### Dashed Area {/* #dashed-area */}
+### 破線エリア {/* #dashed-area */}
 
-Set the `strokeDasharray` prop to the `series` you want to display as a dashed
-line.
+破線として表示したい `series` に `strokeDasharray` prop を設定します。
 
 <ExampleTabs name="charts/area-chart-with-dashed-area" />
 
-### Gradient Area {/* #gradient-area */}
+### グラデーションエリア {/* #gradient-area */}
 
-Use the `Chart.Gradient` component to create a gradient fill for the area.
+エリアにグラデーションの塗りつぶしを作成するには、`Chart.Gradient` コンポーネントを使用します。
 
-> **Note:** The `id` of the gradient must be unique and referenced in the `fill`
-> prop of the `Area` component.
+> **注意**: グラデーションの `id` は一意である必要があり、`Area` コンポーネントの `fill` prop で参照します。
 
 <ExampleTabs name="charts/area-chart-with-gradient" />
 
-### Fill With Value {/* #fill-with-value */}
+### 値に応じた塗りつぶし {/* #fill-with-value */}
 
-Use the `Chart.Gradient` component to create a gradient fill that changes from
-one color to another based on the value.
+`Chart.Gradient` コンポーネントを使用すると、値に応じてある色から別の色へ変化するグラデーションの塗りつぶしを作成できます。
 
 ```tsx {4-7}
 <defs>
@@ -68,25 +63,23 @@ one color to another based on the value.
 </defs>
 ```
 
-When the value is positive, it uses the first color, and when negative, it uses
-the second color.
+値が正の場合は 1 つ目の色が、負の場合は 2 つ目の色が使用されます。
 
 <ExampleTabs name="charts/area-chart-fill-with-value" />
 
-### Percent {/* #percent */}
+### パーセント {/* #percent */}
 
-To render the area chart as a percentage, with value normalized to 100%:
+値を 100% に正規化してエリアチャートをパーセンテージで描画するには、次の設定を行います。
 
-- Set the `stackId` prop on the `Area` component to the same value
-- Set the `stackOffset` prop to `expand` on the `AreaChart` component
-- Format the y-axis via the `tickFormatter` prop to percentage format
+- `Area` コンポーネントの `stackId` prop に同じ値を設定します
+- `AreaChart` コンポーネントの `stackOffset` prop に `expand` を設定します
+- `tickFormatter` prop を使って Y 軸をパーセント形式にフォーマットします
 
 <ExampleTabs name="charts/area-chart-percent" />
 
-### Dots {/* #dots */}
+### ドット {/* #dots */}
 
-Set the `dot` prop on the `Area` component to display dots that map to each data
-point.
+各データポイントに対応するドットを表示するには、`Area` コンポーネントに `dot` prop を設定します。
 
 ```tsx
 <Area dot={{ fill: "red", fillOpacity: 1 }} activeDot={false} />
@@ -94,35 +87,29 @@ point.
 
 <ExampleTabs name="charts/area-chart-with-dots" />
 
-### Connect Nulls {/* #connect-nulls */}
+### null 値の接続 {/* #connect-nulls */}
 
-Pass the `connectNulls` prop to the `Area` component to connect data points even
-when there are `null` values in between. This is useful when you want to show a
-continuous line despite missing data points.
+間に `null` 値がある場合でもデータポイント同士を接続するには、`Area` コンポーネントに `connectNulls` prop を渡します。欠損データポイントがあっても連続した線を表示したい場合に便利です。
 
 <ExampleTabs name="charts/area-chart-with-nulls" />
 
-### Reference Line {/* #reference-line */}
+### 基準線 {/* #reference-line */}
 
-Use the `ReferenceLine` component from `recharts` to add a reference line to
-your chart. A reference line is useful when you want to highlight a specific
-value in the chart.
+チャートに基準線を追加するには、`recharts` の `ReferenceLine` コンポーネントを使用します。基準線は、チャート内の特定の値を強調したい場合に便利です。
 
 <ExampleTabs name="charts/area-chart-with-reference-lines" />
 
-### Reference Area {/* #reference-area */}
+### 基準エリア {/* #reference-area */}
 
-Use the `ReferenceArea` component from `recharts` to add a reference area to
-your chart. A reference area is useful when you want to highlight a specific
-range in the chart.
+チャートに基準エリアを追加するには、`recharts` の `ReferenceArea` コンポーネントを使用します。基準エリアは、チャート内の特定の範囲を強調したい場合に便利です。
 
 <ExampleTabs name="charts/area-chart-with-reference-area" />
 
-### Area Types {/* #area-types */}
+### エリアの種類 {/* #area-types */}
 
-Recharts provides flexible support for various kinds of area charts.
+Recharts は、さまざまな種類のエリアチャートを柔軟にサポートしています。
 
-Below are the different types of area charts you can create:
+作成できるエリアチャートの種類は以下のとおりです。
 
 <Box mt="12" borderWidth="1px" ps="3" pe="10" py="10" rounded="l2">
   <ExamplePreview name="charts/area-chart-with-types" />
