@@ -1,21 +1,21 @@
 ---
-title: Layer Styles
-description: Learn how to use layer styles to define visual properties.
+title: レイヤースタイル
+description: レイヤースタイルを使って視覚的なプロパティを定義する方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Layer styles allow you to define visual properties. The common properties are:
+レイヤースタイルを使うと、視覚的なプロパティを定義できます。よく使われるプロパティは次のとおりです。
 
-- Color or text color
-- Background color
-- Border width and border color
-- Box shadow
-- Opacity
+- 色またはテキストの色
+- 背景色
+- ボーダーの幅とボーダーの色
+- ボックスシャドウ
+- 不透明度
 
-## Defining layer styles {/* #defining-layer-styles */}
+## レイヤースタイルを定義する {/* #defining-layer-styles */}
 
-Layer styles are defined using the `defineLayerStyles` function.
+レイヤースタイルは `defineLayerStyles` 関数を使って定義します。
 
 ```js title="layer-styles.ts"
 import { defineLayerStyles } from "@chakra-ui/react"
@@ -32,16 +32,15 @@ const layerStyles = defineLayerStyles({
 })
 ```
 
-## Built-in layer styles {/* #built-in-layer-styles */}
+## 組み込みのレイヤースタイル {/* #built-in-layer-styles */}
 
-Chakra UI provides a set of built-in layer styles.
+Chakra UI には、組み込みのレイヤースタイルが用意されています。
 
 <ExamplePreview name="tokens/layer-style" />
 
-## Updating the theme {/* #updating-the-theme */}
+## テーマを更新する {/* #updating-the-theme */}
 
-To use the layer styles, update the `theme` object with the `layerStyles`
-property.
+レイヤースタイルを使うには、`theme` オブジェクトの `layerStyles` プロパティを更新します。
 
 ```js title="theme.ts"
 import { createSystem, defineConfig } from "@chakra-ui/react"
@@ -56,17 +55,15 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-After updating the theme, run the `typegen` command to generate the typings. See
-the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen in
-postinstall, CI, and monorepos.
+テーマを更新したら、`typegen` コマンドを実行して型定義を生成します。postinstall、CI、モノレポで typegen を実行する方法は [CLI のドキュメント](/docs/get-started/cli#chakra-typegen) を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen
 ```
 
-## Using layer styles {/* #using-layer-styles */}
+## レイヤースタイルを使う {/* #using-layer-styles */}
 
-Now you can use `layerStyle` property in your components.
+これで、コンポーネントで `layerStyle` プロパティを使えるようになります。
 
 ```jsx
 <Box layerStyle="container">This is inside a container style</Box>

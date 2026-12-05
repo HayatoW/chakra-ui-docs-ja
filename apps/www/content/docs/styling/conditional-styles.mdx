@@ -1,23 +1,21 @@
 ---
-title: Conditional Styles
-description: Learn how to use conditional and responsive styles in Chakra.
+title: 条件付きスタイル
+description: Chakra で条件付きスタイルとレスポンシブなスタイルを使う方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Chakra allows you to write styles for pseudo states, media queries, and custom
-data attributes with the conditional style props.
+Chakra では、条件付きスタイル props を使って、疑似状態、メディアクエリ、カスタムのデータ属性に対するスタイルを書けます。
 
 :::note
 
-See the list of [built-in conditions](#reference) below.
+[組み込みの条件](#reference) の一覧は下記を参照してください。
 
 :::
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-For example, here's how to change the background color of a button when it's
-hovered:
+たとえば、ボタンにホバーしたときに背景色を変えるには次のようにします。
 
 ```jsx
 <Box bg="red.500" _hover={{ bg: "red.700" }}>
@@ -25,11 +23,11 @@ hovered:
 </Box>
 ```
 
-### Nested condition {/* #nested-condition */}
+### ネストした条件 {/* #nested-condition */}
 
-Conditional values can be nested to create complex selector rules.
+条件付きの値はネストして、複雑なセレクタールールを作れます。
 
-Here's how to change the background color of an element when in focus on hover:
+ホバー中にフォーカスされたときに要素の背景色を変えるには次のようにします。
 
 ```jsx
 <Box bg={{ base: "red.500", _hover: { _focus: "red.700" } }}>
@@ -37,10 +35,9 @@ Here's how to change the background color of an element when in focus on hover:
 </Box>
 ```
 
-### At Rules {/* #at-rules */}
+### アットルール {/* #at-rules */}
 
-This also works with the supported at-rules (`@media`, `@layer`, `@container`,
-`@supports`, and `@page`):
+これは、サポートされているアットルール（`@media`、`@layer`、`@container`、`@supports`、`@page`）でも機能します。
 
 ```tsx
 <Box
@@ -54,12 +51,11 @@ This also works with the supported at-rules (`@media`, `@layer`, `@container`,
 </Box>
 ```
 
-## Pseudo Classes {/* #pseudo-classes */}
+## 疑似クラス {/* #pseudo-classes */}
 
-### Hover, Active, Focus, and Disabled {/* #hover-active-focus-and-disabled */}
+### ホバー、アクティブ、フォーカス、無効 {/* #hover-active-focus-and-disabled */}
 
-Here's an example of how to style the hover, active, focus, and disabled states
-of an element
+要素のホバー、アクティブ、フォーカス、無効の各状態にスタイルを設定する例を次に示します
 
 ```jsx
 <chakra.button
@@ -72,10 +68,9 @@ of an element
 </chakra.button>
 ```
 
-### First, Last, Odd, Even {/* #first-last-odd-even */}
+### 最初、最後、奇数、偶数 {/* #first-last-odd-even */}
 
-Here's an example of how to style the first, last, odd, and even elements in a
-list
+リストの最初、最後、奇数番目、偶数番目の要素にスタイルを設定する例を次に示します
 
 ```jsx
 <Box as="ul">
@@ -92,7 +87,7 @@ list
 </Box>
 ```
 
-You can also style even and odd elements using the `_even` and `_odd` modifier
+`_even` と `_odd` 修飾子を使って、偶数番目と奇数番目の要素にスタイルを設定することもできます
 
 ```jsx
 <table>
@@ -106,12 +101,11 @@ You can also style even and odd elements using the `_even` and `_odd` modifier
 </table>
 ```
 
-## Pseudo Elements {/* #pseudo-elements */}
+## 疑似要素 {/* #pseudo-elements */}
 
-### Before and After {/* #before-and-after */}
+### Before と After {/* #before-and-after */}
 
-To style the `::before` and `::after` pseudo elements of an element, use the
-`_before` and `_after` modifiers
+要素の `::before` と `::after` 疑似要素にスタイルを設定するには、`_before` と `_after` 修飾子を使います
 
 ```jsx /_before/
 <Box _before={{ content: '"👋"' }} _after={{ content: '"🥂"' }}>
@@ -119,10 +113,9 @@ To style the `::before` and `::after` pseudo elements of an element, use the
 </Box>
 ```
 
-### Placeholder {/* #placeholder */}
+### プレースホルダー {/* #placeholder */}
 
-To style the placeholder text of any input or textarea, use the `_placeholder`
-modifier:
+input や textarea のプレースホルダーテキストにスタイルを設定するには、`_placeholder` 修飾子を使います。
 
 ```jsx {3}
 <chakra.input
@@ -131,9 +124,9 @@ modifier:
 />
 ```
 
-### File Inputs {/* #file-inputs */}
+### ファイル入力 {/* #file-inputs */}
 
-To style the file input button, use the `_file` modifier:
+ファイル入力のボタンにスタイルを設定するには、`_file` 修飾子を使います。
 
 ```jsx {3}
 <chakra.input
@@ -142,48 +135,41 @@ To style the file input button, use the `_file` modifier:
 />
 ```
 
-## Media Queries {/* #media-queries */}
+## メディアクエリ {/* #media-queries */}
 
-### Reduced Motion {/* #reduced-motion */}
+### モーションの低減 {/* #reduced-motion */}
 
-Use the `_motionReduce` and `_motionSafe` modifiers to style an element based on
-the user's motion preference:
+ユーザーのモーションの設定に応じて要素にスタイルを設定するには、`_motionReduce` と `_motionSafe` 修飾子を使います。
 
 ```jsx
 <Box _motionSafe={{ transition: "all 0.3s" }}>Hello</Box>
 ```
 
-### Color Scheme {/* #color-scheme */}
+### カラースキーム {/* #color-scheme */}
 
-The `prefers-color-scheme` media feature is used to detect if the user has
-requested the system to use a light or dark color theme.
+`prefers-color-scheme` メディア特性は、ユーザーがシステムにライトとダークのどちらのカラーテーマを使うよう求めているかを検出するために使います。
 
-Use the `_osLight` and `_osDark` modifiers to style an element based on the
-user's color scheme preference:
+ユーザーのカラースキームの設定に応じて要素にスタイルを設定するには、`_osLight` と `_osDark` 修飾子を使います。
 
 ```jsx
 <chakra.div bg={{ base: "white", _osDark: "black" }}>Hello</chakra.div>
 ```
 
-### Color Contrast {/* #color-contrast */}
+### コントラスト {/* #color-contrast */}
 
-The `prefers-contrast` media feature is used to detect if the user has requested
-the system use a high or low contrast theme.
+`prefers-contrast` メディア特性は、ユーザーがシステムに高コントラストと低コントラストのどちらのテーマを使うよう求めているかを検出するために使います。
 
-Use the `_highContrast` and `_lessContrast` modifiers to style an element based
-on the user's color contrast preference:
+ユーザーのコントラストの設定に応じて要素にスタイルを設定するには、`_highContrast` と `_lessContrast` 修飾子を使います。
 
 ```jsx
 <Box bg={{ base: "white", _highContrast: "black" }}>Hello</Box>
 ```
 
-### Orientation {/* #orientation */}
+### 画面の向き {/* #orientation */}
 
-The `orientation` media feature is used to detect if the user has a device in
-portrait or landscape mode.
+`orientation` メディア特性は、ユーザーのデバイスが縦向きと横向きのどちらになっているかを検出するために使います。
 
-Use the `_portrait` and `_landscape` modifiers to style an element based on the
-user's device orientation:
+ユーザーのデバイスの向きに応じて要素にスタイルを設定するには、`_portrait` と `_landscape` 修飾子を使います。
 
 ```jsx
 <Box pb="4" _portrait={{ pb: "8" }}>
@@ -191,17 +177,17 @@ user's device orientation:
 </Box>
 ```
 
-## Selectors {/* #selectors */}
+## セレクター {/* #selectors */}
 
-### Arbitrary selectors {/* #arbitrary-selectors */}
+### 任意のセレクター {/* #arbitrary-selectors */}
 
-For arbitrary, use the `css` prop to write styles for one-off selectors:
+任意のセレクターについては、`css` prop を使って一度きりのセレクターに対するスタイルを書きます。
 
 ```tsx
 <Box css={{ "&[data-state=closed]": { color: "red.300" } }} />
 ```
 
-Here's another example that targets the child elements of a parent element:
+親要素の子要素を対象にする別の例を次に示します。
 
 ```tsx
 <Box
@@ -211,11 +197,9 @@ Here's another example that targets the child elements of a parent element:
 />
 ```
 
-### Group Selectors {/* #group-selectors */}
+### グループセレクター {/* #group-selectors */}
 
-To style an element based on its parent element's state or attribute, add the
-`group` class to the parent element, and use any of the `_group*` modifiers on
-the child element.
+親要素の状態や属性に応じて要素にスタイルを設定するには、親要素に `group` クラスを追加し、子要素で `_group*` 修飾子のいずれかを使います。
 
 ```jsx
 <div className="group">
@@ -223,14 +207,11 @@ the child element.
 </div>
 ```
 
-This modifier works for every pseudo class modifiers like `_groupHover`,
-`_groupActive`, `_groupFocus`, and `_groupDisabled`, etc.
+この修飾子は、`_groupHover`、`_groupActive`、`_groupFocus`、`_groupDisabled` など、すべての疑似クラス修飾子で機能します。
 
-### Sibling Selectors {/* #sibling-selectors */}
+### 兄弟セレクター {/* #sibling-selectors */}
 
-To style an element based on its sibling element's state or attribute, add the
-`peer` class to the sibling element, and use any of the `_peer*` modifiers on
-the target element.
+兄弟要素の状態や属性に応じて要素にスタイルを設定するには、兄弟要素に `peer` クラスを追加し、対象の要素で `_peer*` 修飾子のいずれかを使います。
 
 ```jsx /_peerHover={{ bg: "red.500" }}/
 <div>
@@ -239,15 +220,13 @@ the target element.
 </div>
 ```
 
-> **Note:** This only works for when the element marked with `peer` is a
-> previous siblings, that is, it comes before the element you want to start.
+> **注意:** これは、`peer` を付けた要素が前の兄弟要素である場合、つまりスタイルを設定したい要素より前にある場合にのみ機能します。
 
-## Data Attribute {/* #data-attribute */}
+## データ属性 {/* #data-attribute */}
 
-### LTR and RTL {/* #ltr-and-rtl */}
+### LTR と RTL {/* #ltr-and-rtl */}
 
-To style an element based on the direction of the text, use the `_ltr` and
-`_rtl` modifiers
+テキストの方向に応じて要素にスタイルを設定するには、`_ltr` と `_rtl` 修飾子を使います
 
 ```jsx {2}
 <div dir="ltr">
@@ -257,10 +236,9 @@ To style an element based on the direction of the text, use the `_ltr` and
 </div>
 ```
 
-### State {/* #state */}
+### 状態 {/* #state */}
 
-To style an element based on its `data-{state}` attribute, use the corresponding
-`_{state}` modifier
+`data-{state}` 属性に応じて要素にスタイルを設定するには、対応する `_{state}` 修飾子を使います
 
 ```jsx /_loading/
 <Box data-loading _loading={{ bg: "gray.500" }}>
@@ -268,8 +246,7 @@ To style an element based on its `data-{state}` attribute, use the corresponding
 </Box>
 ```
 
-This works for common states like `data-active`, `data-disabled`, `data-focus`,
-`data-hover`, `data-invalid`, `data-required`, and `data-valid`.
+これは、`data-active`、`data-disabled`、`data-focus`、`data-hover`、`data-invalid`、`data-required`、`data-valid` などの一般的な状態で機能します。
 
 ```jsx /_active/
 <Box data-active _active={{ bg: "gray.500" }}>
@@ -277,10 +254,9 @@ This works for common states like `data-active`, `data-disabled`, `data-focus`,
 </Box>
 ```
 
-### Orientation {/* #orientation-1 */}
+### 向き {/* #orientation-1 */}
 
-To style an element based on its `data-orientation` attribute, use the
-`_horizontal` and `_vertical` modifiers
+`data-orientation` 属性に応じて要素にスタイルを設定するには、`_horizontal` と `_vertical` 修飾子を使います
 
 ```jsx
 <Box
@@ -292,10 +268,9 @@ To style an element based on its `data-orientation` attribute, use the
 </Box>
 ```
 
-## ARIA Attribute {/* #aria-attribute */}
+## ARIA 属性 {/* #aria-attribute */}
 
-To style an element based on its `aria-{state}=true` attribute, use the
-corresponding `_{state}` prop
+`aria-{state}=true` 属性に応じて要素にスタイルを設定するには、対応する `_{state}` prop を使います
 
 ```jsx
 <Box aria-expanded="true" _expanded={{ bg: "gray.500" }}>
@@ -303,14 +278,12 @@ corresponding `_{state}` prop
 </Box>
 ```
 
-## Reference {/* #reference */}
+## リファレンス {/* #reference */}
 
-Here's a list of all the condition props you can use in Chakra:
+Chakra で使えるすべての条件 props の一覧です。
 
 <ConditionalStylesReferenceDoc />
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-Chakra lets you create your own conditions, so you're not limited to the ones in
-the default preset. Learn more about customizing conditions
-[here](/docs/theming/customization/conditions).
+Chakra では独自の条件を作成できるので、デフォルトのプリセットにある条件だけに限定されません。条件のカスタマイズについて詳しくは [こちら](/docs/theming/customization/conditions) を参照してください。
