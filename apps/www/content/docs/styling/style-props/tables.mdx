@@ -1,12 +1,11 @@
 ---
-title: Tables
-description: JSX style props for styling table elements.
+title: テーブル
+description: テーブル要素をスタイリングするための JSX スタイル props。
 ---
 
-## Border Spacing {/* #border-spacing */}
+## ボーダーの間隔 {/* #border-spacing */}
 
-Control the border-spacing property of a table. This property applies only when
-`border-collapse` is set to `separate`.
+テーブルの border-spacing プロパティを制御します。このプロパティは、`border-collapse` が `separate` に設定されている場合にのみ適用されます。
 
 ```jsx
 <chakra.table borderSpacing="2" borderCollapse="separate">
@@ -19,14 +18,13 @@ Control the border-spacing property of a table. This property applies only when
 </chakra.table>
 ```
 
-| Prop            | CSS Property     | Token Category |
-| --------------- | ---------------- | -------------- |
-| `borderSpacing` | `border-spacing` | `spacing`      |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
+| --------------- | ---------------- | ---------------- |
+| `borderSpacing` | `border-spacing` | `spacing`        |
 
-## Border Spacing X {/* #border-spacing-x */}
+## ボーダーの間隔 X {/* #border-spacing-x */}
 
-Use the `borderSpacingX` prop to set the horizontal border-spacing property of a
-table. This requires the `borderSpacing` prop to be set to `auto`.
+テーブルの水平方向の border-spacing プロパティを設定するには、`borderSpacingX` prop を使います。これには、`borderSpacing` prop を `auto` に設定する必要があります。
 
 ```jsx
 <chakra.table borderSpacing="auto" borderSpacingX="2" borderCollapse="separate">
@@ -39,14 +37,13 @@ table. This requires the `borderSpacing` prop to be set to `auto`.
 </chakra.table>
 ```
 
-| Prop             | CSS Property     | Token Category |
-| ---------------- | ---------------- | -------------- |
-| `borderSpacingX` | `border-spacing` | `spacing`      |
+| Prop             | CSS プロパティ   | トークンカテゴリ |
+| ---------------- | ---------------- | ---------------- |
+| `borderSpacingX` | `border-spacing` | `spacing`        |
 
-## Border Spacing Y {/* #border-spacing-y */}
+## ボーダーの間隔 Y {/* #border-spacing-y */}
 
-Use the `borderSpacingY` prop to set the vertical border-spacing property of a
-table. This requires the `borderSpacing` prop to be set to `auto`.
+テーブルの垂直方向の border-spacing プロパティを設定するには、`borderSpacingY` prop を使います。これには、`borderSpacing` prop を `auto` に設定する必要があります。
 
 ```jsx
 <chakra.table borderSpacing="auto" borderSpacingY="2" borderCollapse="separate">
@@ -59,13 +56,13 @@ table. This requires the `borderSpacing` prop to be set to `auto`.
 </chakra.table>
 ```
 
-| Prop             | CSS Property     | Token Category |
-| ---------------- | ---------------- | -------------- |
-| `borderSpacingY` | `border-spacing` | `spacing`      |
+| Prop             | CSS プロパティ   | トークンカテゴリ |
+| ---------------- | ---------------- | ---------------- |
+| `borderSpacingY` | `border-spacing` | `spacing`        |
 
-## Caption Side {/* #caption-side */}
+## キャプションの位置 {/* #caption-side */}
 
-Use the `captionSide` prop to set the side of the caption of a table.
+テーブルのキャプションを表示する側を設定するには、`captionSide` prop を使います。
 
 ```jsx
 <table>
@@ -79,6 +76,6 @@ Use the `captionSide` prop to set the side of the caption of a table.
 </table>
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `captionSide` | `caption-side` | -              |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `captionSide` | `caption-side` | -                |

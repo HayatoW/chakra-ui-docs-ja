@@ -1,11 +1,11 @@
 ---
-title: Flex and Grid
-description: JSX style props to control flex and grid layouts
+title: Flex と Grid
+description: Flex レイアウトと Grid レイアウトを制御するための JSX スタイル props
 ---
 
-## Flex Basis {/* #flex-basis */}
+## フレックスの基本サイズ {/* #flex-basis */}
 
-Use the `flexBasis` prop to set the initial main size of a flex item.
+フレックスアイテムの主軸方向の初期サイズを設定するには、`flexBasis` prop を使います。
 
 ```jsx
 <Flex>
@@ -15,14 +15,13 @@ Use the `flexBasis` prop to set the initial main size of a flex item.
 </Flex>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `flexBasis` | `flex-basis` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `flexBasis` | `flex-basis`   | -                |
 
-## Flex Direction {/* #flex-direction */}
+## フレックスの方向 {/* #flex-direction */}
 
-Use the `flexDir` or `flexDirection` prop to set the direction of the main axis
-in a flex container.
+フレックスコンテナーの主軸の方向を設定するには、`flexDir` または `flexDirection` prop を使います。
 
 ```jsx
 <Box display="flex" flexDirection="column">
@@ -32,7 +31,7 @@ in a flex container.
 </Box>
 ```
 
-When using `Flex` component, the `direction` prop is aliased to `flexDirection`.
+`Flex` コンポーネントを使う場合、`direction` prop は `flexDirection` のエイリアスになります。
 
 ```jsx
 <Flex direction="column">
@@ -42,14 +41,13 @@ When using `Flex` component, the `direction` prop is aliased to `flexDirection`.
 </Flex>
 ```
 
-| Prop                       | CSS Property     | Token Category |
-| -------------------------- | ---------------- | -------------- |
-| `flexDir`, `flexDirection` | `flex-direction` | -              |
+| Prop                       | CSS プロパティ   | トークンカテゴリ |
+| -------------------------- | ---------------- | ---------------- |
+| `flexDir`, `flexDirection` | `flex-direction` | -                |
 
-## Flex Wrap {/* #flex-wrap */}
+## フレックスの折り返し {/* #flex-wrap */}
 
-Use the `flexWrap` prop to set whether flex items are forced onto one line or
-can wrap onto multiple lines.
+フレックスアイテムを 1 行に収めるか、複数行に折り返せるようにするかを設定するには、`flexWrap` prop を使います。
 
 ```jsx
 <Box display="flex" flexWrap="wrap">
@@ -59,7 +57,7 @@ can wrap onto multiple lines.
 </Box>
 ```
 
-When using `Flex` component, the `wrap` prop is aliased to `flexWrap`.
+`Flex` コンポーネントを使う場合、`wrap` prop は `flexWrap` のエイリアスになります。
 
 ```jsx
 <Flex wrap="wrap">
@@ -69,13 +67,13 @@ When using `Flex` component, the `wrap` prop is aliased to `flexWrap`.
 </Flex>
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `flexWrap` | `flex-wrap`  | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `flexWrap` | `flex-wrap`    | -                |
 
-## Flex {/* #flex */}
+## フレックス {/* #flex */}
 
-Use the `flex` prop to define the flexibility of a flex container or item.
+フレックスコンテナーやフレックスアイテムの伸縮性を定義するには、`flex` prop を使います。
 
 ```jsx
 <Flex>
@@ -84,13 +82,13 @@ Use the `flex` prop to define the flexibility of a flex container or item.
 </Flex>
 ```
 
-| Prop   | CSS Property | Token Category |
-| ------ | ------------ | -------------- |
-| `flex` | `flex`       | -              |
+| Prop   | CSS プロパティ | トークンカテゴリ |
+| ------ | -------------- | ---------------- |
+| `flex` | `flex`         | -                |
 
-## Flex Grow {/* #flex-grow */}
+## フレックスの伸長 {/* #flex-grow */}
 
-Use the `flexGrow` prop to set the flex grow factor of a flex item.
+フレックスアイテムの伸長係数を設定するには、`flexGrow` prop を使います。
 
 ```jsx
 <Flex>
@@ -99,13 +97,13 @@ Use the `flexGrow` prop to set the flex grow factor of a flex item.
 </Flex>
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `flexGrow` | `flex-grow`  | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `flexGrow` | `flex-grow`    | -                |
 
-## Flex Shrink {/* #flex-shrink */}
+## フレックスの収縮 {/* #flex-shrink */}
 
-Use the `flexShrink` prop to set the flex shrink factor of a flex item.
+フレックスアイテムの収縮係数を設定するには、`flexShrink` prop を使います。
 
 ```jsx
 <Flex>
@@ -114,13 +112,13 @@ Use the `flexShrink` prop to set the flex shrink factor of a flex item.
 </Flex>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `flexShrink` | `flex-shrink` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `flexShrink` | `flex-shrink`  | -                |
 
-## Order {/* #order */}
+## 順序 {/* #order */}
 
-Use the `order` prop to set the order of a flex item.
+フレックスアイテムの順序を設定するには、`order` prop を使います。
 
 ```jsx
 <Flex>
@@ -129,13 +127,13 @@ Use the `order` prop to set the order of a flex item.
 </Flex>
 ```
 
-| Prop    | CSS Property | Token Category |
-| ------- | ------------ | -------------- |
-| `order` | `order`      | -              |
+| Prop    | CSS プロパティ | トークンカテゴリ |
+| ------- | -------------- | ---------------- |
+| `order` | `order`        | -                |
 
-## Gap {/* #gap */}
+## 間隔 {/* #gap */}
 
-Use the `gap` prop to set the gap between items in a flex or grid container.
+フレックスコンテナーやグリッドコンテナー内のアイテム同士の間隔を設定するには、`gap` prop を使います。
 
 ```jsx
 <Flex gap="4">
@@ -145,13 +143,13 @@ Use the `gap` prop to set the gap between items in a flex or grid container.
 </Flex>
 ```
 
-| Prop  | CSS Property | Token Category |
-| ----- | ------------ | -------------- |
-| `gap` | `gap`        | `spacing`      |
+| Prop  | CSS プロパティ | トークンカテゴリ |
+| ----- | -------------- | ---------------- |
+| `gap` | `gap`          | `spacing`        |
 
-## Grid Template Columns {/* #grid-template-columns */}
+## グリッドテンプレートの列 {/* #grid-template-columns */}
 
-Use the `gridTemplateColumns` prop to define the columns of a grid container.
+グリッドコンテナーの列を定義するには、`gridTemplateColumns` prop を使います。
 
 ```jsx
 <Box display="grid" gridTemplateColumns="repeat(3, minmax(0, 1fr))">
@@ -161,8 +159,7 @@ Use the `gridTemplateColumns` prop to define the columns of a grid container.
 </Box>
 ```
 
-When using `Grid` component, the `templateColumns` prop is aliased to
-`gridTemplateColumns`.
+`Grid` コンポーネントを使う場合、`templateColumns` prop は `gridTemplateColumns` のエイリアスになります。
 
 ```jsx
 <Grid templateColumns="repeat(3, minmax(0, 1fr))">
@@ -172,10 +169,9 @@ When using `Grid` component, the `templateColumns` prop is aliased to
 </Grid>
 ```
 
-## Grid Template Start/End {/* #grid-template-startend */}
+## グリッドテンプレートの開始 / 終了 {/* #grid-template-startend */}
 
-Use the `gridTemplateStart` and `gridTemplateEnd` props to define the start and
-end of a grid container.
+グリッドコンテナーの開始位置と終了位置を定義するには、`gridTemplateStart` と `gridTemplateEnd` props を使います。
 
 ```jsx
 <Box display="grid" gridTemplateColumns="repeat(3, minmax(0, 1fr))">
@@ -185,14 +181,14 @@ end of a grid container.
 </Box>
 ```
 
-| Prop                | CSS Property          | Token Category |
-| ------------------- | --------------------- | -------------- |
-| `gridTemplateStart` | `grid-template-start` | -              |
-| `gridTemplateEnd`   | `grid-template-end`   | -              |
+| Prop                | CSS プロパティ        | トークンカテゴリ |
+| ------------------- | --------------------- | ---------------- |
+| `gridTemplateStart` | `grid-template-start` | -                |
+| `gridTemplateEnd`   | `grid-template-end`   | -                |
 
-## Grid Template Rows {/* #grid-template-rows */}
+## グリッドテンプレートの行 {/* #grid-template-rows */}
 
-Use the `gridTemplateRows` prop to define the rows of a grid container.
+グリッドコンテナーの行を定義するには、`gridTemplateRows` prop を使います。
 
 ```jsx
 <Box display="grid" gap="4" gridTemplateRows="repeat(3, minmax(0, 1fr))">
@@ -202,14 +198,13 @@ Use the `gridTemplateRows` prop to define the rows of a grid container.
 </Box>
 ```
 
-| Prop               | CSS Property         | Token Category |
-| ------------------ | -------------------- | -------------- |
-| `gridTemplateRows` | `grid-template-rows` | -              |
+| Prop               | CSS プロパティ       | トークンカテゴリ |
+| ------------------ | -------------------- | ---------------- |
+| `gridTemplateRows` | `grid-template-rows` | -                |
 
-## Grid Row Start/End {/* #grid-row-startend */}
+## グリッド行の開始 / 終了 {/* #grid-row-startend */}
 
-Use the `gridRowStart` and `gridRowEnd` props to define the start and end of a
-grid item.
+グリッドアイテムの開始位置と終了位置を定義するには、`gridRowStart` と `gridRowEnd` props を使います。
 
 ```jsx
 <Box display="grid" gap="4" gridTemplateRows="repeat(3, minmax(0, 1fr))">
@@ -221,15 +216,14 @@ grid item.
 </Box>
 ```
 
-| Prop           | CSS Property     | Token Category |
-| -------------- | ---------------- | -------------- |
-| `gridRowStart` | `grid-row-start` | -              |
-| `gridRowEnd`   | `grid-row-end`   | -              |
+| Prop           | CSS プロパティ   | トークンカテゴリ |
+| -------------- | ---------------- | ---------------- |
+| `gridRowStart` | `grid-row-start` | -                |
+| `gridRowEnd`   | `grid-row-end`   | -                |
 
-## Grid Autoflow {/* #grid-autoflow */}
+## グリッドの自動配置 {/* #grid-autoflow */}
 
-Use the `gridAutoFlow` prop to define how auto-placed items get flowed into the
-grid.
+自動配置されるアイテムをグリッド内にどのように流し込むかを定義するには、`gridAutoFlow` prop を使います。
 
 ```jsx
 <Box display="grid" gridAutoFlow="row">
@@ -239,14 +233,13 @@ grid.
 </Box>
 ```
 
-| Prop           | CSS Property     | Token Category |
-| -------------- | ---------------- | -------------- |
-| `gridAutoFlow` | `grid-auto-flow` | -              |
+| Prop           | CSS プロパティ   | トークンカテゴリ |
+| -------------- | ---------------- | ---------------- |
+| `gridAutoFlow` | `grid-auto-flow` | -                |
 
-## Grid Auto Columns {/* #grid-auto-columns */}
+## グリッドの暗黙的な列 {/* #grid-auto-columns */}
 
-Use the `gridAutoColumns` prop to specify the size of the grid columns that were
-created without an explicit size.
+明示的なサイズを指定せずに作成されたグリッドの列のサイズを指定するには、`gridAutoColumns` prop を使います。
 
 ```jsx
 <Box display="grid" gridAutoColumns="120px">
@@ -256,14 +249,13 @@ created without an explicit size.
 </Box>
 ```
 
-| Prop              | CSS Property        | Token Category |
-| ----------------- | ------------------- | -------------- |
-| `gridAutoColumns` | `grid-auto-columns` | -              |
+| Prop              | CSS プロパティ      | トークンカテゴリ |
+| ----------------- | ------------------- | ---------------- |
+| `gridAutoColumns` | `grid-auto-columns` | -                |
 
-## Grid Auto Rows {/* #grid-auto-rows */}
+## グリッドの暗黙的な行 {/* #grid-auto-rows */}
 
-Use the `gridAutoRows` prop to specify the size of the grid rows that were
-created without an explicit size.
+明示的なサイズを指定せずに作成されたグリッドの行のサイズを指定するには、`gridAutoRows` prop を使います。
 
 ```jsx
 <Box display="grid" gridTemplateRows="200px" gridAutoRows="120px">
@@ -273,14 +265,13 @@ created without an explicit size.
 </Box>
 ```
 
-| Prop           | CSS Property     | Token Category |
-| -------------- | ---------------- | -------------- |
-| `gridAutoRows` | `grid-auto-rows` | -              |
+| Prop           | CSS プロパティ   | トークンカテゴリ |
+| -------------- | ---------------- | ---------------- |
+| `gridAutoRows` | `grid-auto-rows` | -                |
 
-## Justify Content {/* #justify-content */}
+## 主軸方向のコンテンツの配置 {/* #justify-content */}
 
-Use the `justifyContent` prop to align items along the main axis of a flex
-container.
+フレックスコンテナーの主軸に沿ってアイテムを配置するには、`justifyContent` prop を使います。
 
 ```jsx
 <Box display="flex" justifyContent="center">
@@ -290,8 +281,7 @@ container.
 </Box>
 ```
 
-When using the `Flex` component, the `justify` prop is aliased to
-`justifyContent`.
+`Flex` コンポーネントを使う場合、`justify` prop は `justifyContent` のエイリアスになります。
 
 ```jsx
 <Flex justify="center">
@@ -301,14 +291,13 @@ When using the `Flex` component, the `justify` prop is aliased to
 </Flex>
 ```
 
-| Prop             | CSS Property      | Token Category |
-| ---------------- | ----------------- | -------------- |
-| `justifyContent` | `justify-content` | -              |
+| Prop             | CSS プロパティ    | トークンカテゴリ |
+| ---------------- | ----------------- | ---------------- |
+| `justifyContent` | `justify-content` | -                |
 
-## Justify Items {/* #justify-items */}
+## インライン方向のアイテムの配置 {/* #justify-items */}
 
-Use the `justifyItems` prop to control the alignment of grid items within their
-scope.
+グリッドアイテムのそれぞれの領域内での配置を制御するには、`justifyItems` prop を使います。
 
 ```jsx
 <Box display="grid" justifyItems="center">
@@ -318,14 +307,13 @@ scope.
 </Box>
 ```
 
-| Prop           | CSS Property    | Token Category |
-| -------------- | --------------- | -------------- |
-| `justifyItems` | `justify-items` | -              |
+| Prop           | CSS プロパティ  | トークンカテゴリ |
+| -------------- | --------------- | ---------------- |
+| `justifyItems` | `justify-items` | -                |
 
-## Align Content {/* #align-content */}
+## 交差軸方向のコンテンツの配置 {/* #align-content */}
 
-Use the `alignContent` prop to align rows of content along the cross axis of a
-flex container when there's extra space.
+余分なスペースがあるときに、フレックスコンテナーの交差軸に沿ってコンテンツの行を配置するには、`alignContent` prop を使います。
 
 ```jsx
 <Box display="flex" alignContent="center">
@@ -335,7 +323,7 @@ flex container when there's extra space.
 </Box>
 ```
 
-When using the `Flex` component, the `align` prop is aliased to `alignContent`.
+`Flex` コンポーネントを使う場合、`align` prop は `alignContent` のエイリアスになります。
 
 ```jsx
 <Flex align="center">
@@ -345,14 +333,13 @@ When using the `Flex` component, the `align` prop is aliased to `alignContent`.
 </Flex>
 ```
 
-| Prop           | CSS Property    | Token Category |
-| -------------- | --------------- | -------------- |
-| `alignContent` | `align-content` | -              |
+| Prop           | CSS プロパティ  | トークンカテゴリ |
+| -------------- | --------------- | ---------------- |
+| `alignContent` | `align-content` | -                |
 
-## Align Items {/* #align-items */}
+## ブロック方向のアイテムの配置 {/* #align-items */}
 
-Use the `alignItems` prop to control the alignment of grid items within their
-scope.
+グリッドアイテムのそれぞれの領域内での配置を制御するには、`alignItems` prop を使います。
 
 ```jsx
 <Box display="grid" alignItems="center">
@@ -362,10 +349,9 @@ scope.
 </Box>
 ```
 
-## Align Self {/* #align-self */}
+## ブロック方向の個別の配置 {/* #align-self */}
 
-Use the `alignSelf` prop to control the alignment of a grid item within its
-scope.
+グリッドアイテムの、その領域内での配置を制御するには、`alignSelf` prop を使います。
 
 ```jsx
 <Box display="grid">
@@ -375,15 +361,13 @@ scope.
 </Box>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `alignSelf` | `align-self` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `alignSelf` | `align-self`   | -                |
 
-## Place Content {/* #place-content */}
+## 両方向のコンテンツの配置 {/* #place-content */}
 
-Use the `placeContent` prop to align content along both the block and inline
-directions at once. It works like `justifyContent` and `alignContent` combined,
-and can be used in flex and grid containers.
+ブロック方向とインライン方向の両方に沿ってコンテンツを一度に配置するには、`placeContent` prop を使います。`justifyContent` と `alignContent` を組み合わせたように動作し、フレックスコンテナーとグリッドコンテナーで使えます。
 
 ```jsx
 <Flex placeContent="center">
@@ -393,15 +377,13 @@ and can be used in flex and grid containers.
 </Flex>
 ```
 
-| Prop           | CSS Property    | Token Category |
-| -------------- | --------------- | -------------- |
-| `placeContent` | `place-content` | -              |
+| Prop           | CSS プロパティ  | トークンカテゴリ |
+| -------------- | --------------- | ---------------- |
+| `placeContent` | `place-content` | -                |
 
-## Place Items {/* #place-items */}
+## 両方向のアイテムの配置 {/* #place-items */}
 
-Use the `placeItems` prop to align items along both the block and inline
-directions at once. It works like `justifyItems` and `alignItems` combined, and
-can be used in flex and grid containers.
+ブロック方向とインライン方向の両方に沿ってアイテムを一度に配置するには、`placeItems` prop を使います。`justifyItems` と `alignItems` を組み合わせたように動作し、フレックスコンテナーとグリッドコンテナーで使えます。
 
 ```jsx
 <Box display="grid" placeItems="center">
@@ -411,14 +393,13 @@ can be used in flex and grid containers.
 </Box>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `placeItems` | `place-items` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `placeItems` | `place-items`  | -                |
 
-## Place Self {/* #place-self */}
+## 両方向の個別の配置 {/* #place-self */}
 
-Use the `placeSelf` prop to align a grid item along both the block and inline
-directions at once.
+ブロック方向とインライン方向の両方に沿ってグリッドアイテムを一度に配置するには、`placeSelf` prop を使います。
 
 ```jsx
 <Box display="grid">
@@ -428,6 +409,6 @@ directions at once.
 </Box>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `placeSelf` | `place-self` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `placeSelf` | `place-self`   | -                |

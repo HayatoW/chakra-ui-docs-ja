@@ -1,14 +1,13 @@
 ---
-title: Spacing
-description:
-  JSX style props for controlling the padding and margin of an element.
+title: スペーシング
+description: 要素のパディングとマージンを制御するための JSX スタイル props。
 ---
 
-## Padding {/* #padding */}
+## パディング {/* #padding */}
 
-### All sides {/* #all-sides */}
+### すべての辺 {/* #all-sides */}
 
-Use the `padding` prop to apply padding on all sides of an element
+要素のすべての辺にパディングを適用するには、`padding` prop を使います。
 
 ```jsx
 // raw value
@@ -20,14 +19,13 @@ Use the `padding` prop to apply padding on all sides of an element
 <Box p="4" /> // shorthand
 ```
 
-| Prop          | CSS Property | Token Category |
-| ------------- | ------------ | -------------- |
-| `p`,`padding` | `padding`    | `spacing`      |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `p`,`padding` | `padding`      | `spacing`        |
 
-### Specific side {/* #specific-side */}
+### 特定の辺 {/* #specific-side */}
 
-Use the `padding{Left,Right,Top,Bottom}` to apply padding on one side of an
-element
+要素の 1 つの辺にパディングを適用するには、`padding{Left,Right,Top,Bottom}` を使います。
 
 ```jsx
 <Box paddingLeft="3" />
@@ -37,8 +35,7 @@ element
 <Box pt="3" /> // shorthand
 ```
 
-Use the `padding{Start,End}` props to apply padding on the logical axis of an
-element based on the text direction.
+テキストの方向に基づいて、要素の論理軸にパディングを適用するには、`padding{Start,End}` props を使います。
 
 ```jsx
 <div className={css({ paddingStart: '8' })} />
@@ -48,19 +45,18 @@ element based on the text direction.
 <div className={css({ pe: '8' })} /> // shorthand
 ```
 
-| Prop                  | CSS Property           | Token Category |
-| --------------------- | ---------------------- | -------------- |
-| `pl`, `paddingLeft`   | `padding-left`         | `spacing`      |
-| `pr`, `paddingRight`  | `padding-right`        | `spacing`      |
-| `pt`, `paddingTop`    | `padding-top`          | `spacing`      |
-| `pb`, `paddingBottom` | `padding-bottom`       | `spacing`      |
-| `ps`, `paddingStart`  | `padding-inline-start` | `spacing`      |
-| `pe`, `paddingEnd`    | `padding-inline-end`   | `spacing`      |
+| Prop                  | CSS プロパティ         | トークンカテゴリ |
+| --------------------- | ---------------------- | ---------------- |
+| `pl`, `paddingLeft`   | `padding-left`         | `spacing`        |
+| `pr`, `paddingRight`  | `padding-right`        | `spacing`        |
+| `pt`, `paddingTop`    | `padding-top`          | `spacing`        |
+| `pb`, `paddingBottom` | `padding-bottom`       | `spacing`        |
+| `ps`, `paddingStart`  | `padding-inline-start` | `spacing`        |
+| `pe`, `paddingEnd`    | `padding-inline-end`   | `spacing`        |
 
-### Horizontal and Vertical padding {/* #horizontal-and-vertical-padding */}
+### 水平方向と垂直方向のパディング {/* #horizontal-and-vertical-padding */}
 
-Use the `padding{X,Y}` props to apply padding on the horizontal and vertical
-axis of an element
+要素の水平軸と垂直軸にパディングを適用するには、`padding{X,Y}` props を使います。
 
 ```jsx
 <Box paddingX="8" />
@@ -70,37 +66,36 @@ axis of an element
 <Box py="8" /> // shorthand
 ```
 
-| Prop                  | CSS Property           | Token Category |
-| --------------------- | ---------------------- | -------------- |
-| `p`,`padding`         | `padding`              | `spacing`      |
-| `pl`, `paddingLeft`   | `padding-left`         | `spacing`      |
-| `pr`, `paddingRight`  | `padding-right`        | `spacing`      |
-| `pt`, `paddingTop`    | `padding-top`          | `spacing`      |
-| `pb`, `paddingBottom` | `padding-bottom`       | `spacing`      |
-| `px`, `paddingX`      | `padding-inline`       | `spacing`      |
-| `py`, `paddingY`      | `padding-block`        | `spacing`      |
-| `ps`, `paddingStart`  | `padding-inline-start` | `spacing`      |
-| `pe`, `paddingEnd`    | `padding-inline-end`   | `spacing`      |
+| Prop                  | CSS プロパティ         | トークンカテゴリ |
+| --------------------- | ---------------------- | ---------------- |
+| `p`,`padding`         | `padding`              | `spacing`        |
+| `pl`, `paddingLeft`   | `padding-left`         | `spacing`        |
+| `pr`, `paddingRight`  | `padding-right`        | `spacing`        |
+| `pt`, `paddingTop`    | `padding-top`          | `spacing`        |
+| `pb`, `paddingBottom` | `padding-bottom`       | `spacing`        |
+| `px`, `paddingX`      | `padding-inline`       | `spacing`        |
+| `py`, `paddingY`      | `padding-block`        | `spacing`        |
+| `ps`, `paddingStart`  | `padding-inline-start` | `spacing`        |
+| `pe`, `paddingEnd`    | `padding-inline-end`   | `spacing`        |
 
-## Margin {/* #margin */}
+## マージン {/* #margin */}
 
-### All sides {/* #all-sides-1 */}
+### すべての辺 {/* #all-sides-1 */}
 
-Use the `margin` prop to apply margin on all sides of an element
+要素のすべての辺にマージンを適用するには、`margin` prop を使います。
 
 ```jsx
 <Box margin="5" />
 <Box m="5" /> // shorthand
 ```
 
-| Prop         | CSS Property | Token Category |
-| ------------ | ------------ | -------------- |
-| `m`,`margin` | `margin`     | `spacing`      |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `m`,`margin` | `margin`       | `spacing`        |
 
-### Specific side {/* #specific-side-1 */}
+### 特定の辺 {/* #specific-side-1 */}
 
-Use the `margin{Left,Right,Top,Bottom}` to apply margin on one side of an
-element
+要素の 1 つの辺にマージンを適用するには、`margin{Left,Right,Top,Bottom}` を使います。
 
 ```jsx
 <Box marginLeft="3" />
@@ -110,8 +105,7 @@ element
 <Box mt="3" /> // shorthand
 ```
 
-Use the `margin{Start,End}` properties to apply margin on the logical axis of an
-element based on the text direction.
+テキストの方向に基づいて、要素の論理軸にマージンを適用するには、`margin{Start,End}` プロパティを使います。
 
 ```jsx
 <Box marginStart="8" />
@@ -121,19 +115,18 @@ element based on the text direction.
 <Box me="8" /> // shorthand
 ```
 
-| Prop                 | CSS Property          | Token Category |
-| -------------------- | --------------------- | -------------- |
-| `ml`, `marginLeft`   | `margin-left`         | `spacing`      |
-| `mr`, `marginRight`  | `margin-right`        | `spacing`      |
-| `mt`, `marginTop`    | `margin-top`          | `spacing`      |
-| `mb`, `marginBottom` | `margin-bottom`       | `spacing`      |
-| `ms`, `marginStart`  | `margin-inline-start` | `spacing`      |
-| `me`, `marginEnd`    | `margin-inline-end`   | `spacing`      |
+| Prop                 | CSS プロパティ        | トークンカテゴリ |
+| -------------------- | --------------------- | ---------------- |
+| `ml`, `marginLeft`   | `margin-left`         | `spacing`        |
+| `mr`, `marginRight`  | `margin-right`        | `spacing`        |
+| `mt`, `marginTop`    | `margin-top`          | `spacing`        |
+| `mb`, `marginBottom` | `margin-bottom`       | `spacing`        |
+| `ms`, `marginStart`  | `margin-inline-start` | `spacing`        |
+| `me`, `marginEnd`    | `margin-inline-end`   | `spacing`        |
 
-### Horizontal and Vertical margin {/* #horizontal-and-vertical-margin */}
+### 水平方向と垂直方向のマージン {/* #horizontal-and-vertical-margin */}
 
-Use the `margin{X,Y}` properties to apply margin on the horizontal and vertical
-axis of an element
+要素の水平軸と垂直軸にマージンを適用するには、`margin{X,Y}` プロパティを使います。
 
 ```jsx
 <Box marginX="8" />
@@ -143,21 +136,18 @@ axis of an element
 <Box my="8" /> // shorthand
 ```
 
-| Prop            | CSS Property    | Token Category |
-| --------------- | --------------- | -------------- |
-| `mx`, `marginX` | `margin-inline` | `spacing`      |
-| `my`, `marginY` | `margin-blolck` | `spacing`      |
+| Prop            | CSS プロパティ  | トークンカテゴリ |
+| --------------- | --------------- | ---------------- |
+| `mx`, `marginX` | `margin-inline` | `spacing`        |
+| `my`, `marginY` | `margin-blolck` | `spacing`        |
 
-## Spacing Between {/* #spacing-between */}
+## 要素間のスペーシング {/* #spacing-between */}
 
-Use the `space{X,Y}` props to apply spacing between elements. This approach uses
-the owl selector `> * + *` to apply the spacing between the elements using
-`margin*` properties.
+要素同士の間にスペースを適用するには、`space{X,Y}` props を使います。この方法では、ふくろうセレクター `> * + *` を使い、`margin*` プロパティで要素間にスペースを適用します。
 
 :::info
 
-It's recommended to use the `space` prop over the `gap` prop for spacing when
-you need negative spacing.
+負の間隔が必要な場合は、間隔の指定に `gap` prop ではなく `space` prop を使うことをおすすめします。
 
 :::
 
@@ -175,7 +165,7 @@ you need negative spacing.
 </Box>
 ```
 
-| Prop     | CSS Property          | Token Category |
-| -------- | --------------------- | -------------- |
-| `spaceX` | `margin-inline-start` | `spacing`      |
-| `spaceY` | `margin-block-start`  | `spacing`      |
+| Prop     | CSS プロパティ        | トークンカテゴリ |
+| -------- | --------------------- | ---------------- |
+| `spaceX` | `margin-inline-start` | `spacing`        |
+| `spaceY` | `margin-block-start`  | `spacing`        |

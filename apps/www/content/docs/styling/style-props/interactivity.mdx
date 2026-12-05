@@ -1,12 +1,11 @@
 ---
-title: Interactivity
-description: JSX style props to enhance interactivity on an element
+title: インタラクティビティ
+description: 要素のインタラクティビティを高めるための JSX スタイル props
 ---
 
-## Accent Color {/* #accent-color */}
+## アクセントカラー {/* #accent-color */}
 
-Use the `accentColor` prop to set the accent color for browser generated
-user-interface controls.
+ブラウザーが生成するユーザーインターフェースのコントロールのアクセントカラーを設定するには、`accentColor` prop を使います。
 
 ```jsx
 // hardcoded
@@ -20,13 +19,13 @@ user-interface controls.
 </label>
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `accentColor` | `accent-color` | `colors`       |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `accentColor` | `accent-color` | `colors`         |
 
-## Appearance {/* #appearance */}
+## 外観 {/* #appearance */}
 
-Use the `appearance` prop to set the appearance of an element.
+要素の外観を設定するには、`appearance` prop を使います。
 
 ```jsx
 <chakra.select appearance="none">
@@ -36,14 +35,13 @@ Use the `appearance` prop to set the appearance of an element.
 </chakra.select>
 ```
 
-| Prop         | CSS Property | Token Category |
-| ------------ | ------------ | -------------- |
-| `appearance` | `appearance` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `appearance` | `appearance`   | -                |
 
-## Caret Color {/* #caret-color */}
+## キャレットの色 {/* #caret-color */}
 
-Use the `caretColor` prop to set the color of the text cursor (caret) in an
-input or textarea
+input や textarea 内のテキストカーソル（キャレット）の色を設定するには、`caretColor` prop を使います。
 
 ```jsx
 // hardcoded
@@ -53,40 +51,37 @@ input or textarea
 <chakra.input caretColor="blue.500" />
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `caretColor` | `caret-color` | `colors`       |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `caretColor` | `caret-color`  | `colors`         |
 
-## Cursor {/* #cursor */}
+## カーソル {/* #cursor */}
 
-Use the `cursor` prop to set the mouse cursor image to show when the mouse
-pointer is over an element.
+マウスポインターが要素の上にあるときに表示するマウスカーソルの画像を設定するには、`cursor` prop を使います。
 
 ```jsx
 <Box cursor="pointer" />
 ```
 
-| Prop     | CSS Property | Token Category |
-| -------- | ------------ | -------------- |
-| `cursor` | `cursor`     | -              |
+| Prop     | CSS プロパティ | トークンカテゴリ |
+| -------- | -------------- | ---------------- |
+| `cursor` | `cursor`       | -                |
 
-## Pointer Events {/* #pointer-events */}
+## ポインターイベント {/* #pointer-events */}
 
-Use the `pointerEvents` prop to control how pointer events are handled on an
-element.
+要素でポインターイベントをどのように処理するかを制御するには、`pointerEvents` prop を使います。
 
 ```jsx
 <Box pointerEvents="none">Can't click me</Box>
 ```
 
-| Prop            | CSS Property     | Token Category |
-| --------------- | ---------------- | -------------- |
-| `pointerEvents` | `pointer-events` | -              |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
+| --------------- | ---------------- | ---------------- |
+| `pointerEvents` | `pointer-events` | -                |
 
-## Resize {/* #resize */}
+## リサイズ {/* #resize */}
 
-Use the `resize` prop to control whether an element is resizable, and if so, in
-which directions.
+要素をリサイズできるかどうか、またリサイズできる場合はどの方向にできるかを制御するには、`resize` prop を使います。
 
 ```jsx
 <chakra.textarea resize="both" />
@@ -94,13 +89,13 @@ which directions.
 <chakra.textarea resize="vertical" />
 ```
 
-| Prop     | CSS Property | Token Category |
-| -------- | ------------ | -------------- |
-| `resize` | `resize`     | -              |
+| Prop     | CSS プロパティ | トークンカテゴリ |
+| -------- | -------------- | ---------------- |
+| `resize` | `resize`       | -                |
 
-## Scrollbar {/* #scrollbar */}
+## スクロールバー {/* #scrollbar */}
 
-Use the `scrollbar` prop to customize the appearance of scrollbars.
+スクロールバーの外観をカスタマイズするには、`scrollbar` prop を使います。
 
 ```jsx
 <Box scrollbar="hidden" maxH="100px" overflowY="auto">
@@ -108,10 +103,9 @@ Use the `scrollbar` prop to customize the appearance of scrollbars.
 </Box>
 ```
 
-## Scroll Behavior {/* #scroll-behavior */}
+## スクロールの動作 {/* #scroll-behavior */}
 
-Use the `scrollBehavior` prop to set the behavior for a scrolling box when
-scrolling is triggered by the navigation or JavaScript code.
+ナビゲーションや JavaScript のコードによってスクロールが発生したときの、スクロールボックスの動作を設定するには、`scrollBehavior` prop を使います。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollBehavior="smooth">
@@ -119,13 +113,13 @@ scrolling is triggered by the navigation or JavaScript code.
 </Box>
 ```
 
-| Prop             | CSS Property      | Token Category |
-| ---------------- | ----------------- | -------------- |
-| `scrollBehavior` | `scroll-behavior` | -              |
+| Prop             | CSS プロパティ    | トークンカテゴリ |
+| ---------------- | ----------------- | ---------------- |
+| `scrollBehavior` | `scroll-behavior` | -                |
 
-## Scroll Margin {/* #scroll-margin */}
+## スクロールマージン {/* #scroll-margin */}
 
-Use the `scrollMargin*` prop to set margins around scroll containers.
+スクロールコンテナーの周囲にマージンを設定するには、`scrollMargin*` prop を使います。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollMarginY="2">
@@ -133,22 +127,22 @@ Use the `scrollMargin*` prop to set margins around scroll containers.
 </Box>
 ```
 
-| Prop                                  | CSS Property                 | Token Category |
-| ------------------------------------- | ---------------------------- | -------------- |
-| `scrollMarginX` ,`scrollMarginInline` | `scroll-margin-inline`       | `spacing`      |
-| `scrollMarginInlineStart`             | `scroll-margin-inline-start` | `spacing`      |
-| `scrollMarginInlineEnd`               | `scroll-margin-inline-end`   | `spacing`      |
-| `scrollMarginY` , `scrollMarginBlock` | `scroll-margin-block`        | `spacing`      |
-| `scrollMarginBlockStart`              | `scroll-margin-block-start`  | `spacing`      |
-| `scrollMarginBlockEnd`                | `scroll-margin-block-end`    | `spacing`      |
-| `scrollMarginLeft`                    | `scroll-margin-left`         | `spacing`      |
-| `scrollMarginRight`                   | `scroll-margin-right`        | `spacing`      |
-| `scrollMarginTop`                     | `scroll-margin-top`          | `spacing`      |
-| `scrollMarginBottom`                  | `scroll-margin-bottom`       | `spacing`      |
+| Prop                                  | CSS プロパティ               | トークンカテゴリ |
+| ------------------------------------- | ---------------------------- | ---------------- |
+| `scrollMarginX` ,`scrollMarginInline` | `scroll-margin-inline`       | `spacing`        |
+| `scrollMarginInlineStart`             | `scroll-margin-inline-start` | `spacing`        |
+| `scrollMarginInlineEnd`               | `scroll-margin-inline-end`   | `spacing`        |
+| `scrollMarginY` , `scrollMarginBlock` | `scroll-margin-block`        | `spacing`        |
+| `scrollMarginBlockStart`              | `scroll-margin-block-start`  | `spacing`        |
+| `scrollMarginBlockEnd`                | `scroll-margin-block-end`    | `spacing`        |
+| `scrollMarginLeft`                    | `scroll-margin-left`         | `spacing`        |
+| `scrollMarginRight`                   | `scroll-margin-right`        | `spacing`        |
+| `scrollMarginTop`                     | `scroll-margin-top`          | `spacing`        |
+| `scrollMarginBottom`                  | `scroll-margin-bottom`       | `spacing`        |
 
-## Scroll Padding {/* #scroll-padding */}
+## スクロールパディング {/* #scroll-padding */}
 
-Use the `scrollPadding*` prop to set padding inside scroll containers.
+スクロールコンテナーの内側にパディングを設定するには、`scrollPadding*` prop を使います。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollPaddingY="2">
@@ -156,22 +150,22 @@ Use the `scrollPadding*` prop to set padding inside scroll containers.
 </Box>
 ```
 
-| Prop                                     | CSS Property                  | Token Category |
-| ---------------------------------------- | ----------------------------- | -------------- |
-| `scrollPaddingX` , `scrollPaddingInline` | `scroll-padding-inline`       | `spacing`      |
-| `scrollPaddingInlineStart`               | `scroll-padding-inline-start` | `spacing`      |
-| `scrollPaddingInlineEnd`                 | `scroll-padding-inline-end`   | `spacing`      |
-| `scrollPaddingY` , `scrollPaddingBlock`  | `scroll-padding-block`        | `spacing`      |
-| `scrollPaddingBlockStart`                | `scroll-padding-block-start`  | `spacing`      |
-| `scrollPaddingBlockEnd`                  | `scroll-padding-block-end`    | `spacing`      |
-| `scrollPaddingLeft`                      | `scroll-padding-left`         | `spacing`      |
-| `scrollPaddingRight`                     | `scroll-padding-right`        | `spacing`      |
-| `scrollPaddingTop`                       | `scroll-padding-top`          | `spacing`      |
-| `scrollPaddingBottom`                    | `scroll-padding-bottom`       | `spacing`      |
+| Prop                                     | CSS プロパティ                | トークンカテゴリ |
+| ---------------------------------------- | ----------------------------- | ---------------- |
+| `scrollPaddingX` , `scrollPaddingInline` | `scroll-padding-inline`       | `spacing`        |
+| `scrollPaddingInlineStart`               | `scroll-padding-inline-start` | `spacing`        |
+| `scrollPaddingInlineEnd`                 | `scroll-padding-inline-end`   | `spacing`        |
+| `scrollPaddingY` , `scrollPaddingBlock`  | `scroll-padding-block`        | `spacing`        |
+| `scrollPaddingBlockStart`                | `scroll-padding-block-start`  | `spacing`        |
+| `scrollPaddingBlockEnd`                  | `scroll-padding-block-end`    | `spacing`        |
+| `scrollPaddingLeft`                      | `scroll-padding-left`         | `spacing`        |
+| `scrollPaddingRight`                     | `scroll-padding-right`        | `spacing`        |
+| `scrollPaddingTop`                       | `scroll-padding-top`          | `spacing`        |
+| `scrollPaddingBottom`                    | `scroll-padding-bottom`       | `spacing`        |
 
-## Scroll Snap Margin {/* #scroll-snap-margin */}
+## スクロールスナップマージン {/* #scroll-snap-margin */}
 
-Use the `scrollSnapMargin*` prop to set margins around scroll containers.
+スクロールコンテナーの周囲にマージンを設定するには、`scrollSnapMargin*` prop を使います。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollSnapMarginY="2">
@@ -179,18 +173,17 @@ Use the `scrollSnapMargin*` prop to set margins around scroll containers.
 </Box>
 ```
 
-| Prop                     | CSS Property           | Token Category |
-| ------------------------ | ---------------------- | -------------- |
-| `scrollSnapMargin`       | `scroll-margin`        | `spacing`      |
-| `scrollSnapMarginTop`    | `scroll-margin-top`    | `spacing`      |
-| `scrollSnapMarginBottom` | `scroll-margin-bottom` | `spacing`      |
-| `scrollSnapMarginLeft`   | `scroll-margin-left`   | `spacing`      |
-| `scrollSnapMarginRight`  | `scroll-margin-right`  | `spacing`      |
+| Prop                     | CSS プロパティ         | トークンカテゴリ |
+| ------------------------ | ---------------------- | ---------------- |
+| `scrollSnapMargin`       | `scroll-margin`        | `spacing`        |
+| `scrollSnapMarginTop`    | `scroll-margin-top`    | `spacing`        |
+| `scrollSnapMarginBottom` | `scroll-margin-bottom` | `spacing`        |
+| `scrollSnapMarginLeft`   | `scroll-margin-left`   | `spacing`        |
+| `scrollSnapMarginRight`  | `scroll-margin-right`  | `spacing`        |
 
-## Scroll Snap Type {/* #scroll-snap-type */}
+## スクロールスナップの種類 {/* #scroll-snap-type */}
 
-Use the `scrollSnapType` prop to control how strictly snap points are enforced
-in a scroll container.
+スクロールコンテナー内でスナップポイントをどの程度厳密に適用するかを制御するには、`scrollSnapType` prop を使います。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollSnapType="x">
@@ -198,20 +191,18 @@ in a scroll container.
 </Box>
 ```
 
-| Value  |                                      |
+| 値     |                                      |
 | ------ | ------------------------------------ |
 | `none` | `none`                               |
 | `x`    | `x var(--scroll-snap-strictness)`    |
 | `y`    | `y var(--scroll-snap-strictness)`    |
 | `both` | `both var(--scroll-snap-strictness)` |
 
-## Scroll Snap Strictness {/* #scroll-snap-strictness */}
+## スクロールスナップの厳密さ {/* #scroll-snap-strictness */}
 
-Use the `scrollSnapStrictness` prop to set the scroll snap strictness of an
-element. This requires `scrollSnapType` to be set to `x`,`y` or `both`.
+要素のスクロールスナップの厳密さを設定するには、`scrollSnapStrictness` prop を使います。これには、`scrollSnapType` を `x`、`y`、`both` のいずれかに設定する必要があります。
 
-It's values can be `mandatory` or `proximity` values, and maps to
-`var(--scroll-snap-strictness)`.
+値には `mandatory` または `proximity` を指定でき、`var(--scroll-snap-strictness)` に対応します。
 
 ```jsx
 <Box maxH="100px" overflowY="auto" scrollSnapStrictness="proximity">
@@ -220,27 +211,25 @@ It's values can be `mandatory` or `proximity` values, and maps to
 </Box>
 ```
 
-| Prop                   | CSS Property               | Token Category |
-| ---------------------- | -------------------------- | -------------- |
-| `scrollSnapStrictness` | `--scroll-snap-strictness` | -              |
+| Prop                   | CSS プロパティ             | トークンカテゴリ |
+| ---------------------- | -------------------------- | ---------------- |
+| `scrollSnapStrictness` | `--scroll-snap-strictness` | -                |
 
-## Touch Action {/* #touch-action */}
+## タッチアクション {/* #touch-action */}
 
-Use the `touchAction` prop to control how an element's region can be manipulated
-by a touchscreen user
+タッチスクリーンのユーザーが要素の領域をどのように操作できるかを制御するには、`touchAction` prop を使います。
 
 ```jsx
 <Box touchAction="none" />
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `touchAction` | `touch-action` | -              |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `touchAction` | `touch-action` | -                |
 
-## User Select {/* #user-select */}
+## ユーザーによる選択 {/* #user-select */}
 
-Use the `userSelect` prop to control whether the user can select text within an
-element.
+ユーザーが要素内のテキストを選択できるかどうかを制御するには、`userSelect` prop を使います。
 
 ```jsx
 <Box userSelect="none">
@@ -248,19 +237,18 @@ element.
 </Box>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `userSelect` | `user-select` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `userSelect` | `user-select`  | -                |
 
-## Will Change {/* #will-change */}
+## 変更の予告 {/* #will-change */}
 
-Use the `willChange` prop to hint browsers how an element's property is expected
-to change.
+要素のプロパティがどのように変化する予定かをブラウザーに伝えるには、`willChange` prop を使います。
 
 ```jsx
 <Box willChange="transform" />
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `willChange` | `will-change` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `willChange` | `will-change`  | -                |
