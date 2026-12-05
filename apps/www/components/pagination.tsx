@@ -53,7 +53,7 @@ export const Pagination = (props: PaginationProps) => {
       {previous ? (
         <PaginationItem href={previous.url || "#"} external={previous.external}>
           <Stack gap="1" textAlign="start" textStyle="sm">
-            <Text color="fg.muted">Previous</Text>
+            <Text color="fg.muted">前へ</Text>
             <HStack
               display="inline-flex"
               justify="flex-start"
@@ -70,7 +70,7 @@ export const Pagination = (props: PaginationProps) => {
       {next ? (
         <PaginationItem href={next.url || "#"} external={next.external}>
           <Stack gap="1" textAlign="end" textStyle="sm">
-            <Text color="fg.muted">Next</Text>
+            <Text color="fg.muted">次へ</Text>
             <HStack
               display="inline-flex"
               justify="flex-end"

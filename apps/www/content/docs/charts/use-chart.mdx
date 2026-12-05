@@ -11,7 +11,7 @@ charts efficiently. It offers various helpers for:
 - formatting **numbers and dates**
 - querying **color, size, and spacing** tokens
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { useChart } from "@chakra-ui/charts"
@@ -28,9 +28,9 @@ const chart = useChart({
 })
 ```
 
-## Series
+## Series {/* #series */}
 
-### `getKey`
+### `getKey` {/* #getkey */}
 
 Returns the key for a given series item. It's an identity function but provides
 a **typesafe** way to access the series data.
@@ -39,9 +39,9 @@ a **typesafe** way to access the series data.
 const key = chart.getKey("revenue")
 ```
 
-## Aggregation
+## Aggregation {/* #aggregation */}
 
-### `getTotal`
+### `getTotal` {/* #gettotal */}
 
 Computes the **total sum** of a given series across all entries.
 
@@ -49,7 +49,7 @@ Computes the **total sum** of a given series across all entries.
 console.log(chart.getTotal("revenue")) // 6000
 ```
 
-### `getMin`
+### `getMin` {/* #getmin */}
 
 Finds the **minimum value** for a given key in the dataset.
 
@@ -57,7 +57,7 @@ Finds the **minimum value** for a given key in the dataset.
 console.log(chart.getMin("revenue")) // 1000
 ```
 
-### `getMax`
+### `getMax` {/* #getmax */}
 
 Finds the **maximum value** for a given key in the dataset.
 
@@ -65,7 +65,7 @@ Finds the **maximum value** for a given key in the dataset.
 console.log(chart.getMax("revenue")) // 3000
 ```
 
-### `getValuePercent`
+### `getValuePercent` {/* #getvaluepercent */}
 
 Calculates **the percentage** of a value relative to the dataset or a given
 domain.
@@ -75,9 +75,9 @@ const percentage = chart.getValuePercent("revenue", 5000)
 console.log(percentage) // 0.5
 ```
 
-## Formatting
+## Formatting {/* #formatting */}
 
-### `formatNumber`
+### `formatNumber` {/* #formatnumber */}
 
 Formats numbers using the current locale from `EnvironmentProvider` and
 `Intl.NumberFormatOptions` provided.
@@ -87,7 +87,7 @@ const format = chart.formatNumber({ style: "currency", currency: "USD" })
 console.log(format(1000)) // "$1,000.00"
 ```
 
-### `formatDate`
+### `formatDate` {/* #formatdate */}
 
 Formats a date string based on **locale settings**.
 
@@ -96,9 +96,9 @@ const formatDate = chart.formatDate({ year: "numeric", month: "short" })
 console.log(formatDate("2024-03-28")) // "Mar 2024"
 ```
 
-## Design Tokens
+## Design Tokens {/* #design-tokens */}
 
-### `color`
+### `color` {/* #color */}
 
 Retrieves a **Chakra UI color token**.
 
@@ -106,7 +106,7 @@ Retrieves a **Chakra UI color token**.
 const barColor = chart.color("blue.500") // var(--chakra-colors-blue-500)
 ```
 
-### `size`
+### `size` {/* #size */}
 
 Retrieves a **Chakra UI size token**.
 
@@ -114,7 +114,7 @@ Retrieves a **Chakra UI size token**.
 const chartSize = chart.size("4") // var(--chakra-sizes-4)
 ```
 
-### `spacing`
+### `spacing` {/* #spacing */}
 
 Retrieves a **Chakra UI spacing token**.
 
@@ -123,7 +123,7 @@ const barColor = chart.color("blue.500") // var(--chakra-colors-blue-500)
 const chartPadding = chart.spacing("4") // var(--chakra-spacing-4)
 ```
 
-## Sorting
+## Sorting {/* #sorting */}
 
 Automatically sorts the chart data based on a specified key and direction.
 
@@ -139,7 +139,7 @@ const chart = useChart({
 })
 ```
 
-## Highlighting
+## Highlighting {/* #highlighting */}
 
 When interacting with the chart legends, the series can be highlighted based on
 `click` or `hover` events. The `highlightedSeries` state is used to track which
@@ -147,11 +147,11 @@ series is currently highlighted.
 
 > This is mostly useful when you have multiple series in the chart.
 
-### `highlightedSeries`
+### `highlightedSeries` {/* #highlightedseries */}
 
 Tracks which series is currently highlighted.
 
-### `setHighlightedSeries`
+### `setHighlightedSeries` {/* #sethighlightedseries */}
 
 Sets the highlighted series.
 
@@ -159,7 +159,7 @@ Sets the highlighted series.
 chart.setHighlightedSeries("revenue")
 ```
 
-### `isHighlightedSeries`
+### `isHighlightedSeries` {/* #ishighlightedseries */}
 
 Checks if a series is highlighted.
 
@@ -167,7 +167,7 @@ Checks if a series is highlighted.
 const isActive = chart.isHighlightedSeries("revenue")
 ```
 
-## API Table
+## API Table {/* #api-table */}
 
 | Helper                                | Purpose                           |
 | ------------------------------------- | --------------------------------- |

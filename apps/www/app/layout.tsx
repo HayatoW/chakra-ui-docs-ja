@@ -9,7 +9,6 @@ import {
   Wix_Madefor_Text,
 } from "next/font/google"
 import localFont from "next/font/local"
-import Script from "next/script"
 import { Provider } from "./provider"
 import "./scrollbar.css"
 import "./shiki.css"
@@ -52,7 +51,7 @@ const geistMono = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chakra-ui.com"),
+  metadataBase: new URL(docsConfig.url),
   title: {
     template: docsConfig.titleTemplate,
     default: docsConfig.title,
@@ -61,6 +60,10 @@ export const metadata: Metadata = {
   openGraph: {
     images: "/og-image.png",
   },
+  robots:
+    process.env.VERCEL_ENV === "production"
+      ? undefined
+      : { index: false, follow: false },
 }
 
 export default function RootLayout({
@@ -71,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       suppressHydrationWarning
-      lang="en"
+      lang="ja"
       className={[
         inter.variable,
         figTree.variable,
@@ -82,14 +85,6 @@ export default function RootLayout({
         geistMono.variable,
       ].join(" ")}
     >
-      <head>
-        {process.env.NODE_ENV === "production" && (
-          <Script
-            src="https://plausible.io/js/plausible.js"
-            data-domain="chakra-ui.com"
-          />
-        )}
-      </head>
       <body suppressHydrationWarning>
         <Provider>
           <ProAdBanner />

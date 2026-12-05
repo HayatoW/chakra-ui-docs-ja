@@ -156,7 +156,7 @@ export const MobileSidebarNav = () => {
       onOpenChange={(e) => setIsOpen(e.open)}
     >
       <DrawerTrigger asChild>
-        <MobileMenuButton aria-label="Open menu">
+        <MobileMenuButton aria-label="メニューを開く">
           <AiOutlineMenu />
           <MobileMenuBreadcrumbs />
         </MobileMenuButton>

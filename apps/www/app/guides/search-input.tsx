@@ -73,7 +73,7 @@ export const GuideSearchInput = () => {
     if (!query) return createCollection([])
     const items = guides
       .filter((guide) => {
-        const title = `${guide.title} ${guide.description}`
+        const title = `${guide.title} ${guide.description} ${guide.slug.replace(/[-/]/g, " ")}`
         return title.toLocaleLowerCase().includes(query.toLocaleLowerCase())
       })
       .slice(0, 20)
@@ -118,7 +118,7 @@ export const GuideSearchInput = () => {
           }
         >
           <Combobox.Input defaultValue={query ?? ""} asChild>
-            <Input bg="bg" ps="12" placeholder="Search guides..." size="xl" />
+            <Input bg="bg" ps="12" placeholder="ガイドを検索..." size="xl" />
           </Combobox.Input>
         </InputGroup>
       </Combobox.Control>
@@ -126,7 +126,10 @@ export const GuideSearchInput = () => {
       <Portal>
         <Combobox.Positioner>
           <ComboboxContent>
-            <For each={collection.items} fallback={<Text>No results</Text>}>
+            <For
+              each={collection.items}
+              fallback={<Text>結果がありません</Text>}
+            >
               {(item) => (
                 <ComboboxItem asChild key={item.slug} item={item}>
                   <Link href={`/${item.slug}`}>

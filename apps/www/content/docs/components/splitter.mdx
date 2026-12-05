@@ -13,7 +13,7 @@ links:
 
 <ExampleTabs name="splitter-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { Splitter } from "@chakra-ui/react"
@@ -30,11 +30,11 @@ import { Splitter } from "@chakra-ui/react"
 </Splitter.Root>
 ```
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
 The `Splitter` component provides shortcuts for common use cases.
 
-### SplitterResizeTrigger
+### SplitterResizeTrigger {/* #splitterresizetrigger */}
 
 The `Splitter.ResizeTrigger` renders the `Splitter.ResizeTriggerSeparator` and
 `Splitter.ResizeTriggerIndicator` within it by default.
@@ -55,9 +55,9 @@ indicator:
 </Splitter.ResizeTrigger>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Use `onResize` and `size` props to manage panel sizes programmatically.
 
@@ -73,7 +73,7 @@ Use `onResize` and `size` props to manage panel sizes programmatically.
 
 <ExampleTabs name="splitter-controlled" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the splitter is to use the `RootProvider`
 component and the `useSplitter` store hook.
@@ -83,14 +83,14 @@ splitter.
 
 <ExampleTabs name="splitter-with-store" />
 
-### Vertical
+### Vertical {/* #vertical */}
 
 Pass the `orientation="vertical"` prop to the `Splitter.Root` component for
 stacked panels that resize vertically.
 
 <ExampleTabs name="splitter-vertical" />
 
-### Responsive Orientation
+### Responsive Orientation {/* #responsive-orientation */}
 
 Use the `useBreakpointValue` hook to change the splitter orientation based on
 screen size. This example shows a vertical splitter on mobile devices and a
@@ -98,14 +98,14 @@ horizontal splitter on larger screens.
 
 <ExampleTabs name="splitter-responsive-orientation" />
 
-### Multiple Panels
+### Multiple Panels {/* #multiple-panels */}
 
 Create layouts with more than two resizable panels by passing an array of panels
 to the `panels` prop of the `Splitter.Root` component.
 
 <ExampleTabs name="splitter-multiple-panels" />
 
-### Collapsible Panels
+### Collapsible Panels {/* #collapsible-panels */}
 
 Make the panels collapsible and snapped to a specific size by setting the
 `collapsible` and `collapsedSize` properties on a panel in the `panels` array.
@@ -126,14 +126,14 @@ This allows users to snap panels to a defined minimum size.
 
 <ExampleTabs name="splitter-collapsible" />
 
-### Min/Max Constraints
+### Min/Max Constraints {/* #minmax-constraints */}
 
 Set `minSize` and `maxSize` on panels to constrain their resizable range and
 prevent resizing beyond these boundaries.
 
 <ExampleTabs name="splitter-min-max-constraints" />
 
-### CSS Unit Sizes
+### CSS Unit Sizes {/* #css-unit-sizes */}
 
 In addition to percentages, `defaultSize`, `minSize`, and `maxSize` accept CSS
 units like `px`, `em`, `rem`, `vh`, and `vw`. This is useful for panels that
@@ -148,7 +148,7 @@ hydration. Use percentage sizes for a stable server-rendered layout.
 
 <ExampleTabs name="splitter-css-units" />
 
-### Resize Behavior
+### Resize Behavior {/* #resize-behavior */}
 
 Set `resizeBehavior` on a panel to control how it reacts when the parent group
 resizes. Use `"preserve-pixel-size"` to keep a panel's pixel size constant (so
@@ -156,7 +156,7 @@ the other panels absorb the change) instead of scaling proportionally.
 
 <ExampleTabs name="splitter-resize-behavior" />
 
-### Nested Panels
+### Nested Panels {/* #nested-panels */}
 
 Here's an example of how to nest splitters inside panels to create more complex
 layouts. Each nested splitter can have its own orientation, sizes, and behaviors
@@ -164,7 +164,7 @@ independent of the parent splitter.
 
 <ExampleTabs name="splitter-nested" />
 
-### Storage
+### Storage {/* #storage */}
 
 Set a `defaultSize` and pair it with a storage solution, such as
 `useLocalStorage`, to save users’ panel size preferences. This ensures that
@@ -173,7 +173,7 @@ other storage mechanisms depending on your needs.
 
 <ExampleTabs name="splitter-with-storage" />
 
-### Disabled Resize
+### Disabled Resize {/* #disabled-resize */}
 
 Pass the `disabled` prop to the `Splitter.ResizeTrigger` to disable resize on a
 panel. This is useful if you want certain panels to remain fixed while allowing
@@ -185,7 +185,7 @@ others to resize.
 
 <ExampleTabs name="splitter-disabled" />
 
-### Separator Only
+### Separator Only {/* #separator-only */}
 
 Customize the resize trigger to show only the separator without the indicator.
 This creates a minimal, clean appearance while maintaining full resize
@@ -199,7 +199,7 @@ functionality.
 
 <ExampleTabs name="splitter-separator-only" />
 
-### Reset on Double Click
+### Reset on Double Click {/* #reset-on-double-click */}
 
 Use `Splitter.Context` to access the splitter context and add a double-click
 handler to the resize trigger. This example resets panel sizes to their default
@@ -207,7 +207,7 @@ values when the resize handle is double-clicked.
 
 <ExampleTabs name="splitter-reset-on-double-click" />
 
-### Resize Events
+### Resize Events {/* #resize-events */}
 
 Track resize events using `onResizeStart`, `onResize`, and `onResizeEnd` props.
 This example logs all resize events with timestamps and panel sizes, useful for
@@ -215,7 +215,7 @@ debugging or implementing custom resize behavior.
 
 <ExampleTabs name="splitter-resize-events" />
 
-### Keyboard Resize
+### Keyboard Resize {/* #keyboard-resize */}
 
 The `Splitter` supports keyboard-based resizing for accessibility and precise
 control:
@@ -228,7 +228,7 @@ control:
 
 <ExampleTabs name="splitter-keyboard-resize" />
 
-### Conditional Rendering
+### Conditional Rendering {/* #conditional-rendering */}
 
 This example shows a horizontal splitter where panels can be shown or hidden
 dynamically. Use the buttons above the splitter to toggle the left and right
@@ -240,7 +240,7 @@ and `minSize` ensures panels never shrink too small.
 
 <ExampleTabs name="splitter-conditional-rendering" />
 
-### Dynamic Panels
+### Dynamic Panels {/* #dynamic-panels */}
 
 Add or remove panels dynamically while maintaining relative proportions. This
 example demonstrates how to manage panel state and redistribute sizes when
@@ -248,16 +248,16 @@ panels are added or removed.
 
 <ExampleTabs name="splitter-dynamic-panel" />
 
-### Composition
+### Composition {/* #composition */}
 
 A real-world VS Code-like layout demonstrating nested splitters with different
 orientations, collapsible panels, and integrated code editing.
 
 <ExampleTabs name="splitter-ide-layout" />
 
-## Guides
+## Guides {/* #guides */}
 
-### Splitter Context
+### Splitter Context {/* #splitter-context */}
 
 When you need to programmatically control the splitter, you can access the
 splitter context and its methods in two ways:
@@ -265,7 +265,7 @@ splitter context and its methods in two ways:
 - using the `Splitter.Context` render prop
 - using the `useSplitterContext` hook
 
-#### Splitter.Context Render Prop
+#### Splitter.Context Render Prop {/* #splittercontext-render-prop */}
 
 Use `Splitter.Context` as a render prop to access the context within the
 component tree:
@@ -289,7 +289,7 @@ component tree:
 </Splitter.Root>
 ```
 
-#### useSplitterContext Hook
+#### useSplitterContext Hook {/* #usesplittercontext-hook */}
 
 Alternatively, use the `useSplitterContext` hook in a child component:
 
@@ -322,21 +322,21 @@ The context object (from either method) includes:
 - **`getItems()`**: Get the current items (panels and handles)
 - **`size`**: Current panel sizes array
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Splitter" part="Root" />
 
-### Panel
+### Panel {/* #panel */}
 
 <PropTable component="Splitter" part="Panel" />
 
-### ResizeTrigger
+### ResizeTrigger {/* #resizetrigger */}
 
 <PropTable component="Splitter" part="ResizeTrigger" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `Splitter` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

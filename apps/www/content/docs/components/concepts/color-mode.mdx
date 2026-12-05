@@ -6,7 +6,7 @@ description: Adding support for light and dark color mode
 Chakra UI relies on [`next-themes`](https://github.com/pacocoursey/next-themes)
 to add support for light and dark color mode.
 
-## Setup
+## Setup {/* #setup */}
 
 In most cases, you have it installed and set up by the CLI in the `Provider`
 component. If not, you can install it manually.
@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/color-mode"
 ```
 
-## `useColorMode`
+## `useColorMode` {/* #usecolormode */}
 
 The `useColorMode` hook returns the current color mode and a function to toggle
 the color mode.
@@ -38,7 +38,7 @@ the color mode.
 Calling `toggleColorMode` or `setColorMode` anywhere in your app tree toggles
 the color mode from light or dark and vice versa.
 
-## `useColorModeValue`
+## `useColorModeValue` {/* #usecolormodevalue */}
 
 The `useColorModeValue` hook returns a value based on the current color mode.
 
@@ -53,7 +53,7 @@ The value returned will be the value of the light mode if the color mode is
 
 <ExampleTabs name="color-mode-value" />
 
-## Hydration Mismatch
+## Hydration Mismatch {/* #hydration-mismatch */}
 
 When using `useColorModeValue` or `useColorMode` in SSR, you may notice a
 hydration mismatch when the page is mounted. This is because the color mode
@@ -64,7 +64,7 @@ To avoid this, use the `ClientOnly` component to wrap the component that uses
 
 <ExampleTabs name="color-mode-value-fallback" />
 
-## ColorModeButton
+## ColorModeButton {/* #colormodebutton */}
 
 The color mode snippet comes with the `ColorModeButton` component built-in, you
 can import it to render an icon button that toggles the color mode.
@@ -73,7 +73,7 @@ It renders a skeleton on the server side and the icon on the client side.
 
 <ExampleTabs name="color-mode-icon-button" />
 
-## Forced Color Mode
+## Forced Color Mode {/* #forced-color-mode */}
 
 The color mode snippet comes with the `LightMode` and `DarkMode` components
 built-in, you can import it to force the color mode.
@@ -83,9 +83,9 @@ built-in, you can import it to force the color mode.
 > You might need to update the `color-mode.tsx` snippet since the `LightMode`
 > and `DarkMode` components were recently added to the snippet.
 
-## Guides
+## Guides {/* #guides */}
 
-### Setting Default Color Mode
+### Setting Default Color Mode {/* #setting-default-color-mode */}
 
 To set the default color mode, update the `ColorModeProvider` in your
 `components/ui/color-mode.tsx` file.
@@ -135,7 +135,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Disabling System Preference
+### Disabling System Preference {/* #disabling-system-preference */}
 
 By default, the color mode respects the user's system preference. To disable
 this and only use `light` or `dark` mode, set `enableSystem` to `false`.
@@ -154,7 +154,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Using Custom Storage Key
+### Using Custom Storage Key {/* #using-custom-storage-key */}
 
 The color mode is stored in `localStorage` under the key `theme`. To use a
 custom key, set the `storageKey` prop.
@@ -172,7 +172,7 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 }
 ```
 
-### Forcing a Specific Page to Light/Dark Mode
+### Forcing a Specific Page to Light/Dark Mode {/* #forcing-a-specific-page-to-lightdark-mode */}
 
 To force a specific page to render in a specific color mode, set the
 `forcedTheme` prop in the provider.
@@ -193,9 +193,9 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
 Alternatively, use the `LightMode` or `DarkMode` components to force specific
 parts of your UI to render in a specific color mode.
 
-## FAQ
+## FAQ {/* #faq */}
 
-### Does next-themes only work with Next.js?
+### Does next-themes only work with Next.js? {/* #does-next-themes-only-work-with-nextjs */}
 
 No. Despite its name, `next-themes` is a general-purpose library that works with
 any React framework including Vite, Remix, Gatsby, and others. The name can be

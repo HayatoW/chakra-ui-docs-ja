@@ -23,8 +23,8 @@ import { LuChevronRight } from "react-icons/lu"
 import { GuideSearchInput } from "./search-input"
 
 export const metadata: Metadata = {
-  title: "Guides",
-  description: "Get answers to common questions about Chakra UI v3.0",
+  title: "ガイド",
+  description: "Chakra UI v3.0 についてのよくある質問への回答",
   openGraph: {
     images: `/og?title=Guides`,
   },
@@ -40,10 +40,10 @@ export default function GuidePage() {
         <VStack gap="8">
           <VStack textAlign="center">
             <Heading as="h1" size={{ base: "4xl", md: "5xl" }}>
-              How can we help?
+              お困りのことはありますか？
             </Heading>
             <Text color="fg.muted" textStyle="lg">
-              Find answers to common questions related to Chakra UI v3
+              Chakra UI v3 についてのよくある質問への回答を探せます
             </Text>
           </VStack>
 
@@ -68,7 +68,7 @@ export default function GuidePage() {
                     <HStack>
                       <Card.Title>{collection.title}</Card.Title>
                       <Badge size="sm" variant="subtle" colorPalette="gray">
-                        {collection.guides.length} articles
+                        {collection.guides.length} 件の記事
                       </Badge>
                     </HStack>
                     <Text color="fg.muted" textStyle="sm" minH="2lh">

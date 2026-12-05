@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="button-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { Button, ButtonGroup } from "@chakra-ui/react"
@@ -19,46 +19,46 @@ import { Button, ButtonGroup } from "@chakra-ui/react"
 <Button>Click me</Button>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the button.
 
 <ExampleTabs name="button-with-sizes" />
 
-### Variants
+### Variants {/* #variants */}
 
 Use the `variant` prop to change the visual style of the Button.
 
 <ExampleTabs name="button-with-variants" />
 
-### Icon
+### Icon {/* #icon */}
 
 Use icons within a button
 
 <ExampleTabs name="button-with-icons" />
 
-### Color
+### Color {/* #color */}
 
 Use the `colorPalette` prop to change the color of the button
 
 <ExampleTabs name="button-with-colors" />
 
-### Disabled
+### Disabled {/* #disabled */}
 
 Use the `disabled` prop to disable the button.
 
 <ExampleTabs name="button-with-disabled" />
 
-### Disabled Link
+### Disabled Link {/* #disabled-link */}
 
 When using the `disabled` prop with a link, you need to prevent the default
 behavior of the link and add the `data-disabled` attribute.
 
 <ExampleTabs name="button-with-disabled-link" />
 
-### Loading
+### Loading {/* #loading */}
 
 Pass the `loading` and `loadingText` props to the `Button` component to show a
 loading spinner and add a loading text.
@@ -70,19 +70,19 @@ the width of the button the same.
 
 <ExampleTabs name="button-with-loading-toggle" />
 
-### Spinner Placement
+### Spinner Placement {/* #spinner-placement */}
 
 Use the `spinnerPlacement` prop to change the placement of the spinner.
 
 <ExampleTabs name="button-with-spinner-placement" />
 
-### Custom Spinner
+### Custom Spinner {/* #custom-spinner */}
 
 Use the `spinner` prop to change the spinner.
 
 <ExampleTabs name="button-with-custom-spinner" />
 
-### Group
+### Group {/* #group */}
 
 Use the `ButtonGroup` component to group buttons together. This component allows
 you pass common recipe properties to inner buttons.
@@ -93,32 +93,32 @@ To flush the buttons, pass the `attached` prop.
 
 <ExampleTabs name="button-with-group-flushed" />
 
-### Split Menu
+### Split Menu {/* #split-menu */}
 
 Combine a `Button` and `Menu` with an attached `Group` to create a split button
 with a dropdown menu.
 
 <ExampleTabs name="button-with-split-menu" />
 
-### Responsive Size
+### Responsive Size {/* #responsive-size */}
 
 Use the object syntax on the `size` prop to make the button size responsive.
 
 <ExampleTabs name="button-with-responsive-size" />
 
-### Radius
+### Radius {/* #radius */}
 
 Use the `rounded` prop to change the radius of the button.
 
 <ExampleTabs name="button-with-radius" />
 
-### As Link
+### As Link {/* #as-link */}
 
 Use the `asChild` prop to render a button as a link.
 
 <ExampleTabs name="button-as-link" />
 
-### Ref
+### Ref {/* #ref */}
 
 Here's how to access the underlying element reference
 
@@ -129,7 +129,7 @@ const Demo = () => {
 }
 ```
 
-## Customization
+## Customization {/* #customization */}
 
 :::info
 
@@ -143,7 +143,7 @@ npx @chakra-ui/cli typegen
 
 :::
 
-### Adding a new variant
+### Adding a new variant {/* #adding-a-new-variant */}
 
 Use the `defineRecipe` function to add a new variant to the button. In this
 example, we add a `pill` variant that respects the `colorPalette` prop.
@@ -182,7 +182,7 @@ Then use the `pill` variant in your button:
 </Button>
 ```
 
-### Adding a new size
+### Adding a new size {/* #adding-a-new-size */}
 
 Use the `defineRecipe` function to add a new size to the button.
 
@@ -215,7 +215,7 @@ Then use the `xxl` size in your button:
 <Button size="xxl">XXL Button</Button>
 ```
 
-### Changing the default size
+### Changing the default size {/* #changing-the-default-size */}
 
 Use the `defaultVariants` property to change the default button size.
 
@@ -235,7 +235,7 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-### Changing the default variant
+### Changing the default variant {/* #changing-the-default-variant */}
 
 Use the `defaultVariants` property to change the default button variant.
 
@@ -255,6 +255,6 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Button" part="Button" />

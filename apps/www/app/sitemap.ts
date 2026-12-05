@@ -1,8 +1,9 @@
 import { blogs, docs, guides } from "@/.velite"
+import { docsConfig } from "@/docs.config"
 import type { MetadataRoute } from "next"
 import { getPublishedShipped } from "./shipped/utils"
 
-const baseUrl = "https://chakra-ui.com"
+const baseUrl = docsConfig.url
 
 const pages = ["", "/blog", "/guides", "/shipped", "/showcase", "/playground"]
 

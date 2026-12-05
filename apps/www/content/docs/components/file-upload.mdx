@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="file-upload-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { FileUpload } from "@chakra-ui/react"
@@ -35,12 +35,12 @@ import { FileUpload } from "@chakra-ui/react"
 </FileUpload.Root>
 ```
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
 The `FileUpload` component also provides a set of shortcuts for common use
 cases.
 
-### FileUploadItems
+### FileUploadItems {/* #fileuploaditems */}
 
 By default, the `FileUploadItems` shortcut renders the list of uploaded files.
 
@@ -72,7 +72,7 @@ items:
 </FileUpload.ItemGroup>
 ```
 
-### FileUploadList
+### FileUploadList {/* #fileuploadlist */}
 
 The `FileUploadList` shortcut renders the list of uploaded files. It composes
 the `FileUpload.ItemGroup` and `FileUpload.Items` components.
@@ -89,33 +89,33 @@ is the same as:
 </FileUpload.ItemGroup>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Accepted Files
+### Accepted Files {/* #accepted-files */}
 
 Define the accepted files for upload using the `accept` prop.
 
 <ExampleTabs name="file-upload-accepted-files" />
 
-### Multiple Files
+### Multiple Files {/* #multiple-files */}
 
 Upload multiple files at once by using the `maxFiles` prop.
 
 <ExampleTabs name="file-upload-multiple" />
 
-### Custom Preview
+### Custom Preview {/* #custom-preview */}
 
 Here's an example of how to show a custom image preview for files.
 
 <ExampleTabs name="file-upload-custom-preview" />
 
-### Directory
+### Directory {/* #directory */}
 
 Use the `directory` prop to allow selecting a directory instead of a file.
 
 <ExampleTabs name="file-upload-directory" />
 
-### Media Capture
+### Media Capture {/* #media-capture */}
 
 Use the `capture` prop to select and upload files from different environments
 and media types.
@@ -126,39 +126,39 @@ and media types.
 
 <ExampleTabs name="file-upload-media-capture" />
 
-### Dropzone
+### Dropzone {/* #dropzone */}
 
 Drop multiple files inside the dropzone and use the `maxFiles` prop to set the
 number of files that can be uploaded at once.
 
 <ExampleTabs name="file-upload-with-dropzone" />
 
-### Conditional Dropzone
+### Conditional Dropzone {/* #conditional-dropzone */}
 
 Hide the dropzone when the maximum number of files has been reached by using
 `useFileUploadContext` to access the accepted files count.
 
 <ExampleTabs name="file-upload-with-conditional-dropzone" />
 
-### Input
+### Input {/* #input */}
 
 Use the `FileInput` component to create a trigger that looks like a text input.
 
 <ExampleTabs name="file-upload-with-input" />
 
-### Clearable
+### Clearable {/* #clearable */}
 
 Here's an example of a clearable file upload input.
 
 <ExampleTabs name="file-upload-with-input-clear" />
 
-### Pasting Files
+### Pasting Files {/* #pasting-files */}
 
 Here's an example of handling files pasted from the clipboard.
 
 <ExampleTabs name="file-upload-with-paste-event" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the file upload is to use the `RootProvider`
 component and the `useFileUpload` store hook.
@@ -168,13 +168,13 @@ upload.
 
 <ExampleTabs name="file-upload-with-store" />
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="FileUpload" part="Root" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `File Upload` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

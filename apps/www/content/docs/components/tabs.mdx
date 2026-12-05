@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="tabs-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { Tabs } from "@chakra-ui/react"
@@ -26,36 +26,36 @@ import { Tabs } from "@chakra-ui/react"
 </Tabs.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Variants
+### Variants {/* #variants */}
 
 Use the `variant` prop to change the visual style of the tabs.
 
 <ExampleTabs name="tabs-with-variants" />
 
-### Lazy Mounted
+### Lazy Mounted {/* #lazy-mounted */}
 
 Use the `lazyMount` and/or `unmountOnExit` prop to only render the tab content
 when it is active. This can be useful for performance optimization.
 
 <ExampleTabs name="tabs-lazy-mounted" />
 
-### Indicator
+### Indicator {/* #indicator */}
 
 Render the `Tabs.Indicator` component to display a visual indicator of the
 active tab.
 
 <ExampleTabs name="tabs-with-indicator" />
 
-### Custom Indicator
+### Custom Indicator {/* #custom-indicator */}
 
 Customize the indicator appearance using CSS variables like
 `--tabs-indicator-bg` and `--tabs-indicator-shadow`.
 
 <ExampleTabs name="tabs-with-custom-indicator" />
 
-### Links
+### Links {/* #links */}
 
 Pass the `asChild` to the `Tabs.Trigger` component to render a link as a tab.
 When a tab is clicked, the link will be navigated to.
@@ -81,19 +81,19 @@ const Demo = () => {
 }
 ```
 
-### Fitted
+### Fitted {/* #fitted */}
 
 Use the `fitted` prop to make the tabs fit the width of the container.
 
 <ExampleTabs name="tabs-with-fitted" />
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Use the `value` and `onValueChange` prop to control the active tab.
 
 <ExampleTabs name="tabs-controlled" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the tabs is to use the `RootProvider` component
 and the `useTabs` store hook.
@@ -102,13 +102,13 @@ This way you can access the tabs state and methods from outside the tabs.
 
 <ExampleTabs name="tabs-with-store" />
 
-### Disabled Tab
+### Disabled Tab {/* #disabled-tab */}
 
 Set the `disabled` prop on the `Tabs.Trigger` component to disable a tab.
 
 <ExampleTabs name="tabs-with-disabled-tab" />
 
-### Manual activation
+### Manual activation {/* #manual-activation */}
 
 By default, the tabs are selected when the arrow keys are pressed. Disable this
 behavior by setting the `activationBehavior` prop to `manual`.
@@ -118,13 +118,13 @@ pressed.
 
 <ExampleTabs name="tabs-with-manual-activation" />
 
-### Dynamic
+### Dynamic {/* #dynamic */}
 
 Here's an example of how to dynamically add and remove tabs.
 
 <ExampleTabs name="tabs-with-dynamic-add" />
 
-### Responsive Orientation
+### Responsive Orientation {/* #responsive-orientation */}
 
 Responsive values are not supported for the `orientation` prop because it
 affects keyboard navigation and `aria-orientation` behavior, not just styling.
@@ -136,15 +136,15 @@ the orientation based on the screen size.
 
 <ExampleTabs name="tabs-with-responsive-orientation" />
 
-### Animation
+### Animation {/* #animation */}
 
 Use the `_open` and `_close` conditional props to animate the tabs.
 
 <ExampleTabs name="tabs-with-animation" />
 
-## Guide
+## Guide {/* #guide */}
 
-### Styling active tab
+### Styling active tab {/* #styling-active-tab */}
 
 Use the `_selected` condition to style the active tab's text and background.
 
@@ -159,21 +159,21 @@ Use the `_selected` condition to style the active tab's text and background.
 </Tabs.Trigger>
 ```
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Tabs" part="Root" />
 
-### Trigger
+### Trigger {/* #trigger */}
 
 <PropTable component="Tabs" part="Trigger" />
 
-### Content
+### Content {/* #content */}
 
 <PropTable component="Tabs" part="Content" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `Tabs` component parts interactively. Click on parts in the sidebar
 to highlight them in the preview.

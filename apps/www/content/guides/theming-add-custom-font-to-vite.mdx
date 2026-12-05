@@ -11,11 +11,11 @@ There are two ways to add custom fonts to your Vite project with Chakra UI. You
 can either use Fontsource packages or load fonts from local files. Both methods
 are covered below.
 
-## Method 1: Fontsource
+## Method 1: Fontsource {/* #method-1-fontsource */}
 
 :::steps
 
-### Install the font package
+### Install the font package {/* #install-the-font-package */}
 
 Install the Google font you want to use from
 [Fontsource](https://fontsource.org/). For this guide, we'll use the
@@ -26,7 +26,7 @@ as an example.
 pnpm add @fontsource-variable/bricolage-grotesque
 ```
 
-### Import the font CSS
+### Import the font CSS {/* #import-the-font-css */}
 
 Import the font at the root of your project, referencing the `css` path:
 
@@ -36,7 +36,7 @@ import "@fontsource-variable/bricolage-grotesque/index.css"
 
 :::
 
-## Method 2: Local Font
+## Method 2: Local Font {/* #method-2-local-font */}
 
 If you've downloaded font files from Google Fonts or have custom fonts, you can
 use them directly from your project. For this guide, we'll use "Bricolage
@@ -44,7 +44,7 @@ Grotesque" as an example.
 
 :::steps
 
-### Place font files in your project
+### Place font files in your project {/* #place-font-files-in-your-project */}
 
 Place your font files in a folder like `src/assets/fonts` or `public/fonts`. For
 example:
@@ -58,7 +58,7 @@ src/
       BricolageGrotesque-Variable.woff2
 ```
 
-### Create a CSS file with @font-face declarations
+### Create a CSS file with @font-face declarations {/* #create-a-css-file-with-font-face-declarations */}
 
 Create a `fonts.css` file (or add to your existing CSS file) with `@font-face`
 declarations:
@@ -93,7 +93,7 @@ For static font files, you can define multiple weights:
 }
 ```
 
-### Import the CSS file
+### Import the CSS file {/* #import-the-css-file */}
 
 Import the CSS file at the root of your project:
 
@@ -113,7 +113,7 @@ starting with `/fonts/`:
 }
 ```
 
-## Configure the custom font
+## Configure the custom font {/* #configure-the-custom-font */}
 
 Regardless of which method you used, configure the font in Chakra UI's theme
 using the `createSystem` method:

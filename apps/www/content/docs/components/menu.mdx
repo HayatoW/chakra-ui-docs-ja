@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="menu-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Menu } from "@chakra-ui/react"
@@ -44,15 +44,15 @@ import { Menu } from "@chakra-ui/react"
 </Menu.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Use the `open` and `onOpenChange` prop to control the visibility of the menu.
 
 <ExampleTabs name="menu-controlled" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the menu is to use the `RootProvider` component
 and the `useMenu` store hook.
@@ -61,37 +61,37 @@ This way you can access the menu state and methods from outside the menu.
 
 <ExampleTabs name="menu-with-store" />
 
-### Command
+### Command {/* #command */}
 
 Use the `Menu.ItemCommand` component to display a command in the menu.
 
 <ExampleTabs name="menu-with-command" />
 
-### Context menu
+### Context menu {/* #context-menu */}
 
 Use the `Menu.ContextTrigger` component to create a context menu.
 
 <ExampleTabs name="menu-with-context-trigger" />
 
-### Group
+### Group {/* #group */}
 
 Use the `Menu.ItemGroup` component to group related menu items.
 
 <ExampleTabs name="menu-with-group" />
 
-### Danger Item
+### Danger Item {/* #danger-item */}
 
 Here's an example of how to style a menu item that is used to delete an item.
 
 <ExampleTabs name="menu-with-danger-item" />
 
-### Submenu
+### Submenu {/* #submenu */}
 
 Here's an example of how to create a submenu.
 
 <ExampleTabs name="menu-with-submenu" />
 
-### Links
+### Links {/* #links */}
 
 Pass the `asChild` prop to the `Menu.Item` component to render a link.
 
@@ -116,38 +116,38 @@ const Demo = () => {
 }
 ```
 
-### Radio Items
+### Radio Items {/* #radio-items */}
 
 Here's an example of how to create a menu with radio items.
 
 <ExampleTabs name="menu-with-radio-items" />
 
-### Checkbox Items
+### Checkbox Items {/* #checkbox-items */}
 
 Here's an example of how to create a menu with checkbox items.
 
 <ExampleTabs name="menu-with-checkbox-items" />
 
-### Icon and Command
+### Icon and Command {/* #icon-and-command */}
 
 Compose the menu to include icons and commands.
 
 <ExampleTabs name="menu-with-icon-and-command" />
 
-### Placement
+### Placement {/* #placement */}
 
 Use the `positioning.placement` prop to control the placement of the menu.
 
 <ExampleTabs name="menu-with-placement" />
 
-### Avatar
+### Avatar {/* #avatar */}
 
 Here's an example that composes the `Menu` with the `Avatar` component to
 display a menu underneath an avatar.
 
 <ExampleTabs name="menu-with-avatar" />
 
-### Anchor Point
+### Anchor Point {/* #anchor-point */}
 
 Use the `positioning.anchorPoint` prop to control the anchor point of the menu.
 
@@ -157,14 +157,14 @@ a new rect.
 
 <ExampleTabs name="menu-with-anchor-rect" />
 
-### Mixed Layout
+### Mixed Layout {/* #mixed-layout */}
 
 Here's an example of how to create a mixed layout of menu items. In this layout,
 the top horizontal menu includes common menu items.
 
 <ExampleTabs name="menu-with-mixed-layout" />
 
-### Overflow
+### Overflow {/* #overflow */}
 
 When you have a long list of menu items, you can set a `maxH` prop on the
 `Menu.Content` to create a scrollable menu.
@@ -178,7 +178,7 @@ maximum available height for the content relative to the viewport.
 
 <ExampleTabs name="menu-with-overflow" />
 
-### Hide When Detached
+### Hide When Detached {/* #hide-when-detached */}
 
 When the menu is rendered in an scrolling container, set the
 `positioning.hideWhenDetached` to `true` to hide the menu when the trigger is
@@ -186,7 +186,7 @@ scrolled out of view.
 
 <ExampleTabs name="menu-with-hide-when-detached" />
 
-### Open From Dialog
+### Open From Dialog {/* #open-from-dialog */}
 
 To use the `Menu` within a `Dialog`, you need to avoid portalling the
 `Menu.Positioner` to the document's body.
@@ -216,16 +216,16 @@ If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
 
 <ExampleTabs name="menu-open-from-dialog" />
 
-### Open from Dialog (Nested)
+### Open from Dialog (Nested) {/* #open-from-dialog-nested */}
 
 When a `Menu` item opens a `Dialog` that contains another `Menu`, use
 `createOverlay` to avoid unexpected close behavior caused by event bubbling.
 
 <ExampleTabs name="overlay-with-menu-item" />
 
-## Guide
+## Guide {/* #guide */}
 
-### Styling highlighted items
+### Styling highlighted items {/* #styling-highlighted-items */}
 
 Use the `_highlighted` prop to style menu items when they are hovered or focused
 with keyboard navigation.
@@ -236,7 +236,7 @@ with keyboard navigation.
 </Menu.Item>
 ```
 
-### Styling open state
+### Styling open state {/* #styling-open-state */}
 
 Use the `_open` prop to style the menu trigger when the menu is open.
 
@@ -246,17 +246,17 @@ Use the `_open` prop to style the menu trigger when the menu is open.
 </Menu.Trigger>
 ```
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Menu" part="Root" />
 
-### Item
+### Item {/* #item */}
 
 <PropTable component="Menu" part="Item" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `Menu` component parts interactively. Click on parts in the sidebar
 to highlight them in the preview.

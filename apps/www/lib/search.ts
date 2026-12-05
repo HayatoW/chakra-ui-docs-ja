@@ -6,7 +6,7 @@ const getStarted = docs
     label: page.title,
     value: page.slug,
     description: page.description,
-    category: "Get started",
+    category: "はじめに",
   }))
 
 const styling = docs
@@ -15,7 +15,7 @@ const styling = docs
     label: page.title,
     value: page.slug,
     description: page.description,
-    category: "Styling",
+    category: "スタイリング",
   }))
 
 const theming = docs
@@ -24,7 +24,7 @@ const theming = docs
     label: page.title,
     value: page.slug,
     description: page.description,
-    category: "Styling",
+    category: "テーマ",
   }))
 
 const components = docs
@@ -33,16 +33,16 @@ const components = docs
     label: page.title,
     value: page.slug,
     description: page.description,
-    category: "Component",
+    category: "コンポーネント",
   }))
 
 const charts = docs
   .filter((page) => page.category.startsWith("docs/charts"))
   .map((page) => ({
-    label: page.title === "Charts" ? "Get Started" : page.title,
+    label: page.slug === "docs/charts/installation" ? "はじめに" : page.title,
     value: page.slug,
     description: page.description,
-    category: "Charts",
+    category: "チャート",
   }))
 
 export const data = { getStarted, styling, theming, components, charts }

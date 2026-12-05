@@ -10,9 +10,9 @@ how to properly customize the styling engine, and get type safety.
 
 :::
 
-## Customize
+## Customize {/* #customize */}
 
-### Add global styles
+### Add global styles {/* #add-global-styles */}
 
 Here's an example of how to customize the global CSS in Chakra UI.
 
@@ -34,7 +34,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-### Change global font family
+### Change global font family {/* #change-global-font-family */}
 
 To change the font family globally, set it on the `html` element in globalCss:
 
@@ -64,7 +64,7 @@ const customConfig = defineConfig({
 })
 ```
 
-### Remove global CSS
+### Remove global CSS {/* #remove-global-css */}
 
 If you don't need global CSS, you can remove it by destructuring the `globalCss`
 property from the default config.
@@ -76,7 +76,7 @@ const { globalCss: _, ...restConfig } = defaultConfig
 export const system = createSystem(restConfig)
 ```
 
-## Update provider
+## Update provider {/* #update-provider */}
 
 After customizing the global CSS, make sure to update your provider component to
 use the new system.

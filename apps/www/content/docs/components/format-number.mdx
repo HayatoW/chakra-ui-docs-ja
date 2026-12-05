@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="format-number-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 The number formatting logic is handled by the native `Intl.NumberFormat` API and
 smartly cached to avoid performance issues when using the same locale and
@@ -22,40 +22,40 @@ import { FormatNumber } from "@chakra-ui/react"
 <FormatNumber value={1000} />
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Percentage
+### Percentage {/* #percentage */}
 
 Use the `style=percentage` prop to change the number format to percentage.
 
 <ExampleTabs name="format-number-with-percentage" />
 
-### Currency
+### Currency {/* #currency */}
 
 Use the `style=currency` prop to change the number format to currency.
 
 <ExampleTabs name="format-number-with-currency" />
 
-### Locale
+### Locale {/* #locale */}
 
 Wrap the `FormatNumber` component within the `LocaleProvider` to change the
 locale.
 
 <ExampleTabs name="format-number-with-locale" />
 
-### Unit
+### Unit {/* #unit */}
 
 Use the `style=unit` prop to change the number format to unit.
 
 <ExampleTabs name="format-number-with-unit" />
 
-### Compact Notation
+### Compact Notation {/* #compact-notation */}
 
 Use the `notation=compact` prop to change the number format to compact notation.
 
 <ExampleTabs name="format-number-with-compact" />
 
-## Props
+## Props {/* #props */}
 
 The `FormatNumber` component supports all `Intl.NumberFormat` options in
 addition to the following props:

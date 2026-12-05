@@ -11,7 +11,7 @@ Optimizing styling performance is crucial for maintaining smooth user
 experiences, especially in complex applications. This guide covers best
 practices for styling components in Chakra UI with a focus on performance.
 
-## The Cost of Dynamic Styles
+## The Cost of Dynamic Styles {/* #the-cost-of-dynamic-styles */}
 
 Dynamic styling through inline CSS props can impact performance in several ways:
 
@@ -37,7 +37,7 @@ const Component = ({ isActive, size }) => {
 }
 ```
 
-## Static vs Dynamic: The Key Rule
+## Static vs Dynamic: The Key Rule {/* #static-vs-dynamic-the-key-rule */}
 
 Static styles are fine whether you write them as style props or in the `css`
 prop. The performance concern is primarily about **dynamic conditional style
@@ -74,9 +74,9 @@ const Component = () => {
 Use whichever is more readable for your component. For simple static styles,
 style props are usually the clearest choice.
 
-## Performance-First Patterns
+## Performance-First Patterns {/* #performance-first-patterns */}
 
-### 1. Use Data Attributes for State-Based Styling
+### 1. Use Data Attributes for State-Based Styling {/* #1-use-data-attributes-for-state-based-styling */}
 
 Data attributes provide a performant way to handle state-based styling without
 dynamic conditional style props. The styles are pre-compiled and don't change at
@@ -109,7 +109,7 @@ const Component = ({ isActive, isDisabled }) => {
 }
 ```
 
-### 2. Leverage CSS Variables for Dynamic Values
+### 2. Leverage CSS Variables for Dynamic Values {/* #2-leverage-css-variables-for-dynamic-values */}
 
 For truly dynamic values (like animations or user-controlled properties), use
 CSS variables instead of inline styles.
@@ -138,7 +138,7 @@ const ProgressBar = ({ progress }) => {
 }
 ```
 
-### 3. Use Recipes for Variant-Based Styling
+### 3. Use Recipes for Variant-Based Styling {/* #3-use-recipes-for-variant-based-styling */}
 
 Recipes provide the most performant way to handle variant-based styling. All
 styles are pre-compiled and optimized at build time.
@@ -203,7 +203,7 @@ const App = () => (
 )
 ```
 
-### 4. Use Style Attributes for One-Off Dynamic Values
+### 4. Use Style Attributes for One-Off Dynamic Values {/* #4-use-style-attributes-for-one-off-dynamic-values */}
 
 For single dynamic values that don't fit into variants, use the style attribute
 sparingly with CSS variables.
@@ -223,7 +223,7 @@ const CustomComponent = ({ rotation, scale }) => {
 }
 ```
 
-## Performance Checklist
+## Performance Checklist {/* #performance-checklist */}
 
 Before shipping your component, consider:
 
@@ -236,12 +236,12 @@ Before shipping your component, consider:
 - [ ] **Are class names static and consistent?** Prevent className recreation
       and style object allocation on each render.
 
-## Zero-Runtime Alternative
+## Zero-Runtime Alternative {/* #zero-runtime-alternative */}
 
 If your application requires absolute zero runtime CSS-in-JS overhead, consider
 using **Panda CSS** with **Ark UI** as an alternative stack:
 
-### Panda CSS + Chakra UI Preset
+### Panda CSS + Chakra UI Preset {/* #panda-css--chakra-ui-preset */}
 
 [Panda CSS](https://panda-css.com) is a build-time CSS-in-JS solution that
 generates static CSS files with zero runtime overhead. You can use the
@@ -282,7 +282,7 @@ function App() {
 }
 ```
 
-### Panda CSS + Ark UI
+### Panda CSS + Ark UI {/* #panda-css--ark-ui */}
 
 For unstyled, accessible components with zero runtime, combine Panda CSS with
 [Ark UI](https://ark-ui.com):
@@ -309,7 +309,7 @@ export const Modal = () => {
 }
 ```
 
-## Summary
+## Summary {/* #summary */}
 
 By following these patterns, you'll create applications that are not only fast
 but also maintainable and scalable. The key is to **move styling logic from

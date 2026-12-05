@@ -9,7 +9,7 @@ The Chakra UI CLI can be used to generate typings for your custom theme tokens,
 like colors, semantic tokens, recipe variants, etc. You can also add community
 snippets and premium Pro blocks to your project.
 
-## Installation
+## Installation {/* #installation */}
 
 In order to use the CLI, you need to install it as a dev dependency in your
 project:
@@ -36,7 +36,7 @@ To use the CLI tool, please ensure that the version of Node.js is `>= 20.6.0`.
 
 :::
 
-## Usage
+## Usage {/* #usage */}
 
 Use the Chakra CLI to run any of the commands listed below with your preferred
 package manager.
@@ -58,7 +58,7 @@ Commands:
   help [command]              display help for command
 ```
 
-## `chakra typegen`
+## `chakra typegen` {/* #chakra-typegen */}
 
 Generates theme and recipe typings for your custom theme. This helps to provide
 autocompletion and type safety in your project.
@@ -74,13 +74,13 @@ chakra typegen src/theme.ts --watch
 chakra typegen src/theme.ts --strict
 ```
 
-### When to run typegen
+### When to run typegen {/* #when-to-run-typegen */}
 
 The `typegen` command works in both **development** and **CI/CD**. It is not
 limited to local use—run it everywhere your project is built or installed so
 generated types stay up to date.
 
-### Is typegen required?
+### Is typegen required? {/* #is-typegen-required */}
 
 Run `typegen` if all of these are true:
 
@@ -92,7 +92,7 @@ Run `typegen` if all of these are true:
 If you're using JavaScript only, or TypeScript without custom Chakra theme
 types, `typegen` is optional.
 
-### Workflow integration
+### Workflow integration {/* #workflow-integration */}
 
 Add `typegen` to the `postinstall` or `prepare` script of the frontend
 application that uses Chakra UI. This keeps types generated:
@@ -118,7 +118,7 @@ avoid running `typegen` twice.
 
 :::
 
-### CI/CD strategy
+### CI/CD strategy {/* #cicd-strategy */}
 
 Run `typegen` before type-checking and build steps in CI.
 
@@ -134,7 +134,7 @@ Run `typegen` before type-checking and build steps in CI.
 
 This prevents CI failures caused by stale or missing Chakra types.
 
-### Monorepo setup
+### Monorepo setup {/* #monorepo-setup */}
 
 In a monorepo (e.g. pnpm workspaces), run `typegen` **in the package that
 depends on Chakra UI**—typically your frontend application—not at the monorepo
@@ -161,7 +161,7 @@ root.
 When you run `pnpm install` at the root, that frontend package's `postinstall`
 runs and generates types in the right place.
 
-### Should generated types be committed?
+### Should generated types be committed? {/* #should-generated-types-be-committed */}
 
 By default, no. The CLI writes generated files to Chakra's installed package
 types directory (`node_modules/@chakra-ui/react/types/styled-system/generated`),
@@ -171,7 +171,7 @@ If you use a custom `--outdir` inside your repository, follow your team's
 codegen policy. In most cases, regenerating in CI is better than committing
 generated files.
 
-## `chakra snippet`
+## `chakra snippet` {/* #chakra-snippet */}
 
 Generates useful component compositions that boost your development speed.
 
@@ -189,7 +189,7 @@ chakra snippet list
 chakra snippet add dialog --outdir ./components/custom
 ```
 
-## `chakra blocks`
+## `chakra blocks` {/* #chakra-blocks */}
 
 Add premium blocks from Chakra UI Pro to your project. These are professionally
 designed, fully responsive components that you can customize for your needs.
@@ -217,7 +217,7 @@ chakra blocks add --dry-run --category "marketing"
 chakra blocks add --outdir ./components/blocks
 ```
 
-### Pro API Key Setup
+### Pro API Key Setup {/* #pro-api-key-setup */}
 
 To use Pro blocks, you need a Chakra UI Pro subscription and API key:
 
@@ -237,7 +237,7 @@ To use Pro blocks, you need a Chakra UI Pro subscription and API key:
 3. Add it to your shell profile (`.bashrc`, `.zshrc`, etc.) for persistence if
    using environment variables
 
-### Available Options
+### Available Options {/* #available-options */}
 
 - `--variant <variant>`: Add a specific variant instead of all variants
 - `--outdir <dir>`: Specify output directory for blocks
@@ -245,7 +245,7 @@ To use Pro blocks, you need a Chakra UI Pro subscription and API key:
 - `--dry-run`: Preview what will be downloaded without writing files
 - `--tsx`: Force TypeScript JSX format (auto-detected by default)
 
-## `chakra eject`
+## `chakra eject` {/* #chakra-eject */}
 
 Generates the file(s) that contain the default theme tokens and recipes so you
 can have full control over them.
@@ -255,20 +255,20 @@ can have full control over them.
 chakra eject --outdir src/theme
 ```
 
-## FAQ
+## FAQ {/* #faq */}
 
-### Is typegen only for local development?
+### Is typegen only for local development? {/* #is-typegen-only-for-local-development */}
 
 No. The `typegen` command works in both development and CI/CD. Add it to
 `postinstall` or `prepare` so it runs after installs—locally and in your CI
 pipeline.
 
-### Does strictTokens require typegen?
+### Does strictTokens require typegen? {/* #does-stricttokens-require-typegen */}
 
 Yes. If you enable `strictTokens`, run `typegen` in local and CI workflows so
 token types stay in sync with your theme.
 
-### Autocomplete for custom tokens not working?
+### Autocomplete for custom tokens not working? {/* #autocomplete-for-custom-tokens-not-working */}
 
 After generating the typings, you need to "Restart TS Server" for the
 autocomplete to show up.

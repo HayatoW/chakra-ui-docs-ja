@@ -33,7 +33,7 @@ export const LLMSCopyWidget = (props: { data: Docs }) => {
       <ActionMenu
         data={data}
         borderStartRadius="0"
-        aria-label="More Markdown options"
+        aria-label="その他の Markdown オプション"
       >
         <LuChevronDown />
       </ActionMenu>
@@ -46,7 +46,7 @@ const CopyMarkdownButton = (props: ButtonProps & { data: Docs }) => {
   const clipboard = useClipboard({ value: getLlmContent(data), timeout: 1000 })
   return (
     <Button {...rest} onClick={clipboard.copy}>
-      {clipboard.copied ? <LuCheck /> : <BsMarkdown />} Copy Page
+      {clipboard.copied ? <LuCheck /> : <BsMarkdown />} ページをコピー
     </Button>
   )
 }
@@ -61,17 +61,17 @@ const ActionMenu = (props: IconButtonProps & { data: Docs }) => {
 
   const items = [
     {
-      label: "View as markdown",
+      label: "Markdown で表示",
       href: `${BASE_URL}/${data.slug}.mdx`,
       icon: BsMarkdown,
     },
     {
-      label: "Open in ChatGPT",
+      label: "ChatGPT で開く",
       href: `https://chatgpt.com/?hints=search&q=${readUrl}`,
       icon: OpenAiIcon,
     },
     {
-      label: "Open in Claude",
+      label: "Claude で開く",
       href: `https://claude.ai/new?q=${readUrl}`,
       icon: AnthropicIcon,
     },

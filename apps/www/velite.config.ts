@@ -13,10 +13,16 @@ import remarkDirective from "remark-directive"
 import remarkGfm from "remark-gfm"
 import { defineCollection, defineConfig, s } from "velite"
 import { docsConfig } from "./docs.config"
+import {
+  applyTocHeadingIds,
+  stripHeadingIds,
+  stripRenderedHeadingIds,
+} from "./lib/heading-ids"
 import { remarkCallout } from "./lib/remark-callout"
 import { remarkCard } from "./lib/remark-card"
 import { remarkCodeTitle } from "./lib/remark-code-title"
 import { remarkCodeGroup } from "./lib/remark-codegroup"
+import { remarkHeadingIds } from "./lib/remark-heading-ids"
 import { remarkSteps } from "./lib/remark-steps"
 import { transformerMetaWordHighlight } from "./lib/shiki-highlight-word"
 import { propsToMdTable } from "./utils/get-component-props.js"
@@ -39,12 +45,14 @@ const docs = defineCollection({
       title: s.string(),
       description: s.string(),
       metadata: s.metadata(),
-      content: s.markdown(),
+      content: s.markdown().transform(stripRenderedHeadingIds),
       status: s.string().optional(),
-      toc: s.toc(),
+      toc: s.toc().transform(applyTocHeadingIds),
       code: s.mdx(),
       llm: s.custom().transform((_data, { meta }) => {
-        const content = replaceExampleTabs((meta.content as string) ?? "")
+        const content = replaceExampleTabs(
+          stripHeadingIds((meta.content as string) ?? ""),
+        )
         return replacePropsTable(replaceTokenDoc(content))
       }),
       hideToc: s.boolean().optional(),
@@ -135,7 +143,7 @@ const blogs = defineCollection({
       content: s.mdx(),
       authors: s.array(s.string()),
       publishedAt: s.string(),
-      toc: s.toc(),
+      toc: s.toc().transform(applyTocHeadingIds),
       draft: s.boolean().optional(),
     })
     .transform((data, { meta }) => {
@@ -205,6 +213,7 @@ export default defineConfig({
       remarkCodeGroup,
       remarkSteps,
       remarkCard,
+      remarkHeadingIds,
     ],
     rehypePlugins: [
       rehypeSlug,

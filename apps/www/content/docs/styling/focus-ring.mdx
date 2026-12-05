@@ -11,7 +11,7 @@ Chakra UI provides the `focusRing` and `focusVisibleRing` style props to style
 focus ring with ease. The value of the `focusRing` prop can be "outside",
 "inside", or "mixed".
 
-## Focus Ring
+## Focus Ring {/* #focus-ring */}
 
 This focus ring maps to the `&:is(:focus, [data-focus])` CSS selector.
 
@@ -23,7 +23,7 @@ Here's how to style a button from scratch with a focus ring:
 </chakra.button>
 ```
 
-## Focus Visible Ring
+## Focus Visible Ring {/* #focus-visible-ring */}
 
 This focus ring maps to the `&:is(:focus-visible, [data-focus-visible])` CSS
 selector.
@@ -34,7 +34,7 @@ selector.
 </chakra.button>
 ```
 
-### Difference between Focus Ring and Focus Visible Ring
+### Difference between Focus Ring and Focus Visible Ring {/* #difference-between-focus-ring-and-focus-visible-ring */}
 
 The Focus Visible Ring functions similarly to the Focus Ring, but with a key
 difference: it only applies focus indicator styles when an element receives
@@ -43,15 +43,15 @@ keyboard focus.
 This ensures that the focus ring is visible only when navigating via keyboard,
 improving accessibility without affecting mouse interactions.
 
-## Built-in Focus Ring
+## Built-in Focus Ring {/* #built-in-focus-ring */}
 
 Here's a preview of the supported focus ring.
 
 <ExampleTabs name="tokens/focus-ring" />
 
-## Customization
+## Customization {/* #customization */}
 
-### Ring Color
+### Ring Color {/* #ring-color */}
 
 There are three ways to customize the focus ring color:
 
@@ -96,7 +96,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-### Ring Width
+### Ring Width {/* #ring-width */}
 
 To change the focus ring width for a specific component, you can use the
 `focusRingWidth` prop.
@@ -105,7 +105,7 @@ To change the focus ring width for a specific component, you can use the
 <Button focusRingWidth="2px">Click me</Button>
 ```
 
-### Ring Style
+### Ring Style {/* #ring-style */}
 
 To change the focus ring style for a specific component, you can use the
 `focusRingStyle` prop.

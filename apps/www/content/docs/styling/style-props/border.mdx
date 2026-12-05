@@ -3,9 +3,9 @@ title: Border
 description: JSX style props for styling border and border radius.
 ---
 
-## Border Radius
+## Border Radius {/* #border-radius */}
 
-### All sides
+### All sides {/* #all-sides */}
 
 Use the `rounded` or `borderRadius` props to apply border radius on all sides of
 an element.
@@ -19,7 +19,7 @@ an element.
 | ------------------------- | --------------- | -------------- |
 | `rounded`, `borderRadius` | `border-radius` | `radii`        |
 
-### Specific sides
+### Specific sides {/* #specific-sides */}
 
 Use the `rounded{Left,Right,Top,Bottom}` or
 `border{Left,Right,Top,Bottom}Radius` prop, to apply border radius on a specific
@@ -50,7 +50,7 @@ direction.
 | `roundedStart`, `borderStartRadius`   | `border-start-start-radius`, `border-end-start-radius` | `radii`        |
 | `roundedEnd`, `borderEndRadius`       | `border-start-end-radius`, `border-end-end-radius`     | `radii`        |
 
-### Specific corners
+### Specific corners {/* #specific-corners */}
 
 Use the `border{Top,Bottom}{Left,Right}Radius` properties, or the shorthand
 equivalent to round a specific corner.
@@ -74,9 +74,9 @@ Use the logical properties to adapt based on the text direction.
 | `roundedBottomRight`,`borderBottomRight` | `border-bottom-right-radius` | `radii`        |
 | `roundedBottomLeft`,`borderBottomLeft`   | `border-bottom-left-radius`  | `radii`        |
 
-## Border Width
+## Border Width {/* #border-width */}
 
-### All sides
+### All sides {/* #all-sides-1 */}
 
 Use the `borderWidth` prop to apply border width on all sides of an element.
 
@@ -91,7 +91,7 @@ Use the `borderWidth` prop to apply border width on all sides of an element.
 | ------------- | -------------- | -------------- |
 | `borderWidth` | `border-width` | `borderWidths` |
 
-### Specific sides
+### Specific sides {/* #specific-sides-1 */}
 
 Use the `border{Left|Right|Top|Bottom}Width` prop to apply border width on a
 specific side of an element.
@@ -120,9 +120,9 @@ direction.
 | `borderXWidth` , `borderInlineWidth`          | `border-{left,right}-width` | `borderWidths` |
 | `borderYWidth` , `borderBlockWidth`           | `border-{top,bottom}-width` | `borderWidths` |
 
-## Border Color
+## Border Color {/* #border-color */}
 
-### All sides
+### All sides {/* #all-sides-2 */}
 
 Use the `borderColor` prop to apply border color on all sides of an element.
 
@@ -133,7 +133,7 @@ Use the `borderColor` prop to apply border color on all sides of an element.
 <Box borderColor="red.400/20" />
 ```
 
-### Specific sides
+### Specific sides {/* #specific-sides-2 */}
 
 Use the `border{Left,Right,Top,Bottom}Color` prop to apply border color on a
 specific side of an element.
@@ -162,7 +162,7 @@ Use the logical properties to adapt based on the text direction.
 | `borderXColor`, `borderInlineColor`           | `border-inline-color`      | `colors`       |
 | `borderYColor`, `borderBlockColor`            | `border-block-color`       | `colors`       |
 
-## Divide Width
+## Divide Width {/* #divide-width */}
 
 Use the `divide{X,Y}Width` prop to apply border width between elements. It uses
 the CSS selector `> * + *` to apply the `border*` properties.
@@ -183,7 +183,7 @@ the CSS selector `> * + *` to apply the `border*` properties.
 | ------------- | ----------------------------------- | -------------- |
 | `divideWidth` | `border-{inline,block}-start-width` | `borderWidths` |
 
-## Divide Color
+## Divide Color {/* #divide-color */}
 
 Use the `divideColor` prop to apply border color between elements.
 
@@ -198,7 +198,7 @@ Use the `divideColor` prop to apply border color between elements.
 | ------------- | ---------------- | -------------- |
 | `divideColor` | `--divide-color` | `colors`       |
 
-## Divide Style
+## Divide Style {/* #divide-style */}
 
 Use the `divideStyle` prop to apply border style between elements.
 

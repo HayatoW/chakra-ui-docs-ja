@@ -17,18 +17,18 @@ The Chakra UI MCP Server is a specialized
 that provides AI assistants (like Claude Code, Cursor, and Copilot) with access
 to the Chakra UI component library, design tokens, and migration guidance.
 
-## Tools
+## Tools {/* #tools */}
 
 The Chakra UI MCP exposes the following tools to AI agents:
 
-### Component Tools
+### Component Tools {/* #component-tools */}
 
 - **`list_components`**: Get a complete list of all available components
 - **`get_component_props`**: Detailed props, types, and configuration options
   for any component
 - **`get_component_example`**: Retrieve code examples and usage patterns
 
-### Chakra UI Pro Tools
+### Chakra UI Pro Tools {/* #chakra-ui-pro-tools */}
 
 These tools provide AI agents with access to well-designed, fully responsive,
 and accessible component templates from Chakra UI Pro.
@@ -48,22 +48,22 @@ instructions.
 
 :::
 
-### Design System Tools
+### Design System Tools {/* #design-system-tools */}
 
 - **`get_theme`**: Get a detailed list of all the design tokens
 - **`theme_customization`**: Custom theme token creation and modification
 
-### Migration Tools
+### Migration Tools {/* #migration-tools */}
 
 - **`v2_to_v3_code_review`**: Migration guidance from version 2 to version 3
 
-## Setup
+## Setup {/* #setup */}
 
 The MCP server currently supports only
 [stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio)
 and is published at `@chakra-ui/react-mcp`.
 
-### Visual Studio Code
+### Visual Studio Code {/* #visual-studio-code */}
 
 > Make sure you have the
 > [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
@@ -87,7 +87,7 @@ block:
 
 The MCP server is now ready to use. Click on Start on the MCP server.
 
-### Cursor
+### Cursor {/* #cursor */}
 
 In the `.cursor/mcp.json` file at the root of your project, add the following
 configuration:
@@ -106,7 +106,7 @@ configuration:
 > If Cursor doesn't automatically detect the changes, restart the editor or
 > manually enable the Chakra UI server via "MCP Tools."
 
-### Claude Code
+### Claude Code {/* #claude-code */}
 
 > Make sure you have Claude Code installed. Visit
 > [Anthropic docs](https://docs.anthropic.com/en/docs/claude-code/mcp) for
@@ -121,7 +121,7 @@ claude mcp add chakra-ui -- npx -y @chakra-ui/react-mcp
 The MCP server is now ready to use. Start a Claude Code session by running
 `claude`.
 
-### Windsurf
+### Windsurf {/* #windsurf */}
 
 1. Navigate to "Settings" > "Windsurf Settings" > "Cascade"
 
@@ -143,7 +143,7 @@ The MCP server is now ready to use. Start a Claude Code session by running
 > You might need to click the "Refresh" button to see the MCP server in the
 > list.
 
-### Zed
+### Zed {/* #zed */}
 
 1. Go to Settings > Open Settings
 
@@ -161,7 +161,7 @@ The MCP server is now ready to use. Start a Claude Code session by running
 }
 ```
 
-### Custom MCP Client
+### Custom MCP Client {/* #custom-mcp-client */}
 
 To run the MCP server in a local or development environment using a custom MCP
 client, you need to add the MCP server to the client's configuration file.
@@ -177,13 +177,13 @@ client, you need to add the MCP server to the client's configuration file.
 }
 ```
 
-## Chakra UI Pro Integration
+## Chakra UI Pro Integration {/* #chakra-ui-pro-integration */}
 
 To enable access to premium component templates from Chakra UI Pro, you'll need
 to configure your API key. This requires an active
 [Chakra UI Pro](https://pro.chakra-ui.com/pricing) license.
 
-### Setting Up Your API Key
+### Setting Up Your API Key {/* #setting-up-your-api-key */}
 
 1. Get your API key from the [Chakra UI Pro](https://pro.chakra-ui.com) user
    menu.

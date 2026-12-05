@@ -7,7 +7,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <SkipNavLink>Skip to Content</SkipNavLink>
       <HeaderSection />
-      <main>
+      <main lang="en">
         <SkipNavContent />
         {children}
       </main>

@@ -9,7 +9,7 @@ By default, Chakra UI uses the `gray` color palette for various UI elements like
 selection backgrounds and hover states. You can customize this default behavior
 by modifying the global CSS configuration.
 
-## What "default color" means
+## What "default color" means {/* #what-default-color-means */}
 
 In Chakra, "default color" usually means:
 
@@ -18,7 +18,7 @@ In Chakra, "default color" usually means:
 
 Set a global default first, then override per component when needed.
 
-## Customizing the default color palette
+## Customizing the default color palette {/* #customizing-the-default-color-palette */}
 
 Use the `createSystem` method to override the default color palette in your
 theme configuration:
@@ -52,7 +52,7 @@ export function Provider(props: ColorModeProviderProps) {
 }
 ```
 
-## What this affects
+## What this affects {/* #what-this-affects */}
 
 Changing the default color palette will affect various UI elements across your
 application, including:
@@ -68,7 +68,7 @@ You can still override a specific component:
 <Button colorPalette="red">Delete</Button>
 ```
 
-## Using custom color palettes
+## Using custom color palettes {/* #using-custom-color-palettes */}
 
 You can use any of the built-in color palettes or your own custom color palette:
 

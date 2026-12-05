@@ -1,37 +1,37 @@
 [
   {
     "id": "overview",
-    "title": "Overview",
-    "description": "High-level questions about Chakra UI v3.0"
+    "title": "概要",
+    "description": "Chakra UI v3.0 についての全般的な質問"
   },
   {
     "id": "snippets",
-    "title": "Snippets",
-    "description": "Questions about component snippets"
+    "title": "スニペット",
+    "description": "コンポーネントのスニペットについての質問"
   },
   {
     "id": "recipe",
-    "title": "Recipes",
-    "description": "Understanding recipe customizations and design"
+    "title": "レシピ",
+    "description": "レシピのカスタマイズと設計を理解する"
   },
   {
     "id": "components",
-    "title": "Components",
-    "description": "Tips and recommendations for components"
+    "title": "コンポーネント",
+    "description": "コンポーネントについてのヒントと推奨事項"
   },
   {
     "id": "next-js",
     "title": "Next.js",
-    "description": "Using Chakra UI with Next.js App or Pages Router"
+    "description": "Next.js の App Router または Pages Router で Chakra UI を使う"
   },
   {
     "id": "styling",
-    "title": "Styling",
-    "description": "Styling Chakra UI components"
+    "title": "スタイリング",
+    "description": "Chakra UI コンポーネントのスタイリング"
   },
   {
     "id": "theming",
-    "title": "Theming",
-    "description": "Configuring colors, fonts, breakpoints, and more"
+    "title": "テーマ",
+    "description": "カラー、フォント、ブレークポイントなどの設定"
   }
 ]

@@ -12,7 +12,7 @@ links:
 
 <ExampleTabs name="number-input-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { NumberInput } from "@chakra-ui/react"
@@ -38,11 +38,11 @@ If you prefer a closed component composition, check out the
 
 :::
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
 The `NumberInput` component provides a set of shortcuts for common use cases
 
-### NumberInputControl
+### NumberInputControl {/* #numberinputcontrol */}
 
 This component renders the `NumberInput.IncrementTrigger` and
 `NumberInput.DecrementTrigger` within it by default.
@@ -62,16 +62,16 @@ is shorthand for writing this if you don't need to customize the triggers:
 </NumberInput.Control>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Pass the `size` prop to the `NumberInput.Root` component to change the size of
 the number input.
 
 <ExampleTabs name="number-input-with-sizes" />
 
-### Formatting
+### Formatting {/* #formatting */}
 
 Pass the `formatOptions` prop to the `NumberInput.Root` component to format the
 number input value. The value of this maps to `Intl.NumberFormatOptions` and is
@@ -79,7 +79,7 @@ applied based on the current locale.
 
 <ExampleTabs name="number-input-with-format-options" />
 
-### Min and Max
+### Min and Max {/* #min-and-max */}
 
 Pass the `min` and `max` props to the `NumberInput.Root` component to set the
 minimum and maximum values of the number input.
@@ -89,76 +89,76 @@ clamped to the nearest boundary on blur, or enter key press.
 
 <ExampleTabs name="number-input-with-min-max" />
 
-### Step
+### Step {/* #step */}
 
 Pass the `step` prop to the `NumberInput.Root` component to change the increment
 or decrement interval of the number input.
 
 <ExampleTabs name="number-input-with-step" />
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Pass the `value` and `onValueChange` props to the `NumberInput.Root` component
 to control the value of the number input.
 
 <ExampleTabs name="number-input-controlled" />
 
-### Mobile Stepper
+### Mobile Stepper {/* #mobile-stepper */}
 
 Here's an example of how to compose the number input as a mobile stepper.
 
 <ExampleTabs name="number-input-with-stepper" />
 
-### Mouse Wheel
+### Mouse Wheel {/* #mouse-wheel */}
 
 Pass the `allowMouseWheel` prop to the `NumberInput.Root` component to enable or
 disable the mouse wheel to change
 
 <ExampleTabs name="number-input-with-mouse-wheel" />
 
-### Disabled
+### Disabled {/* #disabled */}
 
 Pass the `disabled` prop to the `NumberInput.Root` component to disable the
 number input.
 
 <ExampleTabs name="number-input-with-disabled" />
 
-### Invalid
+### Invalid {/* #invalid */}
 
 Use the `Field` component and the `invalid` prop to indicate that the number
 input is invalid.
 
 <ExampleTabs name="number-input-with-invalid" />
 
-### Helper Text
+### Helper Text {/* #helper-text */}
 
 Compose the `Field` and `Field.HelperText` components to add helper text to the
 number input.
 
 <ExampleTabs name="number-input-with-field" />
 
-### Element
+### Element {/* #element */}
 
 Here's an example of how to compose the number input with the input group
 component to add an element on either the left or right.
 
 <ExampleTabs name="number-input-with-element" />
 
-### Scrubber
+### Scrubber {/* #scrubber */}
 
 Use the `NumberInput.Scrubber` component to make the number input supports
 scrubber interactions.
 
 <ExampleTabs name="number-input-with-scrubber" />
 
-### Hook Form
+### Hook Form {/* #hook-form */}
 
 Here is an example of how to use the `NumberInput` component with
 `react-hook-form`.
 
 <ExampleTabs name="number-input-with-hook-form" />
 
-### Closed Component
+### Closed Component {/* #closed-component */}
 
 Here's how to setup the Number Input for a closed component composition.
 
@@ -179,9 +179,9 @@ Here's how to use the it
 </NumberInputRoot>
 ```
 
-## Guides
+## Guides {/* #guides */}
 
-### Why use string values?
+### Why use string values? {/* #why-use-string-values */}
 
 When controlling the NumberInput component, use string values instead of
 converting to numbers. This preserves locale-specific formatting, especially for
@@ -216,13 +216,13 @@ access `valueAsNumber`:
 </NumberInput.Root>
 ```
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="NumberInput" part="Root" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `NumberInput` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

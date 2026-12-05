@@ -25,7 +25,7 @@ export const SearchButton = forwardRef<HTMLButtonElement, ButtonProps>(
           textOverflow="ellipsis"
           overflow="hidden"
         >
-          Search...
+          検索...
         </Span>
         <Kbd
           variant="outline"

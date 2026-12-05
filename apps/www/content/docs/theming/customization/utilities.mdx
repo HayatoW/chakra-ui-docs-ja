@@ -12,7 +12,7 @@ Here are the properties you need to define or customize a utility:
   category, or an enum of values, string, number, or boolean.
 - `transform`: A function that converts the value to a valid css object
 
-## Creating a custom utility
+## Creating a custom utility {/* #creating-a-custom-utility */}
 
 Let's say you want to create new property `br` that applies a border radius to
 an element.
@@ -46,7 +46,7 @@ function App() {
 }
 ```
 
-### Using enum values
+### Using enum values {/* #using-enum-values */}
 
 Let's say we want to create a new property `borderX` that applies a limited set
 of inline border to an element and automatically applies the border color.
@@ -84,7 +84,7 @@ function App() {
 }
 ```
 
-### Using mapped values
+### Using mapped values {/* #using-mapped-values */}
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"

@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="charts/bar-list-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { BarList, Chart, useChart } from "@chakra-ui/charts"
@@ -24,9 +24,9 @@ import { BarList, Chart, useChart } from "@chakra-ui/charts"
 </BarList.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sort Order
+### Sort Order {/* #sort-order */}
 
 Set the `sort` key to `{ by: "value", direction: "asc" }` to sort the bars in
 ascending order.
@@ -40,7 +40,7 @@ const chart = useChart<BarListData>({
 
 <ExampleTabs name="charts/bar-list-ascending" />
 
-### Format Value
+### Format Value {/* #format-value */}
 
 Pass the `valueFormatter` prop to the `BarList.Value` component to format the
 value of the bars.
@@ -51,7 +51,7 @@ value of the bars.
 
 <ExampleTabs name="charts/bar-list-with-formatter" />
 
-### Labels
+### Labels {/* #labels */}
 
 To add name and value labels to the bars, use the `BarList.Label` component.
 
@@ -63,7 +63,7 @@ To add name and value labels to the bars, use the `BarList.Label` component.
 
 <ExampleTabs name="charts/bar-list-with-label" />
 
-### Link
+### Link {/* #link */}
 
 To make the bars render a link, pass the `label` prop to the `BarList.Bar`
 component.
@@ -76,14 +76,14 @@ component.
 
 <ExampleTabs name="charts/bar-list-with-link" />
 
-### Tooltip
+### Tooltip {/* #tooltip */}
 
 Pass the `tooltip` prop to the `BarList.Bar` component to show a tooltip when
 hovering over the bar.
 
 <ExampleTabs name="charts/bar-list-with-tooltip" />
 
-### Multiple values
+### Multiple values {/* #multiple-values */}
 
 Here's an example of how to render the value and percent of the bars.
 

@@ -13,9 +13,9 @@ advanced usage, refer to their documentation.
 
 :::
 
-## X-Axis
+## X-Axis {/* #x-axis */}
 
-### Custom Tick Formatting
+### Custom Tick Formatting {/* #custom-tick-formatting */}
 
 To format the labels on the X-axis (e.g., abbreviate months from `January` to
 `Jan` based on locale):
@@ -24,7 +24,7 @@ To format the labels on the X-axis (e.g., abbreviate months from `January` to
 <XAxis dataKey="date" tickFormatter={chart.formatDate({ month: "short" })} />
 ```
 
-### Rotate X-Axis Labels
+### Rotate X-Axis Labels {/* #rotate-x-axis-labels */}
 
 If labels overlap, rotate them for better readability:
 
@@ -32,7 +32,7 @@ If labels overlap, rotate them for better readability:
 <XAxis dataKey="name" angle={-45} textAnchor="end" />
 ```
 
-### Adjust X-Axis Padding
+### Adjust X-Axis Padding {/* #adjust-x-axis-padding */}
 
 Control the spacing between the first and last tick labels:
 
@@ -40,7 +40,7 @@ Control the spacing between the first and last tick labels:
 <XAxis dataKey="name" padding={{ left: 20, right: 20 }} />
 ```
 
-### Hide X-Axis
+### Hide X-Axis {/* #hide-x-axis */}
 
 If you need to remove the X-axis completely:
 
@@ -48,7 +48,7 @@ If you need to remove the X-axis completely:
 <XAxis hide />
 ```
 
-### Custom X-Axis Labels
+### Custom X-Axis Labels {/* #custom-x-axis-labels */}
 
 Render custom labels using a function:
 
@@ -56,9 +56,9 @@ Render custom labels using a function:
 <XAxis dataKey="name" tick={{ fontSize: 12, fill: "blue" }} />
 ```
 
-## Y-Axis
+## Y-Axis {/* #y-axis */}
 
-### Set Domain
+### Set Domain {/* #set-domain */}
 
 Define the minimum and maximum values manually:
 
@@ -66,7 +66,7 @@ Define the minimum and maximum values manually:
 <YAxis domain={[0, "dataMax + 100"]} />
 ```
 
-### Format Labels
+### Format Labels {/* #format-labels */}
 
 For example, converting values to percentages:
 
@@ -74,7 +74,7 @@ For example, converting values to percentages:
 <YAxis tickFormatter={(value) => `${value}%`} />
 ```
 
-### Adjust Width
+### Adjust Width {/* #adjust-width */}
 
 Control the space allocated to Y-axis labels:
 
@@ -82,7 +82,7 @@ Control the space allocated to Y-axis labels:
 <YAxis width={50} />
 ```
 
-### Hide Y-Axis
+### Hide Y-Axis {/* #hide-y-axis */}
 
 To remove the Y-axis from the chart:
 
@@ -90,7 +90,7 @@ To remove the Y-axis from the chart:
 <YAxis hide />
 ```
 
-### Custom Grid Lines
+### Custom Grid Lines {/* #custom-grid-lines */}
 
 Enable or remove grid lines tied to the Y-axis:
 
@@ -98,9 +98,9 @@ Enable or remove grid lines tied to the Y-axis:
 <YAxis tickLine={false} axisLine={false} />
 ```
 
-## Additional Customizations
+## Additional Customizations {/* #additional-customizations */}
 
-### Multiple X or Y Axes
+### Multiple X or Y Axes {/* #multiple-x-or-y-axes */}
 
 Overlay multiple axes in a single chart:
 
@@ -109,7 +109,7 @@ Overlay multiple axes in a single chart:
 <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" />
 ```
 
-### Reference Lines
+### Reference Lines {/* #reference-lines */}
 
 Highlight a specific value with a reference line:
 
@@ -117,7 +117,7 @@ Highlight a specific value with a reference line:
 <ReferenceLine y={1000} stroke="red" label="Threshold" />
 ```
 
-### Axis Ticks and Lines
+### Axis Ticks and Lines {/* #axis-ticks-and-lines */}
 
 Remove the tick and axis lines by setting them to false.
 

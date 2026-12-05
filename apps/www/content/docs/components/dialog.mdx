@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="dialog-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Dialog } from "@chakra-ui/react"
@@ -33,29 +33,29 @@ import { Dialog } from "@chakra-ui/react"
 </Dialog.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the dialog component.
 
 <ExampleTabs name="dialog-with-sizes" />
 
-### Cover
+### Cover {/* #cover */}
 
 Use the `size="cover"` prop to make the dialog component cover the entire screen
 while revealing a small portion of the page behind.
 
 <ExampleTabs name="dialog-with-cover" />
 
-### Fullscreen
+### Fullscreen {/* #fullscreen */}
 
 Use the `size="full"` prop to make the dialog component take up the entire
 screen.
 
 <ExampleTabs name="dialog-with-fullscreen" />
 
-### Responsive Size
+### Responsive Size {/* #responsive-size */}
 
 Use responsive values for the `size` prop to make the dialog adapt to different
 screen sizes.
@@ -73,27 +73,27 @@ styles are properly contained.
 
 <ExampleTabs name="dialog-with-responsive-size" />
 
-### Placement
+### Placement {/* #placement */}
 
 Use the `placement` prop to change the placement of the dialog component.
 
 <ExampleTabs name="dialog-with-placement" />
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Use the `open` and `onOpenChange` prop to control the visibility of the dialog
 component.
 
 <ExampleTabs name="dialog-controlled" />
 
-### Multiple Triggers
+### Multiple Triggers {/* #multiple-triggers */}
 
 Don't mount a dialog per row. Put `value` on each `Trigger` under one `Root`.
 Read `triggerValue` from context to fill the title and body.
 
 <ExampleTabs name="dialog-with-multiple-triggers" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the dialog is to use the `RootProvider` component
 and the `useDialog` store hook.
@@ -102,35 +102,35 @@ This way you can access the dialog state and methods from outside the dialog.
 
 <ExampleTabs name="dialog-with-store" />
 
-### Context
+### Context {/* #context */}
 
 Use the `DialogContext` component to access the dialog state and methods from
 outside the dialog.
 
 <ExampleTabs name="dialog-with-context" />
 
-### Nested Dialogs
+### Nested Dialogs {/* #nested-dialogs */}
 
 You can nest dialogs by using the `Dialog.Root` component inside another
 `Dialog.Root` component.
 
 <ExampleTabs name="dialog-nested" />
 
-### Open From Popover
+### Open From Popover {/* #open-from-popover */}
 
 Dialogs can be triggered from within a popover. The dialog will appear above the
 popover thanks to the unified z-index system.
 
 <ExampleTabs name="dialog-open-from-popover" />
 
-### Open From Menu
+### Open From Menu {/* #open-from-menu */}
 
 Use a controlled dialog to open it from a menu item action, like a delete
 confirmation.
 
 <ExampleTabs name="dialog-open-from-menu" />
 
-### Initial Focus
+### Initial Focus {/* #initial-focus */}
 
 Use the `initialFocusEl` prop to set the initial focus of the dialog component.
 
@@ -144,41 +144,41 @@ Without `initialFocusEl`, focus moves to the first element marked
 <Input data-autofocus />
 ```
 
-### Inside Scroll
+### Inside Scroll {/* #inside-scroll */}
 
 Use the `scrollBehavior=inside` prop to change the scroll behavior of the dialog
 when its content overflows.
 
 <ExampleTabs name="dialog-with-inside-scroll" />
 
-### Outside Scroll
+### Outside Scroll {/* #outside-scroll */}
 
 Use the `scrollBehavior=outside` prop to change the scroll behavior of the
 dialog when its content overflows.
 
 <ExampleTabs name="dialog-with-outside-scroll" />
 
-### Motion Preset
+### Motion Preset {/* #motion-preset */}
 
 Use the `motionPreset` prop to change the animation of the dialog component.
 
 <ExampleTabs name="dialog-with-motion-preset" />
 
-### Alert Dialog
+### Alert Dialog {/* #alert-dialog */}
 
 Set the `role: "alertdialog"` prop to change the dialog component to an alert
 dialog.
 
 <ExampleTabs name="dialog-with-role" />
 
-### Close Button Outside
+### Close Button Outside {/* #close-button-outside */}
 
 Here's an example of how to customize the `Dialog.CloseTrigger` component to
 position the close button outside the dialog component.
 
 <ExampleTabs name="dialog-with-close-outside" />
 
-### Non-Modal Dialog
+### Non-Modal Dialog {/* #non-modal-dialog */}
 
 We don't recommend using a non-modal dialog due to the accessibility concerns
 they present. In event you need it, here's what you can do:
@@ -189,19 +189,19 @@ they present. In event you need it, here's what you can do:
 
 <ExampleTabs name="dialog-non-modal" />
 
-### DataList
+### DataList {/* #datalist */}
 
 Here's an example of how to compose the dialog component with the `DataList`
 component.
 
 <ExampleTabs name="dialog-with-datalist" />
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Dialog" part="Root" />
 
-### Trigger
+### Trigger {/* #trigger */}
 
 <PropTable component="Dialog" part="Trigger" />

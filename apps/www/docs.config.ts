@@ -1,29 +1,29 @@
 const docsLinks: NavItem = {
-  title: "Docs",
+  title: "ドキュメント",
   url: "docs",
   items: [
     {
-      title: "Get Started",
+      title: "はじめに",
       url: "get-started",
       items: [
         {
-          title: "Overview",
+          title: "概要",
           items: [
-            { title: "Installation", url: "installation" },
-            { title: "Migration", url: "migration" },
+            { title: "インストール", url: "installation" },
+            { title: "移行", url: "migration" },
             { title: "CLI", url: "cli" },
             { title: "Figma", url: "figma" },
-            { title: "Contributing", url: "contributing" },
+            { title: "コントリビューション", url: "contributing" },
             { title: "Playground", url: "/playground", external: true },
             {
-              title: "Changelog",
+              title: "変更履歴",
               url: "https://github.com/chakra-ui/chakra-ui/blob/main/.changelog/v3.mdx",
               external: true,
             },
           ],
         },
         {
-          title: "AI for Agents",
+          title: "エージェント向け AI",
           url: "ai",
           items: [
             { title: "MCP Server", url: "mcp-server" },
@@ -32,7 +32,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Frameworks",
+          title: "フレームワーク",
           url: "frameworks",
           items: [
             { title: "Next.js (App)", url: "next-app" },
@@ -44,7 +44,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Environments",
+          title: "環境",
           url: "environments",
           items: [
             { title: "Shadow DOM", url: "shadow-dom" },
@@ -55,23 +55,23 @@ const docsLinks: NavItem = {
     },
 
     {
-      title: "Components",
+      title: "コンポーネント",
       url: "components",
       items: [
         {
-          title: "Concepts",
+          title: "コンセプト",
           url: "concepts",
           items: [
-            { title: "Overview", url: "overview" },
-            { title: "Composition", url: "composition" },
-            { title: "Animation", url: "animation" },
-            { title: "Color Mode", url: "color-mode" },
-            { title: "Server Component", url: "server-components" },
-            { title: "Testing", url: "testing" },
+            { title: "概要", url: "overview" },
+            { title: "コンポジション", url: "composition" },
+            { title: "アニメーション", url: "animation" },
+            { title: "カラーモード", url: "color-mode" },
+            { title: "サーバーコンポーネント", url: "server-components" },
+            { title: "テスト", url: "testing" },
           ],
         },
         {
-          title: "Layout",
+          title: "レイアウト",
           items: [
             { title: "Aspect Ratio", url: "aspect-ratio" },
             { title: "Bleed", url: "bleed" },
@@ -92,7 +92,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Typography",
+          title: "タイポグラフィ",
           items: [
             { title: "Blockquote", url: "blockquote" },
             { title: "Code", url: "code" },
@@ -111,7 +111,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Buttons",
+          title: "ボタン",
           items: [
             { title: "Button", url: "button" },
             { title: "Close Button", url: "close-button" },
@@ -123,7 +123,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Date and Time",
+          title: "日付と時刻",
           items: [
             { title: "Date Input", url: "date-input" },
             { title: "Date Picker", url: "date-picker" },
@@ -131,7 +131,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Forms",
+          title: "フォーム",
           items: [
             { title: "Checkbox", url: "checkbox" },
             { title: "Checkbox Card", url: "checkbox-card" },
@@ -157,7 +157,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Collections",
+          title: "コレクション",
           items: [
             { title: "Combobox", url: "combobox" },
             {
@@ -171,7 +171,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Overlays",
+          title: "オーバーレイ",
           items: [
             { title: "Action Bar", url: "action-bar" },
             { title: "Dialog", url: "dialog" },
@@ -186,7 +186,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Disclosure",
+          title: "ディスクロージャー",
           items: [
             { title: "Accordion", url: "accordion" },
             { title: "Breadcrumb", url: "breadcrumb" },
@@ -198,7 +198,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Feedback",
+          title: "フィードバック",
           items: [
             { title: "Alert", url: "alert" },
             { title: "Empty State", url: "empty-state" },
@@ -211,7 +211,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Data Display",
+          title: "データ表示",
           items: [
             { title: "Avatar", url: "avatar" },
             { title: "Badge", url: "badge" },
@@ -229,7 +229,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Internationalization",
+          title: "国際化",
           items: [
             { title: "LocaleProvider", url: "locale-provider" },
             { title: "FormatNumber", url: "format-number" },
@@ -237,7 +237,7 @@ const docsLinks: NavItem = {
           ],
         },
         {
-          title: "Utilities",
+          title: "ユーティリティ",
           items: [
             { title: "Checkmark", url: "checkmark" },
             { title: "ClientOnly", url: "client-only" },
@@ -256,20 +256,20 @@ const docsLinks: NavItem = {
     },
 
     {
-      title: "Charts",
+      title: "チャート",
       url: "charts",
       items: [
         {
-          title: "Overview",
+          title: "概要",
           items: [
-            { title: "Installation", url: "installation" },
+            { title: "インストール", url: "installation" },
             { title: "useChart", url: "use-chart" },
             { title: "Axis (X and Y)", url: "axes" },
             { title: "Cartesian Grid", url: "cartesian-grid" },
           ],
         },
         {
-          title: "Charts",
+          title: "チャート",
           items: [
             { title: "Area Chart", url: "area-chart" },
             { title: "Bar Chart", url: "bar-chart" },
@@ -287,109 +287,109 @@ const docsLinks: NavItem = {
     },
 
     {
-      title: "Styling",
+      title: "スタイリング",
       url: "styling",
       items: [
         {
-          title: "Concepts",
+          title: "コンセプト",
           items: [
-            { title: "Overview", url: "overview" },
+            { title: "概要", url: "overview" },
             { title: "Chakra Factory", url: "chakra-factory" },
-            { title: "Responsive Design", url: "responsive-design" },
-            { title: "CSS Variables", url: "css-variables" },
-            { title: "Dark Mode", url: "dark-mode" },
-            { title: "Color Opacity Modifier", url: "color-opacity-modifier" },
-            { title: "Conditional Styles", url: "conditional-styles" },
-            { title: "Virtual Color", url: "virtual-color" },
-            { title: "Cascade Layers", url: "cascade-layers" },
+            { title: "レスポンシブデザイン", url: "responsive-design" },
+            { title: "CSS 変数", url: "css-variables" },
+            { title: "ダークモード", url: "dark-mode" },
+            { title: "色の不透明度修飾子", url: "color-opacity-modifier" },
+            { title: "条件付きスタイル", url: "conditional-styles" },
+            { title: "仮想カラー", url: "virtual-color" },
+            { title: "カスケードレイヤー", url: "cascade-layers" },
           ],
         },
         {
-          title: "Compositions",
+          title: "コンポジション",
           items: [
-            { title: "Text Styles", url: "text-styles" },
-            { title: "Layer Styles", url: "layer-styles" },
-            { title: "Animation Styles", url: "animation-styles" },
-            { title: "Focus Ring", url: "focus-ring" },
+            { title: "テキストスタイル", url: "text-styles" },
+            { title: "レイヤースタイル", url: "layer-styles" },
+            { title: "アニメーションスタイル", url: "animation-styles" },
+            { title: "フォーカスリング", url: "focus-ring" },
           ],
         },
         {
-          title: "Style Props",
+          title: "スタイル props",
           url: "style-props",
           items: [
-            { title: "Background", url: "background" },
-            { title: "Border", url: "border" },
-            { title: "Display", url: "display" },
-            { title: "Effects", url: "effects" },
-            { title: "Filters", url: "filters" },
-            { title: "Flex and Grid", url: "flex-and-grid" },
-            { title: "Interactivity", url: "interactivity" },
-            { title: "Layout", url: "layout" },
+            { title: "背景", url: "background" },
+            { title: "ボーダー", url: "border" },
+            { title: "表示", url: "display" },
+            { title: "エフェクト", url: "effects" },
+            { title: "フィルター", url: "filters" },
+            { title: "Flex と Grid", url: "flex-and-grid" },
+            { title: "インタラクティビティ", url: "interactivity" },
+            { title: "レイアウト", url: "layout" },
             { title: "List", url: "list" },
-            { title: "Sizing", url: "sizing" },
-            { title: "Spacing", url: "spacing" },
+            { title: "サイズ指定", url: "sizing" },
+            { title: "スペーシング", url: "spacing" },
             { title: "SVG", url: "svg" },
-            { title: "Tables", url: "tables" },
-            { title: "Transforms", url: "transforms" },
-            { title: "Transitions", url: "transitions" },
-            { title: "Typography", url: "typography" },
+            { title: "テーブル", url: "tables" },
+            { title: "トランスフォーム", url: "transforms" },
+            { title: "トランジション", url: "transitions" },
+            { title: "タイポグラフィ", url: "typography" },
           ],
         },
       ],
     },
 
     {
-      title: "Theming",
+      title: "テーマ",
       url: "theming",
       items: [
         {
-          title: "Concepts",
+          title: "コンセプト",
           items: [
-            { title: "Overview", url: "overview" },
-            { title: "Tokens", url: "tokens" },
-            { title: "Semantic Tokens", url: "semantic-tokens" },
-            { title: "Recipes", url: "recipes" },
-            { title: "Slot Recipes", url: "slot-recipes" },
+            { title: "概要", url: "overview" },
+            { title: "トークン", url: "tokens" },
+            { title: "セマンティックトークン", url: "semantic-tokens" },
+            { title: "レシピ", url: "recipes" },
+            { title: "スロットレシピ", url: "slot-recipes" },
           ],
         },
         {
-          title: "Design Tokens",
+          title: "デザイントークン",
           items: [
-            { title: "Animations", url: "animations" },
-            { title: "Aspect Ratios", url: "aspect-ratios" },
-            { title: "Breakpoints", url: "breakpoints" },
-            { title: "Colors", url: "colors" },
-            { title: "Cursors", url: "cursors" },
-            { title: "Radii", url: "radii" },
-            { title: "Shadows", url: "shadows" },
-            { title: "Sizes", url: "sizes" },
-            { title: "Spacing", url: "spacing" },
-            { title: "Typography", url: "typography" },
+            { title: "アニメーション", url: "animations" },
+            { title: "アスペクト比", url: "aspect-ratios" },
+            { title: "ブレークポイント", url: "breakpoints" },
+            { title: "カラー", url: "colors" },
+            { title: "カーソル", url: "cursors" },
+            { title: "角丸", url: "radii" },
+            { title: "シャドウ", url: "shadows" },
+            { title: "サイズ", url: "sizes" },
+            { title: "スペーシング", url: "spacing" },
+            { title: "タイポグラフィ", url: "typography" },
             { title: "Z-Index", url: "z-index" },
           ],
         },
         {
-          title: "Compositions",
+          title: "コンポジション",
           items: [
-            { title: "Text Styles", url: "text-styles" },
-            { title: "Layer Styles", url: "layer-styles" },
+            { title: "テキストスタイル", url: "text-styles" },
+            { title: "レイヤースタイル", url: "layer-styles" },
           ],
         },
         {
-          title: "Customization",
+          title: "カスタマイズ",
           url: "customization",
           items: [
-            { title: "Overview", url: "overview" },
-            { title: "Animations", url: "animations" },
-            { title: "Breakpoints", url: "breakpoints" },
-            { title: "Colors", url: "colors" },
-            { title: "Conditions", url: "conditions" },
-            { title: "CSS Variables", url: "css-variables" },
-            { title: "Global CSS", url: "global-css" },
-            { title: "Recipes", url: "recipes" },
-            { title: "Sizes", url: "sizes" },
-            { title: "Spacing", url: "spacing" },
-            { title: "Utilities", url: "utilities" },
+            { title: "概要", url: "overview" },
+            { title: "アニメーション", url: "animations" },
+            { title: "ブレークポイント", url: "breakpoints" },
+            { title: "カラー", url: "colors" },
+            { title: "条件", url: "conditions" },
+            { title: "CSS 変数", url: "css-variables" },
+            { title: "グローバル CSS", url: "global-css" },
+            { title: "レシピ", url: "recipes" },
+            { title: "サイズ", url: "sizes" },
+            { title: "スペーシング", url: "spacing" },
+            { title: "ユーティリティ", url: "utilities" },
           ],
         },
       ],
@@ -398,33 +398,38 @@ const docsLinks: NavItem = {
 }
 
 export const NAV_LINKS = [
-  { title: "Docs", url: "/docs/get-started/installation" },
-  { title: "Showcase", url: "/showcase" },
-  { title: "Spotlight", url: "/shipped" },
-  { title: "Blog", url: "/blog" },
-  { title: "Guides", url: "/guides" },
+  { title: "ドキュメント", url: "/docs/get-started/installation" },
+  { title: "ショーケース", url: "/showcase" },
+  { title: "スポットライト", url: "/shipped" },
+  { title: "ブログ", url: "/blog" },
+  { title: "ガイド", url: "/guides" },
 ]
+
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000"
 
 export const docsConfig: DocsConfig = {
   storybookUrl: "https://storybook.chakra-ui.com",
-  copyright: "Copyright © {{date}} Segun Adebayo. All Rights Reserved.",
-  title: "Chakra UI",
-  titleTemplate: "%s | Chakra UI",
+  copyright:
+    "原文 © {{date}} Chakra Systems Inc.（MIT License）。このサイトは非公式の日本語訳です。",
+  title: "Chakra UI ドキュメント 日本語訳（非公式）",
+  titleTemplate: "%s | Chakra UI 日本語訳（非公式）",
   description:
-    "Simple, Modular & Accessible UI Components for your React Applications",
-  url: "https://chakra-ui.com",
+    "React アプリケーションのための、シンプルでモジュール式、アクセシブルな UI コンポーネント",
+  url: siteUrl,
+  originalUrl: "https://chakra-ui.com",
   xHandle: "@chakra-ui",
   repoUrl: "https://github.com/chakra-ui/chakra-ui",
   repoBranch: "main",
-  get editUrl() {
-    return `${this.repoUrl}/tree/${this.repoBranch}/apps/www/content`
-  },
+  editUrl:
+    "https://github.com/HayatoW/chakra-ui-docs-ja/tree/main/apps/www/content",
   donationUrl: "https://opencollective.com/chakra-ui",
   navigation: [
     docsLinks,
-    { title: "Showcase", url: "showcase" },
-    { title: "Blog", url: "blog" },
-    { title: "Guides", url: "guides" },
+    { title: "ショーケース", url: "showcase" },
+    { title: "ブログ", url: "blog" },
+    { title: "ガイド", url: "guides" },
   ],
   proUrl: "https://pro.chakra-ui.com?utm_source=chakra-ui.com",
 }
@@ -436,6 +441,7 @@ interface DocsConfig {
   storybookUrl: string
   copyright: string
   url: string
+  originalUrl: string
   repoUrl: string
   editUrl: string
   xHandle: string

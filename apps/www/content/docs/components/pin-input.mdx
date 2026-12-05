@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="pin-input-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { PinInput } from "@chakra-ui/react"
@@ -32,16 +32,16 @@ If you prefer a closed component composition, check out the
 
 :::
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Pass the `size` prop to the `PinInput.Root` component to change the size of the
 pin input component
 
 <ExampleTabs name="pin-input-with-sizes" />
 
-### One time code
+### One time code {/* #one-time-code */}
 
 Pass the `otp` prop to the `PinInput.Root` component to make the pin input
 component behave like a one-time code input. This helps improve the user
@@ -49,55 +49,55 @@ experience when entering OTP codes
 
 <ExampleTabs name="pin-input-with-otp" />
 
-### Auto Submit
+### Auto Submit {/* #auto-submit */}
 
 Use the `autoSubmit` prop to submit the owning form automatically when every
 input has been filled.
 
 <ExampleTabs name="pin-input-with-auto-submit" />
 
-### Sanitize Pasted Values
+### Sanitize Pasted Values {/* #sanitize-pasted-values */}
 
 Use the `sanitizeValue` prop to remove formatting such as dashes or spaces from
 pasted values before validation.
 
 <ExampleTabs name="pin-input-with-sanitized-value" />
 
-### Mask
+### Mask {/* #mask */}
 
 Pass the `mask` prop to the `PinInput.Root` component to obscure the entered pin
 code
 
 <ExampleTabs name="pin-input-with-mask" />
 
-### Placeholder
+### Placeholder {/* #placeholder */}
 
 Pass the `placeholder` prop to the `PinInPut.Root` component to add a
 placeholder to the pin input
 
 <ExampleTabs name="pin-input-with-placeholder" />
 
-### Field
+### Field {/* #field */}
 
 Here's an example of how to compose the `Field` and the `PinInput` components
 
 <ExampleTabs name="pin-input-with-field" />
 
-### Hook Form
+### Hook Form {/* #hook-form */}
 
 Here's an example of how to compose the `Field` and the `PinInput` components
 with `react-hook-form`
 
 <ExampleTabs name="pin-input-with-hook-form" />
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Pass the `value` and `onValueChange` props to the `PinInPut.Root` component to
 control the value of the pin input
 
 <ExampleTabs name="pin-input-controlled" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the pin input is to use the `RootProvider`
 component and the `usePinInput` store hook.
@@ -107,21 +107,21 @@ component.
 
 <ExampleTabs name="pin-input-with-store" />
 
-### Attached
+### Attached {/* #attached */}
 
 Pass the `attached` prop to the `PinInput.Root` component to attach the pin
 input to the input field
 
 <ExampleTabs name="pin-input-attached" />
 
-### With separator
+### With separator {/* #with-separator */}
 
 Wrap each segment in `Group` with `attached`, add a separator between segments
 in `PinInput.Control`, and set `count` on `PinInput.Root` to the input count.
 
 <ExampleTabs name="pin-input-with-separator" />
 
-### Alphanumeric
+### Alphanumeric {/* #alphanumeric */}
 
 Pass the `type` prop to the `PinInput.Root` component to allow the user to enter
 alphanumeric characters. Values can be either `alphanumeric`, `numeric`, or
@@ -129,25 +129,25 @@ alphanumeric characters. Values can be either `alphanumeric`, `numeric`, or
 
 <ExampleTabs name="pin-input-alphanumeric" />
 
-### Closed Component
+### Closed Component {/* #closed-component */}
 
 Here's how to setup the Pin input for a closed component composition.
 
 <ExampleCode name="pin-input-closed-component" />
 
-#### Usage
+#### Usage {/* #usage-1 */}
 
 ```tsx
 <PinInput mask />
 ```
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="PinInput" part="Root" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `Pin Input` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

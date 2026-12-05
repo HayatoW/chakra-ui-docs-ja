@@ -5,7 +5,7 @@ import { MobileSidebarNav, SidebarStart } from "./sidebar"
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SkipNavLink>Skip to Content</SkipNavLink>
+      <SkipNavLink>コンテンツへスキップ</SkipNavLink>
       <Header />
       <main>
         <MobileSidebarNav />

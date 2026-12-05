@@ -7,7 +7,24 @@
   "singleQuote": false,
   "tabWidth": 2,
   "trailingComma": "all",
-  "importOrder": ["<THIRD_PARTY_MODULES>, ^@/(.*)$", "^[./]"],
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>, ^@/(.*)$",
+    "^[./]"
+  ],
   "importOrderSortSpecifiers": true,
-  "plugins": ["@trivago/prettier-plugin-sort-imports"]
+  "plugins": [
+    "@trivago/prettier-plugin-sort-imports"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "apps/www/content/docs/**/*.mdx",
+        "apps/www/content/guides/**/*.mdx",
+        "*.ja.md"
+      ],
+      "options": {
+        "proseWrap": "preserve"
+      }
+    }
+  ]
 }

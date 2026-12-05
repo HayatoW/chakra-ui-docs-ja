@@ -64,15 +64,15 @@ const SearchFooter = ({ query }: { query: string }) => (
       <HStack gap="1">
         <Kbd size="sm">↑</Kbd>
         <Kbd size="sm">↓</Kbd>
-        <Text>Navigate</Text>
+        <Text>移動</Text>
       </HStack>
       <HStack gap="1">
         <Kbd size="sm">↵</Kbd>
-        <Text>Select</Text>
+        <Text>選択</Text>
       </HStack>
       <HStack gap="1">
         <Kbd size="sm">Esc</Kbd>
-        <Text>Close</Text>
+        <Text>閉じる</Text>
       </HStack>
     </HStack>
   </HStack>
@@ -115,7 +115,7 @@ export const CommandMenu = (props: Props) => {
           open
           disableLayer
           inputBehavior="autohighlight"
-          placeholder="Search the docs"
+          placeholder="ドキュメントを検索"
           selectionBehavior="clear"
           loopFocus={false}
           collection={collection as any}
@@ -187,7 +187,7 @@ const useFilteredItems = (data: Record<string, Item[]>, inputValue: string) => {
       const results = matchSorter(items, value, {
         keys: ["label", "description"],
       })
-      return results.length ? { "Search Results": results.slice(0, 8) } : {}
+      return results.length ? { 検索結果: results.slice(0, 8) } : {}
     },
     [items, data],
   )

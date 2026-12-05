@@ -16,7 +16,7 @@ or Electron, these methods might not work as expected.
 To handle this, Ark UI includes the `EnvironmentProvider`, allowing you to set
 the appropriate root node or document, ensuring correct DOM queries.
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { EnvironmentProvider } from "@chakra-ui/react"
@@ -26,9 +26,9 @@ import { EnvironmentProvider } from "@chakra-ui/react"
 <EnvironmentProvider>{/* Your App */}</EnvironmentProvider>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### iframe
+### iframe {/* #iframe */}
 
 Here's an example that uses `react-frame-component` to set the
 `EnvironmentProvider`'s value with the iframe environment.
@@ -50,7 +50,7 @@ export const Demo = () => (
 )
 ```
 
-### Shadow DOM
+### Shadow DOM {/* #shadow-dom */}
 
 Here's an example that uses `react-shadow` to set the `EnvironmentProvider`'s
 value with Shadow DOM environment.
@@ -74,7 +74,7 @@ export const Demo = () => {
 }
 ```
 
-### Accessing Context
+### Accessing Context {/* #accessing-context */}
 
 Use the `useEnvironmentContext` hook to access the `RootNode`, `Document`, and
 `Window` context.
@@ -89,6 +89,6 @@ export const Demo = () => {
 }
 ```
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Environment" part="EnvironmentProvider" />
