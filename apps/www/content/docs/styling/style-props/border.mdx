@@ -1,29 +1,26 @@
 ---
-title: Border
-description: JSX style props for styling border and border radius.
+title: ボーダー
+description: ボーダーと角丸にスタイルを設定するための JSX スタイル props です。
 ---
 
-## Border Radius {/* #border-radius */}
+## 角丸 {/* #border-radius */}
 
-### All sides {/* #all-sides */}
+### すべての辺 {/* #all-sides */}
 
-Use the `rounded` or `borderRadius` props to apply border radius on all sides of
-an element.
+要素のすべての辺に角丸を適用するには、`rounded` または `borderRadius` props を使います。
 
 ```jsx
 <Box borderRadius="md" />
 <Box rounded="md" /> // shorthand
 ```
 
-| Prop                      | CSS Property    | Token Category |
-| ------------------------- | --------------- | -------------- |
-| `rounded`, `borderRadius` | `border-radius` | `radii`        |
+| Prop                      | CSS プロパティ  | トークンカテゴリー |
+| ------------------------- | --------------- | ------------------ |
+| `rounded`, `borderRadius` | `border-radius` | `radii`            |
 
-### Specific sides {/* #specific-sides */}
+### 特定の辺 {/* #specific-sides */}
 
-Use the `rounded{Left,Right,Top,Bottom}` or
-`border{Left,Right,Top,Bottom}Radius` prop, to apply border radius on a specific
-side of an element.
+要素の特定の辺に角丸を適用するには、`rounded{Left,Right,Top,Bottom}` または `border{Left,Right,Top,Bottom}Radius` prop を使います。
 
 ```jsx
 <Box borderTopRadius="md" />
@@ -33,98 +30,93 @@ side of an element.
 <Box roundedLeft="md" /> // shorthand
 ```
 
-Use the logical equivalent to make the border radius adapt based on the text
-direction.
+テキストの方向に応じて角丸を適応させるには、論理プロパティ版を使います。
 
 ```jsx
 <Box roundedStart="md" />
 <Box roundedEnd="md" />
 ```
 
-| Prop                                  | CSS Property                                           | Token Category |
-| ------------------------------------- | ------------------------------------------------------ | -------------- |
-| `roundedLeft`, `borderLeftRadius`     | `border-left-radius`                                   | `radii`        |
-| `roundedRight`, `borderRightRadius`   | `border-right-radius`                                  | `radii`        |
-| `roundedTop`, `borderTopRadius`       | `border-top-radius`                                    | `radii`        |
-| `roundedBottom`, `borderBottomRadius` | `border-bottom-radius`                                 | `radii`        |
-| `roundedStart`, `borderStartRadius`   | `border-start-start-radius`, `border-end-start-radius` | `radii`        |
-| `roundedEnd`, `borderEndRadius`       | `border-start-end-radius`, `border-end-end-radius`     | `radii`        |
+| Prop                                  | CSS プロパティ                                         | トークンカテゴリー |
+| ------------------------------------- | ------------------------------------------------------ | ------------------ |
+| `roundedLeft`, `borderLeftRadius`     | `border-left-radius`                                   | `radii`            |
+| `roundedRight`, `borderRightRadius`   | `border-right-radius`                                  | `radii`            |
+| `roundedTop`, `borderTopRadius`       | `border-top-radius`                                    | `radii`            |
+| `roundedBottom`, `borderBottomRadius` | `border-bottom-radius`                                 | `radii`            |
+| `roundedStart`, `borderStartRadius`   | `border-start-start-radius`, `border-end-start-radius` | `radii`            |
+| `roundedEnd`, `borderEndRadius`       | `border-start-end-radius`, `border-end-end-radius`     | `radii`            |
 
-### Specific corners {/* #specific-corners */}
+### 特定の角 {/* #specific-corners */}
 
-Use the `border{Top,Bottom}{Left,Right}Radius` properties, or the shorthand
-equivalent to round a specific corner.
+特定の角を丸めるには、`border{Top,Bottom}{Left,Right}Radius` プロパティ、またはそれに対応する省略形を使います。
 
 ```jsx
 <Box borderTopLeftRadius="md" />
 <Box roundedTopLeft="md" /> // shorthand
 ```
 
-Use the logical properties to adapt based on the text direction.
+テキストの方向に応じて適応させるには、論理プロパティを使います。
 
 ```jsx
 <Box borderStartStartRadius="md" />
 <Box roundedStartStart="md" /> // shorthand
 ```
 
-| Prop                                     | CSS Property                 | Token Category |
-| ---------------------------------------- | ---------------------------- | -------------- |
-| `roundedTopLeft`,`borderTopLeftRadius`   | `border-top-left-radius`     | `radii`        |
-| `roundedTopRight`,`borderTopRight`       | `border-top-right-radius`    | `radii`        |
-| `roundedBottomRight`,`borderBottomRight` | `border-bottom-right-radius` | `radii`        |
-| `roundedBottomLeft`,`borderBottomLeft`   | `border-bottom-left-radius`  | `radii`        |
+| Prop                                     | CSS プロパティ               | トークンカテゴリー |
+| ---------------------------------------- | ---------------------------- | ------------------ |
+| `roundedTopLeft`,`borderTopLeftRadius`   | `border-top-left-radius`     | `radii`            |
+| `roundedTopRight`,`borderTopRight`       | `border-top-right-radius`    | `radii`            |
+| `roundedBottomRight`,`borderBottomRight` | `border-bottom-right-radius` | `radii`            |
+| `roundedBottomLeft`,`borderBottomLeft`   | `border-bottom-left-radius`  | `radii`            |
 
-## Border Width {/* #border-width */}
+## ボーダーの幅 {/* #border-width */}
 
-### All sides {/* #all-sides-1 */}
+### すべての辺 {/* #all-sides-1 */}
 
-Use the `borderWidth` prop to apply border width on all sides of an element.
+要素のすべての辺にボーダーの幅を適用するには、`borderWidth` prop を使います。
 
-> Chakra applies `borderStyle: solid` and a global border color by default.
-> Specifying a border width is sufficient to apply the border.
+> Chakra はデフォルトで `borderStyle: solid` とグローバルなボーダーの色を適用します。ボーダーを表示するには、ボーダーの幅を指定するだけで十分です。
 
 ```jsx
 <Box borderWidth="1px" />
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `borderWidth` | `border-width` | `borderWidths` |
+| Prop          | CSS プロパティ | トークンカテゴリー |
+| ------------- | -------------- | ------------------ |
+| `borderWidth` | `border-width` | `borderWidths`     |
 
-### Specific sides {/* #specific-sides-1 */}
+### 特定の辺 {/* #specific-sides-1 */}
 
-Use the `border{Left|Right|Top|Bottom}Width` prop to apply border width on a
-specific side of an element.
+要素の特定の辺にボーダーの幅を適用するには、`border{Left|Right|Top|Bottom}Width` prop を使います。
 
 ```jsx
 <Box borderTopWidth="1px" />
 <Box borderLeftWidth="1px" />
 ```
 
-Use the logical equivalent to make the border width adapt based on the text
-direction.
+テキストの方向に応じてボーダーの幅を適応させるには、論理プロパティ版を使います。
 
 ```jsx
 <Box borderInlineStartWidth="1px" />
 <Box borderInlineWidth="1px" /> // shorthand
 ```
 
-| Prop                                          | CSS Property                | Token Category |
-| --------------------------------------------- | --------------------------- | -------------- |
-| `borderTopWidth`                              | `border-top-width`          | `borderWidths` |
-| `borderLeftWidth`                             | `border-left-width`         | `borderWidths` |
-| `borderRightWidth`                            | `border-right-width`        | `borderWidths` |
-| `borderBottomWidth`                           | `border-bottom-width`       | `borderWidths` |
+| Prop                                          | CSS プロパティ              | トークンカテゴリー |
+| --------------------------------------------- | --------------------------- | ------------------ |
+| `borderTopWidth`                              | `border-top-width`          | `borderWidths`     |
+| `borderLeftWidth`                             | `border-left-width`         | `borderWidths`     |
+| `borderRightWidth`                            | `border-right-width`        | `borderWidths`     |
+| `borderBottomWidth`                           | `border-bottom-width`       | `borderWidths`     |
 | `borderStartWidth` , `borderInlineStartWidth` | `border-{start+end}-width`  |
 | `borderEndWidth` , `borderInlineEndWidth`     | `border-{start+end}-width`  |
-| `borderXWidth` , `borderInlineWidth`          | `border-{left,right}-width` | `borderWidths` |
-| `borderYWidth` , `borderBlockWidth`           | `border-{top,bottom}-width` | `borderWidths` |
+| `borderXWidth` , `borderInlineWidth`          | `border-{left,right}-width` | `borderWidths`     |
+| `borderYWidth` , `borderBlockWidth`           | `border-{top,bottom}-width` | `borderWidths`     |
 
-## Border Color {/* #border-color */}
+## ボーダーの色 {/* #border-color */}
 
-### All sides {/* #all-sides-2 */}
+### すべての辺 {/* #all-sides-2 */}
 
-Use the `borderColor` prop to apply border color on all sides of an element.
+要素のすべての辺にボーダーの色を適用するには、`borderColor` prop を使います。
 
 ```jsx
 <Box borderColor="red.400" />
@@ -133,39 +125,37 @@ Use the `borderColor` prop to apply border color on all sides of an element.
 <Box borderColor="red.400/20" />
 ```
 
-### Specific sides {/* #specific-sides-2 */}
+### 特定の辺 {/* #specific-sides-2 */}
 
-Use the `border{Left,Right,Top,Bottom}Color` prop to apply border color on a
-specific side of an element.
+要素の特定の辺にボーダーの色を適用するには、`border{Left,Right,Top,Bottom}Color` prop を使います。
 
 ```jsx
 <Box borderTopColor="red.400" />
 <Box borderLeftColor="red.400" />
 ```
 
-Use the logical properties to adapt based on the text direction.
+テキストの方向に応じて適応させるには、論理プロパティを使います。
 
 ```jsx
 <Box borderStartColor="red.400" />
 <Box borderEndColor="red.400" />
 ```
 
-| Prop                                          | CSS Property               | Token Category |
-| --------------------------------------------- | -------------------------- | -------------- |
-| `borderColor`                                 | `border-color`             | `colors`       |
-| `borderTopColor`                              | `border-top-color`         | `colors`       |
-| `borderLeftColor`                             | `border-left-color`        | `colors`       |
-| `borderRightColor`                            | `border-right-color`       | `colors`       |
-| `borderBottomColor`                           | `border-bottom-color`      | `colors`       |
-| `borderStartColor` , `borderInlineStartColor` | `border-{start,end}-color` | `colors`       |
-| `borderEndColor` , `borderInlineEndColor`     | `border-{start,end}-color` | `colors`       |
-| `borderXColor`, `borderInlineColor`           | `border-inline-color`      | `colors`       |
-| `borderYColor`, `borderBlockColor`            | `border-block-color`       | `colors`       |
+| Prop                                          | CSS プロパティ             | トークンカテゴリー |
+| --------------------------------------------- | -------------------------- | ------------------ |
+| `borderColor`                                 | `border-color`             | `colors`           |
+| `borderTopColor`                              | `border-top-color`         | `colors`           |
+| `borderLeftColor`                             | `border-left-color`        | `colors`           |
+| `borderRightColor`                            | `border-right-color`       | `colors`           |
+| `borderBottomColor`                           | `border-bottom-color`      | `colors`           |
+| `borderStartColor` , `borderInlineStartColor` | `border-{start,end}-color` | `colors`           |
+| `borderEndColor` , `borderInlineEndColor`     | `border-{start,end}-color` | `colors`           |
+| `borderXColor`, `borderInlineColor`           | `border-inline-color`      | `colors`           |
+| `borderYColor`, `borderBlockColor`            | `border-block-color`       | `colors`           |
 
-## Divide Width {/* #divide-width */}
+## 区切り線の幅 {/* #divide-width */}
 
-Use the `divide{X,Y}Width` prop to apply border width between elements. It uses
-the CSS selector `> * + *` to apply the `border*` properties.
+要素の間にボーダーの幅を適用するには、`divide{X,Y}Width` prop を使います。これは CSS セレクター `> * + *` を使って `border*` プロパティを適用します。
 
 ```jsx
 <Box divideXWidth="1px">
@@ -179,13 +169,13 @@ the CSS selector `> * + *` to apply the `border*` properties.
 </Box>
 ```
 
-| Prop          | CSS Property                        | Token Category |
-| ------------- | ----------------------------------- | -------------- |
-| `divideWidth` | `border-{inline,block}-start-width` | `borderWidths` |
+| Prop          | CSS プロパティ                      | トークンカテゴリー |
+| ------------- | ----------------------------------- | ------------------ |
+| `divideWidth` | `border-{inline,block}-start-width` | `borderWidths`     |
 
-## Divide Color {/* #divide-color */}
+## 区切り線の色 {/* #divide-color */}
 
-Use the `divideColor` prop to apply border color between elements.
+要素の間にボーダーの色を適用するには、`divideColor` prop を使います。
 
 ```jsx
 <Box divideColor="red.400">
@@ -194,13 +184,13 @@ Use the `divideColor` prop to apply border color between elements.
 </Box>
 ```
 
-| Prop          | CSS Property     | Token Category |
-| ------------- | ---------------- | -------------- |
-| `divideColor` | `--divide-color` | `colors`       |
+| Prop          | CSS プロパティ   | トークンカテゴリー |
+| ------------- | ---------------- | ------------------ |
+| `divideColor` | `--divide-color` | `colors`           |
 
-## Divide Style {/* #divide-style */}
+## 区切り線のスタイル {/* #divide-style */}
 
-Use the `divideStyle` prop to apply border style between elements.
+要素の間にボーダーのスタイルを適用するには、`divideStyle` prop を使います。
 
 ```jsx
 <Box divideX="2px" divideStyle="dashed">
@@ -209,6 +199,6 @@ Use the `divideStyle` prop to apply border style between elements.
 </Box>
 ```
 
-| Prop          | CSS Property     | Token Category |
-| ------------- | ---------------- | -------------- |
-| `divideStyle` | `--divide-style` | `borderStyle`  |
+| Prop          | CSS プロパティ   | トークンカテゴリー |
+| ------------- | ---------------- | ------------------ |
+| `divideStyle` | `--divide-style` | `borderStyle`      |

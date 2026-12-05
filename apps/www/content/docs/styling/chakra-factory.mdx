@@ -1,25 +1,21 @@
 ---
 title: Chakra Factory
-description: Use the chakra factory to create supercharged components
+description: chakra factory を使って、強化されたコンポーネントを作成します
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Chakra factory serves as a way to create supercharged JSX component from any
-HTML element to enable them receive JSX style props.
+chakra factory は、任意の HTML 要素から JSX のスタイル props を受け取れる強化された JSX コンポーネントを作成するための仕組みです。
 
 ```js
 import { chakra } from "@chakra-ui/react"
 ```
 
-The chakra factory can be used in two ways: as a JSX element or as a factory
-function.
+chakra factory は、JSX 要素として使う方法とファクトリー関数として使う方法の 2 通りで利用できます。
 
-## JSX Element {/* #jsx-element */}
+## JSX 要素 {/* #jsx-element */}
 
-Style props are CSS properties that you can pass as props to your components.
-With the JSX factory, you can use `chakra.<element>` syntax to create JSX
-elements that support style props.
+スタイル props は、コンポーネントに props として渡せる CSS プロパティです。JSX factory では、`chakra.<element>` 構文を使ってスタイル props をサポートする JSX 要素を作成できます。
 
 ```jsx
 import { chakra } from "@chakra-ui/react"
@@ -31,10 +27,9 @@ const Button = ({ children }) => (
 )
 ```
 
-## Factory function {/* #factory-function */}
+## ファクトリー関数 {/* #factory-function */}
 
-Use the `chakra` function to convert native elements or custom components. The
-key requirement is that the component **must** accept `className` as props.
+ネイティブ要素やカスタムコンポーネントを変換するには `chakra` 関数を使います。重要な要件は、そのコンポーネントが `className` を props として受け取ることが **必須** である点です。
 
 ```jsx
 const Link = chakra("a")
@@ -44,7 +39,7 @@ function Example() {
 }
 ```
 
-Another example with a custom component.
+カスタムコンポーネントを使った別の例です。
 
 ```jsx
 import * as RadixScrollArea from "@radix-ui/react-scroll-area"
@@ -62,9 +57,9 @@ function Example() {
 }
 ```
 
-### Attaching styles {/* #attaching-styles */}
+### スタイルを付与する {/* #attaching-styles */}
 
-Use the `chakra` function to attach styles or recipes to components.
+`chakra` 関数を使うと、コンポーネントにスタイルやレシピを付与できます。
 
 ```jsx
 const Link = chakra("a", {
@@ -77,9 +72,9 @@ const Link = chakra("a", {
 // usage: <Link href="https://chakra-ui.com" />
 ```
 
-### Attaching recipes {/* #attaching-recipes */}
+### レシピを付与する {/* #attaching-recipes */}
 
-Here's an example of attaching a recipe to the component.
+コンポーネントにレシピを付与する例を次に示します。
 
 ```jsx
 const Card = chakra("div", {
@@ -105,13 +100,11 @@ const Card = chakra("div", {
 // usage: <Card variant="outline" />
 ```
 
-### Forwarding props {/* #forwarding-props */}
+### props の転送 {/* #forwarding-props */}
 
-By default, the `chakra` factory only filters chakra related style props from
-getting to the DOM. For more fine-grained control of how props are forwarded,
-pass the `shouldForwardProp` option.
+デフォルトでは、`chakra` factory は Chakra に関係するスタイル props が DOM に渡らないようにフィルタリングするだけです。props の転送方法をより細かく制御するには、`shouldForwardProp` オプションを渡します。
 
-Here's an example that forwards all props that doesn't start with `$`
+`$` で始まらないすべての props を転送する例を次に示します。
 
 ```tsx
 function shouldForwardProp(prop: string) {
@@ -121,9 +114,7 @@ function shouldForwardProp(prop: string) {
 const Component = chakra("div", {}, { shouldForwardProp })
 ```
 
-To create custom forward props logic, combine the
-[@emotion/is-prop-valid](https://github.com/emotion-js/emotion/tree/master/packages/is-prop-valid)
-package and the `isValidProperty` from Chakra UI.
+独自の props 転送ロジックを作るには、[@emotion/is-prop-valid](https://github.com/emotion-js/emotion/tree/master/packages/is-prop-valid) パッケージと Chakra UI の `isValidProperty` を組み合わせます。
 
 ```tsx
 import { chakra, defaultSystem } from "@chakra-ui/react"
@@ -139,9 +130,9 @@ function shouldForwardProp(prop: string, variantKeys: string[]) {
 const Component = chakra("div", {}, { shouldForwardProp })
 ```
 
-## Default Props {/* #default-props */}
+## デフォルトの props {/* #default-props */}
 
-Use the `defaultProps` option to pass default props to the component.
+コンポーネントにデフォルトの props を渡すには、`defaultProps` オプションを使います。
 
 ```jsx {9}
 const Button = chakra(
@@ -156,10 +147,9 @@ const Button = chakra(
 )
 ```
 
-## Polymorphism {/* #polymorphism */}
+## ポリモーフィズム {/* #polymorphism */}
 
-Every component created with the chakra factory can accept the `as` and
-`asChild` props to change the underlying DOM element.
+chakra factory で作成したコンポーネントはすべて、`as` と `asChild` props を受け取って、基になる DOM 要素を変更できます。
 
 ```tsx
 <Button as="a" href="https://chakra-ui.com">
@@ -167,7 +157,7 @@ Every component created with the chakra factory can accept the `as` and
 </Button>
 ```
 
-or
+または
 
 ```tsx
 <Button asChild>
@@ -175,5 +165,4 @@ or
 </Button>
 ```
 
-> Learn more about composition in Chakra UI
-> [here](/docs/components/concepts/composition)
+> Chakra UI のコンポジションについて詳しくは [こちら](/docs/components/concepts/composition) を参照してください

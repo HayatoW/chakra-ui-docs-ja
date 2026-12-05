@@ -1,9 +1,9 @@
 ---
-title: Display
-description: Style props for styling display of an element.
+title: 表示
+description: 要素の表示（display）にスタイルを設定するためのスタイル props です。
 ---
 
-## Display Property {/* #display-property */}
+## display プロパティ {/* #display-property */}
 
 ```jsx
 <Box display="flex" />
@@ -12,32 +12,32 @@ description: Style props for styling display of an element.
 <Box display={{ base: "none", md: "block" }} />
 ```
 
-| Prop      | CSS Property | Token Category |
-| --------- | ------------ | -------------- |
-| `display` | `display`    | -              |
+| Prop      | CSS プロパティ | トークンカテゴリー |
+| --------- | -------------- | ------------------ |
+| `display` | `display`      | -                  |
 
-## Hiding Elements {/* #hiding-elements */}
+## 要素を非表示にする {/* #hiding-elements */}
 
-### Hide From {/* #hide-from */}
+### 指定したブレークポイント以上で非表示にする {/* #hide-from */}
 
-Use the `hideFrom` prop to hide an element from a specific breakpoint.
+特定のブレークポイント以上で要素を非表示にするには、`hideFrom` prop を使います。
 
 ```jsx
 <Box display="flex" hideFrom="md" />
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `hideFrom` | `display`    | `breakpoints`  |
+| Prop       | CSS プロパティ | トークンカテゴリー |
+| ---------- | -------------- | ------------------ |
+| `hideFrom` | `display`      | `breakpoints`      |
 
-### Hide Below {/* #hide-below */}
+### 指定したブレークポイント未満で非表示にする {/* #hide-below */}
 
-Use the `hideBelow` prop to hide an element below a specific breakpoint.
+特定のブレークポイント未満で要素を非表示にするには、`hideBelow` prop を使います。
 
 ```jsx
 <Box display="flex" hideBelow="md" />
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `hideBelow` | `display`    | `breakpoints`  |
+| Prop        | CSS プロパティ | トークンカテゴリー |
+| ----------- | -------------- | ------------------ |
+| `hideBelow` | `display`      | `breakpoints`      |
