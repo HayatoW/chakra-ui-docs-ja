@@ -1,18 +1,17 @@
 ---
-title: Breakpoints
-description: Learn how to customize breakpoints in Chakra UI
+title: ブレークポイント
+description: Chakra UI でブレークポイントをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Example {/* #example */}
+## 例 {/* #example */}
 
-Here's an example of how to customize breakpoints in Chakra UI.
+Chakra UI でブレークポイントをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -30,9 +29,9 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-When using responsive properties, reference the new breakpoints.
+レスポンシブプロパティを使用する際に、新しいブレークポイントを参照します。
 
 ```tsx title="App.tsx"
 <Box fontSize={{ base: "16px", tablet: "18px", desktop: "20px" }}>Hello</Box>

@@ -1,22 +1,21 @@
 ---
-title: Recipes
-description: Learn how to customize recipes and slot recipes in Chakra UI
+title: レシピ
+description: Chakra UI でレシピとスロットレシピをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Recipes {/* #recipes */}
+## レシピ {/* #recipes */}
 
-### Extending variants {/* #extending-variants */}
+### バリアントを拡張する {/* #extending-variants */}
 
-Use the `defineRecipe` function to define a recipe override.
+レシピの上書きを定義するには、`defineRecipe` 関数を使用します。
 
-Here's an example of extending the `Button` to add a new `xl` size
+`Button` を拡張して新しい `xl` サイズを追加する例は次のとおりです。
 
 ```tsx title="theme.ts"
 const buttonRecipe = defineRecipe({
@@ -42,17 +41,17 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new size variant in your components.
+これで、コンポーネントで新しいサイズバリアントを使用できます。
 
 ```tsx
 <Button size="xl">Click me</Button>
 ```
 
-### Adding new variant {/* #adding-new-variant */}
+### 新しいバリアントを追加する {/* #adding-new-variant */}
 
-Use the `defineRecipe` function to define a new recipe variant.
+新しいレシピバリアントを定義するには、`defineRecipe` 関数を使用します。
 
-Here's an example of defining a boolean variant called `raised`.
+`raised` という真偽値バリアントを定義する例は次のとおりです。
 
 ```tsx title="theme.ts"
 const buttonRecipe = defineRecipe({
@@ -76,17 +75,17 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new variant in your components.
+これで、コンポーネントで新しいバリアントを使用できます。
 
 ```tsx
 <Button raised>Click me</Button>
 ```
 
-### Custom recipe {/* #custom-recipe */}
+### カスタムレシピ {/* #custom-recipe */}
 
-Use the `defineRecipe` function to define a custom recipe all together.
+独自のカスタムレシピを丸ごと定義するには、`defineRecipe` 関数を使用します。
 
-Here's an example of defining a custom recipe called `Title`
+`Title` というカスタムレシピを定義する例は次のとおりです。
 
 ```tsx title="theme.ts"
 const titleRecipe = defineRecipe({
@@ -113,7 +112,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then, use the new recipe to create a components
+次に、新しいレシピを使用してコンポーネントを作成します。
 
 ```tsx
 const Title = (props) => {
@@ -125,37 +124,29 @@ const Title = (props) => {
 
 ## TypeScript {/* #typescript */}
 
-Chakra can generate TypeScript types from your theme file. That output reflects
-your **entire** system—tokens, conditions, recipes, and utilities—not only the
-recipes you customize on this page.
+Chakra はテーマファイルから TypeScript の型を生成できます。その出力には、このページでカスタマイズするレシピだけでなく、トークン、条件、レシピ、ユーティリティを含むシステム **全体** が反映されます。
 
 :::warning
 
-Whenever you edit the config passed to `createSystem`, run **`typegen` again**
-so your editor stays accurate. If the generated files fall behind, TypeScript
-may flag working code until you regenerate.
+`createSystem` に渡す設定を編集したら、エディターの補完を最新の状態に保つために **再度 `typegen` を実行** してください。生成されたファイルが古いままだと、再生成するまで正常に動作するコードに対して TypeScript がエラーを報告する場合があります。
 
 :::
 
-Refresh types with:
+次のコマンドで型を更新します。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-Use the path to the file where you call `createSystem` (often `./theme.ts`). The
-[CLI reference](/docs/get-started/cli#chakra-typegen) explains watch mode,
-`postinstall` / CI, and monorepo setups.
+`createSystem` を呼び出しているファイルへのパス（多くの場合は `./theme.ts`）を指定してください。ウォッチモード、`postinstall` / CI、モノレポでのセットアップについては、[CLI リファレンス](/docs/get-started/cli#chakra-typegen)で説明しています。
 
-## Slot Recipes {/* #slot-recipes */}
+## スロットレシピ {/* #slot-recipes */}
 
-To effectively override an existing slot recipe, we recommend connecting to its
-anatomy. Slot recipes are added to the `theme.slotRecipes` object.
+既存のスロットレシピを効果的に上書きするには、その構成（anatomy）に紐づけることをおすすめします。スロットレシピは `theme.slotRecipes` オブジェクトに追加します。
 
-### Extending variants {/* #extending-variants-1 */}
+### バリアントを拡張する {/* #extending-variants-1 */}
 
-Here's an example of how to extend the `Alert` slot recipe to create an `xl`
-size.
+`Alert` のスロットレシピを拡張して `xl` サイズを作成する例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { alertAnatomy } from "@chakra-ui/react/anatomy"
@@ -186,16 +177,15 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new size variant in your components.
+これで、コンポーネントで新しいサイズバリアントを使用できます。
 
 ```tsx /size="xl"/
 <Alert size="xl" title="..." />
 ```
 
-### Adding new variant {/* #adding-new-variant-1 */}
+### 新しいバリアントを追加する {/* #adding-new-variant-1 */}
 
-Here's an example of how to extend the `Alert` slot recipe to add a new variant
-called `shape`.
+`Alert` のスロットレシピを拡張して `shape` という新しいバリアントを追加する例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { alertAnatomy } from "@chakra-ui/react/anatomy"
@@ -222,15 +212,15 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new variant in your components.
+これで、コンポーネントで新しいバリアントを使用できます。
 
 ```tsx /shape="rounded"/
 <Alert shape="rounded" title="..." />
 ```
 
-### Custom recipe {/* #custom-recipe-1 */}
+### カスタムレシピ {/* #custom-recipe-1 */}
 
-Here's an example of how to define a custom slot recipe called `Navbar`.
+`Navbar` というカスタムスロットレシピを定義する例は次のとおりです。
 
 ```tsx title="theme.ts"
 const navbarSlotRecipe = defineSlotRecipe({
@@ -261,7 +251,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new recipe to create a components
+次に、新しいレシピを使用してコンポーネントを作成できます。
 
 ```tsx
 const Navbar = (props) => {

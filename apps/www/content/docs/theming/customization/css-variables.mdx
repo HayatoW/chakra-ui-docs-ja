@@ -1,19 +1,17 @@
 ---
-title: CSS Variables
-description: Learn how to customize CSS variables in Chakra UI
+title: CSS 変数
+description: Chakra UI で CSS 変数をカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Variable Root {/* #variable-root */}
+## 変数のルート {/* #variable-root */}
 
-Here's an example of how to customize the selector that token CSS variables are
-applied to.
+トークンの CSS 変数が適用されるセレクターをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -25,7 +23,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-The emitted CSS variables will now be applied to the `html` element.
+出力される CSS 変数は `html` 要素に適用されるようになります。
 
 ```css
 :where(html) {
@@ -35,9 +33,9 @@ The emitted CSS variables will now be applied to the `html` element.
 }
 ```
 
-## Variable Prefix {/* #variable-prefix */}
+## 変数のプレフィックス {/* #variable-prefix */}
 
-Here's an example of how to customize the prefix of the emitted CSS variables.
+出力される CSS 変数のプレフィックスをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -49,7 +47,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-The emitted CSS variables will now use the `sui` prefix.
+出力される CSS 変数は `sui` プレフィックスを使用するようになります。
 
 ```css
 :where(html) {

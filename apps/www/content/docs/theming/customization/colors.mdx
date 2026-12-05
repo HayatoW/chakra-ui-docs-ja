@@ -1,19 +1,17 @@
 ---
-title: Colors
-description: Learn how to customize colors in Chakra UI
+title: カラー
+description: Chakra UI でカラーをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Tokens {/* #tokens */}
+## トークン {/* #tokens */}
 
-To create new colors, we recommend providing `50` - `950` color values. Here's
-an example of how to customize colors in Chakra UI.
+新しいカラーを作成する場合は、`50` 〜 `950` のカラー値を用意することをおすすめします。Chakra UI でカラーをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -38,31 +36,29 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-To use the `brand` color, you can set the value of any color related properties,
-like `bg`, `borderColor`, `color`, etc. to the `brand` token.
+`brand` カラーを使用するには、`bg`、`borderColor`、`color` などのカラー関連プロパティの値に `brand` トークンを指定します。
 
 ```tsx
 <Box bg="brand.100" />
 ```
 
-## Semantic Tokens {/* #semantic-tokens */}
+## セマンティックトークン {/* #semantic-tokens */}
 
-### Color Palette {/* #color-palette */}
+### カラーパレット {/* #color-palette */}
 
-For new colors defined in the theme, we recommend creating these matching
-semantic tokens to ensure consistency.
+テーマに定義する新しいカラーについては、一貫性を保つために以下の対応するセマンティックトークンを作成することをおすすめします。
 
-- `solid`: The bold fill color of the color.
-- `contrast`: The text color that goes on solid color.
-- `fg`: The foreground color used for text, icons, etc.
-- `muted`: The muted color of the color.
-- `subtle`: The subtle color of the color.
-- `emphasized`: The emphasized version of the subtle color.
-- `focusRing`: The focus ring color when interactive element is focused.
+- `solid`: カラーの濃い塗りつぶし色。
+- `contrast`: `solid` カラーの上に配置するテキストの色。
+- `fg`: テキストやアイコンなどに使用される前景色。
+- `muted`: 控えめなトーンの色。
+- `subtle`: 淡いトーンの色。
+- `emphasized`: `subtle` カラーを強調したバージョン。
+- `focusRing`: インタラクティブな要素にフォーカスが当たったときのフォーカスリングの色。
 
 :::note
 
-This is required if you intend to use the color in `colorPalette` property.
+`colorPalette` プロパティでこのカラーを使用する場合は、この設定が必要です。
 
 :::
 
@@ -93,13 +89,13 @@ const customConfig = defineConfig({
 })
 ```
 
-To use the color palette in components, you can use the `colorPalette` property.
+コンポーネントでカラーパレットを使用するには、`colorPalette` プロパティを使用します。
 
 ```tsx
 <Button colorPalette="brand">Click me</Button>
 ```
 
-Alternative, you can also use the semantic token directly.
+あるいは、セマンティックトークンを直接使用することもできます。
 
 ```tsx
 <Box color="brand.contrast" bg="brand.solid">
@@ -107,9 +103,9 @@ Alternative, you can also use the semantic token directly.
 </Box>
 ```
 
-### Custom Tokens {/* #custom-tokens */}
+### カスタムトークン {/* #custom-tokens */}
 
-Here's an example of how to create custom semantic tokens.
+カスタムセマンティックトークンを作成する例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -129,7 +125,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then, you can apply the `checkbox-border` token to any component.
+その後、任意のコンポーネントに `checkbox-border` トークンを適用できます。
 
 ```tsx
 <Square size="4" borderColor="checkbox-border">

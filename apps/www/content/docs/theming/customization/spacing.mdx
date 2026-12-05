@@ -1,18 +1,17 @@
 ---
-title: Spacing
-description: Learn how to customize spacing in Chakra UI
+title: スペーシング
+description: Chakra UI でスペーシングをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Example {/* #example */}
+## 例 {/* #example */}
 
-Here's an example of how to customize spacing in Chakra UI.
+Chakra UI でスペーシングをカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -31,9 +30,9 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Here's how to use the custom spacing in Chakra UI.
+Chakra UI でカスタムスペーシングを使用する方法は次のとおりです。
 
 ```tsx
 <Box margin="128" />

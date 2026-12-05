@@ -1,19 +1,17 @@
 ---
-title: Animations
-description: Learn how to customize animations and keyframes in Chakra UI
+title: アニメーション
+description: Chakra UI でアニメーションとキーフレームをカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Keyframes {/* #keyframes */}
+## キーフレーム {/* #keyframes */}
 
-Keyframes are used to define the animation sequence. Here's how to define custom
-keyframes:
+キーフレームはアニメーションのシーケンスを定義するために使用します。カスタムキーフレームを定義する方法は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -32,11 +30,9 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-## Animation Tokens {/* #animation-tokens */}
+## アニメーショントークン {/* #animation-tokens */}
 
-After defining keyframes, you can create animation tokens that reference them.
-Animation tokens can include the keyframe name, duration, timing function, and
-other animation properties.
+キーフレームを定義した後、それらを参照するアニメーショントークンを作成できます。アニメーショントークンには、キーフレーム名、デュレーション、タイミング関数、その他のアニメーションプロパティを含めることができます。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -57,15 +53,15 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-You can use the animation token directly in your component style props.
+アニメーショントークンは、コンポーネントのスタイル props で直接使用できます。
 
 ```tsx
 <Box animation="shakeX" />
 ```
 
-or as individual animation properties
+または、個別のアニメーションプロパティとして使用することもできます。
 
 ```tsx
 <Box
