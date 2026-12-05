@@ -1,6 +1,6 @@
 ---
 title: QR Code
-description: A component that generates a QR code based on the provided data.
+description: 指定したデータをもとに QR コードを生成するコンポーネントです。
 links:
   source: components/qr-code
   storybook: components-qr-code--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="qr-code-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { QrCode } from "@chakra-ui/react"
@@ -26,86 +26,78 @@ import { QrCode } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to set the size of the QR code.
+QR コードのサイズを指定するには `size` prop を使います。
 
 <ExampleTabs name="qr-code-with-sizes" />
 
-### Logo Overlay {/* #logo-overlay */}
+### ロゴのオーバーレイ {/* #logo-overlay */}
 
-Pass the children prop to the `QrCode.Overlay` component to add a logo or
-overlay to the QR code.
+QR コードにロゴやオーバーレイを追加するには、`QrCode.Overlay` コンポーネントに children prop を渡します。
 
 <ExampleTabs name="qr-code-with-overlay" />
 
-### Fill {/* #fill */}
+### 塗りつぶし {/* #fill */}
 
-Use the `fill` prop to set the fill color of the QR code.
+QR コードの塗りつぶしの色を指定するには `fill` prop を使います。
 
 <ExampleTabs name="qr-code-with-fill" />
 
-### Download {/* #download */}
+### ダウンロード {/* #download */}
 
-Use the `QrCode.DownloadTrigger` to download the QR code.
+QR コードをダウンロードするには `QrCode.DownloadTrigger` を使います。
 
-> The `fileName` and the `mimeType` props are required.
+> `fileName` と `mimeType` props は必須です。
 
 <ExampleTabs name="qr-code-with-export" />
 
-### Error Correction {/* #error-correction */}
+### 誤り訂正 {/* #error-correction */}
 
-In cases where the link is too long or the logo overlay covers a significant
-area, the error correction level can be increased.
+リンクが長すぎる場合や、ロゴのオーバーレイが広い範囲を覆う場合は、誤り訂正レベルを上げられます。
 
-Use the `encoding.ecc` or `encoding.boostEcc` property to set the error
-correction level:
+誤り訂正レベルを指定するには、`encoding.ecc` または `encoding.boostEcc` プロパティを使います。
 
-- `L`: Allows recovery of up to 7% data loss (default)
-- `M`: Allows recovery of up to 15% data loss
-- `Q`: Allows recovery of up to 25% data loss
-- `H`: Allows recovery of up to 30% data loss
+- `L`: 最大 7% のデータ欠損を復元できます（デフォルト）
+- `M`: 最大 15% のデータ欠損を復元できます
+- `Q`: 最大 25% のデータ欠損を復元できます
+- `H`: 最大 30% のデータ欠損を復元できます
 
 <ExampleTabs name="qr-code-with-error-level" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-The `RootProvider` component provides a context for the QR code.
+`RootProvider` コンポーネントは、QR コードのコンテキストを提供します。
 
-It accepts the value of the `useQrCode` hook. You can leverage it to access the
-component state and methods from outside the QR code.
+このコンポーネントは `useQrCode` フックの値を受け取ります。これを使うと、QR コードの外からコンポーネントの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="qr-code-with-store" />
 
 ### Input {/* #input */}
 
-Here's an example of how to use the `QrCode` component with an `Input`
-component.
+`QrCode` コンポーネントを `Input` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="qr-code-with-input" />
 
 ### Spinner {/* #spinner */}
 
-Here's an example of how to use the `QrCode` component with a `Spinner`
-component.
+`QrCode` コンポーネントを `Spinner` コンポーネントと組み合わせて使う例です。
 
 <ExampleTabs name="qr-code-with-spinner" />
 
-### Closed Component {/* #closed-component */}
+### クローズドなコンポーネント {/* #closed-component */}
 
-Here's how to setup the QR code for a closed component composition.
+クローズドなコンポーネントコンポジションとして QR コードをセットアップする方法です。
 
 <ExampleCode name="qr-code-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドなコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add qr-code
@@ -121,9 +113,8 @@ npx @chakra-ui/cli snippet add qr-code
 
 <PropTable component="QrCode" part="DownloadTrigger" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `QR Code` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`QR Code` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="qr-code-explorer-demo" />

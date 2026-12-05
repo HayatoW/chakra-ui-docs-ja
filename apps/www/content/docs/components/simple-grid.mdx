@@ -1,16 +1,13 @@
 ---
 title: SimpleGrid
-description:
-  SimpleGrid provides a friendly interface to create responsive grid layouts
-  with ease.
+description: SimpleGrid は、レスポンシブなグリッドレイアウトを簡単に作るための使いやすいインターフェースを提供します。
 ---
 
 <ExampleTabs name="simple-grid-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `SimpleGrid` component allows you to create responsive grid layouts with
-ease.
+`SimpleGrid` コンポーネントを使うと、レスポンシブなグリッドレイアウトを簡単に作れます。
 
 ```jsx
 import { SimpleGrid } from "@chakra-ui/react"
@@ -23,31 +20,28 @@ import { SimpleGrid } from "@chakra-ui/react"
 </SimpleGrid>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Columns {/* #columns */}
+### 列 {/* #columns */}
 
-Specify the number of columns for the grid layout using the `columns` prop.
+グリッドレイアウトの列数を指定するには `columns` prop を使います。
 
 <ExampleTabs name="simple-grid-with-columns" />
 
-### Auto-responsive {/* #auto-responsive */}
+### 自動レスポンシブ {/* #auto-responsive */}
 
-Make the grid responsive and adjust automatically without passing columns, by
-using the `minChildWidth` prop. This uses css grid auto-fit and minmax()
-internally.
+`minChildWidth` prop を使うと、列数を渡さなくてもグリッドがレスポンシブになり、自動的に調整されます。内部では CSS Grid の auto-fit と minmax() を使っています。
 
 <ExampleTabs name="simple-grid-with-autofit" />
 
-### Column Span {/* #column-span */}
+### 列のスパン {/* #column-span */}
 
-Specify the size of the column by using the `colSpan` prop.
+列のサイズを指定するには `colSpan` prop を使います。
 
 <ExampleTabs name="simple-grid-with-col-span" />
 
-### Row and Column Gap {/* #row-and-column-gap */}
+### 行と列の間隔 {/* #row-and-column-gap */}
 
-Pass the `rowGap` and `columnGap` props to change the row and column spacing
-between the grid items.
+グリッドの項目間の行と列の間隔を変えるには、`rowGap` と `columnGap` props を渡します。
 
 <ExampleTabs name="simple-grid-with-row-and-col-gap" />

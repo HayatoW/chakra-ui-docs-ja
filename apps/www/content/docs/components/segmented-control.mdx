@@ -1,6 +1,6 @@
 ---
 title: Segmented Control
-description: Used to pick one choice from a linear set of options
+description: 一列に並んだ選択肢から 1 つを選ぶために使います。
 links:
   storybook: components-segmented-control--basic
   recipe: segment-group
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="segmented-control-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { SegmentGroup } from "@chakra-ui/react"
@@ -25,17 +25,15 @@ import { SegmentGroup } from "@chakra-ui/react"
 </SegmentGroup.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `SegmentGroup` component also provides a set of shortcuts for common use
-cases.
+`SegmentGroup` コンポーネントには、よくある用途向けのショートカットも用意されています。
 
 ### SegmentGroupItems {/* #segmentgroupitems */}
 
-The `SegmentGroupItems` shortcut renders a list of items based on the `items`
-prop.
+`SegmentGroupItems` ショートカットは、`items` prop に基づいて項目のリストをレンダリングします。
 
-This works:
+次のように書けますが、
 
 ```tsx
 <>
@@ -48,75 +46,71 @@ This works:
 </>
 ```
 
-This might be more concise, if you don't need to customize the items:
+項目をカスタマイズする必要がなければ、次のように書くほうが簡潔です。
 
 ```tsx
 <SegmentGroup.Items items={items} />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the segmented control.
+セグメンテッドコントロールのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="segmented-control-with-sizes" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` props to control the selected item.
+選択された項目を制御するには `value` と `onValueChange` props を使います。
 
 <ExampleTabs name="segmented-control-controlled" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to use the `SegmentedControl` with `react-hook-form`.
+`SegmentedControl` を `react-hook-form` と組み合わせて使う例です。
 
 <ExampleTabs name="segmented-control-with-hook-form" />
 
-### Vertical {/* #vertical */}
+### 縦向き {/* #vertical */}
 
-By default, the segmented control is horizontal. Set the `orientation` prop to
-`vertical` to change the orientation of the segmented control.
+デフォルトでは、セグメンテッドコントロールは横向きです。向きを変えるには、`orientation` prop を `vertical` にします。
 
 <ExampleTabs name="segmented-control-vertical" />
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Use the `disabled` prop to disable the segmented control.
+セグメンテッドコントロールを無効にするには `disabled` prop を使います。
 
 <ExampleTabs name="segmented-control-with-disabled" />
 
-### Disabled Item {/* #disabled-item */}
+### 無効な項目 {/* #disabled-item */}
 
-Use the `disabled` prop on the item to disable it.
+項目を無効にするには、その項目に `disabled` prop を指定します。
 
 <ExampleTabs name="segmented-control-with-disabled-item" />
 
-### Custom Indicator {/* #custom-indicator */}
+### インジケーターのカスタマイズ {/* #custom-indicator */}
 
-Customize the indicator appearance using CSS variables like
-`--segment-indicator-bg` and `--segment-indicator-shadow`.
+インジケーターの見た目は、`--segment-indicator-bg` や `--segment-indicator-shadow` などの CSS 変数を使ってカスタマイズできます。
 
 <ExampleTabs name="segmented-control-with-custom-indicator" />
 
-### Color Palette {/* #color-palette */}
+### カラーパレット {/* #color-palette */}
 
-By default, the segment control doesn't support changing the design via the
-`colorPalette` prop. This example shows how to customize the segmented control
-to make the `colorPalette` prop work.
+デフォルトでは、セグメンテッドコントロールは `colorPalette` prop によるデザインの変更に対応していません。この例では、`colorPalette` prop が機能するようにセグメンテッドコントロールをカスタマイズする方法を示しています。
 
 <ExampleTabs name="segmented-control-with-color-palette" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Render the `label` as a `ReactNode` to render an icon.
+アイコンを表示するには、`label` を `ReactNode` としてレンダリングします。
 
 <ExampleTabs name="segmented-control-with-icon" />
 
 ### Card {/* #card */}
 
-Here's an example of how to use the `SegmentedControl` within a `Card`.
+`Card` の中で `SegmentedControl` を使う例です。
 
 <ExampleTabs name="segmented-control-in-card" />
 

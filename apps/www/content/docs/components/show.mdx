@@ -1,14 +1,13 @@
 ---
 title: Show
-description: Used to conditional render part of the view based on a condition.
+description: 条件に応じてビューの一部を条件付きでレンダリングするために使います。
 ---
 
 <ExampleTabs name="show-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `Show` component renders its children when the `when` value is truthy,
-otherwise it renders the `fallback` prop.
+`Show` コンポーネントは、`when` の値が truthy のときに子要素をレンダリングし、そうでないときは `fallback` prop をレンダリングします。
 
 ```jsx
 import { Show } from "@chakra-ui/react"
@@ -20,19 +19,17 @@ import { Show } from "@chakra-ui/react"
 </Show>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Fallback {/* #fallback */}
+### フォールバック {/* #fallback */}
 
-Use the `fallback` prop to render a fallback component when the array is empty
-or undefined.
+配列が空または undefined のときにフォールバックのコンポーネントをレンダリングするには、`fallback` prop を使います。
 
 <ExampleTabs name="show-with-fallback" />
 
-### Render Prop {/* #render-prop */}
+### レンダープロップ {/* #render-prop */}
 
-Use the `children` render prop to narrow the type of the `when` value and remove
-`undefined` | `null`
+`children` のレンダープロップを使うと、`when` の値の型を絞り込んで `undefined` | `null` を取り除けます。
 
 <ExampleTabs name="show-with-render-prop" />
 

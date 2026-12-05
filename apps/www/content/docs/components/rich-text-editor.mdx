@@ -1,6 +1,6 @@
 ---
 title: Rich Text Editor
-description: Used to create and format text content visually, built on Tiptap.
+description: テキストコンテンツを視覚的に作成・書式設定するために使います。Tiptap をベースにしています。
 links:
   storybook: rich-text-editor-tiptap--basic
   tiptap: https://tiptap.dev/
@@ -8,13 +8,13 @@ links:
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-basic" />
 
-## Getting Started {/* #getting-started */}
+## はじめに {/* #getting-started */}
 
 ::::steps
 
-### Add the snippet {/* #add-the-snippet */}
+### スニペットを追加する {/* #add-the-snippet */}
 
-The rich text editor is exposed as a snippet that can be added to your project.
+リッチテキストエディターはスニペットとして提供されており、プロジェクトに追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add rich-text-editor
@@ -22,23 +22,20 @@ npx @chakra-ui/cli snippet add rich-text-editor
 
 ### Tiptap StarterKit {/* #tiptap-starterkit */}
 
-To get started with the core editor features, install the
-[Tiptap StarterKit](https://tiptap.dev/docs/editor/extensions/functionality/starterkit).
+エディターの主要な機能を使い始めるには、[Tiptap StarterKit](https://tiptap.dev/docs/editor/extensions/functionality/starterkit) をインストールします。
 
 ```bash
 npm i @tiptap/starter-kit
 ```
 
-### Additional extensions {/* #additional-extensions */}
+### 追加の拡張機能 {/* #additional-extensions */}
 
-Tiptap provides a rich set of additional extensions for adding additional
-features to the editor. The most commonly used additional extensions you can
-install are:
+Tiptap には、エディターに機能を追加するための豊富な拡張機能が用意されています。よく使われる追加の拡張機能は次のとおりです。
 
-- Subscript: `@tiptap/extension-subscript`
-- Superscript: `@tiptap/extension-superscript`
-- Text Align: `@tiptap/extension-text-align`
-- Text Style: `@tiptap/extension-text-style`
+- 下付き文字: `@tiptap/extension-subscript`
+- 上付き文字: `@tiptap/extension-superscript`
+- テキストの配置: `@tiptap/extension-text-align`
+- テキストスタイル: `@tiptap/extension-text-style`
 
 ```bash
 npm i @tiptap/extension-subscript @tiptap/extension-superscript @tiptap/extension-text-align @tiptap/extension-text-style
@@ -46,7 +43,7 @@ npm i @tiptap/extension-subscript @tiptap/extension-superscript @tiptap/extensio
 
 ::::
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Control, RichTextEditor } from "@/components/ui/rich-text-editor"
@@ -66,19 +63,17 @@ import { useEditor } from "@tiptap/react"
 </RichTextEditor.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Toggle Edit Mode {/* #toggle-edit-mode */}
+### 編集モードの切り替え {/* #toggle-edit-mode */}
 
-In the `useEditor` hook, assign the `editable` property to control the editor's
-mode. When set to `false`, the editor will be in view-only mode.
+`useEditor` フックで `editable` プロパティを指定すると、エディターのモードを制御できます。`false` にすると、エディターは閲覧専用モードになります。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-mode" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-In the `useEditor` hook, set the `content` and `onUpdate` properties to control
-the editor's content programmatically.
+`useEditor` フックで `content` と `onUpdate` プロパティを指定すると、エディターの内容をプログラムから制御できます。
 
 ```tsx
 const [content, setContent] = useState("<p>Edit here...</p>")
@@ -93,11 +88,9 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-controlled" />
 
-### Placeholder {/* #placeholder */}
+### プレースホルダー {/* #placeholder */}
 
-To add a placeholder to the editor, use the
-[@tiptap/extension-placeholder](https://www.npmjs.com/package/@tiptap/extension-placeholder)
-extension and configure the `placeholder` property.
+エディターにプレースホルダーを追加するには、[@tiptap/extension-placeholder](https://www.npmjs.com/package/@tiptap/extension-placeholder) 拡張機能を使い、`placeholder` プロパティを設定します。
 
 ```tsx
 const editor = useEditor({
@@ -112,12 +105,9 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-placeholder" />
 
-### Character Count {/* #character-count */}
+### 文字数 {/* #character-count */}
 
-To display live character and word counts, use the
-[@tiptap/extensions/character-count](https://www.npmjs.com/package/@tiptap/extensions/character-count)
-extension. This is especially useful for editors with limits or word-count
-requirements.
+文字数と単語数をリアルタイムに表示するには、[@tiptap/extensions/character-count](https://www.npmjs.com/package/@tiptap/extensions/character-count) 拡張機能を使います。文字数の上限や単語数の要件があるエディターで特に便利です。
 
 ```tsx
 const editor = useEditor({
@@ -133,118 +123,89 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-character-count" />
 
-### Live Preview {/* #live-preview */}
+### ライブプレビュー {/* #live-preview */}
 
-Use the editor's `getHTML()` method to retrieve content and display it in a
-read-only panel.
+エディターの `getHTML()` メソッドを使って内容を取得し、読み取り専用のパネルに表示します。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-preview" />
 
-### Text Highlight {/* #text-highlight */}
+### テキストのハイライト {/* #text-highlight */}
 
-To add text highlighting, use the
-[@tiptap/extension-highlight](https://www.npmjs.com/package/@tiptap/extension-highlight)
-extension and configure the `multicolor` property. This allows users to pick or
-cycle through highlight colors via the `<Control.Highlight />` component.
+テキストのハイライトを追加するには、[@tiptap/extension-highlight](https://www.npmjs.com/package/@tiptap/extension-highlight) 拡張機能を使い、`multicolor` プロパティを設定します。これにより、ユーザーは `<Control.Highlight />` コンポーネントからハイライトの色を選んだり、順に切り替えたりできます。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-highlight" />
 
-### Bubble Menu {/* #bubble-menu */}
+### バブルメニュー {/* #bubble-menu */}
 
-Use the `BubbleMenu` component from Tiptap with any existing controls. The menu
-will appear above any text selection, providing contextual formatting options.
+Tiptap の `BubbleMenu` コンポーネントを既存の任意のコントロールと組み合わせて使います。メニューはテキストを選択したときにその上に表示され、文脈に応じた書式設定のオプションを提供します。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-bubble-menu" />
 
-### Autosave {/* #autosave */}
+### 自動保存 {/* #autosave */}
 
-Implement an autosave feature by using the editor's `onUpdate` method. This
-allows you to handle content changes and save them to a server, local storage,
-or any other persistence layer.
+エディターの `onUpdate` メソッドを使って自動保存の機能を実装します。これにより、内容の変更を処理して、サーバー、ローカルストレージ、その他の永続化レイヤーに保存できます。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-autosave" />
 
-### Task List {/* #task-list */}
+### タスクリスト {/* #task-list */}
 
-To add interactive task lists, use the
-[@tiptap/extension-task-item](https://www.npmjs.com/package/@tiptap/extension-task-item)
-and
-[@tiptap/extension-task-list](https://www.npmjs.com/package/@tiptap/extension-task-list)
-extensions and configure the `nested` property.
+インタラクティブなタスクリストを追加するには、[@tiptap/extension-task-item](https://www.npmjs.com/package/@tiptap/extension-task-item) と [@tiptap/extension-task-list](https://www.npmjs.com/package/@tiptap/extension-task-list) 拡張機能を使い、`nested` プロパティを設定します。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-task" />
 
-### Code Blocks {/* #code-blocks */}
+### コードブロック {/* #code-blocks */}
 
-Add syntax-highlighted code blocks using
-[@tiptap/extension-code-block-lowlight](https://www.npmjs.com/package/@tiptap/extension-code-block-lowlight)
-and `lowlight` to highlight your favorite languages.
+[@tiptap/extension-code-block-lowlight](https://www.npmjs.com/package/@tiptap/extension-code-block-lowlight) と `lowlight` を使って、好きな言語をハイライトするシンタックスハイライト付きのコードブロックを追加します。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-code" />
 
-### Drag Handle {/* #drag-handle */}
+### ドラッグハンドル {/* #drag-handle */}
 
-To add drag-and-drop reordering, use the
-[@tiptap/extension-drag-handle-react](https://www.npmjs.com/package/@tiptap/extension-drag-handle-react).
-This extension enables draggable handles for each block, letting users easily
-reorder content.
+ドラッグ＆ドロップによる並べ替えを追加するには、[@tiptap/extension-drag-handle-react](https://www.npmjs.com/package/@tiptap/extension-drag-handle-react) を使います。この拡張機能は各ブロックにドラッグできるハンドルを追加し、ユーザーが簡単に内容を並べ替えられるようにします。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-drag-handle" />
 
-### Images {/* #images */}
+### 画像 {/* #images */}
 
-To add images, use the
-[@tiptap/extension-image](https://www.npmjs.com/package/@tiptap/extension-image)
-extension. This lets you embed image URLs, upload files, or integrate a custom
-media service.
+画像を追加するには、[@tiptap/extension-image](https://www.npmjs.com/package/@tiptap/extension-image) 拡張機能を使います。画像 URL の埋め込み、ファイルのアップロード、独自のメディアサービスとの連携ができます。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-image" />
 
-### Hashtags {/* #hashtags */}
+### ハッシュタグ {/* #hashtags */}
 
-To support hashtags in the editor, create a custom
-[Tiptap node](https://tiptap.dev/docs/editor/extensions/nodes). This allows
-hashtags to be parsed, rendered, and handled as structured inline content.
+エディターでハッシュタグに対応するには、独自の [Tiptap ノード](https://tiptap.dev/docs/editor/extensions/nodes)を作成します。これにより、ハッシュタグを構造化されたインラインコンテンツとして解析、レンダリング、処理できます。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-hashtags" />
 
-### Mentions {/* #mentions */}
+### メンション {/* #mentions */}
 
-Here's an example of how to add mentions to the editor by creating a custom
-Tiptap extension that triggers on `@` and renders a suggestion menu using the
-provided menu components.
+`@` で起動し、用意されたメニューコンポーネントを使って候補メニューをレンダリングする独自の Tiptap 拡張機能を作成して、エディターにメンションを追加する例です。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-mentions" />
 
-### Emojis {/* #emojis */}
+### 絵文字 {/* #emojis */}
 
-Enhance your editor with emoji suggestions by using Tiptap's
-[Emoji extension](https://www.npmjs.com/package/@tiptap/extension-emoji). Emojis
-can be triggered by typing `:` or using common emoticons like `:)` or `<3`.
+Tiptap の [Emoji 拡張機能](https://www.npmjs.com/package/@tiptap/extension-emoji)を使うと、エディターに絵文字の候補表示を追加できます。絵文字は `:` を入力するか、`:)` や `<3` のような一般的な顔文字を使って呼び出せます。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-emoji" />
 
-### Slash Commands {/* #slash-commands */}
+### スラッシュコマンド {/* #slash-commands */}
 
-Enable slash commands in your editor by creating a Tiptap extension that
-triggers on `/`.
+`/` で起動する Tiptap 拡張機能を作成すると、エディターでスラッシュコマンドを使えるようになります。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-slash-commands" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-A real-world Google Docs–like layout demonstrating a full-page editor with a
-collapsible document outline, sticky toolbar, floating link menus, and
-integrated controls for headings, lists, links, images, and text formatting.
+Google ドキュメントのような実用的なレイアウトの例です。折りたたみ可能な文書のアウトライン、固定表示のツールバー、フローティングのリンクメニューを備え、見出し、リスト、リンク、画像、テキストの書式設定のコントロールを統合したフルページのエディターを示しています。
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-composition" />
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Adding controls {/* #adding-controls */}
+### コントロールの追加 {/* #adding-controls */}
 
-`RichTextEditor` ships with a set of built-in controls that can be composed
-inside `RichTextEditor.ControlGroup`.
+`RichTextEditor` には、`RichTextEditor.ControlGroup` の中で組み合わせて使える組み込みのコントロールが用意されています。
 
 ```jsx
 import { Control } from "@/components/ui/rich-text-editor"
@@ -258,9 +219,9 @@ import { Control } from "@/components/ui/rich-text-editor"
 </RichTextEditor.ControlGroup>
 ```
 
-### Customizing Content Padding {/* #customizing-content-padding */}
+### コンテンツの余白のカスタマイズ {/* #customizing-content-padding */}
 
-The editor uses CSS custom properties for content padding:
+エディターは、コンテンツの余白に CSS カスタムプロパティを使います。
 
 ```tsx
 <RichTextEditor.Root
@@ -275,16 +236,13 @@ The editor uses CSS custom properties for content padding:
 </RichTextEditor.Root>
 ```
 
-### Custom Controls {/* #custom-controls */}
+### カスタムコントロール {/* #custom-controls */}
 
-The `RichTextEditor` provides three factory functions for creating custom
-controls that integrate seamlessly with the editor: `createBooleanControl`,
-`createSelectControl`, and `createSwatchControl`.
+`RichTextEditor` には、エディターとシームレスに連携するカスタムコントロールを作成するための 3 つのファクトリー関数 `createBooleanControl`、`createSelectControl`、`createSwatchControl` が用意されています。
 
-**Boolean Controls**
+**真偽値コントロール**
 
-Boolean controls toggle editor states (bold, italic, etc.) and are the most
-common control type:
+真偽値コントロールは、エディターの状態（太字、斜体など）を切り替えるもので、最もよく使われるコントロールの種類です。
 
 ```tsx
 import { createBooleanControl } from "@/components/ui/rich-text-editor"
@@ -316,9 +274,9 @@ export const CustomHighlight = createBooleanControl({
 </RichTextEditor.ControlGroup>
 ```
 
-**Select Controls**
+**セレクトコントロール**
 
-Select controls provide dropdown menus for choosing between multiple options:
+セレクトコントロールは、複数の選択肢から選ぶためのドロップダウンメニューを提供します。
 
 ```tsx
 import { createSelectControl } from "@/components/ui/rich-text-editor"
@@ -349,9 +307,9 @@ export const LineHeight = createSelectControl({
 })
 ```
 
-**Swatch Controls**
+**スウォッチコントロール**
 
-Swatch controls provide color picker interfaces with predefined color swatches:
+スウォッチコントロールは、あらかじめ定義した色のスウォッチを使うカラーピッカーのインターフェースを提供します。
 
 ```tsx
 import { createSwatchControl } from "@/components/ui/rich-text-editor"
