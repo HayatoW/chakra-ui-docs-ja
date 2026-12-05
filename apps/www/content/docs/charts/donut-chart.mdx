@@ -1,7 +1,6 @@
 ---
 title: Donut Chart
-description:
-  Used to display data as segments of a circular chart that looks like a donut
+description: ドーナツのような円形チャートのセグメントとしてデータを表示するために使用します
 links:
   storybook: charts-donut-chart--basic
   recharts: https://recharts.github.io/en-US/api/PieChart
@@ -9,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/donut-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -24,19 +23,17 @@ import { Pie, PieChart, Sector } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Point Label {/* #point-label */}
+### ポイントラベル {/* #point-label */}
 
-To display a point label on the chart, use the `PointLabel` component from
-`recharts`.
+チャートにポイントラベルを表示するには、`recharts` の `PointLabel` コンポーネントを使用します。
 
 <ExampleTabs name="charts/donut-chart-with-point-label" />
 
-### Start and End Angle {/* #start-and-end-angle */}
+### 開始角度と終了角度 {/* #start-and-end-angle */}
 
-Customizing the `startAngle` and `endAngle` prop of the `<Pie>` component can
-create partial donuts.
+`<Pie>` コンポーネントの `startAngle` と `endAngle` prop をカスタマイズすることで、部分的なドーナツチャートを作成できます。
 
 ```tsx
 <Pie startAngle={180} endAngle={0}>
@@ -46,19 +43,17 @@ create partial donuts.
 
 <ExampleTabs name="charts/donut-chart-with-start-and-end-angle" />
 
-### Angle Padding {/* #angle-padding */}
+### 角度のパディング {/* #angle-padding */}
 
-To add some space between the segments, use the `paddingAngle` prop.
+セグメント間に余白を追加するには、`paddingAngle` prop を使用します。
 
-> **Pro Tip:** To round the corners of the segments, use the `cornerRadius`
-> prop.
+> **ヒント**: セグメントの角を丸くするには、`cornerRadius` prop を使用します。
 
 <ExampleTabs name="charts/donut-chart-with-angle-padding" />
 
-### Detached Segment {/* #detached-segment */}
+### 分離セグメント {/* #detached-segment */}
 
-To create an effect where the active segment is scaled and detached from the
-rest of the segments, use the `activeIndex` prop and the `activeShape` prop.
+アクティブなセグメントを拡大して他のセグメントから分離して表示する効果を作るには、`activeIndex` prop と `activeShape` prop を使用します。
 
 ```tsx /activeIndex/ /activeShape/
 <Pie
@@ -71,10 +66,9 @@ rest of the segments, use the `activeIndex` prop and the `activeShape` prop.
 
 <ExampleTabs name="charts/donut-chart-with-detached-segment" />
 
-### Centered Text {/* #centered-text */}
+### 中央テキスト {/* #centered-text */}
 
-Use the `Chart.RadialText` component to display a centered text on the chart
-with an optional description.
+チャートの中央に任意のテキストとオプションの説明を表示するには、`Chart.RadialText` コンポーネントを使用します。
 
 ```tsx
 <Label

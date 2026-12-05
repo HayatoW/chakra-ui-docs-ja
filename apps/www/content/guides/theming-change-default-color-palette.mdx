@@ -1,27 +1,24 @@
 ---
-title: Change the default color palette
-description: Learn how to change the default color palette in Chakra UI
+title: デフォルトのカラーパレットを変更する
+description: Chakra UI のデフォルトのカラーパレットを変更する方法を学びます
 publishedAt: "2024-12-04"
 collection: theming
 ---
 
-By default, Chakra UI uses the `gray` color palette for various UI elements like
-selection backgrounds and hover states. You can customize this default behavior
-by modifying the global CSS configuration.
+デフォルトでは、Chakra UI は選択範囲の背景やホバー状態などのさまざまな UI 要素に `gray` カラーパレットを使用します。グローバル CSS 設定を変更することで、このデフォルトの動作をカスタマイズできます。
 
-## What "default color" means {/* #what-default-color-means */}
+## 「デフォルトカラー」の意味 {/* #what-default-color-means */}
 
-In Chakra, "default color" usually means:
+Chakra において「デフォルトカラー」とは、通常次の 2 つを指します。
 
-- Global palette used by `colorPalette.*` tokens
-- Component-level palette set with `colorPalette` prop
+- `colorPalette.*` トークンで使用されるグローバルパレット
+- `colorPalette` prop で設定されるコンポーネントレベルのパレット
 
-Set a global default first, then override per component when needed.
+まずグローバルのデフォルトを設定し、必要に応じてコンポーネントごとに上書きします。
 
-## Customizing the default color palette {/* #customizing-the-default-color-palette */}
+## デフォルトのカラーパレットをカスタマイズする {/* #customizing-the-default-color-palette */}
 
-Use the `createSystem` method to override the default color palette in your
-theme configuration:
+`createSystem` メソッドを使用して、テーマ設定でデフォルトのカラーパレットを上書きします。
 
 ```tsx title="components/theme.ts"
 const config = defineConfig({
@@ -35,7 +32,7 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-Next, add the new `system` to your `components/ui/provider.tsx` file:
+次に、新しい `system` を `components/ui/provider.tsx` ファイルに追加します。
 
 ```tsx /value={system}/
 "use client"
@@ -52,25 +49,24 @@ export function Provider(props: ColorModeProviderProps) {
 }
 ```
 
-## What this affects {/* #what-this-affects */}
+## 影響する箇所 {/* #what-this-affects */}
 
-Changing the default color palette will affect various UI elements across your
-application, including:
+デフォルトのカラーパレットを変更すると、アプリケーション全体のさまざまな UI 要素に影響します。
 
-- Text selection background colors
-- Default hover states
-- Focus states
-- Other interactive elements that use the default color palette
+- テキスト選択時の背景色
+- デフォルトのホバー状態
+- フォーカス状態
+- デフォルトのカラーパレットを使用するその他のインタラクティブ要素
 
-You can still override a specific component:
+特定のコンポーネントだけを上書きすることもできます。
 
 ```tsx
 <Button colorPalette="red">Delete</Button>
 ```
 
-## Using custom color palettes {/* #using-custom-color-palettes */}
+## カスタムカラーパレットを使用する {/* #using-custom-color-palettes */}
 
-You can use any of the built-in color palettes or your own custom color palette:
+組み込みのカラーパレットだけでなく、独自のカスタムカラーパレットも使用できます。
 
 ```tsx
 // Built-in color palettes
@@ -84,10 +80,8 @@ colorPalette: "brand"
 
 :::warning
 
-When using a custom color palette, make sure you've defined all the necessary
-color tokens (50-900) and semantic tokens in your theme configuration.
+カスタムカラーパレットを使用する場合は、必要なカラートークン（50-900）とセマンティックトークンがすべてテーマ設定に定義されていることを確認してください。
 
 :::
 
-> For more information about creating custom color palettes, see the guide on
-> [creating custom colors](/docs/theming/customization/colors).
+> カスタムカラーパレットの作成方法については、[カスタムカラーの作成](/docs/theming/customization/colors) ガイドを参照してください。

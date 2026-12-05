@@ -1,6 +1,6 @@
 ---
 title: Pie Chart
-description: Used to display data as segments of a circular chart
+description: 円形チャートのセグメントとしてデータを表示するために使用します
 links:
   storybook: charts-pie-chart--basic
   recharts: https://recharts.github.io/en-US/api/PieChart
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/pie-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -23,12 +23,11 @@ import { Pie, PieChart } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Label inside {/* #label-inside */}
+### 内側ラベル {/* #label-inside */}
 
-Render the `LabelList` from `recharts` inside the `Pie` to display the label
-inside the pie chart.
+円グラフの内側にラベルを表示するには、`Pie` 内で `recharts` の `LabelList` を描画します。
 
 ```tsx
 <Pie>
@@ -38,10 +37,9 @@ inside the pie chart.
 
 <ExampleTabs name="charts/pie-chart-with-label-inside" />
 
-### Label outside {/* #label-outside */}
+### 外側ラベル {/* #label-outside */}
 
-Pass the `label` prop to the `Pie` component to display the label outside the
-pie chart.
+円グラフの外側にラベルを表示するには、`Pie` コンポーネントに `label` prop を渡します。
 
 ```tsx
 <Pie labelLine={false} label={({ name, value }) => `${name}: ${value}`}>
@@ -51,28 +49,27 @@ pie chart.
 
 <ExampleTabs name="charts/pie-chart-with-label-outside" />
 
-### Remove Stroke {/* #remove-stroke */}
+### 枠線の削除 {/* #remove-stroke */}
 
-Set the `stroke` prop to `none` to remove the stroke from the pie chart.
+円グラフの枠線を削除するには、`stroke` prop に `none` を設定します。
 
 <ExampleTabs name="charts/pie-chart-no-stroke" />
 
-### Legend {/* #legend */}
+### 凡例 {/* #legend */}
 
-Render the `Chart.Legend` component to display a legend for the pie chart.
+円グラフの凡例を表示するには、`Chart.Legend` コンポーネントを描画します。
 
 <ExampleTabs name="charts/pie-chart-with-legend" />
 
-### Point Label {/* #point-label */}
+### ポイントラベル {/* #point-label */}
 
-Here's an example of how to add point labels.
+ポイントラベルを追加する例です。
 
 <ExampleTabs name="charts/pie-chart-with-point-label" />
 
-### Start Angle {/* #start-angle */}
+### 開始角度 {/* #start-angle */}
 
-Set the `startAngle` and `endAngle` props to the desired start and end angles
-for the pie chart.
+円グラフの開始角度と終了角度を設定するには、`startAngle` と `endAngle` props に任意の角度を指定します。
 
 ```tsx
 <Pie startAngle={180} endAngle={0}>

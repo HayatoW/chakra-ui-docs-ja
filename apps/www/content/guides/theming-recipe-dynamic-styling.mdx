@@ -1,12 +1,11 @@
 ---
-title: Handling dynamic styling in recipes
-description: Learn how to create recipes with dynamic styling
+title: レシピでの動的スタイリングの扱い方
+description: 動的スタイリングを備えたレシピの作成方法を学びます
 publishedAt: "2025-01-03"
 collection: theming
 ---
 
-Suppose that you need to change the padding of a button based on some pressed
-state.
+押下状態（pressed state）に応じてボタンのパディングを変更したいとします。
 
 ```tsx
 const App = () => {
@@ -16,7 +15,7 @@ const App = () => {
 }
 ```
 
-You might be tempted to do something like this:
+次のように書きたくなるかもしれません。
 
 ```tsx {9-12}
 import { defineRecipe } from "@chakra-ui/react"
@@ -36,14 +35,13 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-This doesn't work because Chakra doesn't support functions in recipes. We
-require recipes to be serializable.
+Chakra はレシピ内での関数をサポートしていないため、これは動作しません。レシピはシリアライズ可能である必要があります。
 
-There are two ways to handle this:
+これに対処する方法は 2 つあります。
 
-## Using `data-*` attributes {/* #using-data--attributes */}
+## `data-*` 属性を使用する {/* #using-data--attributes */}
 
-First, apply the dynamic values to the component using the `data-*` attribute.
+まず、`data-*` 属性を使って動的な値をコンポーネントに付与します。
 
 ```tsx /data-pressed={isPressed || undefined}/
 const App = () => {
@@ -52,7 +50,7 @@ const App = () => {
 }
 ```
 
-Next, style the recipe using the `data-*` attribute.
+次に、`data-*` 属性を使ってレシピをスタイリングします。
 
 ```tsx {10-12}
 export const buttonRecipe = defineRecipe({
@@ -73,13 +71,12 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-## Using `compoundVariants` {/* #using-compoundvariants */}
+## `compoundVariants` を使用する {/* #using-compoundvariants */}
 
-Compound variants allow you to create style overrides based on variant
-combinations.
+複合バリアント（compound variants）を使うと、バリアントの組み合わせに基づいてスタイルを上書きできます。
 
-- First, create a `isActive` variant
-- Next, create a `compoundVariants` array that contains the style overrides
+- まず、`isActive` バリアントを作成します
+- 次に、スタイルの上書きを含む `compoundVariants` 配列を作成します
 
 ```ts {15-17, 20-24}
 import { defineRecipe } from "@chakra-ui/react"
@@ -113,7 +110,7 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-Then, you can pass the `isPressed` variant to the component as props.
+その後、`isPressed` バリアントを props としてコンポーネントに渡せます。
 
 ```tsx /isPressed={isPressed}/
 <Button visual="solid" isPressed={isPressed}>
@@ -123,9 +120,7 @@ Then, you can pass the `isPressed` variant to the component as props.
 
 :::note
 
-If you use TypeScript, don't forget to run the `typegen` command to generate the
-types for the recipe. See the [CLI docs](/docs/get-started/cli#chakra-typegen)
-for how to run typegen in postinstall, CI, and monorepos.
+TypeScript を使用している場合は、`typegen` コマンドを実行してレシピの型を生成するのを忘れないでください。postinstall・CI・モノレポでの typegen の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen) を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen

@@ -1,15 +1,13 @@
 ---
 title: Sparkline
-description:
-  A small, simple chart without axes or coordinates that shows the general shape
-  of data variation, typically used inline with text or in small spaces
+description: 軸や座標を持たない小型でシンプルなチャートで、データの変化のおおまかな形状を示し、通常はテキストのインラインや狭いスペースで使用します
 links:
   storybook: charts-sparkline--basic
 ---
 
 <ExampleTabs name="charts/sparkline-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -24,35 +22,35 @@ import { Area, AreaChart } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Bar Chart {/* #bar-chart */}
+### バーチャート {/* #bar-chart */}
 
-Sparklines can be made with bar charts.
+スパークラインはバーチャートで作成することもできます。
 
 <ExampleTabs name="charts/sparkline-bar-chart" />
 
-### Line Chart {/* #line-chart */}
+### 折れ線グラフ {/* #line-chart */}
 
-Sparklines can also be made with line charts.
+スパークラインは折れ線グラフで作成することもできます。
 
 <ExampleTabs name="charts/sparkline-line-chart" />
 
-### Stock {/* #stock */}
+### 株価 {/* #stock */}
 
-Here's a composition of a sparkline that shows stock prices.
+株価を表示するスパークラインのコンポジションの例です。
 
 <ExampleTabs name="charts/sparkline-composition-stock" />
 
-### Stat {/* #stat */}
+### 統計 {/* #stat */}
 
-Here's a composition of a sparkline that shows a SaaS dashboard stat.
+SaaS ダッシュボードの統計を表示するスパークラインのコンポジションの例です。
 
 <ExampleTabs name="charts/sparkline-composition-stat" />
 
-### Gradient {/* #gradient */}
+### グラデーション {/* #gradient */}
 
-Use the `Chart.Gradient` component to create a gradient fill.
+グラデーションの塗りつぶしを作成するには、`Chart.Gradient` コンポーネントを使用します。
 
 ```tsx {4-7}
 <defs>
@@ -68,21 +66,20 @@ Use the `Chart.Gradient` component to create a gradient fill.
 
 <ExampleTabs name="charts/sparkline-with-gradient" />
 
-### Reference {/* #reference */}
+### 基準線 {/* #reference */}
 
-To reference a specific value on the sparkline, use the `Reference` component
-from `recharts`.
+スパークライン上の特定の値を参照するには、`recharts` の `Reference` コンポーネントを使用します。
 
 <ExampleTabs name="charts/sparkline-with-reference" />
 
-### Interaction {/* #interaction */}
+### インタラクション {/* #interaction */}
 
-Here's an example that mimics the NPM download stats.
+NPM ダウンロード統計を模した例です。
 
 <ExampleTabs name="charts/sparkline-with-interaction" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-Here's a composition that shows a sparkline for a stock price.
+株価のスパークラインを表示するコンポジションの例です。
 
 <ExampleTabs name="charts/sparkline-composition-stock" />

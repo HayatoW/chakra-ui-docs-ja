@@ -1,17 +1,15 @@
 ---
 title: useChart
-description: Provides utilities to manage and format data for charts
+description: チャート用のデータを管理・フォーマットするためのユーティリティを提供します
 ---
 
-The `useChart` hook provides a set of utilities to manage and format data for
-charts efficiently. It offers various helpers for:
+`useChart` フックは、チャート用のデータを効率的に管理・フォーマットするための一連のユーティリティを提供します。以下の用途向けのさまざまなヘルパーが用意されています。
 
-- aggregating the series data to compute values such as totals, minimums,
-  maximums, and percentages
-- formatting **numbers and dates**
-- querying **color, size, and spacing** tokens
+- 系列データを集計し、合計・最小値・最大値・パーセンテージなどの値を算出する
+- **数値や日付** をフォーマットする
+- **カラー、サイズ、スペーシング** のトークンを参照する
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { useChart } from "@chakra-ui/charts"
@@ -28,22 +26,21 @@ const chart = useChart({
 })
 ```
 
-## Series {/* #series */}
+## 系列 {/* #series */}
 
 ### `getKey` {/* #getkey */}
 
-Returns the key for a given series item. It's an identity function but provides
-a **typesafe** way to access the series data.
+指定された系列アイテムのキーを返します。恒等関数ですが、系列データに **型安全** にアクセスする方法を提供します。
 
 ```tsx
 const key = chart.getKey("revenue")
 ```
 
-## Aggregation {/* #aggregation */}
+## 集計 {/* #aggregation */}
 
 ### `getTotal` {/* #gettotal */}
 
-Computes the **total sum** of a given series across all entries.
+指定された系列について、すべてのエントリにわたる **合計値** を算出します。
 
 ```tsx
 console.log(chart.getTotal("revenue")) // 6000
@@ -51,7 +48,7 @@ console.log(chart.getTotal("revenue")) // 6000
 
 ### `getMin` {/* #getmin */}
 
-Finds the **minimum value** for a given key in the dataset.
+データセット内で指定されたキーの **最小値** を取得します。
 
 ```tsx
 console.log(chart.getMin("revenue")) // 1000
@@ -59,7 +56,7 @@ console.log(chart.getMin("revenue")) // 1000
 
 ### `getMax` {/* #getmax */}
 
-Finds the **maximum value** for a given key in the dataset.
+データセット内で指定されたキーの **最大値** を取得します。
 
 ```tsx
 console.log(chart.getMax("revenue")) // 3000
@@ -67,20 +64,18 @@ console.log(chart.getMax("revenue")) // 3000
 
 ### `getValuePercent` {/* #getvaluepercent */}
 
-Calculates **the percentage** of a value relative to the dataset or a given
-domain.
+データセット全体または指定された値域に対する値の **割合（パーセンテージ）** を算出します。
 
 ```tsx
 const percentage = chart.getValuePercent("revenue", 5000)
 console.log(percentage) // 0.5
 ```
 
-## Formatting {/* #formatting */}
+## フォーマット {/* #formatting */}
 
 ### `formatNumber` {/* #formatnumber */}
 
-Formats numbers using the current locale from `EnvironmentProvider` and
-`Intl.NumberFormatOptions` provided.
+`EnvironmentProvider` の現在のロケールと渡された `Intl.NumberFormatOptions` を使って数値をフォーマットします。
 
 ```tsx
 const format = chart.formatNumber({ style: "currency", currency: "USD" })
@@ -89,18 +84,18 @@ console.log(format(1000)) // "$1,000.00"
 
 ### `formatDate` {/* #formatdate */}
 
-Formats a date string based on **locale settings**.
+**ロケール設定** に基づいて日付文字列をフォーマットします。
 
 ```tsx
 const formatDate = chart.formatDate({ year: "numeric", month: "short" })
 console.log(formatDate("2024-03-28")) // "Mar 2024"
 ```
 
-## Design Tokens {/* #design-tokens */}
+## デザイントークン {/* #design-tokens */}
 
 ### `color` {/* #color */}
 
-Retrieves a **Chakra UI color token**.
+**Chakra UI のカラートークン** を取得します。
 
 ```tsx
 const barColor = chart.color("blue.500") // var(--chakra-colors-blue-500)
@@ -108,7 +103,7 @@ const barColor = chart.color("blue.500") // var(--chakra-colors-blue-500)
 
 ### `size` {/* #size */}
 
-Retrieves a **Chakra UI size token**.
+**Chakra UI のサイズトークン** を取得します。
 
 ```tsx
 const chartSize = chart.size("4") // var(--chakra-sizes-4)
@@ -116,16 +111,16 @@ const chartSize = chart.size("4") // var(--chakra-sizes-4)
 
 ### `spacing` {/* #spacing */}
 
-Retrieves a **Chakra UI spacing token**.
+**Chakra UI のスペーシングトークン** を取得します。
 
 ```tsx
 const barColor = chart.color("blue.500") // var(--chakra-colors-blue-500)
 const chartPadding = chart.spacing("4") // var(--chakra-spacing-4)
 ```
 
-## Sorting {/* #sorting */}
+## 並び替え {/* #sorting */}
 
-Automatically sorts the chart data based on a specified key and direction.
+指定されたキーと方向に基づいてチャートデータを自動的に並び替えます。
 
 ```tsx /sort: { by: "date", direction: "asc" }/
 const chart = useChart({
@@ -139,21 +134,19 @@ const chart = useChart({
 })
 ```
 
-## Highlighting {/* #highlighting */}
+## ハイライト {/* #highlighting */}
 
-When interacting with the chart legends, the series can be highlighted based on
-`click` or `hover` events. The `highlightedSeries` state is used to track which
-series is currently highlighted.
+チャートの凡例を操作するとき、`click` または `hover` イベントに基づいて系列をハイライトできます。`highlightedSeries` 状態は、現在どの系列がハイライトされているかを追跡するために使用します。
 
-> This is mostly useful when you have multiple series in the chart.
+> これは、チャートに複数の系列がある場合に特に便利です。
 
 ### `highlightedSeries` {/* #highlightedseries */}
 
-Tracks which series is currently highlighted.
+現在ハイライトされている系列を追跡します。
 
 ### `setHighlightedSeries` {/* #sethighlightedseries */}
 
-Sets the highlighted series.
+ハイライトする系列を設定します。
 
 ```tsx
 chart.setHighlightedSeries("revenue")
@@ -161,28 +154,28 @@ chart.setHighlightedSeries("revenue")
 
 ### `isHighlightedSeries` {/* #ishighlightedseries */}
 
-Checks if a series is highlighted.
+系列がハイライトされているかどうかを確認します。
 
 ```tsx
 const isActive = chart.isHighlightedSeries("revenue")
 ```
 
-## API Table {/* #api-table */}
+## API テーブル {/* #api-table */}
 
-| Helper                                | Purpose                           |
-| ------------------------------------- | --------------------------------- |
-| `getSeries(item)`                     | Finds details of a series item    |
-| `getSeriesOpacity(name, fallback)`    | Controls series opacity           |
-| `getTotal(key)`                       | Computes total sum of a key       |
-| `getMin(key)`                         | Gets minimum value for a key      |
-| `getMax(key)`                         | Gets maximum value for a key      |
-| `getValuePercent(key, value, domain)` | Calculates percentage of a value  |
-| `formatNumber(options)`               | Formats numbers based on locale   |
-| `formatDate(options)`                 | Formats dates based on locale     |
-| `color(key)`                          | Retrieves Chakra UI color token   |
-| `size(key)`                           | Retrieves Chakra UI size token    |
-| `spacing(key)`                        | Retrieves Chakra UI spacing token |
-| `data`                                | The resolved chart data           |
-| `highlightedSeries`                   | Tracks highlighted series         |
-| `setHighlightedSeries(name)`          | Sets highlighted series           |
-| `isHighlightedSeries(name)`           | Checks if a series is highlighted |
+| ヘルパー                              | 用途                                       |
+| ------------------------------------- | ------------------------------------------ |
+| `getSeries(item)`                     | 系列アイテムの詳細を取得する               |
+| `getSeriesOpacity(name, fallback)`    | 系列の不透明度を制御する                   |
+| `getTotal(key)`                       | 指定キーの合計値を算出する                 |
+| `getMin(key)`                         | 指定キーの最小値を取得する                 |
+| `getMax(key)`                         | 指定キーの最大値を取得する                 |
+| `getValuePercent(key, value, domain)` | 値のパーセンテージを算出する               |
+| `formatNumber(options)`               | ロケールに基づいて数値をフォーマットする   |
+| `formatDate(options)`                 | ロケールに基づいて日付をフォーマットする   |
+| `color(key)`                          | Chakra UI のカラートークンを取得する       |
+| `size(key)`                           | Chakra UI のサイズトークンを取得する       |
+| `spacing(key)`                        | Chakra UI のスペーシングトークンを取得する |
+| `data`                                | 解決済みのチャートデータ                   |
+| `highlightedSeries`                   | ハイライトされている系列を追跡する         |
+| `setHighlightedSeries(name)`          | ハイライトする系列を設定する               |
+| `isHighlightedSeries(name)`           | 系列がハイライトされているかを確認する     |

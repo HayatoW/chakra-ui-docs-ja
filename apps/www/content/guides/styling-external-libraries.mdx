@@ -1,41 +1,34 @@
 ---
-title: Styling External Libraries
-description:
-  Learn how to style external libraries using Chakra UI's styling system
+title: 外部ライブラリのスタイリング
+description: Chakra UI のスタイリングシステムを使って外部ライブラリをスタイリングする方法を学びます
 publishedAt: "2025-04-01"
 collection: styling
 ---
 
-In this guide, we'll learn how to style external libraries using Chakra UI's
-styling system.
+このガイドでは、Chakra UI のスタイリングシステムを使って外部ライブラリをスタイリングする方法を学びます。
 
-With the rise of headless component libraries like Ark UI, Radix UI, etc. it's
-common to want to use them while styling with Chakra UI.
+Ark UI や Radix UI などのヘッドレスコンポーネントライブラリの普及に伴い、それらを使いながら Chakra UI でスタイリングしたいというケースが増えています。
 
-Let's assume we want to style the Carousel component from Ark UI (an headless
-component library).
+ここでは、Ark UI（ヘッドレスコンポーネントライブラリ）の Carousel コンポーネントをスタイリングする場合を例に説明します。
 
-## Install Ark UI {/* #install-ark-ui */}
+## Ark UI をインストールする {/* #install-ark-ui */}
 
-Start by installing the React version of Ark UI:
+まず、React 版の Ark UI をインストールします。
 
 ```bash
 npm install @ark-ui/react
 ```
 
-## Understand the Component Anatomy {/* #understand-the-component-anatomy */}
+## コンポーネントの構成を理解する {/* #understand-the-component-anatomy */}
 
-Ark UI breaks each headless component into smaller, functional parts. For
-example, some parts of a
-(carousel)[https://ark-ui.com/docs/components/carousel#anatomy] would be:
+Ark UI は各ヘッドレスコンポーネントをより小さな機能パーツに分解しています。たとえば、[カルーセル](https://ark-ui.com/docs/components/carousel#anatomy) には次のようなパーツがあります。
 
-- `Root`: The root component of the carousel
-- `Item`: The item component of the carousel
-- `PrevTrigger`: The previous trigger component of the carousel
-- `NextTrigger`: The next trigger component of the carousel
+- `Root`: カルーセルのルートコンポーネント
+- `Item`: カルーセルのアイテムコンポーネント
+- `PrevTrigger`: カルーセルの前へ戻るトリガーコンポーネント
+- `NextTrigger`: カルーセルの次へ進むトリガーコンポーネント
 
-Each part is flexible and can be styled independently. Once you know what each
-one does, it becomes easier to add custom styles to the parts.
+各パーツは柔軟で、独立してスタイリングできます。それぞれの役割を把握すれば、各パーツにカスタムスタイルを追加しやすくなります。
 
 ```tsx
 import { Carousel } from "@ark-ui/react/carousel"
@@ -69,12 +62,11 @@ export const Demo = () => {
 }
 ```
 
-## Styling the primitives {/* #styling-the-primitives */}
+## プリミティブをスタイリングする {/* #styling-the-primitives */}
 
-One way you can easily style headless primitives is to wrap within the
-[`chakra` factory](https://www.chakra-ui.com/docs/styling/chakra-factory).
+ヘッドレスなプリミティブを簡単にスタイリングする方法の 1 つは、[`chakra` ファクトリー](https://www.chakra-ui.com/docs/styling/chakra-factory) でラップすることです。
 
-With the factory, you can apply a style object or recipe to the component.
+ファクトリーを使うと、コンポーネントにスタイルオブジェクトやレシピを適用できます。
 
 ```tsx title="components/ui/carousel.tsx"
 import { Carousel as ArkCarousel } from "@ark-ui/react/carousel"
@@ -144,12 +136,11 @@ export const Carousel = {
 }
 ```
 
-## Using the styled components {/* #using-the-styled-components */}
+## スタイリング済みコンポーネントを使用する {/* #using-the-styled-components */}
 
-Now that we have the styled components, we can use them in our app.
+スタイリング済みのコンポーネントができたので、アプリ内で使用できます。
 
-For the `PrevTrigger` and `NextTrigger` components, we can render them as
-`IconButton` components from Chakra UI.
+`PrevTrigger` と `NextTrigger` コンポーネントには、Chakra UI の `IconButton` コンポーネントを描画できます。
 
 ```tsx title="pages/index.tsx"
 import { Carousel } from "@/components/ui/carousel"
@@ -193,4 +184,4 @@ export const Demo = () => {
 }
 ```
 
-And that's it! You've now styled a headless component library using Chakra UI.
+これで完了です。Chakra UI を使ってヘッドレスコンポーネントライブラリをスタイリングできました。

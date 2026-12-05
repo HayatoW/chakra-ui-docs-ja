@@ -1,15 +1,13 @@
 ---
 title: Bar Segment
-description:
-  Used to display data as segments within a horizontal bar, showing proportions
-  and part-to-whole relationships between values
+description: 横向きのバー内のセグメントとしてデータを表示し、値同士の比率や全体に対する割合を示すために使用します
 links:
   storybook: charts-bar-segment--basic
 ---
 
 <ExampleTabs name="charts/bar-segment-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { BarSegment, Chart, useChart } from "@chakra-ui/charts"
@@ -25,33 +23,28 @@ import { BarSegment, Chart, useChart } from "@chakra-ui/charts"
 </BarSegment.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Bar Size {/* #bar-size */}
+### バーのサイズ {/* #bar-size */}
 
-Pass the `barSize` prop to the `BarSegment.Root` component to configure the size
-of the bar.
+バーのサイズを設定するには、`BarSegment.Root` コンポーネントに `barSize` prop を渡します。
 
 <ExampleTabs name="charts/bar-segment-with-bar-size" />
 
-### Legend {/* #legend */}
+### 凡例 {/* #legend */}
 
-Use the `BarSegment.Legend` component to render the legend. You can pass
-`showPercent` and `showValue` to control the visibility of the percentage and
-values.
+凡例を描画するには、`BarSegment.Legend` コンポーネントを使用します。`showPercent` や `showValue` を渡すことで、パーセンテージや値の表示を制御できます。
 
 <ExampleTabs name="charts/bar-segment-with-legend" />
 
-### Tooltip {/* #tooltip */}
+### ツールチップ {/* #tooltip */}
 
-Pass the `tooltip` prop to the `BarSegment.Bar` component to show a tooltip when
-hovering over the bar.
+バーにホバーしたときにツールチップを表示するには、`BarSegment.Bar` コンポーネントに `tooltip` prop を渡します。
 
 <ExampleTabs name="charts/bar-segment-with-tooltip" />
 
-### Reference {/* #reference */}
+### 基準線 {/* #reference */}
 
-To reference a specific value on the chart, use the `BarSegment.Reference`
-component.
+チャート上の特定の値を参照するには、`BarSegment.Reference` コンポーネントを使用します。
 
 <ExampleTabs name="charts/bar-segment-with-reference" />

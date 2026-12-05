@@ -1,41 +1,34 @@
 ---
-title: Bundle Optimization
-description: To optimize the bundle size of a Chakra UI application...
+title: バンドル最適化
+description: Chakra UI アプリケーションのバンドルサイズを最適化する方法
 publishedAt: "2025-06-17"
 collection: components
 ---
 
-Optimizing bundle size is crucial for performance in production applications.
-Chakra UI provides several strategies to help you reduce your bundle size by
-importing only the components and styles you need.
+バンドルサイズの最適化は、本番アプリケーションのパフォーマンスにとって非常に重要です。Chakra UI では、必要なコンポーネントとスタイルだけをインポートすることでバンドルサイズを削減するためのいくつかの戦略を提供しています。
 
-## Focus Areas {/* #focus-areas */}
+## 注目すべきポイント {/* #focus-areas */}
 
-There are two key sources of large bundle sizes in Chakra UI applications:
+Chakra UI アプリケーションでバンドルサイズが大きくなる主な原因は 2 つあります。
 
-- **Bundler tree shaking errors**: This is when the underlying bundler cannot
-  remove unused code from the bundle.
+- **バンドラーのツリーシェイキングエラー**: 基盤となるバンドラーが未使用コードをバンドルから削除できない場合に発生します。
 
-- **Large theme object**: The recipes for every component in Chakra UI are
-  imported by default which can be a large bundle size.
+- **大きなテーマオブジェクト**: Chakra UI のすべてのコンポーネントのレシピがデフォルトでインポートされるため、バンドルサイズが大きくなることがあります。
 
-By importing only the components and recipes you need, you can significantly
-reduce the bundle size of your application.
+必要なコンポーネントとレシピだけをインポートすることで、アプリケーションのバンドルサイズを大幅に削減できます。
 
-## Modular Component Imports {/* #modular-component-imports */}
+## コンポーネントのモジュールインポート {/* #modular-component-imports */}
 
-Instead of importing all Chakra UI components from the main package, you can
-import only the specific components you need. This approach ensures that unused
-components are not included in your final bundle.
+メインパッケージからすべての Chakra UI コンポーネントをインポートするのではなく、必要な特定のコンポーネントだけをインポートできます。この方法により、未使用のコンポーネントが最終的なバンドルに含まれなくなります。
 
-**Before (import from main package)**
+**変更前（メインパッケージからのインポート）**
 
 ```tsx
 // ❌ This imports the entire Chakra UI library
 import { Button, Input, Modal } from "@chakra-ui/react"
 ```
 
-**After (modular imports)**
+**変更後（モジュールインポート）**
 
 ```tsx
 // ✅ Import only the components you need
@@ -44,20 +37,18 @@ import { Input } from "@chakra-ui/react/input"
 import { Modal } from "@chakra-ui/react/modal"
 ```
 
-## Modular Recipe Imports {/* #modular-recipe-imports */}
+## レシピのモジュールインポート {/* #modular-recipe-imports */}
 
-Instead of using the default theme in Chakra UI via `defaultSystem`, consider
-creating your own slice of the theme that imports only the recipes you need.
-This can significantly reduce the JS payload in your application.
+`defaultSystem` を通じて Chakra UI のデフォルトテーマを使用するのではなく、必要なレシピだけをインポートする独自のテーマスライスを作成することを検討してください。これにより、アプリケーションの JS ペイロードを大幅に削減できます。
 
-**Before (all recipes are imported)**
+**変更前（すべてのレシピがインポートされる）**
 
 ```tsx
 // ❌ This imports all recipes and their variants
 import { defaultSystem } from "@chakra-ui/react"
 ```
 
-**After (modular recipe imports)**
+**変更後（レシピのモジュールインポート）**
 
 ```tsx
 // ✅ Import only the recipes you need
@@ -74,14 +65,11 @@ const system = createSystem(defaultBaseConfig, {
 })
 ```
 
-> Alternatively, you can consider
-> [ejecting the theme](/docs/get-started/cli#chakra-eject) using the CLI. This
-> gives you full control over the theme tokens and recipes.
+> 別の方法として、CLI を使って [テーマをイジェクトする](/docs/get-started/cli#chakra-eject) ことも検討できます。これにより、テーマのトークンとレシピを完全に制御できるようになります。
 
-## Dynamic Component Imports {/* #dynamic-component-imports */}
+## コンポーネントの動的インポート {/* #dynamic-component-imports */}
 
-If you notice that a component is not immediately needed (like modals or complex
-forms), consider dynamic imports:
+すぐには必要でないコンポーネント（モーダルや複雑なフォームなど）がある場合は、動的インポートを検討してください。
 
 ```tsx
 import { Suspense, lazy } from "react"
@@ -101,17 +89,14 @@ function App() {
 }
 ```
 
-## Conclusion {/* #conclusion */}
+## まとめ {/* #conclusion */}
 
-With these optimizations, be sure to measure the impact of your optimizations
-rather than just blindly applying them.
+これらの最適化を行う際は、闇雲に適用するのではなく、必ず最適化の効果を計測してください。
 
-1. **Before optimization**: Run `npm run build` and note the bundle size
-2. **Apply optimizations**: Implement modular imports
-3. **After optimization**: Run `npm run build` again and compare
+1. **最適化前**: `npm run build` を実行してバンドルサイズを記録します
+2. **最適化の適用**: モジュールインポートを実装します
+3. **最適化後**: 再度 `npm run build` を実行して比較します
 
 <br />
 
-By implementing both modular component imports and modular recipe imports, you
-can significantly improve your application's performance while maintaining all
-the benefits of Chakra UI's design system.
+コンポーネントのモジュールインポートとレシピのモジュールインポートの両方を実装することで、Chakra UI のデザインシステムの利点をすべて維持しながら、アプリケーションのパフォーマンスを大幅に向上させることができます。

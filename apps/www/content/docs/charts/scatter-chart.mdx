@@ -1,6 +1,6 @@
 ---
 title: Scatter Chart
-description: Used to show the relationship between two sets of data
+description: 2 つのデータセット間の関係を示すために使用します
 links:
   storybook: charts-scatter-chart--basic
   recharts: https://recharts.github.io/en-US/api/ScatterChart
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="charts/scatter-chart-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -25,27 +25,25 @@ import { Scatter, ScatterChart, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Multiple {/* #multiple */}
+### 複数系列 {/* #multiple */}
 
-Here's an example of a scatter chart with multiple series.
+複数系列を持つ散布図の例です。
 
 <ExampleTabs name="charts/scatter-chart-multiple" />
 
-### Legend {/* #legend */}
+### 凡例 {/* #legend */}
 
-Render the `Chart.Legend` component to display a legend for the scatter chart.
+散布図の凡例を表示するには、`Chart.Legend` コンポーネントを描画します。
 
 <ExampleTabs name="charts/scatter-chart-legend" />
 
-### Trend Line {/* #trend-line */}
+### トレンドライン {/* #trend-line */}
 
-Here's an example that shows a trend line on the chart using the least squares
-regression method.
+最小二乗回帰法を使ってチャート上にトレンドラインを表示する例です。
 
-To show the trend line, we're using the `Scatter` component from the `recharts`
-library.
+トレンドラインを表示するには、`recharts` ライブラリの `Scatter` コンポーネントを使用します。
 
 ```tsx
 <Scatter data={trendLine} shape={() => <Fragment />} />
@@ -53,10 +51,9 @@ library.
 
 <ExampleTabs name="charts/scatter-chart-trend-line" />
 
-### Connect Dots {/* #connect-dots */}
+### ドットの接続 {/* #connect-dots */}
 
-To draw a line between the dots, pass the `line` prop to the `Scatter`
-component.
+ドット同士を線で結ぶには、`Scatter` コンポーネントに `line` prop を渡します。
 
 ```tsx
 <Scatter line={{ stroke: "red" }} />

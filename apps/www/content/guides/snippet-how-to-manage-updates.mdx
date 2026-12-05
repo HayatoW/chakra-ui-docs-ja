@@ -1,22 +1,17 @@
 ---
-title: How to manage updates
-description: Learn how to manage updates for component snippets
+title: 更新の管理方法
+description: コンポーネントスニペットの更新を管理する方法を学びます
 publishedAt: "2024-11-15"
 collection: snippets
 ---
 
-When snippets are updated from Chakra UI, we document them in the changelog so
-you're aware.
+Chakra UI 側でスニペットが更新された場合、把握できるように変更履歴（changelog）に記載しています。
 
-In your project, it's up to you to decide whether to update the snippets or not.
-In most cases, you can check the
-[snippet directory](https://github.com/chakra-ui/chakra-ui/tree/main/apps/compositions/src/ui)
-to see the changes.
+プロジェクト内のスニペットを更新するかどうかは、各自の判断に委ねられます。多くの場合は、[スニペットディレクトリ](https://github.com/chakra-ui/chakra-ui/tree/main/apps/compositions/src/ui) を確認して変更内容を見ることができます。
 
-When running the `npx chakra snippet add` command, the CLI will check for
-existing snippets in your project and skip adding them if they already exist.
+`npx chakra snippet add` コマンドを実行すると、CLI はプロジェクト内に既存のスニペットがあるかを確認し、すでに存在する場合は追加をスキップします。
 
-If you want to overwrite the existing snippets, run the following command:
+既存のスニペットを上書きしたい場合は、次のコマンドを実行してください。
 
 ```bash
 npx chakra snippet add --force
