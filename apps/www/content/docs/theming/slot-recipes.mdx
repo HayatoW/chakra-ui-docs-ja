@@ -1,26 +1,24 @@
 ---
-title: Slot Recipes
-description: Learn how to style multiple parts components with slot recipes.
+title: スロットレシピ
+description: スロットレシピを使って複数パーツから成るコンポーネントをスタイリングする方法を学びます。
 ---
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Slot Recipes come in handy when you need to apply style variations to multiple
-parts of a component.
+スロットレシピは、コンポーネントの複数パーツにスタイルバリエーションを適用する必要がある場合に便利です。
 
-A slot recipe consists of these properties:
+スロットレシピは次のプロパティで構成されます。
 
-- `className`: The className prefix to attach to the component slot
-- `slots`: An array of component parts to style
-- `base`: The base styles per slot
-- `variants`: The different visual styles for each slot
-- `defaultVariants`: The default variant for the component
-- `compoundVariants`: The compound variant combination and style overrides for
-  each slot.
+- `className`: コンポーネントのスロットに付与する className プレフィックス
+- `slots`: スタイリング対象となるコンポーネントパーツの配列
+- `base`: 各スロットの基本スタイル
+- `variants`: 各スロットの視覚的なスタイルバリエーション
+- `defaultVariants`: コンポーネントのデフォルトバリアント
+- `compoundVariants`: 複合バリアントの組み合わせと各スロットのスタイル上書き
 
-## Defining the recipe {/* #defining-the-recipe */}
+## レシピを定義する {/* #defining-the-recipe */}
 
-Use the `defineSlotRecipe` identity function to create a slot recipe.
+スロットレシピを作成するには、`defineSlotRecipe` アイデンティティ関数を使用します。
 
 ```tsx title="checkbox.recipe.ts"
 import { defineSlotRecipe } from "@chakra-ui/react"
@@ -47,25 +45,22 @@ export const checkboxSlotRecipe = defineSlotRecipe({
 })
 ```
 
-## Using the recipe {/* #using-the-recipe */}
+## レシピを使う {/* #using-the-recipe */}
 
-There are two ways to use the recipe in a component:
+コンポーネントでレシピを使用する方法は 2 つあります。
 
-- Directly in the component with `useSlotRecipe`
-- As a compound component (recommended) with `createSlotRecipeContext`
+- `useSlotRecipe` を使ってコンポーネント内で直接使用する
+- `createSlotRecipeContext` を使って複合コンポーネントとして作成する（推奨）
 
 :::info
 
-Adding the `"use client"` directive is required to use the `useSlotRecipe` hook
-or `createSlotRecipeContext` function. This is because they rely on react hooks
-like `useContext` and `useInsertionEffect` under the hood.
+`useSlotRecipe` フックや `createSlotRecipeContext` 関数を使用するには、`"use client"` ディレクティブの追加が必要です。これは、内部で `useContext` や `useInsertionEffect` などの React フックに依存しているためです。
 
 :::
 
-### Directly in component {/* #directly-in-component */}
+### コンポーネント内で直接使用する {/* #directly-in-component */}
 
-Use the `useSlotRecipe` hook to get the recipe for a component. Then, call the
-recipe with its variant props to get the styles.
+`useSlotRecipe` フックを使用してコンポーネント用のレシピを取得します。その後、バリアント props を渡してレシピを呼び出し、スタイルを取得します。
 
 ```tsx title="checkbox.tsx"
 "use client"
@@ -90,12 +85,9 @@ export const Checkbox = (props) => {
 
 #### splitVariantProps {/* #splitvariantprops */}
 
-Notice how the `size` prop was destructured from the props to be passed to the
-recipe. A smarter approach would be to automatically split the recipe props from
-the component props.
+上の例では、レシピに渡すために `size` prop を分割代入で取り出しています。よりスマートな方法として、コンポーネントの props からレシピの props を自動的に分離できます。
 
-To do that, use the `recipe.splitVariantProps` function to split the recipe
-props from the component props.
+これを行うには、`recipe.splitVariantProps` 関数を使用してコンポーネントの props からレシピの props を分離します。
 
 ```tsx title="checkbox.tsx" {8}
 "use client"
@@ -114,8 +106,7 @@ export const Checkbox = (props) => {
 
 #### TypeScript {/* #typescript */}
 
-To infer the recipe variant prop types, use the `RecipeVariantProps` type
-helper.
+レシピのバリアント props の型を推論するには、`RecipeVariantProps` 型ヘルパーを使用します。
 
 ```tsx title="checkbox.tsx"
 import type { RecipeVariantProps } from "@chakra-ui/react"
@@ -126,20 +117,15 @@ type CheckboxVariantProps = RecipeVariantProps<typeof checkboxSlotRecipe>
 export interface CheckboxProps extends React.PropsWithChildren<CheckboxVariantProps> {}
 ```
 
-### Create compound components {/* #create-compound-components */}
+### 複合コンポーネントを作成する {/* #create-compound-components */}
 
-Pass the recipe to the `createSlotRecipeContext` function to create a slot
-recipe context.
+レシピを `createSlotRecipeContext` 関数に渡して、スロットレシピコンテキストを作成します。
 
-Then, use the `withProvider` and `withContext` functions to create the compound
-components that share the same context.
+次に、`withProvider` と `withContext` 関数を使用して、同じコンテキストを共有する複合コンポーネントを作成します。
 
 :::info
 
-You will need to manually type the generics for `withProvider` and
-`withContext`. This approach is designed to optimize TypeScript performance.
-Auto-inference, while convenient, would slow down TypeScript compilation due to
-the complexity of the types involved.
+`withProvider` と `withContext` のジェネリクスは手動で型指定する必要があります。この設計は TypeScript のパフォーマンスを最適化するためのものです。自動推論は便利ですが、関係する型が複雑なため TypeScript のコンパイル速度が低下してしまいます。
 
 :::
 
@@ -175,9 +161,9 @@ export const CheckboxLabel = withContext<HTMLSpanElement, CheckboxLabelProps>(
 )
 ```
 
-Pass the variant props to the "root" component that to apply the styles.
+スタイルを適用するために、バリアント props を "root" コンポーネントに渡します。
 
-> **Note:** The root component is the one that used the `withProvider` function.
+> **注**: ルートコンポーネントとは、`withProvider` 関数を使って作成したコンポーネントのことです。
 
 ```tsx title="app.tsx"
 const App = () => {
@@ -192,8 +178,7 @@ const App = () => {
 
 #### unstyled prop {/* #unstyled-prop */}
 
-This approach supports the use of the `unstyled` prop to remove the styles
-applied by the recipe.
+この方法では、`unstyled` prop を使用してレシピによって適用されるスタイルを取り除くことができます。
 
 ```tsx title="checkbox.tsx" /unstyled/
 <CheckboxRoot unstyled>
@@ -204,8 +189,7 @@ applied by the recipe.
 
 #### TypeScript {/* #typescript-1 */}
 
-To infer the recipe variant prop types, use the `RecipeVariantProps` type
-helper.
+レシピのバリアント props の型を推論するには、`RecipeVariantProps` 型ヘルパーを使用します。
 
 ```ts
 import type { RecipeVariantProps, UnstyledProp } from "@chakra-ui/react"
@@ -217,10 +201,9 @@ export interface CheckboxProps
   extends React.PropsWithChildren<CheckboxVariantProps>, UnstyledProp {}
 ```
 
-## Compound Variants {/* #compound-variants */}
+## 複合バリアント {/* #compound-variants */}
 
-Use the `compoundVariants` property to define a set of variants that are applied
-based on a combination of other variants.
+`compoundVariants` プロパティは、他のバリアントの組み合わせに基づいて適用されるバリアントのセットを定義するために使用します。
 
 ```tsx title="checkbox.recipe.ts" /compoundVariants/
 import { defineSlotRecipe } from "@chakra-ui/react"
@@ -251,12 +234,12 @@ export const checkboxRecipe = defineSlotRecipe({
 })
 ```
 
-## Targeting a slot {/* #targeting-a-slot */}
+## スロットをターゲットにする {/* #targeting-a-slot */}
 
-In some cases, targeting a slot by className might be needed.
+場合によっては、className でスロットをターゲットにする必要があります。
 
-- Set the `className` property in the config
-- The naming convention is `${className}__${slot}`
+- 設定で `className` プロパティを指定します
+- 命名規則は `${className}__${slot}` です
 
 ```tsx title="checkbox.recipe.ts" /& .checkbox__label/
 import { defineSlotRecipe } from "@chakra-ui/react"
@@ -275,13 +258,11 @@ export const checkboxRecipe = defineSlotRecipe({
 })
 ```
 
-## Theme Usage {/* #theme-usage */}
+## テーマでの使用 {/* #theme-usage */}
 
-To use the recipe in a reusable manner, move it to the system theme and add it
-to `theme.slotRecipes` property.
+レシピを再利用可能な形で使うには、システムのテーマに移動して `theme.slotRecipes` プロパティに追加します。
 
-> No need to add the `"use client"` directive when using the recipe in the
-> theme.
+> テーマ内でレシピを使用する場合は、`"use client"` ディレクティブを追加する必要はありません。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -300,15 +281,13 @@ export default createSystem(defaultConfig, config)
 
 ### TypeScript {/* #typescript-2 */}
 
-Use the CLI to generate types for the recipe, then import them in your
-component. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to
-run `typegen` in postinstall, CI, and monorepos.
+CLI を使用してレシピの型を生成し、コンポーネントでインポートします。postinstall、CI、モノレポでの `typegen` の実行方法については、[CLI ドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-Then, import the generated types in your component.
+次に、生成された型をコンポーネントでインポートします。
 
 ```tsx title="checkbox.tsx"
 import type { SlotRecipeProps, UnstyledProp } from "@chakra-ui/react"
@@ -317,10 +296,9 @@ export interface CheckboxProps
   extends SlotRecipeProps<"checkbox">, UnstyledProp {}
 ```
 
-### Update code {/* #update-code */}
+### コードを更新する {/* #update-code */}
 
-If you use the recipe directly in your component, update the `useRecipe` to use
-the `key` property to get the recipe from the theme.
+コンポーネント内でレシピを直接使用している場合は、`key` プロパティを使ってテーマからレシピを取得するように `useRecipe` を更新します。
 
 ```diff title="checkbox.tsx"
 const Checkbox = () => {
@@ -330,8 +308,7 @@ const Checkbox = () => {
 }
 ```
 
-If you create a compound component, update the `createSlotRecipeContext` to use
-the `key` property.
+複合コンポーネントを作成している場合は、`key` プロパティを使用するように `createSlotRecipeContext` を更新します。
 
 ```diff title="checkbox.tsx"
 const { withProvider, withContext } = createSlotRecipeContext({

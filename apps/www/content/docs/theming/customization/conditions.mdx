@@ -1,18 +1,17 @@
 ---
-title: Conditions
-description: Learn how to customize conditions in Chakra UI
+title: 条件
+description: Chakra UI で条件をカスタマイズする方法を学びます
 ---
 
 :::info
 
-Please read the [overview](/docs/theming/customization/overview) first to learn
-how to properly customize the styling engine, and get type safety.
+スタイリングエンジンを適切にカスタマイズし、型安全性を確保する方法について、先に[概要](/docs/theming/customization/overview)をお読みください。
 
 :::
 
-## Example {/* #example */}
+## 例 {/* #example */}
 
-Here's an example of how to customize conditions in Chakra UI.
+Chakra UI で条件をカスタマイズする例は次のとおりです。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -27,10 +26,9 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Use `_off` and `_on` conditions to style elements based on the `data-state`
-attribute.
+`_off` と `_on` 条件を使用して、`data-state` 属性に基づいて要素にスタイルを適用します。
 
 ```tsx title="app.tsx"
 import { Box } from "@chakra-ui/react"
