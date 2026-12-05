@@ -1,48 +1,39 @@
 ---
-title: "LLMs.txt Documentation"
-description:
-  How to get tools like Cursor, Windstatic, GitHub Copilot, ChatGPT, and Claude
-  to understand Chakra v3.
+title: "LLMs.txt"
+description: Cursor、Windstatic、GitHub Copilot、ChatGPT、Claude などのツールに Chakra v3 を理解させる方法。
 ---
 
-We support [LLMs.txt](https://llmstxt.org/) files for making the Chakra UI v3
-documentation available to large language models.
+大規模言語モデル（LLM）が Chakra UI v3 のドキュメントを参照できるよう、[LLMs.txt](https://llmstxt.org/) ファイルをサポートしています。
 
-## Directory Overview {/* #directory-overview */}
+## ディレクトリ概要 {/* #directory-overview */}
 
-The following files are available.
+以下のファイルが利用できます。
 
-- [/llms.txt](https://chakra-ui.com/llms.txt): The main LLMs.txt file
-- [/llms-full.txt](https://chakra-ui.com/llms-full.txt): The complete
-  documentation for Chakra UI v3
+- [/llms.txt](https://chakra-ui.com/llms.txt): メインの LLMs.txt ファイル
+- [/llms-full.txt](https://chakra-ui.com/llms-full.txt): Chakra UI v3 の完全なドキュメント
 
 ---
 
-Separate docs are available if you have a limited context window.
+コンテキストウィンドウが限られている場合は、分割されたドキュメントを利用できます。
 
-- [/llms-components.txt](https://chakra-ui.com/llms-components.txt): Only
-  component documentation
-- [/llms-styling.txt](https://chakra-ui.com/llms-styling.txt): Only styling
-  documentation
-- [/llms-theming.txt](https://chakra-ui.com/llms-theming.txt): Only theming
-  documentation
+- [/llms-components.txt](https://chakra-ui.com/llms-components.txt): コンポーネントのドキュメントのみ
+- [/llms-styling.txt](https://chakra-ui.com/llms-styling.txt): スタイリングのドキュメントのみ
+- [/llms-theming.txt](https://chakra-ui.com/llms-theming.txt): テーマのドキュメントのみ
 
 ---
 
-We also have a special `llms-v3-migration.txt` file that contains documentation
-for migrating to Chakra UI v3.
+Chakra UI v3 への移行ドキュメントを含む専用の `llms-v3-migration.txt` ファイルも用意しています。
 
-- [/llms-v3-migration.txt](https://chakra-ui.com/llms-v3-migration.txt):
-  Documentation for migrating to Chakra UI v3
+- [/llms-v3-migration.txt](https://chakra-ui.com/llms-v3-migration.txt): Chakra UI v3 への移行ドキュメント
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ### Cursor {/* #cursor */}
 
-Use `@Docs` feature in Cursor to include the LLMs.txt files in your project.
+Cursor の `@Docs` 機能を使用して、LLMs.txt ファイルをプロジェクトに取り込みます。
 
-[Read more](https://docs.cursor.com/context/@-symbols/@-docs)
+[詳細を見る](https://docs.cursor.com/context/@-symbols/@-docs)
 
 ### Windstatic {/* #windstatic */}
 
-Reference the LLMs.txt files using `@` or in your `.windsurfrules` files.
+`@` を使うか、`.windsurfrules` ファイル内で LLMs.txt ファイルを参照します。

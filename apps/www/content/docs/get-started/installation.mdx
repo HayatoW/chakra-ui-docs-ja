@@ -1,78 +1,72 @@
 ---
-title: Installation
-description: How to install and set up Chakra UI in your project
+title: インストール
+description: プロジェクトに Chakra UI をインストールしてセットアップする方法
 ---
 
-## Framework Guide {/* #framework-guide */}
+## フレームワークガイド {/* #framework-guide */}
 
-Chakra UI works in your favorite framework. We've put together step-by-step
-guides for these frameworks
+Chakra UI はお好みのフレームワークで動作します。以下のフレームワーク向けにステップバイステップのガイドを用意しています。
 
 :::card-group
 
 <Card title="Next.js" href="/docs/get-started/frameworks/next-app" icon="nextjs">
 
-Easily add Chakra UI with Next.js app
+Next.js アプリに Chakra UI を簡単に追加します
 
 </Card>
 
 <Card title="Vite" href="/docs/get-started/frameworks/vite" icon="vite">
 
-Use Chakra UI with Vite
+Vite で Chakra UI を使用します
 
 </Card>
 
 <Card title="Stackblitz" href="https://stackblitz.com/edit/chakra-ui-v3" icon="stackblitz">
 
-Try Chakra UI in Stackblitz sandbox
+Stackblitz のサンドボックスで Chakra UI を試します
 
 </Card>
 
 :::
 
-> The minimum Node.js version required is 20.x
+> 必要な最小 Node.js バージョンは 20.x です。
 
-## Styling roadmap {/* #styling-roadmap */}
+## スタイリングのロードマップ {/* #styling-roadmap */}
 
-Today, Chakra UI uses Emotion at runtime.
+現在、Chakra UI はランタイムで Emotion を使用しています。
 
-Our long-term direction is a zero-runtime styling model inspired by Panda CSS,
-rolled out in phases so existing apps can keep upgrading safely.
+長期的な方向性として、Panda CSS に着想を得たゼロランタイムのスタイリングモデルを目指しており、既存のアプリが安全にアップグレードし続けられるよう段階的に導入を進めていきます。
 
-If you want to help, see the
-[contributing guide](/docs/get-started/contributing) and open discussions or PRs
-for docs, migration tooling, and real-world adoption feedback.
+協力いただける場合は、[コントリビューションガイド](/docs/get-started/contributing) をご覧のうえ、ドキュメント、移行ツール、実際の導入フィードバックに関するディスカッションや PR をお寄せください。
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-To manually set up Chakra UI in your project, follow the steps below.
+プロジェクトに Chakra UI を手動でセットアップするには、以下の手順に従ってください。
 
 :::steps
 
-### Install `@chakra-ui/react` {/* #install-chakra-uireact */}
+### `@chakra-ui/react` のインストール {/* #install-chakra-uireact */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Wrap your application with the `Provider` component generated in the
-`components/ui/provider` component at the root of your application.
+アプリケーションのルートで、`components/ui/provider` コンポーネントに生成された `Provider` コンポーネントでアプリケーションをラップします。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```jsx
 import { Provider } from "@/components/ui/provider"
@@ -86,10 +80,9 @@ function App({ Component, pageProps }) {
 }
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, you need to update the `compilerOptions` in the
-tsconfig file to include the following options:
+TypeScript を使用している場合は、tsconfig ファイルの `compilerOptions` を更新して以下のオプションを含める必要があります。
 
 ```json
 {
@@ -104,13 +97,11 @@ tsconfig file to include the following options:
 }
 ```
 
-> If you're using JavaScript, create a `jsconfig.json` file and add the above
-> code to the file.
+> JavaScript を使用している場合は、`jsconfig.json` ファイルを作成して上記のコードを追加してください。
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-With the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster.
+スニペットと Chakra UI のプリミティブコンポーネントを活用することで、UI をより速く構築できます。
 
 ```tsx
 import { Button, HStack } from "@chakra-ui/react"
@@ -127,13 +118,10 @@ const Demo = () => {
 
 :::
 
-## Learn {/* #learn */}
+## 学ぶ {/* #learn */}
 
-Watch our official courses and dive into dozens of videos that will teach you
-everything you need to know about Chakra UI, from basics to advanced concepts.
+公式コースを視聴し、基礎から応用まで Chakra UI について知っておくべきすべてを学べる数十本の動画をご覧ください。
 
-## Contribute {/* #contribute */}
+## コントリビュート {/* #contribute */}
 
-Whether you're a beginner or advanced Chakra UI user, joining our community is
-the best way to connect with like-minded people who build great products with
-the library.
+Chakra UI の初心者から上級者まで、コミュニティへの参加は、このライブラリを使って素晴らしいプロダクトを構築する仲間とつながる最良の方法です。

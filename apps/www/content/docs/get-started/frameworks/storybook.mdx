@@ -1,23 +1,23 @@
 ---
-title: Using Chakra UI in Storybook
-description: A guide for using Chakra UI with Storybook
+title: Storybook
+description: Storybook で Chakra UI を使用するためのガイド
 ---
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
-Install the required dependencies for Chakra UI and Storybook.
+Chakra UI と Storybook に必要な依存関係をインストールします。
 
 ```bash
 npm i @storybook/addon-themes @chakra-ui/react @emotion/react
 ```
 
-### Setup Preview {/* #setup-preview */}
+### Preview のセットアップ {/* #setup-preview */}
 
-Edit the `.storybook/preview.tsx` file to include the Chakra UI provider.
+`.storybook/preview.tsx` ファイルを編集して、Chakra UI のプロバイダーを含めます。
 
 ```tsx
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react"
@@ -37,10 +37,9 @@ const preview: Preview = {
 export default preview
 ```
 
-### Setup dark mode toggle {/* #setup-dark-mode-toggle */}
+### ダークモード切り替えのセットアップ {/* #setup-dark-mode-toggle */}
 
-Use the `withThemeByClassName` decorator from `@storybook/addon-themes` to add a
-color mode toggle to the Storybook toolbar.
+`@storybook/addon-themes` の `withThemeByClassName` デコレーターを使用して、Storybook ツールバーにカラーモードの切り替えを追加します。
 
 ```tsx
 import { withThemeByClassName } from "@storybook/addon-themes"
@@ -59,15 +58,15 @@ const preview: Preview = {
 export default preview
 ```
 
-### Start the Storybook server {/* #start-the-storybook-server */}
+### Storybook サーバーの起動 {/* #start-the-storybook-server */}
 
 ```bash
 npm run storybook
 ```
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-Use Chakra UI components in your stories.
+ストーリー内で Chakra UI コンポーネントを使用します。
 
 ```tsx
 import { Button } from "@chakra-ui/react"

@@ -1,64 +1,59 @@
 ---
-title: Using Chakra UI in Next.js (Pages)
-description: A guide for installing Chakra UI with Next.js pages directory
+title: Next.js (Pages)
+description: Next.js の Pages Directory で Chakra UI をインストールするためのガイド
 ---
 
-## Compatibility {/* #compatibility */}
+## 互換性 {/* #compatibility */}
 
-Chakra UI works with Next.js 15 and 16.
+Chakra UI は Next.js 15 および 16 で動作します。
 
-Chakra UI doesn't lock you to a specific Next.js major version. If your project
-uses supported React and Emotion versions, this guide applies.
+Chakra UI は特定の Next.js メジャーバージョンに固定されていません。プロジェクトがサポート対象の React と Emotion のバージョンを使用していれば、このガイドを適用できます。
 
-The templates in this repo may pin an older Next.js major for stability. You can
-upgrade `next` to the latest major in your app.
+このリポジトリのテンプレートは安定性のために古い Next.js メジャーバージョンを固定している場合があります。ご自身のアプリでは `next` を最新のメジャーバージョンへアップグレードできます。
 
-## Templates {/* #templates */}
+## テンプレート {/* #templates */}
 
-Use one of the following templates to get started quickly. The templates are
-configured correctly to use Chakra UI.
+すぐに使い始めるには、以下のテンプレートのいずれかを使用してください。これらのテンプレートは Chakra UI を使用できるように正しく設定されています。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="Next.js app template"
+  title="Next.js App テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/next-app"
 />
 
 <ResourceCard
   type="github"
-  title="Next.js pages template"
+  title="Next.js Pages テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/next-pages"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-> The minimum node version required is Node.20.x
+> 必要な最小 Node バージョンは Node 20.x です。
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, you need to update the `compilerOptions` in the
-tsconfig file to include the following options:
+TypeScript を使用している場合は、tsconfig ファイルの `compilerOptions` を更新して以下のオプションを含める必要があります。
 
 ```json
 {
@@ -74,18 +69,16 @@ tsconfig file to include the following options:
 }
 ```
 
-> If you're using JavaScript, create a `jsconfig.json` file and add the above
-> code to the file.
+> JavaScript を使用している場合は、`jsconfig.json` ファイルを作成して上記のコードを追加してください。
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Wrap your application with the `Provider` component at the root of your
-application.
+アプリケーションのルートで、`Provider` コンポーネントでアプリケーションをラップします。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```tsx title="pages/_app.tsx" {1,5,7}
 import { Provider } from "@/components/ui/provider"
@@ -99,8 +92,7 @@ export default function App({ Component, pageProps }: AppProps) {
 }
 ```
 
-In the `pages/_document.tsx` file, add the `suppressHydrationWarning` prop to
-the `html` element.
+`pages/_document.tsx` ファイルで、`html` 要素に `suppressHydrationWarning` prop を追加します。
 
 ```tsx title="pages/_document.tsx" {5}
 import { Head, Html, Main, NextScript } from "next/document"
@@ -118,11 +110,9 @@ export default function Document() {
 }
 ```
 
-### Optimize Bundle {/* #optimize-bundle */}
+### バンドルの最適化 {/* #optimize-bundle */}
 
-We recommend using the `experimental.optimizePackageImports` feature in Next.js
-to optimize your bundle size by loading only the modules that you are actually
-using.
+実際に使用しているモジュールのみを読み込んでバンドルサイズを最適化するため、Next.js の `experimental.optimizePackageImports` 機能の使用をおすすめします。
 
 ```tsx title="next.config.mjs" {3}
 export default {
@@ -132,25 +122,22 @@ export default {
 }
 ```
 
-This also helps resolve warnings like:
+これにより、以下のような警告も解消されます。
 
 ```sh
 [webpack.cache.PackFileCacheStrategy] Serializing big strings (xxxkiB)
 ```
 
-### Hydration errors {/* #hydration-errors */}
+### ハイドレーションエラー {/* #hydration-errors */}
 
-If you see an error like this: **Hydration failed because the initial server
-rendered HTML did not match the client**, and the error looks similar to:
+**Hydration failed because the initial server rendered HTML did not match the client** のようなエラーが発生し、以下のような差分が表示される場合:
 
 ```diff
 +<div className="chakra-xxx">
 -<style data-emotion="css-global xxx" data-s="">
 ```
 
-This is caused by how Next.js hydrates Emotion CSS when running with Turbopack.
-Please add the `--webpack` flag to your `dev` and `build` scripts in your
-`package.json` file instead.
+これは、Turbopack で実行した際に Next.js が Emotion の CSS をハイドレートする方法に起因します。代わりに `package.json` ファイルの `dev` と `build` スクリプトに `--webpack` フラグを追加してください。
 
 ```diff
 - "dev": "next dev"
@@ -159,12 +146,11 @@ Please add the `--webpack` flag to your `dev` and `build` scripts in your
 + "build": "next build --webpack"
 ```
 
-When this is fixed by the `Next.js` team, we'll update this guide.
+`Next.js` チームによってこの問題が修正されたら、このガイドを更新します。
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-With the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster.
+スニペットと Chakra UI のプリミティブコンポーネントを活用することで、UI をより速く構築できます。
 
 ```tsx
 import { Button, HStack } from "@chakra-ui/react"
