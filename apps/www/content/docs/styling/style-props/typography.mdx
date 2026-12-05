@@ -1,23 +1,23 @@
 ---
-title: Typography
-description: JSX style props for styling text
+title: タイポグラフィ
+description: テキストをスタイリングするための JSX スタイル props
 ---
 
-## Font Family {/* #font-family */}
+## フォントファミリー {/* #font-family */}
 
-Use the `fontFamily` prop to set the font family of a text element.
+テキスト要素のフォントファミリーを設定するには、`fontFamily` prop を使います。
 
 ```jsx
 <Text fontFamily="mono">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `fontFamily` | `font-family` | `fonts`        |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `fontFamily` | `font-family`  | `fonts`          |
 
-## Font Size {/* #font-size */}
+## フォントサイズ {/* #font-size */}
 
-Use the `fontSize` prop to set the font size of a text element.
+テキスト要素のフォントサイズを設定するには、`fontSize` prop を使います。
 
 ```jsx
 // hardcoded values
@@ -30,14 +30,13 @@ Use the `fontSize` prop to set the font size of a text element.
 <Text fontSize="5xl">Hello World</Text>
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `fontSize` | `font-size`  | `fonts`        |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `fontSize` | `font-size`    | `fonts`          |
 
-## Text Styles {/* #text-styles */}
+## テキストスタイル {/* #text-styles */}
 
-Use the `textStyle` prop to apply both a font size, line height, and letter
-spacing composition at once.
+フォントサイズ、行の高さ、文字間隔の組み合わせを一度に適用するには、`textStyle` prop を使います。
 
 ```jsx
 <Text textStyle="xs">Hello World</Text>
@@ -51,25 +50,25 @@ spacing composition at once.
 <Text textStyle="5xl">Hello World</Text>
 ```
 
-| Prop        | Config             |
+| Prop        | 設定               |
 | ----------- | ------------------ |
 | `textStyle` | `theme.textStyles` |
 
-## Font Style {/* #font-style */}
+## フォントスタイル {/* #font-style */}
 
-Use the `fontStyle` prop to set the font style of a text element.
+テキスト要素のフォントスタイルを設定するには、`fontStyle` prop を使います。
 
 ```jsx
 <Text fontStyle="italic">Hello World</Text>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `fontStyle` | `font-style` | none           |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `fontStyle` | `font-style`   | なし             |
 
-## Font Weight {/* #font-weight */}
+## フォントウェイト {/* #font-weight */}
 
-Use the `fontWeight` prop to set the font weight of a text element.
+テキスト要素のフォントウェイトを設定するには、`fontWeight` prop を使います。
 
 ```jsx
 // hardcoded values
@@ -79,26 +78,25 @@ Use the `fontWeight` prop to set the font weight of a text element.
 <Text fontWeight="semibold">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `fontWeight` | `font-weight` | `fontWeights`  |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `fontWeight` | `font-weight`  | `fontWeights`    |
 
-## Font Variant Numeric {/* #font-variant-numeric */}
+## 数字の字形 {/* #font-variant-numeric */}
 
-Use the `fontVariantNumeric` prop to set the font variant numeric of a text
-element.
+テキスト要素の数字の字形（font-variant-numeric）を設定するには、`fontVariantNumeric` prop を使います。
 
 ```jsx
 <Text fontVariantNumeric="lining-nums">Hello World</Text>
 ```
 
-| Prop                 | CSS Property           | Token Category |
-| -------------------- | ---------------------- | -------------- |
-| `fontVariantNumeric` | `font-variant-numeric` | none           |
+| Prop                 | CSS プロパティ         | トークンカテゴリ |
+| -------------------- | ---------------------- | ---------------- |
+| `fontVariantNumeric` | `font-variant-numeric` | なし             |
 
-## Letter Spacing {/* #letter-spacing */}
+## 文字間隔 {/* #letter-spacing */}
 
-Use the `letterSpacing` prop to set the letter spacing of a text element.
+テキスト要素の文字間隔を設定するには、`letterSpacing` prop を使います。
 
 ```jsx
 // hardcoded values
@@ -111,26 +109,25 @@ Use the `letterSpacing` prop to set the letter spacing of a text element.
 <Text letterSpacing="widest">Hello World</Text>
 ```
 
-| Prop            | CSS Property     | Token Category   |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
 | --------------- | ---------------- | ---------------- |
 | `letterSpacing` | `letter-spacing` | `letterSpacings` |
 
-## Truncation {/* #truncation */}
+## 省略表示 {/* #truncation */}
 
-Use the `truncate` prop to truncate text.
+テキストを省略表示するには、`truncate` prop を使います。
 
 ```jsx
 <Text truncate>Lorem ipsum dolor sit amet...</Text>
 ```
 
-| Prop       | CSS Property    | Token Category |
-| ---------- | --------------- | -------------- |
-| `truncate` | `text-overflow` | none           |
+| Prop       | CSS プロパティ  | トークンカテゴリ |
+| ---------- | --------------- | ---------------- |
+| `truncate` | `text-overflow` | なし             |
 
-## Line Clamp {/* #line-clamp */}
+## 行数の制限 {/* #line-clamp */}
 
-Use the `lineClamp` prop to truncate multi-line text. Set `lineClamp` to `none`
-to disable truncation.
+複数行のテキストを省略表示するには、`lineClamp` prop を使います。省略表示を無効にするには、`lineClamp` を `none` に設定します。
 
 ```jsx
 <Text lineClamp="2">Lorem ipsum dolor sit amet...</Text>
@@ -139,13 +136,13 @@ to disable truncation.
 <Text lineClamp="none">Lorem ipsum dolor sit amet...</Text>
 ```
 
-| Prop        | CSS Property        | Token Category |
-| ----------- | ------------------- | -------------- |
-| `lineClamp` | `webkit-line-clamp` | none           |
+| Prop        | CSS プロパティ      | トークンカテゴリ |
+| ----------- | ------------------- | ---------------- |
+| `lineClamp` | `webkit-line-clamp` | なし             |
 
-## Line Height {/* #line-height */}
+## 行の高さ {/* #line-height */}
 
-Use the `lineHeight` prop to set the line height of a text element.
+テキスト要素の行の高さを設定するには、`lineHeight` prop を使います。
 
 ```jsx
 // hardcoded values
@@ -155,13 +152,13 @@ Use the `lineHeight` prop to set the line height of a text element.
 <Text lineHeight="tall">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `lineHeight` | `line-height` | `lineHeights`  |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `lineHeight` | `line-height`  | `lineHeights`    |
 
-## Text Align {/* #text-align */}
+## テキストの配置 {/* #text-align */}
 
-Use the `textAlign` prop to set the text alignment of a text element.
+テキスト要素のテキストの配置を設定するには、`textAlign` prop を使います。
 
 ```jsx
 <Text textAlign="left">Hello World</Text>
@@ -170,39 +167,37 @@ Use the `textAlign` prop to set the text alignment of a text element.
 <Text textAlign="justify">Hello World</Text>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `textAlign` | `text-align` | none           |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `textAlign` | `text-align`   | なし             |
 
-## Text Color {/* #text-color */}
+## テキストの色 {/* #text-color */}
 
-Use the `color` prop to set the color of a text element.
+テキスト要素の色を設定するには、`color` prop を使います。
 
 ```jsx
 <Text color="red">Hello World</Text>
 ```
 
-| Prop    | CSS Property | Token Category |
-| ------- | ------------ | -------------- |
-| `color` | `color`      | `colors`       |
+| Prop    | CSS プロパティ | トークンカテゴリ |
+| ------- | -------------- | ---------------- |
+| `color` | `color`        | `colors`         |
 
-## Text Decoration {/* #text-decoration */}
+## テキストの装飾 {/* #text-decoration */}
 
-Use the `textDecoration` or `textDecor` prop to set the text decoration of a
-text element.
+テキスト要素のテキストの装飾を設定するには、`textDecoration` または `textDecor` prop を使います。
 
 ```jsx
 <Text textDecoration="underline">Hello World</Text>
 ```
 
-| Prop                          | CSS Property      | Token Category |
-| ----------------------------- | ----------------- | -------------- |
-| `textDecor`, `textDecoration` | `text-decoration` | none           |
+| Prop                          | CSS プロパティ    | トークンカテゴリ |
+| ----------------------------- | ----------------- | ---------------- |
+| `textDecor`, `textDecoration` | `text-decoration` | なし             |
 
-## Text Decoration Color {/* #text-decoration-color */}
+## テキストの装飾の色 {/* #text-decoration-color */}
 
-Use the `textDecorationColor` prop to set the text decoration color of a text
-element.
+テキスト要素のテキストの装飾の色を設定するには、`textDecorationColor` prop を使います。
 
 ```jsx
 <Text textDecoration="underline" textDecorationColor="red">
@@ -210,14 +205,13 @@ element.
 </Text>
 ```
 
-| Prop                  | CSS Property            | Token Category |
-| --------------------- | ----------------------- | -------------- |
-| `textDecorationColor` | `text-decoration-color` | `colors`       |
+| Prop                  | CSS プロパティ          | トークンカテゴリ |
+| --------------------- | ----------------------- | ---------------- |
+| `textDecorationColor` | `text-decoration-color` | `colors`         |
 
-## Text Decoration Style {/* #text-decoration-style */}
+## テキストの装飾のスタイル {/* #text-decoration-style */}
 
-Use the `textDecorationStyle` prop to set the text decoration style of a text
-element.
+テキスト要素のテキストの装飾のスタイルを設定するには、`textDecorationStyle` prop を使います。
 
 ```jsx
 <Text textDecoration="underline" textDecorationStyle="dashed">
@@ -225,14 +219,13 @@ element.
 </Text>
 ```
 
-| Prop                  | CSS Property            | Token Category |
-| --------------------- | ----------------------- | -------------- |
-| `textDecorationStyle` | `text-decoration-style` | none           |
+| Prop                  | CSS プロパティ          | トークンカテゴリ |
+| --------------------- | ----------------------- | ---------------- |
+| `textDecorationStyle` | `text-decoration-style` | なし             |
 
-## Text Decoration Thickness {/* #text-decoration-thickness */}
+## テキストの装飾の太さ {/* #text-decoration-thickness */}
 
-Use the `textDecorationThickness` prop to set the text decoration thickness of a
-text element.
+テキスト要素のテキストの装飾の太さを設定するには、`textDecorationThickness` prop を使います。
 
 ```jsx
 <Text textDecoration="underline" textDecorationThickness="1px">
@@ -240,14 +233,13 @@ text element.
 </Text>
 ```
 
-| Prop                      | CSS Property                | Token Category |
-| ------------------------- | --------------------------- | -------------- |
-| `textDecorationThickness` | `text-decoration-thickness` | none           |
+| Prop                      | CSS プロパティ              | トークンカテゴリ |
+| ------------------------- | --------------------------- | ---------------- |
+| `textDecorationThickness` | `text-decoration-thickness` | なし             |
 
-## Text Underline Offset {/* #text-underline-offset */}
+## 下線のオフセット {/* #text-underline-offset */}
 
-Use the `textUnderlineOffset` prop to set the text underline offset of a text
-element.
+テキスト要素の下線のオフセットを設定するには、`textUnderlineOffset` prop を使います。
 
 ```jsx
 <Text textDecoration="underline" textUnderlineOffset="1px">
@@ -255,49 +247,49 @@ element.
 </Text>
 ```
 
-| Prop                  | CSS Property            | Token Category |
-| --------------------- | ----------------------- | -------------- |
-| `textUnderlineOffset` | `text-underline-offset` | none           |
+| Prop                  | CSS プロパティ          | トークンカテゴリ |
+| --------------------- | ----------------------- | ---------------- |
+| `textUnderlineOffset` | `text-underline-offset` | なし             |
 
-## Text Transform {/* #text-transform */}
+## テキストの変換 {/* #text-transform */}
 
-Use the `textTransform` prop to set the text transform of a text element.
+テキスト要素のテキストの変換を設定するには、`textTransform` prop を使います。
 
 ```jsx
 <Text textTransform="uppercase">Hello World</Text>
 ```
 
-| Prop            | CSS Property     | Token Category |
-| --------------- | ---------------- | -------------- |
-| `textTransform` | `text-transform` | none           |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
+| --------------- | ---------------- | ---------------- |
+| `textTransform` | `text-transform` | なし             |
 
-## Text Overflow {/* #text-overflow */}
+## テキストのオーバーフロー {/* #text-overflow */}
 
-Use the `textOverflow` prop to set the text overflow of a text element.
+テキスト要素のテキストのオーバーフローを設定するには、`textOverflow` prop を使います。
 
 ```jsx
 <Text textOverflow="ellipsis">Hello World</Text>
 ```
 
-| Prop           | CSS Property    | Token Category |
-| -------------- | --------------- | -------------- |
-| `textOverflow` | `text-overflow` | none           |
+| Prop           | CSS プロパティ  | トークンカテゴリ |
+| -------------- | --------------- | ---------------- |
+| `textOverflow` | `text-overflow` | なし             |
 
-## Text Shadow {/* #text-shadow */}
+## テキストの影 {/* #text-shadow */}
 
-Use the `textShadow` prop to set the text shadow of a text element.
+テキスト要素のテキストの影を設定するには、`textShadow` prop を使います。
 
 ```jsx
 <Text textShadow="0 0 1px red">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `textShadow` | `text-shadow` | `shadows`      |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `textShadow` | `text-shadow`  | `shadows`        |
 
-## Text Indent {/* #text-indent */}
+## テキストのインデント {/* #text-indent */}
 
-Use the `textIndent` prop to set the text indent of a text element.
+テキスト要素のテキストのインデントを設定するには、`textIndent` prop を使います。
 
 ```jsx
 // hardcoded values
@@ -307,55 +299,54 @@ Use the `textIndent` prop to set the text indent of a text element.
 <Text textIndent="3">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `textIndent` | `text-indent` | `spacing`      |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `textIndent` | `text-indent`  | `spacing`        |
 
-## Vertical Align {/* #vertical-align */}
+## 垂直方向の配置 {/* #vertical-align */}
 
-Use the `verticalAlign` prop to set the vertical alignment of a text element.
+テキスト要素の垂直方向の配置を設定するには、`verticalAlign` prop を使います。
 
 ```jsx
 <Text verticalAlign="top">Hello World</Text>
 ```
 
-| Prop            | CSS Property     | Token Category |
-| --------------- | ---------------- | -------------- |
-| `verticalAlign` | `vertical-align` | none           |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
+| --------------- | ---------------- | ---------------- |
+| `verticalAlign` | `vertical-align` | なし             |
 
-## White Space {/* #white-space */}
+## 空白の扱い {/* #white-space */}
 
-Use the `whiteSpace` prop to set the white space of a text element.
+テキスト要素の空白の扱いを設定するには、`whiteSpace` prop を使います。
 
 ```jsx
 <Text whiteSpace="nowrap">Hello World</Text>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `whiteSpace` | `white-space` | none           |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `whiteSpace` | `white-space`  | なし             |
 
-## Word Break {/* #word-break */}
+## 単語の改行 {/* #word-break */}
 
-Use the `wordBreak` prop to set whether line breaks appear wherever the text
-would otherwise overflow its content box.
+テキストがコンテンツボックスからはみ出す場所で改行するかどうかを設定するには、`wordBreak` prop を使います。
 
 ```jsx
 <Text wordBreak="break-all">Hello World</Text>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `wordBreak` | `word-break` | none           |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `wordBreak` | `word-break`   | なし             |
 
-## Hyphens {/* #hyphens */}
+## ハイフネーション {/* #hyphens */}
 
-Use the `hyphens` prop to set whether hyphens are used in the text.
+テキストでハイフンを使うかどうかを設定するには、`hyphens` prop を使います。
 
 ```jsx
 <Text hyphens="auto">Hello World</Text>
 ```
 
-| Prop      | CSS Property | Token Category |
-| --------- | ------------ | -------------- |
-| `hyphens` | `hyphens`    | none           |
+| Prop      | CSS プロパティ | トークンカテゴリ |
+| --------- | -------------- | ---------------- |
+| `hyphens` | `hyphens`      | なし             |

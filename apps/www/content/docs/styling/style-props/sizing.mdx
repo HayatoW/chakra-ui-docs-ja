@@ -1,11 +1,11 @@
 ---
-title: Sizing
-description: JSX style props for sizing an element
+title: サイズ指定
+description: 要素のサイズを指定するための JSX スタイル props
 ---
 
-## Width {/* #width */}
+## 幅 {/* #width */}
 
-Use the `width` or `w` property to set the width of an element.
+要素の幅を設定するには、`width` または `w` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -17,17 +17,17 @@ Use the `width` or `w` property to set the width of an element.
 <Box w="5" />
 ```
 
-### Fractional width {/* #fractional-width */}
+### 分数による幅 {/* #fractional-width */}
 
-Use can set fractional widths using the `width` or `w` property.
+`width` または `w` プロパティを使って、分数で幅を設定できます。
 
-Values can be within the following ranges:
+値は次の範囲で指定できます。
 
-- Thirds: `1/3` to `2/3`
-- Fourths: `1/4` to `3/4`
-- Fifths: `1/5` to `4/5`
-- Sixths: `1/6` to `5/6`
-- Twelfths: `1/12` to `11/12`
+- 3 分の 1 単位: `1/3` から `2/3`
+- 4 分の 1 単位: `1/4` から `3/4`
+- 5 分の 1 単位: `1/5` から `4/5`
+- 6 分の 1 単位: `1/6` から `5/6`
+- 12 分の 1 単位: `1/12` から `11/12`
 
 ```jsx
 // half width
@@ -67,24 +67,24 @@ Values can be within the following ranges:
 </Flex>
 ```
 
-### Viewport width {/* #viewport-width */}
+### ビューポートの幅 {/* #viewport-width */}
 
-Use the modern viewport width values `dvw`, `svw`, `lvw`.
+モダンなビューポート幅の値 `dvw`、`svw`、`lvw` を使います。
 
-> `dvw` maps to `100dvw`, `svw` maps to `100svw`, `lvw` maps to `100lvw`.
+> `dvw` は `100dvw` に、`svw` は `100svw` に、`lvw` は `100lvw` に対応します。
 
 ```jsx
 <Box width="dvw" />
 <Box w="dvw" /> // shorthand
 ```
 
-| Prop         | CSS Property | Token Category |
-| ------------ | ------------ | -------------- |
-| `w`, `width` | `width`      | `sizes`        |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `w`, `width` | `width`        | `sizes`          |
 
-## Max width {/* #max-width */}
+## 最大幅 {/* #max-width */}
 
-Use the `maxWidth` or `maxW` property to set the maximum width of an element.
+要素の最大幅を設定するには、`maxWidth` または `maxW` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -96,13 +96,13 @@ Use the `maxWidth` or `maxW` property to set the maximum width of an element.
 <Box maxW="2xl" /> // shorthand
 ```
 
-| Prop               | CSS Property | Token Category |
-| ------------------ | ------------ | -------------- |
-| `maxW`, `maxWidth` | `max-width`  | `sizes`        |
+| Prop               | CSS プロパティ | トークンカテゴリ |
+| ------------------ | -------------- | ---------------- |
+| `maxW`, `maxWidth` | `max-width`    | `sizes`          |
 
-## Min width {/* #min-width */}
+## 最小幅 {/* #min-width */}
 
-Use the `minWidth` or `minW` property to set the minimum width of an element.
+要素の最小幅を設定するには、`minWidth` または `minW` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -114,15 +114,15 @@ Use the `minWidth` or `minW` property to set the minimum width of an element.
 <Box minW="10" /> // shorthand
 ```
 
-| Prop               | CSS Property | Token Category |
-| ------------------ | ------------ | -------------- |
-| `w`, `width`       | `width`      | `sizing`       |
-| `maxW`, `maxWidth` | `max-width`  | `sizing`       |
-| `minW`, `minWidth` | `min-width`  | `sizing`       |
+| Prop               | CSS プロパティ | トークンカテゴリ |
+| ------------------ | -------------- | ---------------- |
+| `w`, `width`       | `width`        | `sizing`         |
+| `maxW`, `maxWidth` | `max-width`    | `sizing`         |
+| `minW`, `minWidth` | `min-width`    | `sizing`         |
 
-## Height {/* #height */}
+## 高さ {/* #height */}
 
-Use the `height` or `h` property to set the height of an element.
+要素の高さを設定するには、`height` または `h` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -134,36 +134,36 @@ Use the `height` or `h` property to set the height of an element.
 <Box h="5" /> // shorthand
 ```
 
-### Fractional height {/* #fractional-height */}
+### 分数による高さ {/* #fractional-height */}
 
-Use can set fractional heights using the `height` or `h` property.
+`height` または `h` プロパティを使って、分数で高さを設定できます。
 
-Values can be within the following ranges:
+値は次の範囲で指定できます。
 
-- Thirds: `1/3` to `2/3`
-- Fourths: `1/4` to `3/4`
-- Fifths: `1/5` to `4/5`
-- Sixths: `1/6` to `5/6`
+- 3 分の 1 単位: `1/3` から `2/3`
+- 4 分の 1 単位: `1/4` から `3/4`
+- 5 分の 1 単位: `1/5` から `4/5`
+- 6 分の 1 単位: `1/6` から `5/6`
 
 ```jsx
 <Box height="1/2" />
 <Box h="1/2" /> // shorthand
 ```
 
-### Relative heights {/* #relative-heights */}
+### 相対的な高さ {/* #relative-heights */}
 
-Use the modern relative height values `dvh`, `svh`, `lvh`.
+モダンな相対的な高さの値 `dvh`、`svh`、`lvh` を使います。
 
-> `dvh` maps to `100dvh`, `svh` maps to `100svh`, `lvh` maps to `100lvh`.
+> `dvh` は `100dvh` に、`svh` は `100svh` に、`lvh` は `100lvh` に対応します。
 
 ```jsx
 <Box height="dvh" />
 <Box h="dvh" /> // shorthand
 ```
 
-## Max height {/* #max-height */}
+## 最大の高さ {/* #max-height */}
 
-Use the `maxHeight` or `maxH` property to set the maximum height of an element.
+要素の最大の高さを設定するには、`maxHeight` または `maxH` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -175,9 +175,9 @@ Use the `maxHeight` or `maxH` property to set the maximum height of an element.
 <Box maxH="10" /> // shorthand
 ```
 
-## Min height {/* #min-height */}
+## 最小の高さ {/* #min-height */}
 
-Use the `minHeight` or `minH` property to set the minimum height of an element.
+要素の最小の高さを設定するには、`minHeight` または `minH` プロパティを使います。
 
 ```jsx
 // hardcoded values
@@ -189,8 +189,8 @@ Use the `minHeight` or `minH` property to set the minimum height of an element.
 <Box minH="10" /> // shorthand
 ```
 
-| Prop                | CSS Property | Token Category |
-| ------------------- | ------------ | -------------- |
-| `h`, `height`       | `height`     | `sizes`        |
-| `maxH`, `maxHeight` | `max-height` | `sizes`        |
-| `minH`, `minHeight` | `min-height` | `sizes`        |
+| Prop                | CSS プロパティ | トークンカテゴリ |
+| ------------------- | -------------- | ---------------- |
+| `h`, `height`       | `height`       | `sizes`          |
+| `maxH`, `maxHeight` | `max-height`   | `sizes`          |
+| `minH`, `minHeight` | `min-height`   | `sizes`          |

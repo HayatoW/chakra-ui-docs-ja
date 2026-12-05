@@ -1,12 +1,11 @@
 ---
-title: Layout
-description:
-  JSX style props to control the width, height, and spacing of elements
+title: レイアウト
+description: 要素の幅、高さ、間隔を制御するための JSX スタイル props
 ---
 
-## Aspect Ratio {/* #aspect-ratio */}
+## アスペクト比 {/* #aspect-ratio */}
 
-Use the `aspectRatio` prop to set the desired aspect ratio of an element.
+要素の目的のアスペクト比を設定するには、`aspectRatio` prop を使います。
 
 ```jsx
 // raw value
@@ -16,16 +15,15 @@ Use the `aspectRatio` prop to set the desired aspect ratio of an element.
 <Box aspectRatio="square" />
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `aspectRatio` | `aspect-ratio` | `aspectRatios` |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `aspectRatio` | `aspect-ratio` | `aspectRatios`   |
 
-## Break {/* #break */}
+## 区切り {/* #break */}
 
-### Break After {/* #break-after */}
+### 後の区切り {/* #break-after */}
 
-Use the `breakAfter` prop to set how page, column, or region breaks should
-behave after an element.
+要素の後でページ、段、領域の区切りをどのように扱うかを設定するには、`breakAfter` prop を使います。
 
 ```jsx
 <Box columns="2">
@@ -34,14 +32,13 @@ behave after an element.
 </Box>
 ```
 
-| Prop         | CSS Property  | Token Category |
-| ------------ | ------------- | -------------- |
-| `breakAfter` | `break-after` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `breakAfter` | `break-after`  | -                |
 
-### Break Before {/* #break-before */}
+### 前の区切り {/* #break-before */}
 
-Use the `breakBefore` prop to set how page, column, or region breaks should
-behave before an element.
+要素の前でページ、段、領域の区切りをどのように扱うかを設定するには、`breakBefore` prop を使います。
 
 ```jsx
 <Box columns="2">
@@ -50,14 +47,13 @@ behave before an element.
 </Box>
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `breakBefore` | `break-before` | -              |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `breakBefore` | `break-before` | -                |
 
-### Break Inside {/* #break-inside */}
+### 内部の区切り {/* #break-inside */}
 
-Use the `breakInside` prop to set how page, column, or region breaks should
-behave inside an element.
+要素の内部でページ、段、領域の区切りをどのように扱うかを設定するには、`breakInside` prop を使います。
 
 ```jsx
 <Box columns="2">
@@ -66,14 +62,13 @@ behave inside an element.
 </Box>
 ```
 
-| Prop          | CSS Property   | Token Category |
-| ------------- | -------------- | -------------- |
-| `breakInside` | `break-inside` | -              |
+| Prop          | CSS プロパティ | トークンカテゴリ |
+| ------------- | -------------- | ---------------- |
+| `breakInside` | `break-inside` | -                |
 
-## Box Decoration Break {/* #box-decoration-break */}
+## ボックス装飾の区切り {/* #box-decoration-break */}
 
-Use the `boxDecorationBreak` prop to set how box decorations should behave when
-the box breaks across multiple lines, columns, or pages.
+ボックスが複数の行、段、ページにまたがって分割されたときに、ボックスの装飾をどのように扱うかを設定するには、`boxDecorationBreak` prop を使います。
 
 ```jsx /boxDecorationBreak/
 <Box bgImage="linear-gradient(red, blue)" boxDecorationBreak="clone">
@@ -81,37 +76,37 @@ the box breaks across multiple lines, columns, or pages.
 </Box>
 ```
 
-| Prop                 | CSS Property           | Token Category |
-| -------------------- | ---------------------- | -------------- |
-| `boxDecorationBreak` | `box-decoration-break` | -              |
+| Prop                 | CSS プロパティ         | トークンカテゴリ |
+| -------------------- | ---------------------- | ---------------- |
+| `boxDecorationBreak` | `box-decoration-break` | -                |
 
-## Box Sizing {/* #box-sizing */}
+## ボックスのサイズ計算 {/* #box-sizing */}
 
-Use the `boxSizing` prop to set the box sizing of an element.
+要素のボックスサイズの計算方法を設定するには、`boxSizing` prop を使います。
 
 ```jsx /boxSizing/
 <Box boxSizing="border-box" padding="4" width="8" height="8" />
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `boxSizing` | `box-sizing` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `boxSizing` | `box-sizing`   | -                |
 
-## Columns {/* #columns */}
+## 段組み {/* #columns */}
 
-Use the `columns` prop to set the number of columns for an element.
+要素の段数を設定するには、`columns` prop を使います。
 
 ```jsx
 <Box columns={2} />
 ```
 
-| Prop      | CSS Property | Token Category |
-| --------- | ------------ | -------------- |
-| `columns` | `columns`    | -              |
+| Prop      | CSS プロパティ | トークンカテゴリ |
+| --------- | -------------- | ---------------- |
+| `columns` | `columns`      | -                |
 
-## Float {/* #float */}
+## フロート {/* #float */}
 
-Use the `float` prop to set the float of an element.
+要素のフロートを設定するには、`float` prop を使います。
 
 ```jsx /float/
 <Box>
@@ -120,14 +115,13 @@ Use the `float` prop to set the float of an element.
 </Box>
 ```
 
-| Prop    | CSS Property | Token Category |
-| ------- | ------------ | -------------- |
-| `float` | `float`      | -              |
+| Prop    | CSS プロパティ | トークンカテゴリ |
+| ------- | -------------- | ---------------- |
+| `float` | `float`        | -                |
 
-## Clear {/* #clear */}
+## クリア {/* #clear */}
 
-Use the `clear` prop to set whether an element must be moved below (cleared)
-floating elements that precede it.
+要素を、その前にあるフローティング要素の下に移動させる（クリアする）必要があるかどうかを設定するには、`clear` prop を使います。
 
 ```jsx
 <Box>
@@ -141,14 +135,13 @@ floating elements that precede it.
 </Box>
 ```
 
-| Prop    | CSS Property | Token Category |
-| ------- | ------------ | -------------- |
-| `clear` | `clear`      | -              |
+| Prop    | CSS プロパティ | トークンカテゴリ |
+| ------- | -------------- | ---------------- |
+| `clear` | `clear`        | -                |
 
-## Isolation {/* #isolation */}
+## 分離 {/* #isolation */}
 
-Use the `isolation` prop to set whether an element should explicitly create a
-new stacking context.
+要素が新しいスタッキングコンテキストを明示的に作成するかどうかを設定するには、`isolation` prop を使います。
 
 ```jsx
 <Box isolation="isolate">
@@ -156,81 +149,75 @@ new stacking context.
 </Box>
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `isolation` | `isolation`  | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `isolation` | `isolation`    | -                |
 
-## Object Fit {/* #object-fit */}
+## オブジェクトのフィット {/* #object-fit */}
 
-Use the `objectFit` prop to set how an image or video should be resized to fit
-its container.
+画像や動画をコンテナーに合わせてどのようにリサイズするかを設定するには、`objectFit` prop を使います。
 
 ```jsx
 <Image src="..." objectFit="cover" width="10" height="10" />
 ```
 
-| Prop        | CSS Property | Token Category |
-| ----------- | ------------ | -------------- |
-| `objectFit` | `object-fit` | -              |
+| Prop        | CSS プロパティ | トークンカテゴリ |
+| ----------- | -------------- | ---------------- |
+| `objectFit` | `object-fit`   | -                |
 
-## Object Position {/* #object-position */}
+## オブジェクトの位置 {/* #object-position */}
 
-Use the `objectPosition` prop to set how an element should be positioned within
-its container.
+要素をコンテナー内でどのように配置するかを設定するには、`objectPosition` prop を使います。
 
 ```jsx
 <Image src="..." objectPosition="center" width="10" height="10" />
 ```
 
-| Prop             | CSS Property      | Token Category |
-| ---------------- | ----------------- | -------------- |
-| `objectPosition` | `object-position` | -              |
+| Prop             | CSS プロパティ    | トークンカテゴリ |
+| ---------------- | ----------------- | ---------------- |
+| `objectPosition` | `object-position` | -                |
 
-## Overflow {/* #overflow */}
+## オーバーフロー {/* #overflow */}
 
-Use the `overflow` prop to control how content that exceeds an element's
-dimensions is handled. This property determines whether to clip the content, add
-scrollbars, or display the overflow content.
+要素の寸法を超えるコンテンツをどのように扱うかを制御するには、`overflow` prop を使います。このプロパティによって、コンテンツを切り取るか、スクロールバーを追加するか、はみ出したコンテンツを表示するかが決まります。
 
 ```jsx
 <Box overflow="hidden" maxHeight="120px" />
 <Box overflow="auto" maxHeight="120px" />
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `overflow` | `overflow`   | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `overflow` | `overflow`     | -                |
 
-## Overscroll Behavior {/* #overscroll-behavior */}
+## オーバースクロールの動作 {/* #overscroll-behavior */}
 
-Use the `overscrollBehavior` prop to control what the browser does when reaching
-the boundary of a scrolling area.
+スクロール領域の境界に達したときにブラウザーがどう動作するかを制御するには、`overscrollBehavior` prop を使います。
 
 ```jsx
 <Box maxHeight="120px" overscrollBehavior="contain" />
 ```
 
-| Prop                 | CSS Property          | Token Category |
-| -------------------- | --------------------- | -------------- |
-| `overscrollBehavior` | `overscroll-behavior` | -              |
+| Prop                 | CSS プロパティ        | トークンカテゴリ |
+| -------------------- | --------------------- | ---------------- |
+| `overscrollBehavior` | `overscroll-behavior` | -                |
 
-## Position {/* #position */}
+## 位置 {/* #position */}
 
-Use the `position` utilities to set the position of an element.
+要素の位置を設定するには、`position` ユーティリティを使います。
 
 ```jsx
 <Box position="absolute" />
 <Box pos="absolute" /> // shorthand
 ```
 
-| Prop       | CSS Property | Token Category |
-| ---------- | ------------ | -------------- |
-| `position` | `position`   | -              |
+| Prop       | CSS プロパティ | トークンカテゴリ |
+| ---------- | -------------- | ---------------- |
+| `position` | `position`     | -                |
 
-## Top / Right / Bottom / Left {/* #top--right--bottom--left */}
+## 上 / 右 / 下 / 左 {/* #top--right--bottom--left */}
 
-Use the `top`, `right`, `bottom` and `left` utilities to set the position of an
-element.
+要素の位置を設定するには、`top`、`right`、`bottom`、`left` ユーティリティを使います。
 
 ```jsx
 <Box position="absolute" top="0" left="0" />
@@ -242,39 +229,38 @@ element.
 <Box position="absolute" top="100px" />
 ```
 
-Use the logical equivalents of `inset{Start|End}` utilities to set the position
-of an element based on the writing mode.
+書字モードに基づいて要素の位置を設定するには、論理プロパティに相当する `inset{Start|End}` ユーティリティを使います。
 
 ```jsx
 <Box position="absolute" insetStart="0" />
 ```
 
-| Prop                                      | CSS Property         | Token Category |
-| ----------------------------------------- | -------------------- | -------------- |
-| `top`                                     | `top`                | `spacing`      |
-| `right`                                   | `right`              | `spacing`      |
-| `bottom`                                  | `bottom`             | `spacing`      |
-| `left`                                    | `left`               | `spacing`      |
-| `start`, `insetStart`, `insetInlineStart` | `inset-inline-start` | `spacing`      |
-| `end` , `insetEnd`, `insetInlineEnd`      | `inset-inline-end`   | `spacing`      |
-| `insetX`, `insetInline`                   | `inset-inline`       | `spacing`      |
-| `insetY`, `insetBlock`                    | `inset-inline`       | `spacing`      |
+| Prop                                      | CSS プロパティ       | トークンカテゴリ |
+| ----------------------------------------- | -------------------- | ---------------- |
+| `top`                                     | `top`                | `spacing`        |
+| `right`                                   | `right`              | `spacing`        |
+| `bottom`                                  | `bottom`             | `spacing`        |
+| `left`                                    | `left`               | `spacing`        |
+| `start`, `insetStart`, `insetInlineStart` | `inset-inline-start` | `spacing`        |
+| `end` , `insetEnd`, `insetInlineEnd`      | `inset-inline-end`   | `spacing`        |
+| `insetX`, `insetInline`                   | `inset-inline`       | `spacing`        |
+| `insetY`, `insetBlock`                    | `inset-inline`       | `spacing`        |
 
-## Visibility {/* #visibility */}
+## 表示・非表示 {/* #visibility */}
 
-Use the `visibility` prop to control the visibility of an element.
+要素の表示・非表示を制御するには、`visibility` prop を使います。
 
 ```jsx
 <Box visibility="hidden" />
 ```
 
-| Prop         | CSS Property | Token Category |
-| ------------ | ------------ | -------------- |
-| `visibility` | `visibility` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `visibility` | `visibility`   | -                |
 
 ## Z-Index {/* #z-index */}
 
-Use the `zIndex` prop to set the z-index of an element.
+要素の z-index を設定するには、`zIndex` prop を使います。
 
 ```jsx
 // using hardcoded values
@@ -284,6 +270,6 @@ Use the `zIndex` prop to set the z-index of an element.
 <Box zIndex="overlay" />
 ```
 
-| Prop     | CSS Property | Token Category |
-| -------- | ------------ | -------------- |
-| `zIndex` | `z-index`    | `zIndices`     |
+| Prop     | CSS プロパティ | トークンカテゴリ |
+| -------- | -------------- | ---------------- |
+| `zIndex` | `z-index`      | `zIndices`       |

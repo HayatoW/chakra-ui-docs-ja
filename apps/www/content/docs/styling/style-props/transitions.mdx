@@ -1,12 +1,11 @@
 ---
-title: Transitions
-description:
-  JSX style props for controlling an element's transition and animation.
+title: トランジション
+description: 要素のトランジションとアニメーションを制御するための JSX スタイル props。
 ---
 
-## Transition {/* #transition */}
+## トランジション {/* #transition */}
 
-Use the `transition` prop to control the transition of an element.
+要素のトランジションを制御するには、`transition` prop を使います。
 
 ```jsx
 // hardcoded value
@@ -20,14 +19,13 @@ Use the `transition` prop to control the transition of an element.
 </Box>
 ```
 
-| Prop         | CSS Property | Token Category |
-| ------------ | ------------ | -------------- |
-| `transition` | `transition` | -              |
+| Prop         | CSS プロパティ | トークンカテゴリ |
+| ------------ | -------------- | ---------------- |
+| `transition` | `transition`   | -                |
 
-## Transition Timing Function {/* #transition-timing-function */}
+## トランジションのタイミング関数 {/* #transition-timing-function */}
 
-Use the `transitionTimingFunction` prop to control the timing function of a
-transition.
+トランジションのタイミング関数を制御するには、`transitionTimingFunction` prop を使います。
 
 ```jsx
 <Box
@@ -40,13 +38,13 @@ transition.
 </Box>
 ```
 
-| Prop                       | CSS Property                 | Token Category |
-| -------------------------- | ---------------------------- | -------------- |
-| `transitionTimingFunction` | `transition-timing-function` | `easings`      |
+| Prop                       | CSS プロパティ               | トークンカテゴリ |
+| -------------------------- | ---------------------------- | ---------------- |
+| `transitionTimingFunction` | `transition-timing-function` | `easings`        |
 
-## Transition Duration {/* #transition-duration */}
+## トランジションの時間 {/* #transition-duration */}
 
-Use the `transitionDuration` prop to control the duration of a transition.
+トランジションの時間を制御するには、`transitionDuration` prop を使います。
 
 ```jsx
 <Box
@@ -59,13 +57,13 @@ Use the `transitionDuration` prop to control the duration of a transition.
 </Box>
 ```
 
-| Prop                 | CSS Property          | Token Category |
-| -------------------- | --------------------- | -------------- |
-| `transitionDuration` | `transition-duration` | `durations`    |
+| Prop                 | CSS プロパティ        | トークンカテゴリ |
+| -------------------- | --------------------- | ---------------- |
+| `transitionDuration` | `transition-duration` | `durations`      |
 
-## Transition Delay {/* #transition-delay */}
+## トランジションの遅延 {/* #transition-delay */}
 
-Use the `transitionDelay` prop to control the delay of a transition.
+トランジションの遅延を制御するには、`transitionDelay` prop を使います。
 
 ```jsx
 <Box
@@ -78,31 +76,29 @@ Use the `transitionDelay` prop to control the delay of a transition.
 </Box>
 ```
 
-| Prop              | CSS Property       | Token Category |
-| ----------------- | ------------------ | -------------- |
-| `transitionDelay` | `transition-delay` | `durations`    |
+| Prop              | CSS プロパティ     | トークンカテゴリ |
+| ----------------- | ------------------ | ---------------- |
+| `transitionDelay` | `transition-delay` | `durations`      |
 
-## Animation {/* #animation */}
+## アニメーション {/* #animation */}
 
-Use the `animation` prop to control the animation of an element.
+要素のアニメーションを制御するには、`animation` prop を使います。
 
 ```jsx
 <Box animation="bounce" />
 ```
 
-| Prop        | CSS Property     | Token Category |
-| ----------- | ---------------- | -------------- |
-| `animation` | `animation-name	` | `animations`   |
+| Prop        | CSS プロパティ   | トークンカテゴリ |
+| ----------- | ---------------- | ---------------- |
+| `animation` | `animation-name	` | `animations`     |
 
-## Animation Name {/* #animation-name */}
+## アニメーション名 {/* #animation-name */}
 
-Use the `animationName` prop to control the name of an animation. Compose
-multiple animation names to create complex animations.
+アニメーションの名前を制御するには、`animationName` prop を使います。複数のアニメーション名を組み合わせて、複雑なアニメーションを作成できます。
 
 :::info
 
-The value of the `animation` prop points to a global keyframe animation. Use the
-`theme.keyframes` object to define the animation.
+`animation` prop の値は、グローバルなキーフレームアニメーションを参照します。アニメーションを定義するには、`theme.keyframes` オブジェクトを使います。
 
 :::
 
@@ -110,43 +106,42 @@ The value of the `animation` prop points to a global keyframe animation. Use the
 <Box animationName="bounce, fade-in" animationDuration="fast" />
 ```
 
-| Prop            | CSS Property     | Token Category |
-| --------------- | ---------------- | -------------- |
-| `animationName` | `animation-name` | `animations`   |
+| Prop            | CSS プロパティ   | トークンカテゴリ |
+| --------------- | ---------------- | ---------------- |
+| `animationName` | `animation-name` | `animations`     |
 
-## Animation Timing Function {/* #animation-timing-function */}
+## アニメーションのタイミング関数 {/* #animation-timing-function */}
 
-Use the `animationTimingFunction` prop to control the timing function of an
-animation.
+アニメーションのタイミング関数を制御するには、`animationTimingFunction` prop を使います。
 
 ```jsx
 <Box animation="bounce" animationTimingFunction="ease-in-out" />
 ```
 
-| Prop                      | CSS Property                | Token Category |
-| ------------------------- | --------------------------- | -------------- |
-| `animationTimingFunction` | `animation-timing-function` | `easings`      |
+| Prop                      | CSS プロパティ              | トークンカテゴリ |
+| ------------------------- | --------------------------- | ---------------- |
+| `animationTimingFunction` | `animation-timing-function` | `easings`        |
 
-## Animation Duration {/* #animation-duration */}
+## アニメーションの時間 {/* #animation-duration */}
 
-Use the `animationDuration` prop to control the duration of an animation.
+アニメーションの時間を制御するには、`animationDuration` prop を使います。
 
 ```jsx
 <Box animation="bounce" animationDuration="fast" />
 ```
 
-| Prop                | CSS Property         | Token Category |
-| ------------------- | -------------------- | -------------- |
-| `animationDuration` | `animation-duration` | `durations`    |
+| Prop                | CSS プロパティ       | トークンカテゴリ |
+| ------------------- | -------------------- | ---------------- |
+| `animationDuration` | `animation-duration` | `durations`      |
 
-## Animation Delay {/* #animation-delay */}
+## アニメーションの遅延 {/* #animation-delay */}
 
-Use the `animationDelay` prop to control the delay of an animation.
+アニメーションの遅延を制御するには、`animationDelay` prop を使います。
 
 ```jsx
 <Box animation="bounce" animationDelay="fast" />
 ```
 
-| Prop             | CSS Property      | Token Category |
-| ---------------- | ----------------- | -------------- |
-| `animationDelay` | `animation-delay` | `durations`    |
+| Prop             | CSS プロパティ    | トークンカテゴリ |
+| ---------------- | ----------------- | ---------------- |
+| `animationDelay` | `animation-delay` | `durations`      |
