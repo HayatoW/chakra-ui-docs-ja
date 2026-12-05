@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Used to enter multiple lines of text.
+description: 複数行のテキストを入力するために使います。
 links:
   source: components/textarea
   storybook: components-textarea--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="textarea-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Textarea } from "@chakra-ui/react"
@@ -19,68 +19,65 @@ import { Textarea } from "@chakra-ui/react"
 <Textarea placeholder="..." />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the textarea.
+テキストエリアの見た目を変えるには `variant` prop を使います。
 
 <ExampleTabs name="textarea-with-variants" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the textarea.
+テキストエリアのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="textarea-with-sizes" />
 
-### Helper Text {/* #helper-text */}
+### ヘルパーテキスト {/* #helper-text */}
 
-Pair the textarea with the `Field` component to add helper text.
+ヘルパーテキストを追加するには、テキストエリアを `Field` コンポーネントと組み合わせます。
 
 <ExampleTabs name="textarea-with-helper-text" />
 
-### Error Text {/* #error-text */}
+### エラーテキスト {/* #error-text */}
 
-Pair the textarea with the `Field` component to add error text.
+エラーテキストを追加するには、テキストエリアを `Field` コンポーネントと組み合わせます。
 
 <ExampleTabs name="textarea-with-error-text" />
 
 ### Field {/* #field */}
 
-Compose the textarea with the `Field` component to add a label, helper text, and
-error text.
+テキストエリアを `Field` コンポーネントと組み合わせて、ラベル、ヘルパーテキスト、エラーテキストを追加します。
 
 <ExampleTabs name="input-with-field" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to integrate the textarea with `react-hook-form`.
+テキストエリアを `react-hook-form` と組み合わせる例です。
 
 <ExampleTabs name="textarea-with-hook-form" />
 
-### Resize {/* #resize */}
+### リサイズ {/* #resize */}
 
-Use the `resize` prop to control the resize behavior of the textarea.
+テキストエリアのリサイズの動作を制御するには `resize` prop を使います。
 
 <ExampleTabs name="textarea-with-resize" />
 
-To limit the maximum height (or rows) of the textarea, we recommend using the
-`maxHeight` prop and setting the value to a `lh` unit.
+テキストエリアの最大の高さ（または行数）を制限するには、`maxHeight` prop を使い、値を `lh` 単位で指定することをおすすめします。
 
 ```tsx
 <Textarea autoresize maxH="5lh" />
 ```
 
-### Autoresize {/* #autoresize */}
+### 自動リサイズ {/* #autoresize */}
 
-Use the `autoresize` prop to make the textarea autoresize vertically as you
-type.
+入力に合わせてテキストエリアの高さを自動的に調整するには `autoresize` prop を使います。
 
 <ExampleTabs name="textarea-with-autoresize" />
 
 ### Ref {/* #ref */}
 
-Here's how to access the underlying element reference
+内部の要素の参照にアクセスする方法です。
 
 ```tsx
 const Demo = () => {

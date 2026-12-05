@@ -1,9 +1,6 @@
 ---
 title: Splitter
-description:
-  The Splitter component allows users to resize panels by dragging a handle
-  between them. It supports horizontal, vertical, multi-panel, controlled, and
-  store-driven configurations.
+description: Splitter コンポーネントを使うと、パネルの間にあるハンドルをドラッグしてパネルのサイズを変更できます。水平、垂直、複数パネル、制御、ストアによる構成に対応しています。
 links:
   source: components/splitter
   storybook: components-splitter--basic
@@ -13,7 +10,7 @@ links:
 
 <ExampleTabs name="splitter-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Splitter } from "@chakra-ui/react"
@@ -30,23 +27,21 @@ import { Splitter } from "@chakra-ui/react"
 </Splitter.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Splitter` component provides shortcuts for common use cases.
+`Splitter` コンポーネントには、よくあるユースケース向けのショートカットが用意されています。
 
 ### SplitterResizeTrigger {/* #splitterresizetrigger */}
 
-The `Splitter.ResizeTrigger` renders the `Splitter.ResizeTriggerSeparator` and
-`Splitter.ResizeTriggerIndicator` within it by default.
+`Splitter.ResizeTrigger` は、デフォルトでその中に `Splitter.ResizeTriggerSeparator` と `Splitter.ResizeTriggerIndicator` を描画します。
 
-Explicitly writing this:
+次のように書くと:
 
 ```jsx
 <Splitter.ResizeTrigger id="a:b" />
 ```
 
-is shorthand for the following if you don't need to customize the separator or
-indicator:
+セパレーターやインジケーターをカスタマイズする必要がない場合、次のコードの省略形になります。
 
 ```jsx
 <Splitter.ResizeTrigger id="a:b">
@@ -55,11 +50,11 @@ indicator:
 </Splitter.ResizeTrigger>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use `onResize` and `size` props to manage panel sizes programmatically.
+パネルのサイズをプログラムから管理するには、`onResize` と `size` props を使います。
 
 ```tsx
 <Splitter.Root
@@ -73,44 +68,37 @@ Use `onResize` and `size` props to manage panel sizes programmatically.
 
 <ExampleTabs name="splitter-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the splitter is to use the `RootProvider`
-component and the `useSplitter` store hook.
+スプリッターを制御するもう 1 つの方法は、`RootProvider` コンポーネントと `useSplitter` ストアフックを使うことです。
 
-This way you can access the splitter state and methods from outside the
-splitter.
+この方法では、スプリッターの外側からスプリッターの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="splitter-with-store" />
 
-### Vertical {/* #vertical */}
+### 垂直 {/* #vertical */}
 
-Pass the `orientation="vertical"` prop to the `Splitter.Root` component for
-stacked panels that resize vertically.
+`Splitter.Root` コンポーネントに `orientation="vertical"` prop を渡すと、パネルが縦に積み重なり、垂直方向にサイズを変更できます。
 
 <ExampleTabs name="splitter-vertical" />
 
-### Responsive Orientation {/* #responsive-orientation */}
+### レスポンシブな向き {/* #responsive-orientation */}
 
-Use the `useBreakpointValue` hook to change the splitter orientation based on
-screen size. This example shows a vertical splitter on mobile devices and a
-horizontal splitter on larger screens.
+`useBreakpointValue` フックを使うと、画面サイズに応じてスプリッターの向きを変えられます。この例では、モバイルデバイスでは垂直のスプリッター、より大きな画面では水平のスプリッターを表示します。
 
 <ExampleTabs name="splitter-responsive-orientation" />
 
-### Multiple Panels {/* #multiple-panels */}
+### 複数のパネル {/* #multiple-panels */}
 
-Create layouts with more than two resizable panels by passing an array of panels
-to the `panels` prop of the `Splitter.Root` component.
+`Splitter.Root` コンポーネントの `panels` prop にパネルの配列を渡すと、サイズを変更できるパネルが 3 つ以上あるレイアウトを作成できます。
 
 <ExampleTabs name="splitter-multiple-panels" />
 
-### Collapsible Panels {/* #collapsible-panels */}
+### 折りたたみ可能なパネル {/* #collapsible-panels */}
 
-Make the panels collapsible and snapped to a specific size by setting the
-`collapsible` and `collapsedSize` properties on a panel in the `panels` array.
+`panels` 配列内のパネルに `collapsible` と `collapsedSize` プロパティを設定すると、パネルを折りたたみ可能にし、特定のサイズにスナップさせることができます。
 
-This allows users to snap panels to a defined minimum size.
+これにより、ユーザーはパネルを定義済みの最小サイズにスナップさせることができます。
 
 ```tsx
 <Splitter.Root
@@ -126,58 +114,45 @@ This allows users to snap panels to a defined minimum size.
 
 <ExampleTabs name="splitter-collapsible" />
 
-### Min/Max Constraints {/* #minmax-constraints */}
+### 最小・最大サイズの制約 {/* #minmax-constraints */}
 
-Set `minSize` and `maxSize` on panels to constrain their resizable range and
-prevent resizing beyond these boundaries.
+パネルに `minSize` と `maxSize` を設定すると、サイズを変更できる範囲を制限し、その範囲を超えてサイズが変わらないようにできます。
 
 <ExampleTabs name="splitter-min-max-constraints" />
 
-### CSS Unit Sizes {/* #css-unit-sizes */}
+### CSS 単位でのサイズ指定 {/* #css-unit-sizes */}
 
-In addition to percentages, `defaultSize`, `minSize`, and `maxSize` accept CSS
-units like `px`, `em`, `rem`, `vh`, and `vw`. This is useful for panels that
-should keep a fixed width, such as a navigation sidebar.
+`defaultSize`、`minSize`、`maxSize` には、パーセンテージに加えて `px`、`em`、`rem`、`vh`、`vw` などの CSS 単位も指定できます。これは、ナビゲーションのサイドバーのように幅を固定しておきたいパネルに便利です。
 
 :::warning
 
-CSS-unit sizes are measured on the client, so panels using them can shift after
-hydration. Use percentage sizes for a stable server-rendered layout.
+CSS 単位のサイズはクライアントで計測されるため、これを使うパネルはハイドレーション後に位置がずれることがあります。サーバーで描画されるレイアウトを安定させるには、パーセンテージでサイズを指定してください。
 
 :::
 
 <ExampleTabs name="splitter-css-units" />
 
-### Resize Behavior {/* #resize-behavior */}
+### リサイズ時の動作 {/* #resize-behavior */}
 
-Set `resizeBehavior` on a panel to control how it reacts when the parent group
-resizes. Use `"preserve-pixel-size"` to keep a panel's pixel size constant (so
-the other panels absorb the change) instead of scaling proportionally.
+パネルに `resizeBehavior` を設定すると、親グループのサイズが変わったときのパネルの反応を制御できます。`"preserve-pixel-size"` を使うと、比率に応じて拡大縮小する代わりに、パネルのピクセルサイズを一定に保ちます（変化分は他のパネルが吸収します）。
 
 <ExampleTabs name="splitter-resize-behavior" />
 
-### Nested Panels {/* #nested-panels */}
+### 入れ子のパネル {/* #nested-panels */}
 
-Here's an example of how to nest splitters inside panels to create more complex
-layouts. Each nested splitter can have its own orientation, sizes, and behaviors
-independent of the parent splitter.
+パネルの中にスプリッターを入れ子にして、より複雑なレイアウトを作成する例です。入れ子になった各スプリッターは、親のスプリッターとは独立して、独自の向き、サイズ、動作を持つことができます。
 
 <ExampleTabs name="splitter-nested" />
 
-### Storage {/* #storage */}
+### ストレージ {/* #storage */}
 
-Set a `defaultSize` and pair it with a storage solution, such as
-`useLocalStorage`, to save users’ panel size preferences. This ensures that
-panel layouts persist across sessions. Alternatively, you can use cookies or
-other storage mechanisms depending on your needs.
+`defaultSize` を設定し、`useLocalStorage` などのストレージの仕組みと組み合わせると、ユーザーが設定したパネルのサイズを保存できます。これにより、パネルのレイアウトがセッションをまたいで維持されます。必要に応じて、Cookie などの別のストレージの仕組みを使うこともできます。
 
 <ExampleTabs name="splitter-with-storage" />
 
-### Disabled Resize {/* #disabled-resize */}
+### リサイズの無効化 {/* #disabled-resize */}
 
-Pass the `disabled` prop to the `Splitter.ResizeTrigger` to disable resize on a
-panel. This is useful if you want certain panels to remain fixed while allowing
-others to resize.
+`Splitter.ResizeTrigger` に `disabled` prop を渡すと、パネルのリサイズを無効にできます。一部のパネルを固定したまま、他のパネルのサイズは変更できるようにしたい場合に便利です。
 
 ```tsx
 <Splitter.ResizeTrigger disabled id="a:b" />
@@ -185,11 +160,9 @@ others to resize.
 
 <ExampleTabs name="splitter-disabled" />
 
-### Separator Only {/* #separator-only */}
+### セパレーターのみ {/* #separator-only */}
 
-Customize the resize trigger to show only the separator without the indicator.
-This creates a minimal, clean appearance while maintaining full resize
-functionality.
+リサイズトリガーをカスタマイズして、インジケーターを表示せずにセパレーターだけを表示します。リサイズ機能をすべて保ちながら、最小限のすっきりした見た目になります。
 
 ```tsx
 <Splitter.ResizeTrigger id="a:b">
@@ -199,76 +172,62 @@ functionality.
 
 <ExampleTabs name="splitter-separator-only" />
 
-### Reset on Double Click {/* #reset-on-double-click */}
+### ダブルクリックでリセット {/* #reset-on-double-click */}
 
-Use `Splitter.Context` to access the splitter context and add a double-click
-handler to the resize trigger. This example resets panel sizes to their default
-values when the resize handle is double-clicked.
+`Splitter.Context` を使ってスプリッターのコンテキストにアクセスし、リサイズトリガーにダブルクリックのハンドラーを追加します。この例では、リサイズハンドルをダブルクリックすると、パネルのサイズがデフォルト値にリセットされます。
 
 <ExampleTabs name="splitter-reset-on-double-click" />
 
-### Resize Events {/* #resize-events */}
+### リサイズイベント {/* #resize-events */}
 
-Track resize events using `onResizeStart`, `onResize`, and `onResizeEnd` props.
-This example logs all resize events with timestamps and panel sizes, useful for
-debugging or implementing custom resize behavior.
+`onResizeStart`、`onResize`、`onResizeEnd` props を使うと、リサイズイベントを追跡できます。この例では、すべてのリサイズイベントをタイムスタンプとパネルのサイズとともにログに出力します。デバッグや独自のリサイズ動作の実装に役立ちます。
 
 <ExampleTabs name="splitter-resize-events" />
 
-### Keyboard Resize {/* #keyboard-resize */}
+### キーボードによるリサイズ {/* #keyboard-resize */}
 
-The `Splitter` supports keyboard-based resizing for accessibility and precise
-control:
+`Splitter` は、アクセシビリティと細かな制御のために、キーボードによるリサイズに対応しています。
 
-- Press Tab until the resize handle is focused.
-- Use Arrow keys to resize panels.
-- Hold Shift for larger steps.
-- Press Home / End to jump to minimum or maximum sizes.
-- Control the step size using the `keyboardResizeBy` prop.
+- リサイズハンドルにフォーカスが当たるまで Tab キーを押します。
+- 矢印キーでパネルのサイズを変更します。
+- Shift キーを押しながら操作すると、より大きな単位で変更できます。
+- Home / End キーで最小サイズまたは最大サイズに移動します。
+- 変更の単位は `keyboardResizeBy` prop で制御します。
 
 <ExampleTabs name="splitter-keyboard-resize" />
 
-### Conditional Rendering {/* #conditional-rendering */}
+### 条件付きレンダリング {/* #conditional-rendering */}
 
-This example shows a horizontal splitter where panels can be shown or hidden
-dynamically. Use the buttons above the splitter to toggle the left and right
-panels - perfect for layouts where certain sections may not always be needed.
+この例は、パネルを動的に表示・非表示にできる水平のスプリッターです。スプリッターの上にあるボタンで左右のパネルを切り替えられます。特定のセクションが常に必要とは限らないレイアウトに最適です。
 
-The splitter automatically adjusts the remaining panels when one is hidden,
-keeping everything responsive. Initial panel sizes are set with `defaultSize`,
-and `minSize` ensures panels never shrink too small.
+パネルが非表示になると、スプリッターは残りのパネルを自動的に調整し、全体をレスポンシブに保ちます。パネルの初期サイズは `defaultSize` で設定し、`minSize` によってパネルが小さくなりすぎないようにします。
 
 <ExampleTabs name="splitter-conditional-rendering" />
 
-### Dynamic Panels {/* #dynamic-panels */}
+### 動的なパネル {/* #dynamic-panels */}
 
-Add or remove panels dynamically while maintaining relative proportions. This
-example demonstrates how to manage panel state and redistribute sizes when
-panels are added or removed.
+相対的な比率を保ちながら、パネルを動的に追加・削除します。この例では、パネルの状態を管理し、パネルが追加・削除されたときにサイズを再配分する方法を示します。
 
 <ExampleTabs name="splitter-dynamic-panel" />
 
-### Composition {/* #composition */}
+### コンポジション {/* #composition */}
 
-A real-world VS Code-like layout demonstrating nested splitters with different
-orientations, collapsible panels, and integrated code editing.
+向きの異なる入れ子のスプリッター、折りたたみ可能なパネル、コード編集機能を組み合わせた、VS Code のような実践的なレイアウトの例です。
 
 <ExampleTabs name="splitter-ide-layout" />
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Splitter Context {/* #splitter-context */}
+### Splitter のコンテキスト {/* #splitter-context */}
 
-When you need to programmatically control the splitter, you can access the
-splitter context and its methods in two ways:
+スプリッターをプログラムから制御する必要がある場合、スプリッターのコンテキストとそのメソッドには次の 2 つの方法でアクセスできます。
 
-- using the `Splitter.Context` render prop
-- using the `useSplitterContext` hook
+- `Splitter.Context` のレンダープロップを使う
+- `useSplitterContext` フックを使う
 
-#### Splitter.Context Render Prop {/* #splittercontext-render-prop */}
+#### Splitter.Context のレンダープロップ {/* #splittercontext-render-prop */}
 
-Use `Splitter.Context` as a render prop to access the context within the
-component tree:
+`Splitter.Context` をレンダープロップとして使うと、コンポーネントツリー内でコンテキストにアクセスできます。
 
 ```tsx
 <Splitter.Root defaultSize={[50, 50]} panels={[{ id: "a" }, { id: "b" }]}>
@@ -289,9 +248,9 @@ component tree:
 </Splitter.Root>
 ```
 
-#### useSplitterContext Hook {/* #usesplittercontext-hook */}
+#### useSplitterContext フック {/* #usesplittercontext-hook */}
 
-Alternatively, use the `useSplitterContext` hook in a child component:
+または、子コンポーネントで `useSplitterContext` フックを使います。
 
 ```tsx
 import { useSplitterContext } from "@chakra-ui/react"
@@ -312,15 +271,15 @@ const Demo = () => (
 )
 ```
 
-The context object (from either method) includes:
+（どちらの方法でも）コンテキストオブジェクトには次のものが含まれます。
 
-- **`resetSizes()`**: Reset all panels to their default sizes
-- **`setSize(sizes)`**: Set panel sizes programmatically
-- **`collapsePanel(id)`**: Collapse a specific panel
-- **`expandPanel(id)`**: Expand a collapsed panel
-- **`isPanelCollapsed(id)`**: Check if a panel is collapsed
-- **`getItems()`**: Get the current items (panels and handles)
-- **`size`**: Current panel sizes array
+- **`resetSizes()`**: すべてのパネルをデフォルトのサイズにリセットします
+- **`setSize(sizes)`**: パネルのサイズをプログラムから設定します
+- **`collapsePanel(id)`**: 特定のパネルを折りたたみます
+- **`expandPanel(id)`**: 折りたたまれたパネルを展開します
+- **`isPanelCollapsed(id)`**: パネルが折りたたまれているかどうかを確認します
+- **`getItems()`**: 現在のアイテム（パネルとハンドル）を取得します
+- **`size`**: 現在のパネルのサイズの配列
 
 ## Props {/* #props */}
 
@@ -336,9 +295,8 @@ The context object (from either method) includes:
 
 <PropTable component="Splitter" part="ResizeTrigger" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Splitter` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Splitter` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="splitter-explorer-demo" />

@@ -1,7 +1,6 @@
 ---
 title: TreeView
-description:
-  Used to display hierarchical data structures in an expandable tree format
+description: 階層構造のデータを展開可能なツリー形式で表示するために使います
 links:
   source: components/tree-view
   storybook: components-treeview--basic
@@ -11,7 +10,7 @@ links:
 
 <ExampleTabs name="tree-view-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { TreeView } from "@chakra-ui/react"
@@ -36,16 +35,13 @@ import { TreeView } from "@chakra-ui/react"
 </TreeView.Root>
 ```
 
-> To setup the tree view, you need to use the
-> [tree collection](https://ark-ui.com/docs/collections/tree-collection) to
-> register the tree data.
+> ツリービューをセットアップするには、[ツリーコレクション](https://ark-ui.com/docs/collections/tree-collection)を使ってツリーのデータを登録する必要があります。
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
 ### `TreeView.Node` {/* #treeviewnode */}
 
-This component is a helper to manage the recursive rendering of the branch and
-leaf nodes.
+このコンポーネントは、ブランチノードとリーフノードの再帰的な描画を管理するためのヘルパーです。
 
 ```tsx
 <TreeView.Node
@@ -64,7 +60,7 @@ leaf nodes.
 />
 ```
 
-is equivalent to:
+これは次のコードと同等です。
 
 ```tsx
 const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
@@ -97,149 +93,132 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
 }
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the tree view.
+ツリービューのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="tree-view-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the variant of the tree view.
+ツリービューのバリアントを変えるには `variant` prop を使います。
 
 <ExampleTabs name="tree-view-with-variants" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color palette of the tree view.
+ツリービューのカラーパレットを変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="tree-view-with-colors" />
 
-### Disabled Node {/* #disabled-node */}
+### 無効なノード {/* #disabled-node */}
 
-Adding the `disabled` prop to a node's property will disable the node and
-prevent interaction.
+ノードのプロパティに `disabled` prop を追加すると、そのノードが無効になり、操作できなくなります。
 
 <ExampleTabs name="tree-view-disabled-node" />
 
-### Controlled Expansion {/* #controlled-expansion */}
+### 展開の制御 {/* #controlled-expansion */}
 
-Use the `expandedValue` and `onExpandedChange` props to programmatically control
-node expansion behavior.
+ノードの展開の動作をプログラムから制御するには `expandedValue` と `onExpandedChange` props を使います。
 
 <ExampleTabs name="tree-view-controlled-expansion" />
 
-### Explicit Expand {/* #explicit-expand */}
+### 明示的な展開 {/* #explicit-expand */}
 
-Render the `TreeView.BranchTrigger` to manually control node expansion behavior.
+ノードの展開の動作を手動で制御するには `TreeView.BranchTrigger` を描画します。
 
-> You might need to set `role="none"` on the `TreeView.BranchControl` to avoid
-> accessibility issues.
+> アクセシビリティの問題を避けるために、`TreeView.BranchControl` に `role="none"` を設定する必要がある場合があります。
 
 <ExampleTabs name="tree-view-explicit-expand" />
 
-### Expand Icon {/* #expand-icon */}
+### 展開アイコン {/* #expand-icon */}
 
-Use the `nodeState.expanded` prop to swap the rendered icon on the branch when
-it's expanded or collapsed.
+`nodeState.expanded` prop を使うと、ブランチが展開されているか折りたたまれているかに応じて、表示するアイコンを切り替えられます。
 
 <ExampleTabs name="tree-view-expand-icon" />
 
-### Remove Indentation {/* #remove-indentation */}
+### インデントの削除 {/* #remove-indentation */}
 
-Set the css variable `--tree-indentation` to `0px` to remove the indentation of
-the tree view.
+ツリービューのインデントをなくすには、CSS 変数 `--tree-indentation` を `0px` に設定します。
 
 <ExampleTabs name="tree-view-remove-indentation" />
 
-### Async Loading {/* #async-loading */}
+### 非同期読み込み {/* #async-loading */}
 
-Lazy loading is a feature that allows the tree view to load children of a node
-on demand (or async). This helps to improve the initial load time and memory
-usage.
+遅延読み込みは、ツリービューがノードの子を必要に応じて（非同期に）読み込めるようにする機能です。初期の読み込み時間とメモリ使用量の改善に役立ちます。
 
-To use this, you need to provide the following:
+これを使うには、次のものを指定する必要があります。
 
-- `loadChildren` — A function that is used to load the children of a node.
-- `onLoadChildrenComplete` — A callback that is called when the children of a
-  node are loaded. Used to update the tree collection.
-- `childrenCount` — A number that indicates the number of children of a branch
-  node.
+- `loadChildren` — ノードの子を読み込むために使う関数。
+- `onLoadChildrenComplete` — ノードの子が読み込まれたときに呼び出されるコールバック。ツリーコレクションを更新するために使います。
+- `childrenCount` — ブランチノードの子の数を示す数値。
 
 <ExampleTabs name="tree-view-async" />
 
-### Filtering {/* #filtering */}
+### フィルタリング {/* #filtering */}
 
-Filtering is useful when you have a large tree and you want to filter the nodes
-to only show the ones that match the search query.
+フィルタリングは、大きなツリーがあり、検索クエリに一致するノードだけを表示したい場合に便利です。
 
-Here's an example that composes the `filter` method from the `TreeCollection`
-and `useFilter` hook to filter the nodes.
+`TreeCollection` の `filter` メソッドと `useFilter` フックを組み合わせて、ノードをフィルタリングする例です。
 
 <ExampleTabs name="tree-view-with-filter" />
 
-### Collapse Animation {/* #collapse-animation */}
+### 折りたたみのアニメーション {/* #collapse-animation */}
 
-Use the `animateContent` prop to animate the tree view content expand/collapse
-state.
+ツリービューのコンテンツの展開・折りたたみをアニメーションさせるには `animateContent` prop を使います。
 
 <ExampleTabs name="tree-view-collapse-animation" />
 
-### Expand/Collapse All {/* #expandcollapse-all */}
+### すべて展開・すべて折りたたむ {/* #expandcollapse-all */}
 
-Provide controls to expand or collapse all nodes at once.
+すべてのノードを一度に展開または折りたたむための操作を用意します。
 
 <ExampleTabs name="tree-view-expand-collapse-all" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-Use the `useTreeView` hook to create the tree view store and pass it to the
-`TreeView.RootProvider` component. This allows you to have maximum control over
-the tree view programmatically.
+`useTreeView` フックを使ってツリービューのストアを作成し、それを `TreeView.RootProvider` コンポーネントに渡します。これにより、ツリービューをプログラムから最大限に制御できます。
 
 <ExampleTabs name="tree-view-with-store" />
 
-### Links {/* #links */}
+### リンク {/* #links */}
 
-Render the tree items as links by leveraging the `asChild` prop on the
-`TreeView.Item` component.
+`TreeView.Item` コンポーネントの `asChild` prop を利用して、ツリーのアイテムをリンクとして描画します。
 
 <ExampleTabs name="tree-view-with-links" />
 
-### Multi Select {/* #multi-select */}
+### 複数選択 {/* #multi-select */}
 
-Add the `selectionMode="multiple"` prop to the `TreeView.Root` component to
-enable multi-select functionality.
+複数選択の機能を有効にするには、`TreeView.Root` コンポーネントに `selectionMode="multiple"` prop を追加します。
 
 :::info
 
-This mode requires a modifier key to be pressed to select multiple items.
+このモードで複数のアイテムを選択するには、修飾キーを押す必要があります。
 
-- Hold `Ctrl` or `⌘` on macOS and click the items.
-- Click an item, then hold `Shift` while clicking on another item.
+- `Ctrl`（macOS では `⌘`）を押しながらアイテムをクリックします。
+- アイテムをクリックしてから、`Shift` を押しながら別のアイテムをクリックします。
 
 :::
 
 <ExampleTabs name="tree-view-multi-select" />
 
-### Checkbox Tree {/* #checkbox-tree */}
+### チェックボックスツリー {/* #checkbox-tree */}
 
-Add checkboxes to tree nodes for selection functionality.
+選択機能のために、ツリーのノードにチェックボックスを追加します。
 
 <ExampleTabs name="tree-view-checkbox" />
 
-### Mutation {/* #mutation */}
+### ノードの追加・削除 {/* #mutation */}
 
-Here's an example of how to design add/remove nodes in the tree view.
+ツリービューでノードの追加・削除を設計する例です。
 
 <ExampleTabs name="tree-view-mutation" />
 
-### Custom Icon {/* #custom-icon */}
+### カスタムアイコン {/* #custom-icon */}
 
-Here's an example of how to render a custom icon for the tree view based on its
-data.
+データに基づいて、ツリービューに独自のアイコンを描画する例です。
 
 <ExampleTabs name="tree-view-custom-icon" />
 
@@ -253,9 +232,8 @@ data.
 
 <PropTable component="TreeView" part="Node" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `TreeView` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`TreeView` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="tree-view-explorer-demo" />

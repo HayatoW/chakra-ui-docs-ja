@@ -1,6 +1,6 @@
 ---
 title: Stat
-description: Used to display a statistic with a title and value.
+description: タイトルと値を持つ統計情報を表示するために使います。
 links:
   source: components/stat
   storybook: components-stat--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="stat-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Stat } from "@chakra-ui/react"
@@ -24,53 +24,53 @@ import { Stat } from "@chakra-ui/react"
 </Stat.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Format Options {/* #format-options */}
+### フォーマットのオプション {/* #format-options */}
 
-Use the `FormatNumber` component within `Stat.ValueText` to format the value.
+値をフォーマットするには、`Stat.ValueText` の中で `FormatNumber` コンポーネントを使います。
 
 <ExampleTabs name="stat-with-format-options" />
 
-### Indicator {/* #indicator */}
+### インジケーター {/* #indicator */}
 
-Here's an example of how to display a statistic with an indicator.
+インジケーター付きで統計情報を表示する例です。
 
 <ExampleTabs name="stat-with-indicator" />
 
-### Info Tip {/* #info-tip */}
+### インフォチップ {/* #info-tip */}
 
-Compose the `InfoTip` and `Stat.Label` components to display an info tip.
+`InfoTip` と `Stat.Label` コンポーネントを組み合わせて、インフォチップを表示します。
 
 <ExampleTabs name="stat-with-info-tip" />
 
-### Value Unit {/* #value-unit */}
+### 値の単位 {/* #value-unit */}
 
-Here's an example of how to display a value with a unit.
+単位付きで値を表示する例です。
 
 <ExampleTabs name="stat-with-value-unit" />
 
-### Progress Bar {/* #progress-bar */}
+### プログレスバー {/* #progress-bar */}
 
-Here's an example of how to display a statistic with a progress bar.
+プログレスバー付きで統計情報を表示する例です。
 
 <ExampleTabs name="stat-with-progress-bar" />
 
-### Icon {/* #icon */}
+### アイコン {/* #icon */}
 
-Here's an example of how to display a statistic with an icon.
+アイコン付きで統計情報を表示する例です。
 
 <ExampleTabs name="stat-with-icon" />
 
-### Trend {/* #trend */}
+### トレンド {/* #trend */}
 
-Here's an example of how to display a statistic with a trend indicator.
+トレンドインジケーター付きで統計情報を表示する例です。
 
 <ExampleTabs name="stat-with-trend" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Stat for a closed component composition.
+クローズドコンポーネントのコンポジションとして Stat をセットアップする方法です。
 
 <ExampleCode name="stat-closed-component" />
 
@@ -80,9 +80,8 @@ Here's how to setup the Stat for a closed component composition.
 
 <PropTable component="Stat" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Stat` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Stat` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="stat-explorer-demo" />

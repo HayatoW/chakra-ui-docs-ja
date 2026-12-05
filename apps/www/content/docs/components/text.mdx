@@ -1,13 +1,13 @@
 ---
 title: Text
-description: Used to render text and paragraphs within an interface.
+description: インターフェース内でテキストや段落を描画するために使います。
 links:
   source: components/text
 ---
 
 <ExampleTabs name="text-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Text } from "@chakra-ui/react"
@@ -17,35 +17,35 @@ import { Text } from "@chakra-ui/react"
 <Text>This is the text component</Text>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `fontSize` or `textStyle` prop to change the size of the text.
+テキストのサイズを変えるには `fontSize` または `textStyle` prop を使います。
 
 <ExampleTabs name="text-with-sizes" />
 
-### Weights {/* #weights */}
+### 太さ {/* #weights */}
 
-Use the `fontWeight` prop to change the weight of the text.
+テキストの太さを変えるには `fontWeight` prop を使います。
 
 <ExampleTabs name="text-with-weights" />
 
-### Truncation {/* #truncation */}
+### 切り詰め {/* #truncation */}
 
-Use the `truncate` prop to truncate the text after a single line.
+テキストを 1 行で切り詰めるには `truncate` prop を使います。
 
 <ExampleTabs name="text-with-truncate" />
 
-### Line Clamp {/* #line-clamp */}
+### 行数の制限 {/* #line-clamp */}
 
-Use the `lineClamp` prop to truncate the text after a certain number of lines.
+テキストを指定した行数で切り詰めるには `lineClamp` prop を使います。
 
 <ExampleTabs name="text-with-line-clamp" />
 
 ### Ref {/* #ref */}
 
-Here's how to access the underlying element reference
+内部の要素の参照にアクセスする方法です。
 
 ```tsx
 const Demo = () => {

@@ -1,6 +1,6 @@
 ---
 title: Spinner
-description: Used to provide a visual cue that an action is processing
+description: 処理が進行中であることを視覚的に示すために使います
 links:
   source: components/spinner
   storybook: components-spinner--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="spinner-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Spinner } from "@chakra-ui/react"
@@ -19,61 +19,59 @@ import { Spinner } from "@chakra-ui/react"
 <Spinner />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the spinner.
+スピナーのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="spinner-with-sizes" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color scheme of the spinner.
+スピナーの配色を変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="spinner-with-colors" />
 
-### Custom Color {/* #custom-color */}
+### カスタムカラー {/* #custom-color */}
 
-Use the `color` prop to pass a custom color to the spinner.
+スピナーに独自の色を指定するには `color` prop を使います。
 
 <ExampleTabs name="spinner-custom-color" />
 
-### Track Color {/* #track-color */}
+### トラックの色 {/* #track-color */}
 
-Use the `--spinner-track-color` variable to change the color of the spinner's
-track.
+スピナーのトラックの色を変えるには `--spinner-track-color` 変数を使います。
 
 <ExampleTabs name="spinner-with-track-color" />
 
-### Custom Speed {/* #custom-speed */}
+### カスタムスピード {/* #custom-speed */}
 
-Use the `animationDuration` prop to change the speed of the spinner.
+スピナーの回転速度を変えるには `animationDuration` prop を使います。
 
 <ExampleTabs name="spinner-with-custom-speed" />
 
-### Thickness {/* #thickness */}
+### 太さ {/* #thickness */}
 
-Use the `borderWidth` prop to change the thickness of the spinner.
+スピナーの太さを変えるには `borderWidth` prop を使います。
 
 <ExampleTabs name="spinner-with-custom-thickness" />
 
-### Custom Indicator {/* #custom-indicator */}
+### カスタムインジケーター {/* #custom-indicator */}
 
-Use the `asChild` prop to render a custom icon as the spinner.
+独自のアイコンをスピナーとして表示するには `asChild` prop を使います。
 
 <ExampleTabs name="spinner-with-custom-indicator" />
 
-### Label {/* #label */}
+### ラベル {/* #label */}
 
-Compose the spinner with a label to provide additional context.
+スピナーにラベルを組み合わせて、補足情報を提供します。
 
 <ExampleTabs name="spinner-with-label" />
 
-### Overlay {/* #overlay */}
+### オーバーレイ {/* #overlay */}
 
-Compose spinner with the `AbsoluteCenter` component to overlay the spinner on
-top of another component.
+スピナーを `AbsoluteCenter` コンポーネントと組み合わせて、別のコンポーネントの上にスピナーを重ねて表示します。
 
 <ExampleTabs name="spinner-with-overlay" />
 

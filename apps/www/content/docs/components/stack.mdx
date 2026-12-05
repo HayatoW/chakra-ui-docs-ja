@@ -1,16 +1,15 @@
 ---
 title: Stack
-description: Used to layout its children in a vertical or horizontal stack.
+description: 子要素を縦方向または横方向に並べてレイアウトするために使います。
 links:
   source: components/stack
 ---
 
 <ExampleTabs name="stack-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-By default, Stack applies `flex-direction: column` and `gap: 8px` to its
-children.
+デフォルトでは、Stack は子要素に `flex-direction: column` と `gap: 8px` を適用します。
 
 ```jsx
 import { HStack, Stack, VStack } from "@chakra-ui/react"
@@ -23,35 +22,34 @@ import { HStack, Stack, VStack } from "@chakra-ui/react"
 </Stack>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Horizontal {/* #horizontal */}
+### 横方向 {/* #horizontal */}
 
-Use the `direction` prop to change the direction of the stack.
+スタックの方向を変えるには `direction` prop を使います。
 
 <ExampleTabs name="stack-horizontal" />
 
 ### HStack {/* #hstack */}
 
-Alternatively, you can use the `HStack` to create a horizontal stack and align
-its children horizontally.
+または、`HStack` を使って横方向のスタックを作成し、子要素を横に並べることもできます。
 
 <ExampleTabs name="stack-with-hstack" />
 
 ### VStack {/* #vstack */}
 
-Use the `VStack` to create a vertical stack and align its children vertically.
+`VStack` を使うと、縦方向のスタックを作成し、子要素を縦に並べられます。
 
 <ExampleTabs name="stack-with-vstack" />
 
-### Separator {/* #separator */}
+### セパレーター {/* #separator */}
 
-Use the `separator` prop to add a separator between the stack items.
+スタックの各アイテムの間にセパレーターを追加するには `separator` prop を使います。
 
 <ExampleTabs name="stack-with-separator" />
 
-### Responsive Direction {/* #responsive-direction */}
+### レスポンシブな方向 {/* #responsive-direction */}
 
-Use the `direction` prop to change the direction of the stack responsively.
+`direction` prop を使うと、スタックの方向をレスポンシブに変えられます。
 
 <ExampleTabs name="stack-with-responsive-direction" />

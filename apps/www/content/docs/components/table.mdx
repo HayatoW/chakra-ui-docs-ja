@@ -1,6 +1,6 @@
 ---
 title: Table
-description: Used to display data in a tabular format.
+description: データを表形式で表示するために使います。
 links:
   source: components/table
   storybook: components-table--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="table-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Table } from "@chakra-ui/react"
@@ -36,125 +36,115 @@ import { Table } from "@chakra-ui/react"
 </Table.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the table.
+テーブルのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="table-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the table.
+テーブルの見た目を変えるには `variant` prop を使います。
 
 <ExampleTabs name="table-with-variants" />
 
-### Striped {/* #striped */}
+### ストライプ {/* #striped */}
 
-Use the `striped` prop to add zebra-stripes to the table.
+テーブルにゼブラストライプを付けるには `striped` prop を使います。
 
 <ExampleTabs name="table-with-striped" />
 
-### Caption {/* #caption */}
+### キャプション {/* #caption */}
 
-Use the `Table.Caption` component to add a caption to the table.
+テーブルにキャプションを追加するには `Table.Caption` コンポーネントを使います。
 
 <ExampleTabs name="table-with-caption" />
 
-### Caption Top {/* #caption-top */}
+### 上部のキャプション {/* #caption-top */}
 
-Use the `side` prop on `Table.Caption` to position the caption at the top of the
-table.
+キャプションをテーブルの上部に配置するには、`Table.Caption` に `side` prop を指定します。
 
 <ExampleTabs name="table-with-caption-top" />
 
-### Column Border {/* #column-border */}
+### 列の境界線 {/* #column-border */}
 
-Use the `showColumnBorder` prop to add borders between columns.
+列の間に境界線を追加するには `showColumnBorder` prop を使います。
 
 <ExampleTabs name="table-with-column-border" />
 
-### Overflow {/* #overflow */}
+### オーバーフロー {/* #overflow */}
 
-Render the `Table.ScrollArea` component to enable horizontal scrolling.
+横スクロールを有効にするには `Table.ScrollArea` コンポーネントを描画します。
 
 <ExampleTabs name="table-with-overflow" />
 
-### Sticky Header {/* #sticky-header */}
+### 固定ヘッダー {/* #sticky-header */}
 
-Use the `stickyHeader` prop to make the table header sticky.
+テーブルのヘッダーを固定するには `stickyHeader` prop を使います。
 
 <ExampleTabs name="table-with-sticky-header" />
 
-### Sticky Column {/* #sticky-column */}
+### 固定列 {/* #sticky-column */}
 
-Here's an example what uses `data-sticky` attributes to make table columns
-sticky during horizontal scrolling.
+`data-sticky` 属性を使って、横スクロール中にテーブルの列を固定する例です。
 
 <ExampleTabs name="table-with-sticky-column" />
 
-### Sticky Header and Column {/* #sticky-header-and-column */}
+### 固定ヘッダーと固定列 {/* #sticky-header-and-column */}
 
-Combine `stickyHeader` with `data-sticky` attributes to create a table with both
-a sticky header and sticky columns. When using both features together, ensure
-the header row has a higher z-index to keep sticky column headers visible.
+`stickyHeader` と `data-sticky` 属性を組み合わせると、ヘッダーと列の両方が固定されたテーブルを作成できます。両方の機能を併用する場合は、固定列のヘッダーが見えたままになるように、ヘッダー行の z-index を高くしてください。
 
 <ExampleTabs name="table-with-sticky-header-and-column" />
 
-### Highlight on Hover {/* #highlight-on-hover */}
+### ホバー時のハイライト {/* #highlight-on-hover */}
 
-Use the `interactive` prop to highlight rows on hover.
+ホバー時に行をハイライトするには `interactive` prop を使います。
 
 <ExampleTabs name="table-with-interactive" />
 
-### Pagination {/* #pagination */}
+### ページネーション {/* #pagination */}
 
-Here's an example of how to compose a table with pagination.
+テーブルとページネーションを組み合わせる例です。
 
 <ExampleTabs name="table-with-pagination" />
 
-### Selection {/* #selection */}
+### 選択 {/* #selection */}
 
-Here's an example of how to add row selection with checkboxes to your table.
+チェックボックスによる行の選択をテーブルに追加する例です。
 
 <ExampleTabs name="table-with-selection" />
 
-### Action Bar {/* #action-bar */}
+### アクションバー {/* #action-bar */}
 
-Here's an example of how to compose a table with an action bar and checkboxes.
-This is useful for showing actions for selected table rows.
+テーブルとアクションバー、チェックボックスを組み合わせる例です。選択したテーブルの行に対するアクションを表示するのに便利です。
 
 <ExampleTabs name="table-with-selection-action-bar" />
 
-### Column Group {/* #column-group */}
+### 列グループ {/* #column-group */}
 
-Use the `Table.ColumnGroup` component to distribute the column widths using the
-html `colgroup` element.
+HTML の `colgroup` 要素を使って列の幅を割り当てるには `Table.ColumnGroup` コンポーネントを使います。
 
 :::warning
 
-The only prop that works for this component is `htmlWidth`
+このコンポーネントで機能する prop は `htmlWidth` だけです
 
 :::
 
 <ExampleTabs name="table-with-column-group" />
 
-### Native Mode {/* #native-mode */}
+### ネイティブモード {/* #native-mode */}
 
-Use the `native` prop to render table descendants using native HTML elements
-(`<thead>`, `<tbody>`, `<tr>`, `<td>`, `<th>`) instead of Chakra's styled
-components.
+`native` prop を使うと、テーブルの子孫要素を Chakra のスタイル付きコンポーネントではなく、ネイティブの HTML 要素（`<thead>`、`<tbody>`、`<tr>`、`<td>`、`<th>`）で描画します。
 
-> This is a great way to improve performance for large tables by eliminating the
-> runtime styling and React Context overhead.
+> 実行時のスタイリングと React Context のオーバーヘッドがなくなるため、大きなテーブルのパフォーマンスを改善するのに最適な方法です。
 
 <ExampleTabs name="table-with-native" />
 
 ### TanStack Table {/* #tanstack-table */}
 
-Chakra UI works seamlessly with
-[TanStack Table](https://tanstack.com/table/latest) for advanced table features.
+Chakra UI は [TanStack Table](https://tanstack.com/table/latest) とスムーズに連携し、高度なテーブル機能を実現できます。
 
 <ExampleTabs name="table-with-tanstack" />
 
@@ -164,9 +154,8 @@ Chakra UI works seamlessly with
 
 <PropTable component="Table" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Table` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Table` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="table-explorer-demo" />
