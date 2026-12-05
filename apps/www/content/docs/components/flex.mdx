@@ -1,13 +1,13 @@
 ---
 title: Flex
-description: Used to manage flex layouts
+description: フレックスレイアウトを扱うために使います。
 links:
   source: components/flex
 ---
 
 <ExampleTabs name="flex-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Flex, Spacer } from "@chakra-ui/react"
@@ -20,50 +20,47 @@ import { Flex, Spacer } from "@chakra-ui/react"
 </Flex>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Direction {/* #direction */}
+### 方向 {/* #direction */}
 
-Use the `direction` or `flexDirection` prop to change the direction of the flex
+フレックスの方向を変更するには `direction` または `flexDirection` prop を使います。
 
 <ExampleTabs name="flex-with-direction" />
 
-### Align {/* #align */}
+### 配置（交差軸） {/* #align */}
 
-Use the `align` or `alignItems` prop to align the children along the cross axis.
+子要素を交差軸に沿って配置するには `align` または `alignItems` prop を使います。
 
 <ExampleTabs name="flex-with-align" />
 
-### Justify {/* #justify */}
+### 配置（主軸） {/* #justify */}
 
-Use the `justify` or `justifyContent` prop to align the children along the main
-axis.
+子要素を主軸に沿って配置するには `justify` または `justifyContent` prop を使います。
 
 <ExampleTabs name="flex-with-justify" />
 
-### Order {/* #order */}
+### 順序 {/* #order */}
 
-Use the `order` prop to change the order of the children.
+子要素の順序を変更するには `order` prop を使います。
 
 <ExampleTabs name="flex-with-order" />
 
-### Auto Margin {/* #auto-margin */}
+### 自動マージン {/* #auto-margin */}
 
-Apply margin to a flex item to push it away from its siblings.
+フレックスアイテムにマージンを適用して、兄弟要素から押し離します。
 
 <ExampleTabs name="flex-with-auto-margin" />
 
 ### Spacer {/* #spacer */}
 
-Use the `Spacer` component to create flexible space between flex items. It will
-expand to fill all available space, pushing items to opposite ends.
+フレックスアイテムの間に伸縮するスペースを作るには `Spacer` コンポーネントを使います。利用可能なスペースいっぱいに広がり、アイテムを両端に押しやります。
 
 <ExampleTabs name="flex-with-spacer" />
 
-### Wrap {/* #wrap */}
+### 折り返し {/* #wrap */}
 
-Use the `wrap` or `flexWrap` prop to wrap the children when they overflow the
-parent.
+子要素が親要素からはみ出すときに折り返すには `wrap` または `flexWrap` prop を使います。
 
 <ExampleTabs name="flex-with-wrap" />
 

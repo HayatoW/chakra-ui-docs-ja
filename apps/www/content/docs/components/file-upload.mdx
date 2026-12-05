@@ -1,6 +1,6 @@
 ---
 title: File Upload
-description: Used to select and upload files from their device.
+description: デバイスからファイルを選択してアップロードするために使います。
 links:
   source: components/file-upload
   storybook: components-file-upload--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="file-upload-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { FileUpload } from "@chakra-ui/react"
@@ -35,16 +35,15 @@ import { FileUpload } from "@chakra-ui/react"
 </FileUpload.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `FileUpload` component also provides a set of shortcuts for common use
-cases.
+`FileUpload` コンポーネントには、よくあるユースケースのためのショートカットも用意されています。
 
 ### FileUploadItems {/* #fileuploaditems */}
 
-By default, the `FileUploadItems` shortcut renders the list of uploaded files.
+デフォルトでは、`FileUploadItems` ショートカットはアップロードされたファイルのリストをレンダリングします。
 
-This works:
+次のように書くことができます。
 
 ```tsx
 <FileUpload.ItemGroup>
@@ -63,8 +62,7 @@ This works:
 </FileUpload.ItemGroup>
 ```
 
-This might be more concise, if you don't need to customize the file upload
-items:
+ファイルアップロードの項目をカスタマイズする必要がなければ、次のように書くとより簡潔です。
 
 ```tsx
 <FileUpload.ItemGroup>
@@ -74,14 +72,13 @@ items:
 
 ### FileUploadList {/* #fileuploadlist */}
 
-The `FileUploadList` shortcut renders the list of uploaded files. It composes
-the `FileUpload.ItemGroup` and `FileUpload.Items` components.
+`FileUploadList` ショートカットは、アップロードされたファイルのリストをレンダリングします。`FileUpload.ItemGroup` と `FileUpload.Items` コンポーネントを組み合わせたものです。
 
 ```tsx
 <FileUpload.List />
 ```
 
-is the same as:
+これは次と同じです。
 
 ```tsx
 <FileUpload.ItemGroup>
@@ -89,82 +86,75 @@ is the same as:
 </FileUpload.ItemGroup>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Accepted Files {/* #accepted-files */}
+### 受け付けるファイル {/* #accepted-files */}
 
-Define the accepted files for upload using the `accept` prop.
+`accept` prop を使って、アップロードで受け付けるファイルを定義します。
 
 <ExampleTabs name="file-upload-accepted-files" />
 
-### Multiple Files {/* #multiple-files */}
+### 複数のファイル {/* #multiple-files */}
 
-Upload multiple files at once by using the `maxFiles` prop.
+`maxFiles` prop を使うと、複数のファイルを一度にアップロードできます。
 
 <ExampleTabs name="file-upload-multiple" />
 
-### Custom Preview {/* #custom-preview */}
+### カスタムプレビュー {/* #custom-preview */}
 
-Here's an example of how to show a custom image preview for files.
+ファイルのカスタム画像プレビューを表示する例です。
 
 <ExampleTabs name="file-upload-custom-preview" />
 
-### Directory {/* #directory */}
+### ディレクトリ {/* #directory */}
 
-Use the `directory` prop to allow selecting a directory instead of a file.
+ファイルの代わりにディレクトリを選択できるようにするには `directory` prop を使います。
 
 <ExampleTabs name="file-upload-directory" />
 
-### Media Capture {/* #media-capture */}
+### メディアキャプチャ {/* #media-capture */}
 
-Use the `capture` prop to select and upload files from different environments
-and media types.
+さまざまな環境やメディアの種類からファイルを選択してアップロードするには `capture` prop を使います。
 
-> **Note:** This is
-> [not fully supported](https://caniuse.com/mdn-api_htmlinputelement_capture) in
-> all browsers.
+> **注意:** この機能は、すべてのブラウザで[完全にはサポートされていません](https://caniuse.com/mdn-api_htmlinputelement_capture)。
 
 <ExampleTabs name="file-upload-media-capture" />
 
-### Dropzone {/* #dropzone */}
+### ドロップゾーン {/* #dropzone */}
 
-Drop multiple files inside the dropzone and use the `maxFiles` prop to set the
-number of files that can be uploaded at once.
+ドロップゾーンに複数のファイルをドロップできます。一度にアップロードできるファイルの数は `maxFiles` prop で設定します。
 
 <ExampleTabs name="file-upload-with-dropzone" />
 
-### Conditional Dropzone {/* #conditional-dropzone */}
+### 条件付きのドロップゾーン {/* #conditional-dropzone */}
 
-Hide the dropzone when the maximum number of files has been reached by using
-`useFileUploadContext` to access the accepted files count.
+`useFileUploadContext` で受け付けたファイルの数を取得し、ファイル数が上限に達したらドロップゾーンを非表示にします。
 
 <ExampleTabs name="file-upload-with-conditional-dropzone" />
 
-### Input {/* #input */}
+### 入力欄 {/* #input */}
 
-Use the `FileInput` component to create a trigger that looks like a text input.
+テキスト入力欄のような見た目のトリガーを作成するには `FileInput` コンポーネントを使います。
 
 <ExampleTabs name="file-upload-with-input" />
 
-### Clearable {/* #clearable */}
+### クリア可能 {/* #clearable */}
 
-Here's an example of a clearable file upload input.
+クリアできるファイルアップロード入力欄の例です。
 
 <ExampleTabs name="file-upload-with-input-clear" />
 
-### Pasting Files {/* #pasting-files */}
+### ファイルの貼り付け {/* #pasting-files */}
 
-Here's an example of handling files pasted from the clipboard.
+クリップボードから貼り付けられたファイルを扱う例です。
 
 <ExampleTabs name="file-upload-with-paste-event" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the file upload is to use the `RootProvider`
-component and the `useFileUpload` store hook.
+ファイルアップロードを制御する別の方法として、`RootProvider` コンポーネントと `useFileUpload` ストアフックを使う方法があります。
 
-This way you can access the file upload state and methods from outside the file
-upload.
+この方法では、ファイルアップロードの外側からその状態やメソッドにアクセスできます。
 
 <ExampleTabs name="file-upload-with-store" />
 
@@ -174,9 +164,8 @@ upload.
 
 <PropTable component="FileUpload" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `File Upload` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`File Upload` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="file-upload-explorer-demo" />

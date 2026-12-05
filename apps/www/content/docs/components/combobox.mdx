@@ -1,9 +1,6 @@
 ---
 title: Combobox
-description:
-  A versatile input component that combines a text input with a listbox,
-  allowing users to filter a list of options and select single or multiple
-  values.
+description: テキスト入力とリストボックスを組み合わせた多用途な入力コンポーネントで、ユーザーは選択肢のリストを絞り込み、1 つまたは複数の値を選択できます。
 links:
   source: components/combobox
   storybook: components-combobox--basic
@@ -13,7 +10,7 @@ links:
 
 <ExampleTabs name="combobox-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Combobox } from "@chakra-ui/react"
@@ -45,75 +42,63 @@ import { Combobox } from "@chakra-ui/react"
 </Combobox.Root>
 ```
 
-To setup combobox, you need to import the following hooks:
+Combobox をセットアップするには、次のフックをインポートする必要があります。
 
-- `useListCollection`: Used to manage the
-  [list collection](https://ark-ui.com/docs/collections/list-collection) in the
-  combobox, providing helpful methods for filtering and mutating the list.
+- `useListCollection`: Combobox の[リストコレクション](https://ark-ui.com/docs/collections/list-collection)を管理するために使います。リストの絞り込みや変更に役立つメソッドを提供します。
 
-- `useFilter`: Used to provide the filtering logic for the combobox based on
-  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator)
-  APIs.
+- `useFilter`: [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) API に基づいて、Combobox の絞り込みロジックを提供するために使います。
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Basic {/* #basic */}
+### 基本 {/* #basic */}
 
-The basic combobox provides a searchable dropdown with single selection.
+基本の Combobox は、1 つだけ選択できる検索可能なドロップダウンを提供します。
 
 <ExampleTabs name="combobox-basic" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `Combobox.Root` to change the size of the combobox.
+Combobox のサイズを変更するには、`Combobox.Root` に `size` prop を渡します。
 
 <ExampleTabs name="combobox-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Pass the `variant` prop to the `Combobox.Root` to change the appearance of the
-combobox.
+Combobox の見た目を変更するには、`Combobox.Root` に `variant` prop を渡します。
 
 <ExampleTabs name="combobox-with-variants" />
 
-### Multiple {/* #multiple */}
+### 複数選択 {/* #multiple */}
 
-Pass the `multiple` prop to the `Combobox.Root` to enable multiple selection.
-This allows users to select multiple items from the list.
+複数選択を有効にするには、`Combobox.Root` に `multiple` prop を渡します。これにより、ユーザーはリストから複数の項目を選択できます。
 
-> When this is set, the combobox will always clear the input value when an item
-> is selected.
+> これを設定すると、項目が選択されたときに Combobox は常に入力値をクリアします。
 
 <ExampleTabs name="combobox-with-multiple" />
 
-### Async Loading {/* #async-loading */}
+### 非同期の読み込み {/* #async-loading */}
 
-Here's an example of loading the `collection` asynchronously as users type,
-perfect for API-driven search interfaces.
+ユーザーの入力に合わせて `collection` を非同期に読み込む例です。API を使った検索インターフェースに最適です。
 
 <ExampleTabs name="combobox-with-async-content" />
 
-### Highlight Matching Text {/* #highlight-matching-text */}
+### 一致するテキストのハイライト {/* #highlight-matching-text */}
 
-Here's an example of composing the `Combobox.Item` and `Highlight` components to
-highlight matching text in search results.
+`Combobox.Item` と `Highlight` コンポーネントを組み合わせて、検索結果で一致するテキストをハイライトする例です。
 
 <ExampleTabs name="combobox-with-highlight" />
 
-### Open on Click {/* #open-on-click */}
+### クリックで開く {/* #open-on-click */}
 
-Use the `openOnClick` prop to open the combobox when the user clicks on the
-input.
+ユーザーが入力欄をクリックしたときに Combobox を開くには `openOnClick` prop を使います。
 
 <ExampleTabs name="combobox-open-on-click" />
 
-### Custom Objects {/* #custom-objects */}
+### カスタムオブジェクト {/* #custom-objects */}
 
-By default, the combobox collection expects an array of objects with `label` and
-`value` properties. In some cases, you may need to deal with custom objects.
+デフォルトでは、Combobox のコレクションは `label` と `value` プロパティを持つオブジェクトの配列を想定しています。場合によっては、カスタムオブジェクトを扱う必要があるかもしれません。
 
-Use the `itemToString` and `itemToValue` props to map the custom object to the
-required interface.
+`itemToString` と `itemToValue` props を使って、カスタムオブジェクトを必要なインターフェースに対応付けます。
 
 ```tsx
 const items = [
@@ -135,10 +120,9 @@ const { collection } = useListCollection({
 
 <ExampleTabs name="combobox-with-custom-object" />
 
-### Minimum Characters {/* #minimum-characters */}
+### 最小文字数 {/* #minimum-characters */}
 
-Use the `openOnChange` prop to set a minimum number of characters before
-filtering the list.
+リストの絞り込みを始めるまでの最小文字数を設定するには `openOnChange` prop を使います。
 
 ```tsx
 <Combobox.Root openOnChange={(e) => e.inputValue.length > 2} />
@@ -148,45 +132,37 @@ filtering the list.
 
 ### Field {/* #field */}
 
-Compose the `Combobox` component with the `Field` component to wrap the combobox
-in a form field. Useful for form layouts.
+`Combobox` コンポーネントを `Field` コンポーネントと組み合わせて、Combobox をフォームフィールドで囲みます。フォームのレイアウトに便利です。
 
 <ExampleTabs name="combobox-with-field" />
 
-### Form + Custom Object {/* #form--custom-object */}
+### フォームとカスタムオブジェクト {/* #form--custom-object */}
 
-When working with custom objects in forms, you often need to submit the
-programmatic value rather than the display value. This example shows how to
-combine custom object mapping with form submission using a hidden input.
+フォームでカスタムオブジェクトを扱うときは、表示用の値ではなくプログラム上の値を送信する必要があることがよくあります。この例では、隠し入力欄を使って、カスタムオブジェクトの対応付けとフォームの送信を組み合わせる方法を示します。
 
-The key is using `itemToValue` to define what gets submitted, while
-`itemToString` controls what users see. A hidden input captures the programmatic
-value for form submission.
+ポイントは、`itemToValue` で送信される値を定義し、`itemToString` でユーザーに表示される内容を制御することです。隠し入力欄が、フォームの送信用にプログラム上の値を保持します。
 
-> In this example, users see "🇺🇸 United States" but the form submits "US".
+> この例では、ユーザーには「🇺🇸 United States」と表示されますが、フォームは「US」を送信します。
 
 <ExampleTabs name="combobox-with-form-submit" />
 
 ### Hook Form {/* #hook-form */}
 
-This example demonstrates how to integrate the Combobox with React Hook Form
-using the `Controller` component. The form automatically receives the item's
-`value` property without needing a hidden input.
+この例では、`Controller` コンポーネントを使って Combobox を React Hook Form と統合する方法を示します。隠し入力欄がなくても、フォームは項目の `value` プロパティを自動的に受け取ります。
 
-Users see "React" but the form receives "react".
+ユーザーには「React」と表示されますが、フォームは「react」を受け取ります。
 
 <ExampleTabs name="combobox-with-hook-form" />
 
-### Disabled State {/* #disabled-state */}
+### 無効な状態 {/* #disabled-state */}
 
-Pass the `disabled` prop to the `Combobox.Root` to disable the entire combobox.
+Combobox 全体を無効にするには、`Combobox.Root` に `disabled` prop を渡します。
 
 <ExampleTabs name="combobox-with-disabled" />
 
-### Disabled Item {/* #disabled-item */}
+### 無効な項目 {/* #disabled-item */}
 
-Disable specific items in the dropdown, add the `disabled` prop to the
-collection item.
+ドロップダウン内の特定の項目を無効にするには、コレクションの項目に `disabled` prop を追加します。
 
 ```tsx {2}
 const items = [
@@ -204,27 +180,25 @@ const { collection } = useListCollection({
 
 ### Input Group {/* #input-group */}
 
-Combine with InputGroup to add icons or other elements.
+InputGroup と組み合わせて、アイコンなどの要素を追加します。
 
 <ExampleTabs name="combobox-with-input-group" />
 
-### Invalid {/* #invalid */}
+### 不正な値 {/* #invalid */}
 
-Pass the `invalid` prop to the `Combobox.Root` to show the error state.
+エラー状態を表示するには、`Combobox.Root` に `invalid` prop を渡します。
 
 <ExampleTabs name="combobox-with-invalid" />
 
-### Controlled Value {/* #controlled-value */}
+### 値の制御 {/* #controlled-value */}
 
-Use the `value` and `onValueChange` props to control the combobox's value
-programmatically.
+Combobox の値をプログラムから制御するには `value` と `onValueChange` props を使います。
 
 <ExampleTabs name="combobox-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the combobox is to use the `Combobox.RootProvider`
-component and the `useCombobox` store hook.
+Combobox を制御する別の方法として、`Combobox.RootProvider` コンポーネントと `useCombobox` ストアフックを使う方法があります。
 
 ```tsx
 import { Combobox, useCombobox } from "@chakra-ui/react"
@@ -238,43 +212,37 @@ function Demo() {
 }
 ```
 
-This way you can access the combobox state and methods from outside the
-combobox.
+この方法では、Combobox の外側から Combobox の状態やメソッドにアクセスできます。
 
 <ExampleTabs name="combobox-with-store" />
 
-### Controlled Open {/* #controlled-open */}
+### 開閉状態の制御 {/* #controlled-open */}
 
-Use the `open` and `onOpenChange` props to control the combobox's open state
-programmatically.
+Combobox の開閉状態をプログラムから制御するには `open` と `onOpenChange` props を使います。
 
 <ExampleTabs name="combobox-open-controlled" />
 
-### Limit Large Datasets {/* #limit-large-datasets */}
+### 大規模なデータセットの制限 {/* #limit-large-datasets */}
 
-The recommended way of managing large lists is to use the `limit` property on
-the `useListCollection` hook. This will limit the number of rendered items in
-the DOM to improve performance.
+大きなリストを扱う場合は、`useListCollection` フックの `limit` プロパティを使う方法をおすすめします。これにより、DOM にレンダリングされる項目の数が制限され、パフォーマンスが向上します。
 
 <ExampleTabs name="combobox-with-limit" />
 
-### Virtualization {/* #virtualization */}
+### 仮想化 {/* #virtualization */}
 
-Alternatively, you can leverage virtualization from the
-`@tanstack/react-virtual` package to render large datasets efficiently.
+別の方法として、`@tanstack/react-virtual` パッケージの仮想化を活用して、大規模なデータセットを効率よくレンダリングすることもできます。
 
 <ExampleTabs name="combobox-virtualized" />
 
-### Links {/* #links */}
+### リンク {/* #links */}
 
-Use the `asChild` prop to render the combobox items as links.
+Combobox の項目をリンクとしてレンダリングするには `asChild` prop を使います。
 
 <ExampleTabs name="combobox-with-links" />
 
-For custom router links, you can customize the `navigate` prop on the
-`Combobox.Root` component.
+カスタムのルーターリンクを使う場合は、`Combobox.Root` コンポーネントの `navigate` prop をカスタマイズできます。
 
-Here's an example of using the Tanstack Router.
+Tanstack Router を使う例です。
 
 ```tsx {8-10}
 import { Combobox } from "@chakra-ui/react"
@@ -294,38 +262,33 @@ function Demo() {
 }
 ```
 
-### Rehydrate Value {/* #rehydrate-value */}
+### 値の復元 {/* #rehydrate-value */}
 
-In some cases, where a combobox has a `defaultValue` but the collection is not
-loaded yet, here's an example of how to rehydrate the value and populate the
-input value.
+Combobox に `defaultValue` があるのにコレクションがまだ読み込まれていない場合に、値を復元して入力値を設定する例です。
 
 <ExampleTabs name="combobox-rehydrate-value" />
 
-### Custom Item {/* #custom-item */}
+### カスタム項目 {/* #custom-item */}
 
-Customize the appearance of items in the dropdown with your own components.
+独自のコンポーネントを使って、ドロップダウン内の項目の見た目をカスタマイズします。
 
 <ExampleTabs name="combobox-with-custom-item" />
 
-### Custom Filter {/* #custom-filter */}
+### カスタムフィルター {/* #custom-filter */}
 
-Here's an example of a custom filter that matches multiple properties of an
-item.
+項目の複数のプロパティに一致させるカスタムフィルターの例です。
 
 <ExampleTabs name="combobox-with-custom-filter" />
 
-### Custom Animation {/* #custom-animation */}
+### カスタムアニメーション {/* #custom-animation */}
 
-To customize the animation of the combobox, pass the `_open` and `_closed` prop
-to the `Combobox.Content` component.
+Combobox のアニメーションをカスタマイズするには、`Combobox.Content` コンポーネントに `_open` と `_closed` prop を渡します。
 
 <ExampleTabs name="combobox-with-custom-animation" />
 
-### Open From Dialog {/* #open-from-dialog */}
+### ダイアログから開く {/* #open-from-dialog */}
 
-To use the combobox within a dialog or popover component, avoid wrapping the
-`Combobox.Positioner` within the `Portal`.
+ダイアログやポップオーバーのコンポーネントの中で Combobox を使うときは、`Combobox.Positioner` を `Portal` で囲まないようにします。
 
 ```diff
 -<Portal>
@@ -337,12 +300,10 @@ To use the combobox within a dialog or popover component, avoid wrapping the
 -</Portal>
 ```
 
-If you use a `Dialog` and have set `scrollBehavior="inside"`, you need to:
+`Dialog` を使っていて `scrollBehavior="inside"` を設定している場合は、次の対応が必要です。
 
-- Set the combobox positioning to `fixed` to avoid the combobox from being
-  clipped by the dialog.
-- Set `hideWhenDetached` to `true` to hide the combobox when the trigger is
-  scrolled out of view.
+- Combobox がダイアログで切り取られないように、Combobox の配置を `fixed` に設定する。
+- トリガーがスクロールで見えなくなったときに Combobox を非表示にするため、`hideWhenDetached` を `true` に設定する。
 
 ```tsx
 <Combobox.Root positioning={{ strategy: "fixed", hideWhenDetached: true }}>
@@ -352,24 +313,19 @@ If you use a `Dialog` and have set `scrollBehavior="inside"`, you need to:
 
 <ExampleTabs name="combobox-open-from-popover" />
 
-### Creatable {/* #creatable */}
+### 作成可能 {/* #creatable */}
 
-Here's an example of how to allow users to create new options by typing values
-that don't exist in the list. It uses the `useCombobox` and
-`Combobox.RootProvider` components for smoother integration and management.
+リストに存在しない値を入力して、ユーザーが新しい選択肢を作成できるようにする例です。よりスムーズな統合と管理のために、`useCombobox` と `Combobox.RootProvider` コンポーネントを使っています。
 
-> **Note:** This example is not fully tested. Feel free to use it as a starting
-> point and improve it according to your needs.
+> **注意:** この例は十分にテストされていません。出発点として自由に使い、必要に応じて改良してください。
 
 <ExampleTabs name="combobox-with-createable" />
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Controlling the value {/* #controlling-the-value */}
+### 値の制御 {/* #controlling-the-value */}
 
-Use `value` and `onValueChange` for controlled mode. When changing the value
-externally (e.g. form reset, sync) with filtering enabled, the input can show
-empty if the selected item is filtered out. Call `reset()` before updating:
+制御モードでは `value` と `onValueChange` を使います。絞り込みが有効な状態で値を外部から変更する（フォームのリセットや同期など）と、選択された項目が絞り込みで除外されている場合、入力欄が空で表示されることがあります。更新する前に `reset()` を呼び出してください。
 
 ```tsx
 const { collection, filter, reset } = useListCollection({
@@ -394,9 +350,8 @@ const setValueWithReset = (v: string[]) => {
 
 <PropTable component="Combobox" part="Item" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Combobox` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Combobox` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="combobox-explorer-demo" />

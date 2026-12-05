@@ -1,7 +1,6 @@
 ---
 title: Color Picker
-description:
-  Used to select colors from a color area or a set of defined swatches
+description: カラーエリアや定義済みのスウォッチから色を選択するために使います。
 links:
   source: components/color-picker
   storybook: components-color-picker--basic
@@ -11,7 +10,7 @@ links:
 
 <ExampleTabs name="color-picker-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { ColorPicker } from "@chakra-ui/react"
@@ -40,17 +39,17 @@ import { ColorPicker } from "@chakra-ui/react"
 </ColorPicker.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
 ### ColorPicker.ChannelSlider {/* #colorpickerchannelslider */}
 
-This component renders the slider track, thumb and transparency grid.
+このコンポーネントは、スライダーのトラック、つまみ、透明度のグリッドをレンダリングします。
 
 ```tsx
 <ColorPicker.ChannelSlider />
 ```
 
-is the same as:
+これは次と同じです。
 
 ```tsx
 <ColorPicker.ChannelSlider>
@@ -62,7 +61,7 @@ is the same as:
 
 ### ColorPicker.Sliders {/* #colorpickersliders */}
 
-This is a shortcut component for the hue and alpha sliders:
+色相とアルファのスライダーのためのショートカットコンポーネントです。
 
 ```tsx
 <Stack>
@@ -73,7 +72,7 @@ This is a shortcut component for the hue and alpha sliders:
 
 ### ColorPicker.Area {/* #colorpickerarea */}
 
-This component renders the color area thumb and background.
+このコンポーネントは、カラーエリアのつまみと背景をレンダリングします。
 
 ```tsx
 <ColorPicker.Area>
@@ -82,7 +81,7 @@ This component renders the color area thumb and background.
 </ColorPicker.Area>
 ```
 
-is the same as:
+これは次と同じです。
 
 ```tsx
 <ColorPicker.Area />
@@ -90,7 +89,7 @@ is the same as:
 
 ### ColorPicker.EyeDropper {/* #colorpickereyedropper */}
 
-This is a shortcut component for:
+次のショートカットコンポーネントです。
 
 ```tsx
 <ColorPicker.EyeDropperTrigger asChild>
@@ -100,153 +99,139 @@ This is a shortcut component for:
 </ColorPicker.EyeDropperTrigger>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the color picker.
+カラーピッカーのサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="color-picker-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the color picker. Values
-can be either `outline` or `subtle`.
+カラーピッカーの見た目のスタイルを変更するには `variant` prop を使います。値は `outline` または `subtle` のいずれかです。
 
 <ExampleTabs name="color-picker-with-variants" />
 
-### Input Only {/* #input-only */}
+### 入力欄のみ {/* #input-only */}
 
-Combine the `ColorPicker.ValueSwatch` and the `ColorPicker.EyeDropper` on the
-`InputGroup` to render a color picker that contains only an input.
+`InputGroup` 上で `ColorPicker.ValueSwatch` と `ColorPicker.EyeDropper` を組み合わせて、入力欄だけのカラーピッカーをレンダリングします。
 
 <ExampleTabs name="color-picker-input-only" />
 
-### Swatch Only {/* #swatch-only */}
+### スウォッチのみ {/* #swatch-only */}
 
-Use the `ColorPicker.SwatchGroup` and `ColorPicker.SwatchTrigger` to render only
-the color swatches.
+カラースウォッチだけをレンダリングするには `ColorPicker.SwatchGroup` と `ColorPicker.SwatchTrigger` を使います。
 
 <ExampleTabs name="color-picker-swatch-only" />
 
-### Trigger Only {/* #trigger-only */}
+### トリガーのみ {/* #trigger-only */}
 
-Compose the color picker to initially show only a trigger using the
-`ColorPicker.ValueSwatch` and `ColorPicker.ValueText`.
-
-<ExampleTabs name="color-picker-trigger-only" />
-
-### Trigger Inside Input {/* #trigger-inside-input */}
-
-Compose the color picker to trigger in input using the `InputGroup` and
-`ColorPickerInput`.
+`ColorPicker.ValueSwatch` と `ColorPicker.ValueText` を使って、最初はトリガーだけを表示するようにカラーピッカーを組み立てます。
 
 <ExampleTabs name="color-picker-trigger-only" />
 
-### Controlled {/* #controlled */}
+### 入力欄の中のトリガー {/* #trigger-inside-input */}
 
-Use the `value` and `onValueChange` props to control the state of the color
-picker.
+`InputGroup` と `ColorPickerInput` を使って、入力欄の中にトリガーを置いたカラーピッカーを組み立てます。
+
+<ExampleTabs name="color-picker-trigger-only" />
+
+### 制御 {/* #controlled */}
+
+カラーピッカーの状態を制御するには `value` と `onValueChange` props を使います。
 
 <ExampleTabs name="color-picker-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the color picker is to use the `RootProvider`
-component and the `useColorPicker` store hook.
+カラーピッカーを制御する別の方法として、`RootProvider` コンポーネントと `useColorPicker` ストアフックを使う方法があります。
 
-This way you can access the color picker state and methods from outside the
-color picker.
+この方法では、カラーピッカーの外側からカラーピッカーの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="color-picker-with-store" />
 
-### Change End {/* #change-end */}
+### 変更の終了 {/* #change-end */}
 
-Use the `onValueChangeEnd` to listen to when the user finishes selecting a
-color, rather than while they are scrubbing or dragging through the color area.
+ユーザーがカラーエリアをなぞったりドラッグしたりしている間ではなく、色の選択を終えたときを検知するには `onValueChangeEnd` を使います。
 
 <ExampleTabs name="color-picker-change-end" />
 
-### Channel Slider {/* #channel-slider */}
+### チャンネルスライダー {/* #channel-slider */}
 
-Combine the `ColorPickerChannelSliders` and the `format` prop to add the
-different color channels to the color picker.
+`ColorPickerChannelSliders` と `format` prop を組み合わせて、カラーピッカーにさまざまなカラーチャンネルを追加します。
 
 <ExampleTabs name="color-picker-channel-slider-only" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to integrate the color picker with `react-hook-form`.
+カラーピッカーを `react-hook-form` と統合する例です。
 
 <ExampleTabs name="color-picker-with-hook-form" />
 
-### Inline {/* #inline */}
+### インライン {/* #inline */}
 
-Here's an example of how to display an inline version of the color picker.
+カラーピッカーをインラインで表示する例です。
 
 <ExampleTabs name="color-picker-inline" />
 
-### Open From Dialog {/* #open-from-dialog */}
+### ダイアログから開く {/* #open-from-dialog */}
 
-To use the color picker within a dialog, avoid portalling the
-`ColorPicker.Positioner` to the document's body.
+ダイアログの中でカラーピッカーを使うときは、`ColorPicker.Positioner` をドキュメントの body にポータルしないようにします。
 
 <ExampleTabs name="color-picker-open-from-dialog" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Pass the `disabled` prop to disable the color picker.
+カラーピッカーを無効にするには `disabled` prop を渡します。
 
 <ExampleTabs name="color-picker-with-disabled" />
 
-### Channel Input {/* #channel-input */}
+### チャンネル入力 {/* #channel-input */}
 
-Use the `ChannelFormat.Select` and `ColorPicker.ChannelInput` to create a color
-picker that allows users to select their preferred channel.
+`ChannelFormat.Select` と `ColorPicker.ChannelInput` を使って、ユーザーが好みのチャンネルを選択できるカラーピッカーを作成します。
 
 <ExampleTabs name="color-picker-with-channel-input" />
 
-### Fit Content {/* #fit-content */}
+### コンテンツに合わせる {/* #fit-content */}
 
-Pass the `data-fit-content` attribute to the `ColorPicker.Trigger` to make it
-fit the content.
+`ColorPicker.Trigger` をコンテンツに合わせたサイズにするには、`data-fit-content` 属性を渡します。
 
 <ExampleTabs name="color-picker-with-fit-content" />
 
-### ReadOnly {/* #readonly */}
+### 読み取り専用 {/* #readonly */}
 
-Use the `readOnly` prop to make the color picker component read-only.
+カラーピッカーコンポーネントを読み取り専用にするには `readOnly` prop を使います。
 
-### Save Swatch {/* #save-swatch */}
+### スウォッチの保存 {/* #save-swatch */}
 
-Here's an example of how to save a selected color as a swatch.
+選択した色をスウォッチとして保存する例です。
 
 <ExampleTabs name="color-picker-with-save-swatch" />
 
-### Swatches {/* #swatches */}
+### スウォッチ {/* #swatches */}
 
-Here's an example of how to combine the color picker with pre-defined swatches.
+カラーピッカーを定義済みのスウォッチと組み合わせる例です。
 
 <ExampleTabs name="color-picker-with-swatches" />
 
-### Swatch and Input {/* #swatch-and-input */}
+### スウォッチと入力欄 {/* #swatch-and-input */}
 
-Here's how to compose a swatch with an input.
-
-<ExampleTabs name="color-picker-with-swatch-and-input" />
-
-### Swatch and Trigger {/* #swatch-and-trigger */}
-
-Here's how to compose a swatch with a trigger.
+スウォッチと入力欄を組み合わせる方法です。
 
 <ExampleTabs name="color-picker-with-swatch-and-input" />
 
-## Guide {/* #guide */}
+### スウォッチとトリガー {/* #swatch-and-trigger */}
 
-### Getting the hex code {/* #getting-the-hex-code */}
+スウォッチとトリガーを組み合わせる方法です。
 
-Use the `onValueChange` callback to get the color value. The `value` object has
-a `toString()` method that accepts different format options.
+<ExampleTabs name="color-picker-with-swatch-and-input" />
+
+## ガイド {/* #guide */}
+
+### 16 進数のカラーコードを取得する {/* #getting-the-hex-code */}
+
+色の値を取得するには `onValueChange` コールバックを使います。`value` オブジェクトには、さまざまな形式のオプションを受け取る `toString()` メソッドがあります。
 
 ```tsx
 <ColorPicker.Root
@@ -261,14 +246,14 @@ a `toString()` method that accepts different format options.
 </ColorPicker.Root>
 ```
 
-You can also access it from the store:
+ストアからアクセスすることもできます。
 
 ```tsx
 const picker = useColorPicker() // or useColorPickerContext()
 const hexValue = picker.value.toString("hex") // "#ff0000"
 ```
 
-The same `toString()` method is available when using `parseColor`:
+`parseColor` を使う場合も、同じ `toString()` メソッドを利用できます。
 
 ```tsx
 import { parseColor } from "@chakra-ui/react"
@@ -284,9 +269,8 @@ console.log(color.toString("rgba")) // "rgba(255, 0, 0, 1)"
 
 <PropTable component="ColorPicker" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Color Picker` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Color Picker` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="color-picker-explorer-demo" />
