@@ -1,58 +1,55 @@
 ---
-title: Using Chakra in TanStack Router
-description: A guide for installing Chakra UI with TanStack Router projects
+title: TanStack Router
+description: TanStack Router プロジェクトに Chakra UI をインストールするためのガイド
 ---
 
-## Templates {/* #templates */}
+## テンプレート {/* #templates */}
 
-Use the TanStack Router template below to get started quickly.
+すぐに使い始めるには、以下の TanStack Router テンプレートを使用してください。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="TanStack Router template"
+  title="TanStack Router テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/tanstack-router"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-> The minimum node version required is Node.20.x
+> 必要な最小 Node バージョンは Node 20.x です。
 
 :::steps
 
-### Create a new project {/* #create-a-new-project */}
+### 新しいプロジェクトの作成 {/* #create-a-new-project */}
 
-Use the TanStack Router Vite template to create a new project, or add TanStack
-Router to an existing Vite project.
+TanStack Router の Vite テンプレートを使用して新しいプロジェクトを作成するか、既存の Vite プロジェクトに TanStack Router を追加します。
 
 ```bash
 npm create vite@latest my-app -- --template react-ts
 cd my-app
 ```
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react @tanstack/react-router
 npm i -D @tanstack/router-plugin @tanstack/router-devtools
 ```
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, in the `tsconfig.app.json` file, make sure the
-`compilerOptions` includes the following:
+TypeScript を使用している場合は、`tsconfig.app.json` ファイルの `compilerOptions` に以下が含まれていることを確認してください。
 
 ```json title="tsconfig.app.json"
 {
@@ -68,9 +65,9 @@ If you're using TypeScript, in the `tsconfig.app.json` file, make sure the
 }
 ```
 
-### Setup Vite config {/* #setup-vite-config */}
+### Vite 設定のセットアップ {/* #setup-vite-config */}
 
-Add the TanStack Router Vite plugin and enable tsconfig path resolution.
+TanStack Router の Vite プラグインを追加し、tsconfig のパス解決を有効にします。
 
 ```ts title="vite.config.ts"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
@@ -85,8 +82,7 @@ export default defineConfig({
 })
 ```
 
-If you're using Vite 7 or lower, install the `vite-tsconfig-paths` plugin
-instead of using `resolve.tsconfigPaths`.
+Vite 7 以下を使用している場合は、`resolve.tsconfigPaths` の代わりに `vite-tsconfig-paths` プラグインをインストールしてください。
 
 ```bash
 npm i -D vite-tsconfig-paths
@@ -104,9 +100,9 @@ export default defineConfig({
 })
 ```
 
-### Setup root route {/* #setup-root-route */}
+### ルートルートのセットアップ {/* #setup-root-route */}
 
-Create a root route that wraps your application with the Chakra `Provider`.
+アプリケーションを Chakra の `Provider` でラップするルートルートを作成します。
 
 ```tsx title="src/routes/__root.tsx"
 import { Provider } from "@/components/ui/provider"
@@ -125,9 +121,9 @@ function RootComponent() {
 }
 ```
 
-### Setup entry point {/* #setup-entry-point */}
+### エントリーポイントのセットアップ {/* #setup-entry-point */}
 
-Create the router instance and render it with `RouterProvider`.
+ルーターインスタンスを作成し、`RouterProvider` でレンダリングします。
 
 ```tsx title="src/main.tsx"
 import { RouterProvider, createRouter } from "@tanstack/react-router"
@@ -150,9 +146,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 )
 ```
 
-### Create your first route {/* #create-your-first-route */}
+### 最初のルートの作成 {/* #create-your-first-route */}
 
-Create a file-based route to start building your UI.
+ファイルベースのルートを作成して、UI の構築を始めましょう。
 
 ```tsx title="src/routes/index.tsx"
 import { Button, HStack } from "@chakra-ui/react"
@@ -172,9 +168,8 @@ function HomePage() {
 }
 ```
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-With the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster with file-based routing from TanStack Router.
+スニペットと Chakra UI のプリミティブコンポーネント、そして TanStack Router のファイルベースルーティングを組み合わせることで、UI をより速く構築できます。
 
 :::

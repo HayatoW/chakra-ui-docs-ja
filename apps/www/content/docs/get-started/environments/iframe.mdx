@@ -1,55 +1,52 @@
 ---
-title: Using Chakra UI in Iframe
-description: A guide for installing and using Chakra UI in an Iframe
+title: Iframe
+description: Iframe 内で Chakra UI をインストールして使用するためのガイド
 ---
 
-Iframes are useful for isolating styles and logic in a separate context. For
-example, you might want to showcase a Chakra component in dedicated sandbox.
+Iframe は、スタイルやロジックを別のコンテキストに分離したい場合に便利です。たとえば、専用のサンドボックス内で Chakra コンポーネントを紹介したい場合などに役立ちます。
 
-## Template {/* #template */}
+## テンプレート {/* #template */}
 
-Use the following template to get started quickly
+すぐに使い始めるには、以下のテンプレートを使用してください。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="Iframe template"
+  title="Iframe テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/iframe"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-> The minimum node version required is Node.20.x
+> 必要な最小 Node バージョンは Node 20.x です。
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react @emotion/cache react-frame-component
 ```
 
-The additional packages used are:
+追加で使用するパッケージは以下のとおりです。
 
-- `react-frame-component` used to create an iframe easily
-- `@emotion/cache` used to create a custom insertion point for styles
+- `react-frame-component`: iframe を簡単に作成するために使用します
+- `@emotion/cache`: スタイルのカスタム挿入ポイントを作成するために使用します
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, you need to update the `compilerOptions` in the
-tsconfig file to include the following options:
+TypeScript を使用している場合は、tsconfig ファイルの `compilerOptions` を更新して以下のオプションを含める必要があります。
 
 ```json
 {
@@ -64,10 +61,9 @@ tsconfig file to include the following options:
 }
 ```
 
-### Setup Iframe {/* #setup-iframe */}
+### Iframe のセットアップ {/* #setup-iframe */}
 
-Create a `components/ui/iframe-provider.tsx` file to setup the iframe using the
-`react-frame-component` package.
+`components/ui/iframe-provider.tsx` ファイルを作成し、`react-frame-component` パッケージを使って iframe をセットアップします。
 
 ```tsx title="components/ui/iframe-provider.tsx"
 import {
@@ -117,15 +113,14 @@ export const IframeProvider = (props: React.PropsWithChildren) => {
 }
 ```
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Wrap your application with the `Provider` component generated in the
-`components/ui/provider` component at the root of your application.
+アプリケーションのルートで、`components/ui/provider` コンポーネントに生成された `Provider` コンポーネントでアプリケーションをラップします。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```jsx
 import { Provider } from "@/components/ui/provider"
@@ -142,10 +137,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 )
 ```
 
-### Use the IframeProvider {/* #use-the-iframeprovider */}
+### IframeProvider の使用 {/* #use-the-iframeprovider */}
 
-At any component in your application, wrap it with the `IframeProvider`
-component to render it inside the iframe.
+アプリケーション内の任意のコンポーネントを `IframeProvider` コンポーネントでラップすると、iframe 内にレンダリングされます。
 
 ```tsx title="src/App.tsx"
 import { Button, Container, Heading, Stack } from "@chakra-ui/react"
@@ -171,13 +165,11 @@ export default App
 
 :::
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-If you created a custom theme using the `createSystem` function, ensure it's
-passed to the `IframeProvider` and `Provider` components to ensure it's used
-inside the iframe.
+`createSystem` 関数を使用してカスタムテーマを作成した場合は、iframe 内でも確実に適用されるよう、`IframeProvider` と `Provider` の両方のコンポーネントに渡してください。
 
-For example, let's say you created a custom theme:
+たとえば、カスタムテーマを作成したとします。
 
 ```ts
 export const system = createSystem(defaultConfig, {
@@ -185,7 +177,7 @@ export const system = createSystem(defaultConfig, {
 })
 ```
 
-Then, pass it to the `IframeProvider` and `Provider` components:
+次に、それを `IframeProvider` と `Provider` コンポーネントに渡します。
 
 ```tsx
 <ChakraProvider value={system}>{/* ... */}</ChakraProvider>

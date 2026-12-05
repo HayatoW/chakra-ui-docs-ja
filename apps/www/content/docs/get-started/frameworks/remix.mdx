@@ -1,52 +1,49 @@
 ---
-title: Using Chakra in Remix
-description: A guide for installing Chakra UI with Remix projects
+title: Remix
+description: Remix プロジェクトに Chakra UI をインストールするためのガイド
 ---
 
-## Templates {/* #templates */}
+## テンプレート {/* #templates */}
 
-Use the remix template below to get started quickly.
+すぐに使い始めるには、以下の Remix テンプレートを使用してください。
 
 :::card-group
 
 <ResourceCard
   type="github"
-  title="Remix template"
+  title="Remix テンプレート"
   url="https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/remix-ts"
 />
 
 :::
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
 :::steps
 
-### Install dependencies {/* #install-dependencies */}
+### 依存関係のインストール {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets {/* #add-snippets */}
+### スニペットの追加 {/* #add-snippets */}
 
-Snippets are pre-built components that you can use to build your UI faster.
-Using the `@chakra-ui/cli` you can add snippets to your project.
+スニペットは、UI をより速く構築できる構築済みコンポーネントです。`@chakra-ui/cli` を使用してプロジェクトにスニペットを追加できます。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Setup emotion cache {/* #setup-emotion-cache */}
+### Emotion キャッシュのセットアップ {/* #setup-emotion-cache */}
 
-Using snippets from the Remix sandbox, you can add the emotion cache to your
-application.
+Remix サンドボックスのスニペットを使用して、アプリケーションに Emotion キャッシュを追加できます。
 
-[Emotion cache snippet](https://github.com/chakra-ui/chakra-ui/blob/main/sandbox/remix-ts/app/emotion)
+[Emotion キャッシュスニペット](https://github.com/chakra-ui/chakra-ui/blob/main/sandbox/remix-ts/app/emotion)
 
-### Update tsconfig {/* #update-tsconfig */}
+### tsconfig の更新 {/* #update-tsconfig */}
 
-If you're using TypeScript, you need to update the `compilerOptions` in the
-tsconfig file to include the following options:
+TypeScript を使用している場合は、tsconfig ファイルの `compilerOptions` を更新して以下のオプションを含める必要があります。
 
 ```json title="tsconfig.json"
 {
@@ -59,18 +56,16 @@ tsconfig file to include the following options:
 }
 ```
 
-> If you're using JavaScript, create a `jsconfig.json` file and add the above
-> code to the file.
+> JavaScript を使用している場合は、`jsconfig.json` ファイルを作成して上記のコードを追加してください。
 
-### Setup provider {/* #setup-provider */}
+### プロバイダーのセットアップ {/* #setup-provider */}
 
-Wrap your application with the `Provider` component at the root of your
-application.
+アプリケーションのルートで、`Provider` コンポーネントでアプリケーションをラップします。
 
-This provider composes the following:
+このプロバイダーは以下で構成されています。
 
-- `ChakraProvider` from `@chakra-ui/react` for the styling system
-- `ThemeProvider` from `next-themes` for color mode
+- `@chakra-ui/react` の `ChakraProvider`（スタイリングシステム用）
+- `next-themes` の `ThemeProvider`（カラーモード用）
 
 ```tsx title="app/root.tsx"
 import React from "react"
@@ -87,10 +82,9 @@ export default function App() {
 }
 ```
 
-### Enjoy! {/* #enjoy */}
+### さあ、始めましょう！ {/* #enjoy */}
 
-When the power of the snippets and the primitive components from Chakra UI, you
-can build your UI faster.
+スニペットと Chakra UI のプリミティブコンポーネントを活用することで、UI をより速く構築できます。
 
 ```tsx
 import { Button, HStack } from "@chakra-ui/react"
@@ -107,16 +101,14 @@ const Demo = () => {
 
 :::
 
-## Known issues {/* #known-issues */}
+## 既知の問題 {/* #known-issues */}
 
-You may encounter the following issues when using Chakra UI with Remix:
+Remix で Chakra UI を使用すると、以下の問題が発生する場合があります。
 
 ```bash
 Error: There was an error while hydrating. Because the error happened outside of a Suspense boundary, the entire root will switch to client rendering.
 ```
 
-This is a known issue related to extension installed in your browser. We
-recommend testing your application in incognito mode to see if the issue
-persists.
+これはブラウザにインストールされた拡張機能に関連する既知の問題です。シークレットモードでアプリケーションをテストし、問題が継続するかどうか確認することをおすすめします。
 
-> We welcome contributions to fix this issue.
+> この問題を修正するためのコントリビューションを歓迎します。

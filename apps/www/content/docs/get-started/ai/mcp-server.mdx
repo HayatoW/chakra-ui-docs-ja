@@ -1,6 +1,6 @@
 ---
 title: "MCP Server"
-description: "Bridging the gap between AI agents and Chakra UI"
+description: "AI エージェントと Chakra UI の架け橋となるサーバー"
 ---
 
 <Image
@@ -12,67 +12,49 @@ description: "Bridging the gap between AI agents and Chakra UI"
   aspectRatio="16/9"
 />
 
-The Chakra UI MCP Server is a specialized
-[Model Context Protocol](https://modelcontextprotocol.io/introduction) server
-that provides AI assistants (like Claude Code, Cursor, and Copilot) with access
-to the Chakra UI component library, design tokens, and migration guidance.
+Chakra UI MCP Server は、Claude Code、Cursor、Copilot などの AI アシスタントから Chakra UI のコンポーネントライブラリ、デザイントークン、移行ガイドへアクセスできるようにする専用の [Model Context Protocol](https://modelcontextprotocol.io/introduction) サーバーです。
 
-## Tools {/* #tools */}
+## ツール {/* #tools */}
 
-The Chakra UI MCP exposes the following tools to AI agents:
+Chakra UI MCP は、AI エージェント向けに以下のツールを公開しています。
 
-### Component Tools {/* #component-tools */}
+### コンポーネントツール {/* #component-tools */}
 
-- **`list_components`**: Get a complete list of all available components
-- **`get_component_props`**: Detailed props, types, and configuration options
-  for any component
-- **`get_component_example`**: Retrieve code examples and usage patterns
+- **`list_components`**: 利用可能なすべてのコンポーネントの一覧を取得します
+- **`get_component_props`**: 任意のコンポーネントの詳細な props、型、設定オプションを取得します
+- **`get_component_example`**: コード例や使用パターンを取得します
 
-### Chakra UI Pro Tools {/* #chakra-ui-pro-tools */}
+### Chakra UI Pro ツール {/* #chakra-ui-pro-tools */}
 
-These tools provide AI agents with access to well-designed, fully responsive,
-and accessible component templates from Chakra UI Pro.
+これらのツールは、Chakra UI Pro が提供する、洗練された完全レスポンシブかつアクセシブルなコンポーネントテンプレートへのアクセスを AI エージェントに提供します。
 
-- **`list_component_templates`**: List available component templates from Chakra
-  UI Pro
-- **`get_component_templates`**: Retrieve well-designed, fully responsive, and
-  accessible component templates from Chakra UI Pro
+- **`list_component_templates`**: Chakra UI Pro で利用可能なコンポーネントテンプレートの一覧を取得します
+- **`get_component_templates`**: Chakra UI Pro の洗練された完全レスポンシブかつアクセシブルなコンポーネントテンプレートを取得します
 
 :::note
 
-These tools require an active [Chakra UI Pro](https://pro.chakra-ui.com/pricing)
-license and setting the `CHAKRA_PRO_API_KEY` environment variable with your API
-key generated from Chakra UI Pro. See the
-[Chakra UI Pro Integration](#chakra-ui-pro-integration) section for setup
-instructions.
+これらのツールを使用するには、有効な [Chakra UI Pro](https://pro.chakra-ui.com/pricing) ライセンスと、Chakra UI Pro で生成した API キーを環境変数 `CHAKRA_PRO_API_KEY` に設定する必要があります。設定手順については [Chakra UI Pro 連携](#chakra-ui-pro-integration) セクションを参照してください。
 
 :::
 
-### Design System Tools {/* #design-system-tools */}
+### デザインシステムツール {/* #design-system-tools */}
 
-- **`get_theme`**: Get a detailed list of all the design tokens
-- **`theme_customization`**: Custom theme token creation and modification
+- **`get_theme`**: すべてのデザイントークンの詳細な一覧を取得します
+- **`theme_customization`**: カスタムテーマトークンの作成および変更を行います
 
-### Migration Tools {/* #migration-tools */}
+### 移行ツール {/* #migration-tools */}
 
-- **`v2_to_v3_code_review`**: Migration guidance from version 2 to version 3
+- **`v2_to_v3_code_review`**: バージョン 2 からバージョン 3 への移行ガイダンスを提供します
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-The MCP server currently supports only
-[stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio)
-and is published at `@chakra-ui/react-mcp`.
+MCP サーバーは現在 [stdio トランスポート](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio) のみをサポートしており、`@chakra-ui/react-mcp` として公開されています。
 
 ### Visual Studio Code {/* #visual-studio-code */}
 
-> Make sure you have the
-> [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
-> and
-> [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)
-> extensions installed.
+> [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) および [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) 拡張機能がインストールされていることを確認してください。
 
-In the `.vscode/mcp.json` file at the root of your project, add the MCP server
-block:
+プロジェクトルートにある `.vscode/mcp.json` ファイルに、以下の MCP サーバーブロックを追加します。
 
 ```json title=".vscode/mcp.json"
 {
@@ -85,12 +67,11 @@ block:
 }
 ```
 
-The MCP server is now ready to use. Click on Start on the MCP server.
+これで MCP サーバーを使用する準備が整いました。MCP サーバーの「Start」をクリックしてください。
 
 ### Cursor {/* #cursor */}
 
-In the `.cursor/mcp.json` file at the root of your project, add the following
-configuration:
+プロジェクトルートにある `.cursor/mcp.json` ファイルに、以下の設定を追加します。
 
 ```json
 {
@@ -103,31 +84,27 @@ configuration:
 }
 ```
 
-> If Cursor doesn't automatically detect the changes, restart the editor or
-> manually enable the Chakra UI server via "MCP Tools."
+> Cursor が変更を自動的に検出しない場合は、エディターを再起動するか、「MCP Tools」から Chakra UI サーバーを手動で有効にしてください。
 
 ### Claude Code {/* #claude-code */}
 
-> Make sure you have Claude Code installed. Visit
-> [Anthropic docs](https://docs.anthropic.com/en/docs/claude-code/mcp) for
-> installation instructions.
+> Claude Code がインストールされていることを確認してください。インストール手順は [Anthropic のドキュメント](https://docs.anthropic.com/en/docs/claude-code/mcp) を参照してください。
 
-Run the following command in your terminal to add the Chakra UI MCP server:
+ターミナルで以下のコマンドを実行し、Chakra UI MCP サーバーを追加します。
 
 ```bash
 claude mcp add chakra-ui -- npx -y @chakra-ui/react-mcp
 ```
 
-The MCP server is now ready to use. Start a Claude Code session by running
-`claude`.
+これで MCP サーバーを使用する準備が整いました。`claude` を実行して Claude Code セッションを開始してください。
 
 ### Windsurf {/* #windsurf */}
 
-1. Navigate to "Settings" > "Windsurf Settings" > "Cascade"
+1. 「Settings」→「Windsurf Settings」→「Cascade」に移動します。
 
-2. Click the "Manage MCPs" button, then click the "View raw config" button.
+2. 「Manage MCPs」ボタンをクリックし、続いて「View raw config」ボタンをクリックします。
 
-3. Add the following to the MCP configuration file:
+3. MCP 設定ファイルに以下を追加します。
 
 ```json title=".codeium/windsurf/mcp_config.json"
 {
@@ -140,14 +117,13 @@ The MCP server is now ready to use. Start a Claude Code session by running
 }
 ```
 
-> You might need to click the "Refresh" button to see the MCP server in the
-> list.
+> 一覧に MCP サーバーを表示するには、「Refresh」ボタンをクリックする必要がある場合があります。
 
 ### Zed {/* #zed */}
 
-1. Go to Settings > Open Settings
+1. 「Settings」→「Open Settings」に移動します。
 
-2. In the `settings.json` file, add MCP server as a new **context server**
+2. `settings.json` ファイルに、新しい **context server** として MCP サーバーを追加します。
 
 ```json title=".config/zed/settings.json"
 {
@@ -161,10 +137,9 @@ The MCP server is now ready to use. Start a Claude Code session by running
 }
 ```
 
-### Custom MCP Client {/* #custom-mcp-client */}
+### カスタム MCP クライアント {/* #custom-mcp-client */}
 
-To run the MCP server in a local or development environment using a custom MCP
-client, you need to add the MCP server to the client's configuration file.
+カスタム MCP クライアントを使用してローカル環境や開発環境で MCP サーバーを実行するには、クライアントの設定ファイルに MCP サーバーを追加する必要があります。
 
 ```json
 {
@@ -177,20 +152,17 @@ client, you need to add the MCP server to the client's configuration file.
 }
 ```
 
-## Chakra UI Pro Integration {/* #chakra-ui-pro-integration */}
+## Chakra UI Pro 連携 {/* #chakra-ui-pro-integration */}
 
-To enable access to premium component templates from Chakra UI Pro, you'll need
-to configure your API key. This requires an active
-[Chakra UI Pro](https://pro.chakra-ui.com/pricing) license.
+Chakra UI Pro のプレミアムコンポーネントテンプレートへのアクセスを有効にするには、API キーを設定する必要があります。これには有効な [Chakra UI Pro](https://pro.chakra-ui.com/pricing) ライセンスが必要です。
 
-### Setting Up Your API Key {/* #setting-up-your-api-key */}
+### API キーの設定 {/* #setting-up-your-api-key */}
 
-1. Get your API key from the [Chakra UI Pro](https://pro.chakra-ui.com) user
-   menu.
+1. [Chakra UI Pro](https://pro.chakra-ui.com) のユーザーメニューから API キーを取得します。
 
-2. Add the `CHAKRA_PRO_API_KEY` environment variable to your MCP configuration:
+2. MCP の設定に環境変数 `CHAKRA_PRO_API_KEY` を追加します。
 
-**For editors with `env` support (VS Code, Cursor, Windsurf, Zed, Custom MCP):**
+**`env` をサポートするエディター（VS Code、Cursor、Windsurf、Zed、カスタム MCP）の場合:**
 
 ```json
 {
@@ -200,11 +172,10 @@ to configure your API key. This requires an active
 }
 ```
 
-**For Claude Code:**
+**Claude Code の場合:**
 
 ```bash
 claude mcp add chakra-ui --env CHAKRA_PRO_API_KEY=your_api_key_here -- npx -y @chakra-ui/react-mcp
 ```
 
-Once configured, the `list_component_templates` and `get_component_templates`
-tools will be available for accessing PRO component templates.
+設定が完了すると、`list_component_templates` と `get_component_templates` ツールを使って PRO コンポーネントテンプレートにアクセスできるようになります。

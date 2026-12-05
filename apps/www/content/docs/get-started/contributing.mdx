@@ -1,139 +1,120 @@
 ---
-title: Contributing to Chakra UI
-description: The guide to contributing to Chakra UI v3.0
+title: コントリビューション
+description: Chakra UI v3.0 へのコントリビューションガイド
 ---
 
-Thanks for showing interest to contribute to Chakra UI 💖, you rock!
+Chakra UI へのコントリビューションに関心を持っていただきありがとうございます 💖、最高です！
 
-## Overview {/* #overview */}
+## 概要 {/* #overview */}
 
-Here are a few ways you can help improve Chakra UI
+Chakra UI の改善に協力いただく方法はいくつかあります。
 
-- **Improve the documentation**: Add new demos, fix typos, or add missing
-  information.
-- **Add new demos**: Add new component demos to the website and storybook. Open
-  a PR to `apps/compositions/src/examples`
-- **Fix bugs**: Report bugs, fix bugs, or add missing features.
-- **Contribute to the code**: Propose new features by opening a Github
-  Discussion, or find existing bugs to work on.
-- **Improve the code**: Improve the code, fix bugs, or add missing features.
+- **ドキュメントの改善**: 新しいデモの追加、誤字の修正、不足している情報の追記などを行います。
+- **新しいデモの追加**: Web サイトや Storybook に新しいコンポーネントのデモを追加します。`apps/compositions/src/examples` に対して PR を作成してください。
+- **バグの修正**: バグの報告、バグの修正、不足している機能の追加を行います。
+- **コードへのコントリビューション**: GitHub Discussion を開いて新機能を提案したり、既存のバグを見つけて取り組んだりできます。
+- **コードの改善**: コードの改善、バグの修正、不足している機能の追加を行います。
 
 :::info
 
-We welcome all contributions, no matter how big or small.
+規模の大小を問わず、あらゆるコントリビューションを歓迎します。
 
 :::
 
-## Architecture {/* #architecture */}
+## アーキテクチャ {/* #architecture */}
 
-Chakra v3.x is a composition of two projects in the Chakra ecosystem, Ark UI and
-Zag.js. The goal is to maintain as little code as possible in Chakra UI, and
-delegate the heavy lifting to these projects.
+Chakra v3.x は、Chakra エコシステム内の 2 つのプロジェクトである Ark UI と Zag.js を組み合わせて構成されています。Chakra UI 本体のコード量を最小限に抑え、複雑な処理をこれらのプロジェクトに委譲することを目指しています。
 
 :::card-group
 
 <ResourceCard
   type="github"
   title="Zag.js"
-  description="Component logic modelled as a state machine"
+  description="状態機械としてモデル化されたコンポーネントロジック"
   url="https://github.com/chakra-ui/zag"
 />
 
 <ResourceCard
   type="github"
   title="Ark UI"
-  description="State machine from Zag.js converted to headless UI components"
+  description="Zag.js の状態機械をヘッドレス UI コンポーネントに変換したもの"
   url="https://github.com/chakra-ui/ark"
 />
 
 :::
 
-### Security {/* #security */}
+### セキュリティ {/* #security */}
 
-**Reporting vulnerabilities:** Do not report in public issues. Report privately
-via
-[GitHub Security Advisories](https://github.com/chakra-ui/chakra-ui/security/advisories/new).
-Include the type of issue, affected package and version, steps to reproduce, and
-impact.
+**脆弱性の報告**: 公開 Issue では報告しないでください。[GitHub Security Advisories](https://github.com/chakra-ui/chakra-ui/security/advisories/new) から非公開で報告してください。問題の種類、影響を受けるパッケージとバージョン、再現手順、影響範囲を含めてください。
 
-See [SECURITY.md](https://github.com/chakra-ui/chakra-ui/blob/main/SECURITY.md)
-for the full policy.
+ポリシーの全文は [SECURITY.md](https://github.com/chakra-ui/chakra-ui/blob/main/SECURITY.md) を参照してください。
 
-**Supported versions:** We release security updates for the latest major
-version.
+**サポート対象バージョン**: 最新のメジャーバージョンに対してセキュリティアップデートをリリースしています。
 
-**Security posture:**
+**セキュリティ方針**:
 
-- We don't use `dangerouslySetInnerHTML` internally—everything renders through
-  React's JSX. If you pass raw HTML (e.g. `Prose` or `CodeBlock` with user
-  content), sanitize it first.
-- **CodeBlock**: When rendering user-provided code, make sure your syntax
-  highlighter escapes HTML.
-- **CSP**: Emotion injects styles via `<style>` tags. With strict CSP, add
-  `style-src 'unsafe-inline'` or use a nonce (Emotion supports it).
-- **Storage**: We don't use `localStorage`, `sessionStorage`, or cookies.
+- 内部で `dangerouslySetInnerHTML` は使用しておらず、すべて React の JSX を通じてレンダリングされます。生の HTML を渡す場合（ユーザーコンテンツを扱う `Prose` や `CodeBlock` など）は、事前にサニタイズしてください。
+- **CodeBlock**: ユーザーが提供したコードをレンダリングする場合は、シンタックスハイライターが HTML をエスケープしていることを確認してください。
+- **CSP**: Emotion は `<style>` タグを介してスタイルを注入します。厳格な CSP を使用する場合は、`style-src 'unsafe-inline'` を追加するか、nonce を使用してください（Emotion は nonce をサポートしています）。
+- **ストレージ**: `localStorage`、`sessionStorage`、Cookie は使用していません。
 
-### Filing Issues {/* #filing-issues */}
+### Issue の作成 {/* #filing-issues */}
 
-The mindset for filing issues on Chakra v3.x works like this:
+Chakra v3.x で Issue を作成する際の考え方は以下のとおりです。
 
-- If the issue is a logic or accessibility bug, then it's most likely a bug in
-  Zag.js. Consider opening an issue in the Zag.js repository.
+- ロジックやアクセシビリティに関するバグの場合、ほとんどは Zag.js のバグです。Zag.js リポジトリで Issue を作成することを検討してください。
 
-- If it's a styling issue, then you can fix it directly in the Chakra UI repo.
+- スタイリングに関する問題の場合は、Chakra UI リポジトリで直接修正できます。
 
-### Feature Requests {/* #feature-requests */}
+### 機能リクエスト {/* #feature-requests */}
 
-The mindset for filing feature requests on Chakra v3.x works like this:
+Chakra v3.x で機能リクエストを行う際の考え方は以下のとおりです。
 
-- If the feature is a new component without logic, then it can go in Chakra UI
-  or Ark UI. Start a discussion on the
-  [Chakra UI repository](https://github.com/chakra-ui/chakra-ui)
+- ロジックを伴わない新しいコンポーネントであれば、Chakra UI または Ark UI に追加できます。[Chakra UI リポジトリ](https://github.com/chakra-ui/chakra-ui) でディスカッションを開始してください。
 
-- If the feature is a new component with logic, it belongs in Zag.js. Start a
-  discussion on the [Zag.js repository](https://github.com/chakra-ui/zag).
+- ロジックを伴う新しいコンポーネントであれば、Zag.js に属します。[Zag.js リポジトリ](https://github.com/chakra-ui/zag) でディスカッションを開始してください。
 
-## Local Setup {/* #local-setup */}
+## ローカルセットアップ {/* #local-setup */}
 
-- Clone the repository
+- リポジトリをクローンします
 
 ```bash
 git clone https://github.com/chakra-ui/chakra-ui.git
 ```
 
-- Install dependencies with pnpm
+- pnpm で依存関係をインストールします
 
 ```bash
 pnpm install
 ```
 
-- Build local version of all packages
+- すべてのパッケージのローカル版をビルドします
 
 ```bash
 pnpm build:fast
 ```
 
-- Start storybook
+- Storybook を起動します
 
 ```bash
 pnpm storybook
 ```
 
-- Start documentation website
+- ドキュメントサイトを起動します
 
 ```bash
 pnpm www dev
 ```
 
-- Run tests
+- テストを実行します
 
 ```bash
 pnpm test
 ```
 
-## Recommended Extensions {/* #recommended-extensions */}
+## おすすめの拡張機能 {/* #recommended-extensions */}
 
-We recommend using the following extensions in your editor:
+エディターで以下の拡張機能を使用することをおすすめします。
 
 - [ESLint](https://eslint.org/)
 - [Prettier](https://prettier.io/)

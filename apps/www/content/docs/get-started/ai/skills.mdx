@@ -1,18 +1,13 @@
 ---
 title: AI Skills
-description:
-  Claude Code skills for building, migrating, and refactoring Chakra UI v3
-  projects
+description: Chakra UI v3 プロジェクトの構築、移行、リファクタリングのための Claude Code スキル
 ---
 
-Claude Code AI skills are reusable instruction sets that give Claude deep,
-project specific knowledge. The three skills below are built specifically for
-Chakra UI v3. They activate automatically based on what you ask, so you never
-have to name them explicitly.
+Claude Code の AI スキルは、Claude にプロジェクト固有の深い知識を与える再利用可能な指示セットです。以下の 3 つのスキルは Chakra UI v3 専用に作られています。依頼内容に応じて自動的に有効化されるため、スキル名を明示的に指定する必要はありません。
 
-## Installation {/* #installation */}
+## インストール {/* #installation */}
 
-Install all three skills at once, or pick only the ones you need.
+3 つのスキルをまとめてインストールするか、必要なものだけを選んでインストールします。
 
 ```bash
 # Install all skills
@@ -24,95 +19,69 @@ npx skills add https://github.com/chakra-ui/chakra-ui/tree/main/skills/chakra-ui
 npx skills add https://github.com/chakra-ui/chakra-ui/tree/main/skills/chakra-ui-refactor
 ```
 
-Claude Code automatically discovers the installed skills in your project. No
-configuration or registration is needed.
+Claude Code はプロジェクトにインストールされたスキルを自動的に検出します。設定や登録は不要です。
 
 ---
 
 ## chakra-ui-builder {/* #chakra-ui-builder */}
 
-The primary skill. Covers building UI components, setting up Chakra UI in new
-and existing projects, theming, and charts.
+メインとなるスキルです。UI コンポーネントの構築、新規および既存プロジェクトへの Chakra UI のセットアップ、テーマ、チャートをカバーします。
 
-### When it activates {/* #when-it-activates */}
+### 有効化されるタイミング {/* #when-it-activates */}
 
-The builder skill activates whenever you ask Claude to build or create something
-with Chakra UI, however casually phrased:
+ビルダーのスキルは、どんなにカジュアルな表現であっても、Chakra UI で何かを構築・作成するよう Claude に依頼すると有効化されます。
 
-- _"make me a login form"_
-- _"build a stats dashboard"_
-- _"add Chakra to my Next.js app"_
-- _"add my brand colors"_
-- _"make a reusable card style"_
-- _"show me a line chart"_
-- _"build a sidebar"_
+- 「ログインフォームを作って」
+- 「統計ダッシュボードを構築して」
+- 「Next.js アプリに Chakra を追加して」
+- 「ブランドカラーを追加して」
+- 「再利用可能なカードスタイルを作って」
+- 「折れ線グラフを表示して」
+- 「サイドバーを構築して」
 
-### What it does {/* #what-it-does */}
+### 主な機能 {/* #what-it-does */}
 
-**Component building:** Produces complete, runnable components with correct
-imports, proper use of Chakra primitives (`Stack`, `Field.Root`, `SimpleGrid`,
-etc.), semantic tokens for automatic dark mode, and responsive styles at `base`
-and `md` breakpoints as a minimum.
+**コンポーネントの構築**: 正しいインポート、Chakra プリミティブ（`Stack`、`Field.Root`、`SimpleGrid` など）の適切な使用、自動ダークモード対応のセマンティックトークン、最低限 `base` と `md` ブレークポイントでのレスポンシブスタイルを備えた、そのまま動作する完全なコンポーネントを生成します。
 
-**Project setup:** Walks through installing `@chakra-ui/react`, running the CLI
-to generate snippets, and wiring up `<Provider>` in your framework of choice
-(Next.js App Router, Pages Router, Vite, Remix).
+**プロジェクトのセットアップ**: `@chakra-ui/react` のインストール、CLI によるスニペットの生成、使用しているフレームワーク（Next.js App Router、Pages Router、Vite、Remix）での `<Provider>` の組み込みまで順を追って案内します。
 
-**Theming:** For brand colors, design tokens, semantic tokens, component
-recipes, slot recipes, and typegen, the skill reads a dedicated theming
-reference before responding. This covers the complete `defineConfig` /
-`createSystem` API with full examples.
+**テーマ**: ブランドカラー、デザイントークン、セマンティックトークン、コンポーネントのレシピ、スロットレシピ、typegen については、回答前に専用のテーマリファレンスを読み込みます。`defineConfig` / `createSystem` API 全体と完全な例を網羅しています。
 
-**Charts:** For bar charts, area charts, line charts, pie/donut charts,
-`BarList`, and `BarSegment`, the skill reads a charts reference that covers the
-`useChart` hook, all chart types, Recharts integration, and runnable examples.
+**チャート**: 棒グラフ、面グラフ、折れ線グラフ、円グラフ / ドーナツグラフ、`BarList`、`BarSegment` については、`useChart` フック、すべてのチャート種類、Recharts 連携、実行可能な例を網羅したチャートリファレンスを読み込みます。
 
-**Component selection:** When you haven't specified a component or the choice is
-non-obvious, the skill consults a decision tree covering all ~114 Chakra
-components with head-to-head comparisons (e.g. `Select` vs `Combobox` vs
-`NativeSelect`, `Dialog` vs `Drawer`, `Tooltip` vs `HoverCard` vs `Popover`).
+**コンポーネントの選定**: コンポーネントを指定していない場合や選択が自明でない場合、約 114 種類すべての Chakra コンポーネントを対象としたデシジョンツリーと直接比較（例: `Select` vs `Combobox` vs `NativeSelect`、`Dialog` vs `Drawer`、`Tooltip` vs `HoverCard` vs `Popover`）を参照します。
 
-### Output format {/* #output-format */}
+### 出力形式 {/* #output-format */}
 
-Every response includes:
+すべての回答には以下が含まれます。
 
-1. Complete, runnable code with no placeholders
-2. Proper import statements (Chakra imports grouped, then local)
-3. Responsive styles at `base` and `md` breakpoints
-4. A brief explanation (2–4 sentences) covering the key layout, accessibility,
-   and responsive decisions. Skipped for trivial requests.
+1. プレースホルダーを含まない、そのまま実行可能な完全なコード
+2. 適切なインポート文（Chakra のインポートをまとめ、その後にローカルインポート）
+3. `base` および `md` ブレークポイントでのレスポンシブスタイル
+4. 主なレイアウト、アクセシビリティ、レスポンシブに関する設計判断の簡潔な説明（2〜4 文）。単純な依頼の場合は省略されます。
 
 ---
 
 ## chakra-ui-migrate {/* #chakra-ui-migrate */}
 
-Guides migration from Chakra UI v2 to v3. Covers package changes, the automated
-codemod, provider setup, color mode, prop renames, and compound component
-rewrites.
+Chakra UI v2 から v3 への移行を案内します。パッケージの変更、自動 codemod、プロバイダーのセットアップ、カラーモード、prop 名の変更、コンパウンドコンポーネントへの書き換えをカバーします。
 
-### When it activates {/* #when-it-activates-1 */}
+### 有効化されるタイミング {/* #when-it-activates-1 */}
 
-- _"migrate my project to Chakra v3"_
-- _"isDisabled isn't working after upgrading"_
-- _"update my extendTheme config"_
-- _"what changed from v2?"_
-- Upgrading Chakra UI, hitting breaking changes after an upgrade
-- Converting v2 patterns: `extendTheme`, `ColorModeScript`, `useColorModeValue`,
-  `styleConfig`, `isDisabled`, `colorScheme`
+- 「プロジェクトを Chakra v3 に移行して」
+- 「アップグレード後に isDisabled が動かなくなった」
+- 「extendTheme の設定を更新して」
+- 「v2 から何が変わった？」
+- Chakra UI のアップグレード時や、アップグレード後に破壊的変更に遭遇したとき
+- v2 のパターン（`extendTheme`、`ColorModeScript`、`useColorModeValue`、`styleConfig`、`isDisabled`、`colorScheme`）を変換するとき
 
-### What it does {/* #what-it-does-1 */}
+### 主な機能 {/* #what-it-does-1 */}
 
-**Step-by-step migration:** Audits the project, runs `@chakra-ui/codemod`, and
-walks through every breaking change in order: packages, provider setup, color
-mode, prop renames, component API changes, and theming.
+**ステップバイステップの移行**: プロジェクトを調査し、`@chakra-ui/codemod` を実行したうえで、パッケージ、プロバイダーのセットアップ、カラーモード、prop 名の変更、コンポーネント API の変更、テーマという順序ですべての破壊的変更を順を追って対応します。
 
-**Prop rename reference:** Covers all boolean prop renames (`isOpen → open`,
-`isDisabled → disabled`, `isInvalid → invalid`, `isRequired → required`) and
-style prop renames (`colorScheme → colorPalette`, `spacing → gap`,
-`noOfLines → lineClamp`).
+**prop 名変更リファレンス**: すべての真偽値 prop の名称変更（`isOpen → open`、`isDisabled → disabled`、`isInvalid → invalid`、`isRequired → required`）と、スタイル props の名称変更（`colorScheme → colorPalette`、`spacing → gap`、`noOfLines → lineClamp`）を網羅しています。
 
-**Compound component migration:** Rewrites v2 flat components to v3 compound
-form:
+**コンパウンドコンポーネントへの移行**: v2 のフラットなコンポーネントを v3 のコンパウンド形式に書き換えます。
 
 | v2                        | v3                                       |
 | ------------------------- | ---------------------------------------- |
@@ -123,73 +92,57 @@ form:
 | `<Tabs>` / `<TabList>`    | `<Tabs.Root>` / `<Tabs.List>`            |
 | `<Alert>` / `<AlertIcon>` | `<Alert.Root>` / `<Alert.Indicator>`     |
 
-**Theming migration:** Converts `extendTheme` to `createSystem` +
-`defineConfig`. Points to the theming reference in `chakra-ui-builder` for
-complex theme rewrites.
+**テーマの移行**: `extendTheme` を `createSystem` + `defineConfig` に変換します。複雑なテーマの書き換えについては `chakra-ui-builder` のテーマリファレンスを参照します。
 
-**Toast migration:** Replaces `useToast()` with `toaster.create()` from the
-generated `components/ui/toaster` snippet.
+**Toast の移行**: `useToast()` を、生成された `components/ui/toaster` スニペットの `toaster.create()` に置き換えます。
 
 ---
 
 ## chakra-ui-refactor {/* #chakra-ui-refactor */}
 
-Reviews existing code for issues and/or converts it to Chakra UI v3 patterns.
+既存のコードの問題点をレビューしたり、Chakra UI v3 のパターンに変換したりします。
 
-### When it activates {/* #when-it-activates-2 */}
+### 有効化されるタイミング {/* #when-it-activates-2 */}
 
-- _"review my card component"_
-- _"is this correct?"_
-- _"what's wrong with this form?"_
-- _"convert this Tailwind layout to Chakra"_
-- _"refactor this component"_
-- _"clean this up"_
-- _"chakra-ify this"_
+- 「カードコンポーネントをレビューして」
+- 「これは正しい？」
+- 「このフォームのどこが問題？」
+- 「この Tailwind レイアウトを Chakra に変換して」
+- 「このコンポーネントをリファクタリングして」
+- 「これをきれいにして」
+- 「これを Chakra っぽく書き直して」
 
-### What it does {/* #what-it-does-2 */}
+### 主な機能 {/* #what-it-does-2 */}
 
-**Shared analysis:** Before producing any output, the skill analyses the code
-across six dimensions:
+**共通分析**: 出力を生成する前に、スキルは以下の 6 つの観点でコードを分析します。
 
-1. **Accessibility:** missing `aria-label`, incorrect heading hierarchy,
-   interactive elements without keyboard support, form fields missing
-   `Field.Root`
-2. **Responsiveness:** hardcoded pixel widths, missing breakpoints, desktop only
-   layouts
-3. **API correctness:** v2 props (`isDisabled`, `colorScheme`), wrong import
-   sources, missing compound component wrappers
-4. **Token usage:** hardcoded colors that bypass dark mode, raw values where
-   semantic tokens should be used
-5. **Component structure:** overuse of `Box`, deep nesting, wrong primitive for
-   the job
-6. **Maintainability:** duplicated styles, missing recipes or slot recipes for
-   repeated variants
+1. **アクセシビリティ**: `aria-label` の不足、不適切な見出し階層、キーボード操作に対応していないインタラクティブ要素、`Field.Root` が欠けているフォームフィールド
+2. **レスポンシブ対応**: ハードコードされたピクセル幅、ブレークポイントの不足、デスクトップ専用のレイアウト
+3. **API の正確性**: v2 の props（`isDisabled`、`colorScheme`）、誤ったインポート元、コンパウンドコンポーネントのラッパー不足
+4. **トークンの使用**: ダークモードを迂回してしまうハードコードされた色、セマンティックトークンを使うべき箇所での生の値
+5. **コンポーネント構造**: `Box` の多用、深いネスト、用途に合っていないプリミティブの選択
+6. **保守性**: 重複したスタイル、繰り返されるバリアントに対するレシピまたはスロットレシピの不足
 
-**Output modes:** The skill detects intent from the request:
+**出力モード**: スキルは依頼内容から意図を判定します。
 
-| Request type                                    | Output                                                                     |
-| ----------------------------------------------- | -------------------------------------------------------------------------- |
-| Review only ("is this right?", "what's wrong?") | Structured critique: Critical issues / Improvements / Optional suggestions |
-| Refactor ("refactor this", "convert to Chakra") | Rewritten code + summary of what changed + optional suggestions            |
-| Both ("review and refactor")                    | Critique first, then rewritten code                                        |
+| 依頼の種類                                                    | 出力                                               |
+| ------------------------------------------------------------- | -------------------------------------------------- |
+| レビューのみ（「これで合ってる？」「どこが問題？」）          | 構造化された指摘: 重大な問題 / 改善点 / 任意の提案 |
+| リファクタリング（「リファクタリングして」「Chakra に変換」） | 書き換え後のコード + 変更点の要約 + 任意の提案     |
+| 両方（「レビューしてリファクタリングして」）                  | 最初にレビュー指摘、その後に書き換え後のコード     |
 
 ---
 
-## Framework and version notes {/* #framework-and-version-notes */}
+## フレームワークとバージョンに関する注意事項 {/* #framework-and-version-notes */}
 
-All three skills default to **Chakra UI v3** patterns. They check `package.json`
-at the start of each session and fall back to v2 only if the project is
-explicitly on v2.
+3 つのスキルはすべて、デフォルトで **Chakra UI v3** のパターンを使用します。各セッションの開始時に `package.json` を確認し、プロジェクトが明示的に v2 を使用している場合のみ v2 にフォールバックします。
 
-They also detect your framework (Next.js App Router, Pages Router, Vite, Remix)
-and adjust generated code accordingly, including where to place the
-`<Provider>`, whether to add `"use client"` directives, and which import paths
-to use.
+また、使用しているフレームワーク（Next.js App Router、Pages Router、Vite、Remix）を検出し、`<Provider>` の配置場所、`"use client"` ディレクティブの有無、使用するインポートパスなどを含めて生成コードを適切に調整します。
 
-## Resources {/* #resources */}
+## リソース {/* #resources */}
 
-- [Installation guide](/docs/get-started/installation)
-- [Migration guide](/docs/get-started/migration)
-- [Theming](/docs/theming/overview)
-- [Component documentation](/docs/components/concepts/overview)
+- [インストールガイド](/docs/get-started/installation)
+- [移行ガイド](/docs/get-started/migration)
+- [テーマ](/docs/theming/overview)
+- [コンポーネントドキュメント](/docs/components/concepts/overview)
 - [MCP Server](/docs/get-started/ai/mcp-server)
