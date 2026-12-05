@@ -73,7 +73,7 @@ export const GuideSearchInput = () => {
     if (!query) return createCollection([])
     const items = guides
       .filter((guide) => {
-        const title = `${guide.title} ${guide.description}`
+        const title = `${guide.title} ${guide.description} ${guide.slug.replace(/[-/]/g, " ")}`
         return title.toLocaleLowerCase().includes(query.toLocaleLowerCase())
       })
       .slice(0, 20)
