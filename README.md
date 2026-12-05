@@ -1,5 +1,5 @@
-> [!NOTE] このリポジトリは
-> [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui)
+> [!NOTE]
+> このリポジトリは [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui)
 > を取り込み、ドキュメントサイト（`apps/www`）の docs とガイドを日本語に翻訳した**非公式**のリポジトリです。原文の著作権は Chakra
 > Systems Inc. にあり、[MIT License](./LICENSE)
 > のもとで公開されています。最新かつ正確な情報は
