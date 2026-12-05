@@ -1,6 +1,6 @@
 ---
 title: Link
-description: Used to provide accessible navigation
+description: アクセシブルなナビゲーションを提供するために使用します。
 links:
   source: components/link
   storybook: typography-link--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="link-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Link } from "@chakra-ui/react"
@@ -19,31 +19,31 @@ import { Link } from "@chakra-ui/react"
 <Link href="...">Click here</Link>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the `Link` component
+`Link` コンポーネントの見た目を変更するには、`variant` prop を使用します。
 
 <ExampleTabs name="link-with-variants" />
 
-### Within Text {/* #within-text */}
+### テキスト内での使用 {/* #within-text */}
 
-Use `Link` within a text to create a hyperlink
+テキスト内でハイパーリンクを作成するには、`Link` を使用します。
 
 <ExampleTabs name="link-within-text" />
 
-### External {/* #external */}
+### 外部リンク {/* #external */}
 
-Add an external link icon to the `Link` component
+`Link` コンポーネントに外部リンクアイコンを追加します。
 
 <ExampleTabs name="link-with-external" />
 
-## Guides {/* #guides */}
+## ガイド {/* #guides */}
 
-### Routing Library {/* #routing-library */}
+### ルーティングライブラリ {/* #routing-library */}
 
-Use the `asChild` prop to compose `Link` with framework links like (Next.js)
+`Link` をフレームワークのリンク（Next.js など）と組み合わせるには、`asChild` prop を使用します。
 
 ```jsx
 import { Link as ChakraLink } from "@chakra-ui/react"
@@ -58,10 +58,9 @@ const Demo = () => {
 }
 ```
 
-### Styling Active Links {/* #styling-active-links */}
+### アクティブなリンクのスタイリング {/* #styling-active-links */}
 
-Use the `_currentPage` condition to style active links when using
-`aria-current="page"`.
+`aria-current="page"` を使用しているときにアクティブなリンクをスタイリングするには、`_currentPage` 条件を使用します。
 
 ```jsx
 <Link
@@ -73,7 +72,7 @@ Use the `_currentPage` condition to style active links when using
 </Link>
 ```
 
-With routing libraries, set `aria-current` based on the current route:
+ルーティングライブラリを使用する場合は、現在のルートに応じて `aria-current` を設定します:
 
 ```jsx
 import { Link as ChakraLink } from "@chakra-ui/react"

@@ -1,6 +1,6 @@
 ---
 title: Format Byte
-description: Used to format bytes to a human-readable format
+description: バイト数を人間が読みやすい形式にフォーマットするために使用します。
 links:
   storybook: components-format-byte--basic
   ark: https://ark-ui.com/docs/utilities/format-byte
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="format-byte-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { FormatByte } from "@chakra-ui/react"
@@ -18,30 +18,29 @@ import { FormatByte } from "@chakra-ui/react"
 <FormatByte value={1000} />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-The format functions works for any size of bytes.
+フォーマット関数はあらゆるサイズのバイト数に対応しています。
 
 <ExampleTabs name="format-byte-sizes" />
 
-### Format Bits {/* #format-bits */}
+### ビットのフォーマット {/* #format-bits */}
 
-Use the `unit` prop to change the byte format to bits.
+バイト形式をビットに変更するには、`unit` prop を使用します。
 
 <ExampleTabs name="format-byte-with-unit" />
 
-### Locale {/* #locale */}
+### ロケール {/* #locale */}
 
-Wrap the `FormatByte` component within the `LocaleProvider` to change the
-locale.
+ロケールを変更するには、`FormatByte` コンポーネントを `LocaleProvider` でラップします。
 
 <ExampleTabs name="format-byte-with-locale" />
 
-### Unit Display {/* #unit-display */}
+### 単位の表示 {/* #unit-display */}
 
-Use the `unitDisplay` prop to change the byte format to compact notation.
+バイト形式を短縮表記に変更するには、`unitDisplay` prop を使用します。
 
 <ExampleTabs name="format-byte-with-unit-display" />
 

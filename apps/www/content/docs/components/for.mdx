@@ -1,6 +1,6 @@
 ---
 title: For
-description: Used to loop over an array and render a component for each item.
+description: 配列をループして各要素ごとにコンポーネントを描画するために使用します。
 links:
   source: components/for
   storybook: components-for--basic
@@ -8,10 +8,9 @@ links:
 
 <ExampleTabs name="for-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `For` component is used to render a list of items in a strongly typed
-manner. It is similar to the `.map()`.
+`For` コンポーネントは、型安全な方法でアイテムのリストを描画するために使用します。`.map()` に似ています。
 
 ```jsx
 import { For } from "@chakra-ui/react"
@@ -21,18 +20,17 @@ import { For } from "@chakra-ui/react"
 <For each={[]} fallback={...} />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Object {/* #object */}
+### オブジェクト {/* #object */}
 
-Here's an example of using the `For` component to loop over an object.
+`For` コンポーネントを使ってオブジェクトをループする例です。
 
 <ExampleTabs name="for-with-object" />
 
-### Fallback {/* #fallback */}
+### フォールバック {/* #fallback */}
 
-Use the `fallback` prop to render a fallback component when the array is empty
-or undefined.
+配列が空または未定義のときにフォールバックコンポーネントを描画するには、`fallback` prop を使用します。
 
 <ExampleTabs name="for-with-fallback" />
 

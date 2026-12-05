@@ -1,6 +1,6 @@
 ---
 title: Menu
-description: Used to create an accessible dropdown menu
+description: アクセシブルなドロップダウンメニューを作成するために使用します。
 links:
   source: components/menu
   storybook: components-menu--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="menu-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Menu } from "@chakra-ui/react"
@@ -44,61 +44,59 @@ import { Menu } from "@chakra-ui/react"
 </Menu.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` prop to control the visibility of the menu.
+メニューの表示状態を制御するには、`open` と `onOpenChange` prop を使用します。
 
 <ExampleTabs name="menu-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the menu is to use the `RootProvider` component
-and the `useMenu` store hook.
+メニューを制御する別の方法として、`RootProvider` コンポーネントと `useMenu` ストアフックを使用できます。
 
-This way you can access the menu state and methods from outside the menu.
+この方法では、メニューの外側からメニューの状態やメソッドにアクセスできます。
 
 <ExampleTabs name="menu-with-store" />
 
-### Command {/* #command */}
+### コマンド {/* #command */}
 
-Use the `Menu.ItemCommand` component to display a command in the menu.
+メニュー内にコマンドを表示するには、`Menu.ItemCommand` コンポーネントを使用します。
 
 <ExampleTabs name="menu-with-command" />
 
-### Context menu {/* #context-menu */}
+### コンテキストメニュー {/* #context-menu */}
 
-Use the `Menu.ContextTrigger` component to create a context menu.
+コンテキストメニューを作成するには、`Menu.ContextTrigger` コンポーネントを使用します。
 
 <ExampleTabs name="menu-with-context-trigger" />
 
-### Group {/* #group */}
+### グループ {/* #group */}
 
-Use the `Menu.ItemGroup` component to group related menu items.
+関連するメニュー項目をグループ化するには、`Menu.ItemGroup` コンポーネントを使用します。
 
 <ExampleTabs name="menu-with-group" />
 
-### Danger Item {/* #danger-item */}
+### 危険な操作の項目 {/* #danger-item */}
 
-Here's an example of how to style a menu item that is used to delete an item.
+項目の削除などに使用するメニュー項目をスタイリングする例です。
 
 <ExampleTabs name="menu-with-danger-item" />
 
-### Submenu {/* #submenu */}
+### サブメニュー {/* #submenu */}
 
-Here's an example of how to create a submenu.
+サブメニューを作成する例です。
 
 <ExampleTabs name="menu-with-submenu" />
 
-### Links {/* #links */}
+### リンク {/* #links */}
 
-Pass the `asChild` prop to the `Menu.Item` component to render a link.
+リンクを描画するには、`Menu.Item` コンポーネントに `asChild` prop を渡します。
 
 <ExampleTabs name="menu-with-links" />
 
-When using custom router links, you need to set the `navigate` prop on the
-`Menu.Root` component.
+カスタムのルーターリンクを使用する場合は、`Menu.Root` コンポーネントに `navigate` prop を設定する必要があります。
 
 ```tsx
 "use client"
@@ -116,80 +114,71 @@ const Demo = () => {
 }
 ```
 
-### Radio Items {/* #radio-items */}
+### ラジオ項目 {/* #radio-items */}
 
-Here's an example of how to create a menu with radio items.
+ラジオ項目を含むメニューを作成する例です。
 
 <ExampleTabs name="menu-with-radio-items" />
 
-### Checkbox Items {/* #checkbox-items */}
+### チェックボックス項目 {/* #checkbox-items */}
 
-Here's an example of how to create a menu with checkbox items.
+チェックボックス項目を含むメニューを作成する例です。
 
 <ExampleTabs name="menu-with-checkbox-items" />
 
-### Icon and Command {/* #icon-and-command */}
+### アイコンとコマンド {/* #icon-and-command */}
 
-Compose the menu to include icons and commands.
+アイコンとコマンドを含むようにメニューを組み合わせます。
 
 <ExampleTabs name="menu-with-icon-and-command" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `positioning.placement` prop to control the placement of the menu.
+メニューの配置を制御するには、`positioning.placement` prop を使用します。
 
 <ExampleTabs name="menu-with-placement" />
 
 ### Avatar {/* #avatar */}
 
-Here's an example that composes the `Menu` with the `Avatar` component to
-display a menu underneath an avatar.
+`Menu` と `Avatar` コンポーネントを組み合わせて、アバターの下にメニューを表示する例です。
 
 <ExampleTabs name="menu-with-avatar" />
 
-### Anchor Point {/* #anchor-point */}
+### アンカーポイント {/* #anchor-point */}
 
-Use the `positioning.anchorPoint` prop to control the anchor point of the menu.
+メニューのアンカーポイントを制御するには、`positioning.anchorPoint` prop を使用します。
 
-You can derive it from the `getBoundingClientRect` of a DOM element, or use
-something like `DOMRect.fromRect({ x: 0, y: 0, width: 1, height: 1 })` to create
-a new rect.
+DOM 要素の `getBoundingClientRect` から取得するか、`DOMRect.fromRect({ x: 0, y: 0, width: 1, height: 1 })` のように新しい矩形を作成して指定できます。
 
 <ExampleTabs name="menu-with-anchor-rect" />
 
-### Mixed Layout {/* #mixed-layout */}
+### 混合レイアウト {/* #mixed-layout */}
 
-Here's an example of how to create a mixed layout of menu items. In this layout,
-the top horizontal menu includes common menu items.
+メニュー項目の混合レイアウトを作成する例です。このレイアウトでは、上部の横並びメニューによく使うメニュー項目を配置しています。
 
 <ExampleTabs name="menu-with-mixed-layout" />
 
-### Overflow {/* #overflow */}
+### オーバーフロー {/* #overflow */}
 
-When you have a long list of menu items, you can set a `maxH` prop on the
-`Menu.Content` to create a scrollable menu.
+メニュー項目が多い場合は、`Menu.Content` に `maxH` prop を設定してスクロール可能なメニューを作成できます。
 
 :::note
 
-The content has a default `maxHeight: "var(--available-height)"`, which is the
-maximum available height for the content relative to the viewport.
+コンテンツにはデフォルトで `maxHeight: "var(--available-height)"` が設定されており、ビューポートに対するコンテンツの利用可能な最大高さになります。
 
 :::
 
 <ExampleTabs name="menu-with-overflow" />
 
-### Hide When Detached {/* #hide-when-detached */}
+### 画面外で非表示 {/* #hide-when-detached */}
 
-When the menu is rendered in an scrolling container, set the
-`positioning.hideWhenDetached` to `true` to hide the menu when the trigger is
-scrolled out of view.
+メニューがスクロール可能なコンテナー内で描画されている場合、`positioning.hideWhenDetached` を `true` に設定すると、トリガーがスクロールして画面外に出たときにメニューを非表示にできます。
 
 <ExampleTabs name="menu-with-hide-when-detached" />
 
-### Open From Dialog {/* #open-from-dialog */}
+### Dialog から開く {/* #open-from-dialog */}
 
-To use the `Menu` within a `Dialog`, you need to avoid portalling the
-`Menu.Positioner` to the document's body.
+`Dialog` 内で `Menu` を使用する場合は、`Menu.Positioner` をドキュメントの body にポータルしないようにする必要があります。
 
 ```diff
 -<Portal>
@@ -201,12 +190,10 @@ To use the `Menu` within a `Dialog`, you need to avoid portalling the
 -</Portal>
 ```
 
-If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
+`Dialog` に `scrollBehavior="inside"` を設定している場合は、以下を行う必要があります:
 
-- Set the menu positioning to `fixed` to avoid the menu from being clipped by
-  the dialog.
-- Set `hideWhenDetached` to `true` to hide the menu when the trigger is scrolled
-  out of view.
+- メニューがダイアログによって切り取られないよう、配置の strategy を `fixed` に設定します。
+- トリガーがスクロールして画面外に出たときにメニューが非表示になるよう、`hideWhenDetached` を `true` に設定します。
 
 ```tsx
 <Menu.Root positioning={{ strategy: "fixed", hideWhenDetached: true }}>
@@ -216,19 +203,17 @@ If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
 
 <ExampleTabs name="menu-open-from-dialog" />
 
-### Open from Dialog (Nested) {/* #open-from-dialog-nested */}
+### Dialog から開く（ネスト） {/* #open-from-dialog-nested */}
 
-When a `Menu` item opens a `Dialog` that contains another `Menu`, use
-`createOverlay` to avoid unexpected close behavior caused by event bubbling.
+`Menu` の項目から開いた `Dialog` の中に別の `Menu` がある場合は、イベントバブリングによる予期しない閉じる動作を避けるため、`createOverlay` を使用してください。
 
 <ExampleTabs name="overlay-with-menu-item" />
 
-## Guide {/* #guide */}
+## ガイド {/* #guide */}
 
-### Styling highlighted items {/* #styling-highlighted-items */}
+### ハイライトされた項目のスタイリング {/* #styling-highlighted-items */}
 
-Use the `_highlighted` prop to style menu items when they are hovered or focused
-with keyboard navigation.
+メニュー項目がホバーされたときやキーボード操作でフォーカスされたときのスタイルを設定するには、`_highlighted` prop を使用します。
 
 ```tsx
 <Menu.Item _highlighted={{ bg: "blue.500", color: "white" }}>
@@ -236,9 +221,9 @@ with keyboard navigation.
 </Menu.Item>
 ```
 
-### Styling open state {/* #styling-open-state */}
+### 開いた状態のスタイリング {/* #styling-open-state */}
 
-Use the `_open` prop to style the menu trigger when the menu is open.
+メニューが開いているときのメニュートリガーをスタイリングするには、`_open` prop を使用します。
 
 ```tsx
 <Menu.Trigger asChild>
@@ -256,9 +241,8 @@ Use the `_open` prop to style the menu trigger when the menu is open.
 
 <PropTable component="Menu" part="Item" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Menu` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Menu` コンポーネントの各パーツをインタラクティブに確認できます。サイドバーでパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="menu-explorer-demo" />

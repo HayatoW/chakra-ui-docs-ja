@@ -1,14 +1,13 @@
 ---
 title: Link Overlay
-description: Used to stretch a link over a container.
+description: リンクをコンテナー全体に広げるために使用します。
 ---
 
 <ExampleTabs name="link-overlay-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `LinkOverlay` component provides a semantic way to link an entire component
-or card.
+`LinkOverlay` コンポーネントは、コンポーネントやカード全体にリンクを設定するためのセマンティックな方法を提供します。
 
 ```jsx
 import { LinkBox, LinkOverlay } from "@chakra-ui/react"
@@ -20,18 +19,17 @@ import { LinkBox, LinkOverlay } from "@chakra-ui/react"
 </LinkBox>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Article {/* #article */}
+### 記事 {/* #article */}
 
-Here's an example of using `LinkOverlay` to link an entire article.
+`LinkOverlay` を使って記事全体をリンクにする例です。
 
 <ExampleTabs name="link-overlay-article" />
 
-### Custom Link {/* #custom-link */}
+### カスタムリンク {/* #custom-link */}
 
-Use the `asChild` prop to add support for custom Link component like `next/link`
-or react router's `Link`
+`next/link` や React Router の `Link` のようなカスタムリンクコンポーネントをサポートするには、`asChild` prop を使用します。
 
 ```jsx
 import { LinkBox, LinkOverlay } from "@chakra-ui/react"
@@ -52,8 +50,6 @@ function Example() {
 }
 ```
 
-## Caveat {/* #caveat */}
+## 注意点 {/* #caveat */}
 
-One of the side-effects of this technique is that the content can't be
-"selectable" (i.e. with a pointing device), however, this seems to be pretty
-uncommon in web design.
+この手法の副作用の 1 つとして、コンテンツを（ポインティングデバイスで）選択できなくなりますが、Web デザインではあまり問題になることは少ないでしょう。
