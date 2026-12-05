@@ -5,7 +5,7 @@ description:
   style props
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Chakra UI uses a mobile-first breakpoint system with min-width media queries:
 
@@ -20,7 +20,7 @@ const breakpoints = {
 }
 ```
 
-## Object syntax
+## Object syntax {/* #object-syntax */}
 
 Here's an example of how to change the font weight of a text on large screens
 
@@ -36,7 +36,7 @@ or use the prop based modifier
 <Text fontWeight={{ base: "medium", lg: "bold" }}>Text</Text>
 ```
 
-## Array syntax
+## Array syntax {/* #array-syntax */}
 
 Chakra also accepts arrays as values for responsive styles. Pass the
 corresponding value for each breakpoint in the array. Using our previous code as
@@ -49,9 +49,9 @@ an example:
 Notice the use of `undefined` for the breakpoints to skip the `md` and `lg`
 breakpoints.
 
-## Breakpoint targeting
+## Breakpoint targeting {/* #breakpoint-targeting */}
 
-### Breakpoint range
+### Breakpoint range {/* #breakpoint-range */}
 
 Chakra provides a way to target a range of breakpoints using the `To` notation.
 To apply styles between the `md` and `xl` breakpoints, use the `mdToXl`
@@ -63,7 +63,7 @@ property:
 
 > This text will only be bold from `md` to `xl` breakpoints.
 
-### Only breakpoint
+### Only breakpoint {/* #only-breakpoint */}
 
 To target a single breakpoint, use the `Only` notation. Here's an example of how
 to apply styles only in the `lg` breakpoint, using the `lgOnly` property:
@@ -72,7 +72,7 @@ to apply styles only in the `lg` breakpoint, using the `lgOnly` property:
 <Text fontWeight={{ lgOnly: "bold" }}>Text</Text>
 ```
 
-### Down breakpoint
+### Down breakpoint {/* #down-breakpoint */}
 
 To target a breakpoint and below, use the `Down` notation. This creates clear
 boundaries for responsive variants. Here's an example of how to apply styles
@@ -84,7 +84,7 @@ from the `sm` breakpoint and below:
 
 > This text will be bold from `base` up to and including the `sm` breakpoint.
 
-## Hiding elements at breakpoint
+## Hiding elements at breakpoint {/* #hiding-elements-at-breakpoint */}
 
 Chakra provides the `hideFrom` and `hideBelow` utilities to hide elements at
 specific breakpoints.
@@ -105,12 +105,12 @@ To hide an element below the `md` breakpoint, use the `hideBelow` utility:
 </Stack>
 ```
 
-## Customizing Breakpoints
+## Customizing Breakpoints {/* #customizing-breakpoints */}
 
 To learn how to customize breakpoints, please refer to the
 [customizing breakpoints](/docs/theming/customization/breakpoints) section.
 
-## Responsive Variants
+## Responsive Variants {/* #responsive-variants */}
 
 When applying breakpoints to component variants, we recommend using explicit
 breakpoints instead of using the `base` breakpoint.
@@ -127,9 +127,9 @@ This way, you can avoid style leaking from one variant to another.
 
 This creates clear boundaries without style accumulation. :::
 
-## FAQs
+## FAQs {/* #faqs */}
 
-### Why are breakpoints converted to `rem`?
+### Why are breakpoints converted to `rem`? {/* #why-are-breakpoints-converted-to-rem */}
 
 The conversion to `rem` is intentional and beneficial for accessibility reasons:
 

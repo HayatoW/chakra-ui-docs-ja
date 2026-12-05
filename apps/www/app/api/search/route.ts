@@ -1,7 +1,8 @@
+import { docsConfig } from "@/docs.config"
 import { data } from "@/lib/search"
 import Fuse, { type IFuseOptions } from "fuse.js"
 
-const BASE_URL = "https://chakra-ui.com"
+const BASE_URL = docsConfig.url
 
 interface InternalSearchItem {
   label: string

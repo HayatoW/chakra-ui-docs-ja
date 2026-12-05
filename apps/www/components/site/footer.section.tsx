@@ -52,8 +52,10 @@ export const FooterSection = () => {
             <Logo ms="-5px" />
             <Stack align="flex-start" gap="2">
               <Text color="fg.muted">
-                Project by Chakra Systems &copy; {new Date().getFullYear()}
+                原文 &copy; {new Date().getFullYear()} Chakra Systems Inc.（MIT
+                License）
               </Text>
+              <Text color="fg.muted">このサイトは非公式の日本語訳です。</Text>
               <VercelCredit />
               <Text
                 color="fg.muted"

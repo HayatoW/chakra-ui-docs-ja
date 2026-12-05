@@ -3,7 +3,7 @@ title: Portal
 description: Used to render an element outside the DOM hierarchy.
 ---
 
-## Usage
+## Usage {/* #usage */}
 
 The `Portal` uses the `ReactDOM.createPortal` API to render an element at the
 end of `document.body` or specific container.
@@ -18,9 +18,9 @@ import { Portal } from "@chakra-ui/react"
 </Portal>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Custom Container
+### Custom Container {/* #custom-container */}
 
 Use the `container` prop to render the portal in a custom container.
 
@@ -40,7 +40,7 @@ const Demo = () => {
 }
 ```
 
-### Disabled
+### Disabled {/* #disabled */}
 
 Use the `disabled` prop to disable the portal. This will render the children in
 the same DOM hierarchy.
@@ -57,12 +57,12 @@ const Demo = () => {
 }
 ```
 
-## Server Rendering
+## Server Rendering {/* #server-rendering */}
 
 During SSR, the `Portal` component directly renders its content. If you run into
 any mismatch warnings, we recommended conditionally rendering the `Portal`
 component only on the client-side.
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Portal" part="Portal" />

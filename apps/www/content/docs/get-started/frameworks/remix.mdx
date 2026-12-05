@@ -3,7 +3,7 @@ title: Using Chakra in Remix
 description: A guide for installing Chakra UI with Remix projects
 ---
 
-## Templates
+## Templates {/* #templates */}
 
 Use the remix template below to get started quickly.
 
@@ -17,17 +17,17 @@ Use the remix template below to get started quickly.
 
 :::
 
-## Installation
+## Installation {/* #installation */}
 
 :::steps
 
-### Install dependencies
+### Install dependencies {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets
+### Add snippets {/* #add-snippets */}
 
 Snippets are pre-built components that you can use to build your UI faster.
 Using the `@chakra-ui/cli` you can add snippets to your project.
@@ -36,14 +36,14 @@ Using the `@chakra-ui/cli` you can add snippets to your project.
 npx @chakra-ui/cli snippet add
 ```
 
-### Setup emotion cache
+### Setup emotion cache {/* #setup-emotion-cache */}
 
 Using snippets from the Remix sandbox, you can add the emotion cache to your
 application.
 
 [Emotion cache snippet](https://github.com/chakra-ui/chakra-ui/blob/main/sandbox/remix-ts/app/emotion)
 
-### Update tsconfig
+### Update tsconfig {/* #update-tsconfig */}
 
 If you're using TypeScript, you need to update the `compilerOptions` in the
 tsconfig file to include the following options:
@@ -62,7 +62,7 @@ tsconfig file to include the following options:
 > If you're using JavaScript, create a `jsconfig.json` file and add the above
 > code to the file.
 
-### Setup provider
+### Setup provider {/* #setup-provider */}
 
 Wrap your application with the `Provider` component at the root of your
 application.
@@ -87,7 +87,7 @@ export default function App() {
 }
 ```
 
-### Enjoy!
+### Enjoy! {/* #enjoy */}
 
 When the power of the snippets and the primitive components from Chakra UI, you
 can build your UI faster.
@@ -107,7 +107,7 @@ const Demo = () => {
 
 :::
 
-## Known issues
+## Known issues {/* #known-issues */}
 
 You may encounter the following issues when using Chakra UI with Remix:
 

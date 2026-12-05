@@ -5,7 +5,7 @@ description: Looks like a tooltip, but works like a popover.
 
 <ExampleTabs name="toggle-tip-basic" />
 
-## Setup
+## Setup {/* #setup */}
 
 For ease of use, create a closed component composition for the `ToggleTip`
 component.
@@ -20,7 +20,7 @@ npx @chakra-ui/cli snippet add toggle-tip
 
 The snippet includes a closed component composition for the `Popover` component.
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { InfoTip, ToggleTip } from "@/components/ui/toggle-tip"
@@ -32,9 +32,9 @@ import { InfoTip, ToggleTip } from "@/components/ui/toggle-tip"
 </ToggleTip>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Info Tip
+### Info Tip {/* #info-tip */}
 
 Use the `InfoTip` component to display an info tip. This component renders an
 icon button with an info icon by default.
@@ -43,36 +43,36 @@ icon button with an info icon by default.
 
 <ExampleTabs name="toggle-tip-info-tip" />
 
-### Sizes
+### Sizes {/* #sizes */}
 
 The toggle tip supports `xs`, `sm`, `md`, and `lg` size variants. Pass the
 `size` prop to both the component and the button to scale it consistently.
 
 <ExampleTabs name="toggle-tip-sizes" />
 
-### Arrow
+### Arrow {/* #arrow */}
 
 Set `showArrow` to display a directional arrow pointing from the popover content
 to the trigger element.
 
 <ExampleTabs name="toggle-tip-arrow" />
 
-### Close on Escape
+### Close on Escape {/* #close-on-escape */}
 
 By default (`true`), pressing the Escape key closes the toggle tip. Set to
 `false` to keep it open on Escape.
 
 <ExampleTabs name="toggle-tip-close-on-escape" />
 
-### Close on Interact Outside
+### Close on Interact Outside {/* #close-on-interact-outside */}
 
 By default (`true`), clicking outside the toggle tip closes it. Set to `false`
 to allow outside interaction without closing.
 
 <ExampleTabs name="toggle-tip-close-on-interact-outside" />
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Popover" part="Root" />

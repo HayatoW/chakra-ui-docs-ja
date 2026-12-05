@@ -3,7 +3,7 @@ title: Chakra Factory
 description: Use the chakra factory to create supercharged components
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Chakra factory serves as a way to create supercharged JSX component from any
 HTML element to enable them receive JSX style props.
@@ -15,7 +15,7 @@ import { chakra } from "@chakra-ui/react"
 The chakra factory can be used in two ways: as a JSX element or as a factory
 function.
 
-## JSX Element
+## JSX Element {/* #jsx-element */}
 
 Style props are CSS properties that you can pass as props to your components.
 With the JSX factory, you can use `chakra.<element>` syntax to create JSX
@@ -31,7 +31,7 @@ const Button = ({ children }) => (
 )
 ```
 
-## Factory function
+## Factory function {/* #factory-function */}
 
 Use the `chakra` function to convert native elements or custom components. The
 key requirement is that the component **must** accept `className` as props.
@@ -62,7 +62,7 @@ function Example() {
 }
 ```
 
-### Attaching styles
+### Attaching styles {/* #attaching-styles */}
 
 Use the `chakra` function to attach styles or recipes to components.
 
@@ -77,7 +77,7 @@ const Link = chakra("a", {
 // usage: <Link href="https://chakra-ui.com" />
 ```
 
-### Attaching recipes
+### Attaching recipes {/* #attaching-recipes */}
 
 Here's an example of attaching a recipe to the component.
 
@@ -105,7 +105,7 @@ const Card = chakra("div", {
 // usage: <Card variant="outline" />
 ```
 
-### Forwarding props
+### Forwarding props {/* #forwarding-props */}
 
 By default, the `chakra` factory only filters chakra related style props from
 getting to the DOM. For more fine-grained control of how props are forwarded,
@@ -139,7 +139,7 @@ function shouldForwardProp(prop: string, variantKeys: string[]) {
 const Component = chakra("div", {}, { shouldForwardProp })
 ```
 
-## Default Props
+## Default Props {/* #default-props */}
 
 Use the `defaultProps` option to pass default props to the component.
 
@@ -156,7 +156,7 @@ const Button = chakra(
 )
 ```
 
-## Polymorphism
+## Polymorphism {/* #polymorphism */}
 
 Every component created with the chakra factory can accept the `as` and
 `asChild` props to change the underlying DOM element.

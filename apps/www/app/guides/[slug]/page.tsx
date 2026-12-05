@@ -1,5 +1,6 @@
 import { guides } from "@/.velite"
 import { MDXContent } from "@/components/mdx-content"
+import { UnofficialNotice } from "@/components/unofficial-notice"
 import { formatBlogDate } from "@/lib/blog"
 import {
   BreadcrumbCurrentLink,
@@ -43,12 +44,13 @@ export default async function BlogPostPage(props: PageContext) {
     <Container flex="1" pb="20" maxW="5xl">
       <BreadcrumbRoot>
         <BreadcrumbLink asChild>
-          <Link href="/guides">Guides</Link>
+          <Link href="/guides">ガイド</Link>
         </BreadcrumbLink>
         <BreadcrumbCurrentLink textTransform="capitalize">
           {guide.collection}
         </BreadcrumbCurrentLink>
       </BreadcrumbRoot>
+      <UnofficialNotice slug={guide.slug} mt="6" display="inline-block" />
       <Stack py="8" gap="4" mb="6">
         <Heading size="4xl">{guide.title}</Heading>
         <Text fontSize="sm" color="fg.muted">

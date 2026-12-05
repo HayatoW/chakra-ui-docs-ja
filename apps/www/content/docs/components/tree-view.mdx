@@ -11,7 +11,7 @@ links:
 
 <ExampleTabs name="tree-view-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { TreeView } from "@chakra-ui/react"
@@ -40,9 +40,9 @@ import { TreeView } from "@chakra-ui/react"
 > [tree collection](https://ark-ui.com/docs/collections/tree-collection) to
 > register the tree data.
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
-### `TreeView.Node`
+### `TreeView.Node` {/* #treeviewnode */}
 
 This component is a helper to manage the recursive rendering of the branch and
 leaf nodes.
@@ -97,41 +97,41 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
 }
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the tree view.
 
 <ExampleTabs name="tree-view-with-sizes" />
 
-### Variants
+### Variants {/* #variants */}
 
 Use the `variant` prop to change the variant of the tree view.
 
 <ExampleTabs name="tree-view-with-variants" />
 
-### Colors
+### Colors {/* #colors */}
 
 Use the `colorPalette` prop to change the color palette of the tree view.
 
 <ExampleTabs name="tree-view-with-colors" />
 
-### Disabled Node
+### Disabled Node {/* #disabled-node */}
 
 Adding the `disabled` prop to a node's property will disable the node and
 prevent interaction.
 
 <ExampleTabs name="tree-view-disabled-node" />
 
-### Controlled Expansion
+### Controlled Expansion {/* #controlled-expansion */}
 
 Use the `expandedValue` and `onExpandedChange` props to programmatically control
 node expansion behavior.
 
 <ExampleTabs name="tree-view-controlled-expansion" />
 
-### Explicit Expand
+### Explicit Expand {/* #explicit-expand */}
 
 Render the `TreeView.BranchTrigger` to manually control node expansion behavior.
 
@@ -140,21 +140,21 @@ Render the `TreeView.BranchTrigger` to manually control node expansion behavior.
 
 <ExampleTabs name="tree-view-explicit-expand" />
 
-### Expand Icon
+### Expand Icon {/* #expand-icon */}
 
 Use the `nodeState.expanded` prop to swap the rendered icon on the branch when
 it's expanded or collapsed.
 
 <ExampleTabs name="tree-view-expand-icon" />
 
-### Remove Indentation
+### Remove Indentation {/* #remove-indentation */}
 
 Set the css variable `--tree-indentation` to `0px` to remove the indentation of
 the tree view.
 
 <ExampleTabs name="tree-view-remove-indentation" />
 
-### Async Loading
+### Async Loading {/* #async-loading */}
 
 Lazy loading is a feature that allows the tree view to load children of a node
 on demand (or async). This helps to improve the initial load time and memory
@@ -170,7 +170,7 @@ To use this, you need to provide the following:
 
 <ExampleTabs name="tree-view-async" />
 
-### Filtering
+### Filtering {/* #filtering */}
 
 Filtering is useful when you have a large tree and you want to filter the nodes
 to only show the ones that match the search query.
@@ -180,20 +180,20 @@ and `useFilter` hook to filter the nodes.
 
 <ExampleTabs name="tree-view-with-filter" />
 
-### Collapse Animation
+### Collapse Animation {/* #collapse-animation */}
 
 Use the `animateContent` prop to animate the tree view content expand/collapse
 state.
 
 <ExampleTabs name="tree-view-collapse-animation" />
 
-### Expand/Collapse All
+### Expand/Collapse All {/* #expandcollapse-all */}
 
 Provide controls to expand or collapse all nodes at once.
 
 <ExampleTabs name="tree-view-expand-collapse-all" />
 
-### Store
+### Store {/* #store */}
 
 Use the `useTreeView` hook to create the tree view store and pass it to the
 `TreeView.RootProvider` component. This allows you to have maximum control over
@@ -201,14 +201,14 @@ the tree view programmatically.
 
 <ExampleTabs name="tree-view-with-store" />
 
-### Links
+### Links {/* #links */}
 
 Render the tree items as links by leveraging the `asChild` prop on the
 `TreeView.Item` component.
 
 <ExampleTabs name="tree-view-with-links" />
 
-### Multi Select
+### Multi Select {/* #multi-select */}
 
 Add the `selectionMode="multiple"` prop to the `TreeView.Root` component to
 enable multi-select functionality.
@@ -224,36 +224,36 @@ This mode requires a modifier key to be pressed to select multiple items.
 
 <ExampleTabs name="tree-view-multi-select" />
 
-### Checkbox Tree
+### Checkbox Tree {/* #checkbox-tree */}
 
 Add checkboxes to tree nodes for selection functionality.
 
 <ExampleTabs name="tree-view-checkbox" />
 
-### Mutation
+### Mutation {/* #mutation */}
 
 Here's an example of how to design add/remove nodes in the tree view.
 
 <ExampleTabs name="tree-view-mutation" />
 
-### Custom Icon
+### Custom Icon {/* #custom-icon */}
 
 Here's an example of how to render a custom icon for the tree view based on its
 data.
 
 <ExampleTabs name="tree-view-custom-icon" />
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="TreeView" part="Root" />
 
-### Node
+### Node {/* #node */}
 
 <PropTable component="TreeView" part="Node" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `TreeView` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

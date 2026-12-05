@@ -16,8 +16,8 @@ export default function NotFound() {
           <Icon fontSize="8xl" color="teal.500">
             <TbProgressBolt />
           </Icon>
-          <Heading size="2xl">404. Page not found</Heading>
-          <Text>The page you are looking for does not exist.</Text>
+          <Heading size="2xl">404. ページが見つかりません</Heading>
+          <Text>お探しのページは存在しません。</Text>
         </VStack>
       </Center>
     </Box>

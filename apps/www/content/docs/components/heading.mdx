@@ -5,7 +5,7 @@ description: Used to render semantic HTML heading elements.
 
 <ExampleTabs name="heading-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```js
 import { Heading } from "@chakra-ui/react"
@@ -15,40 +15,40 @@ import { Heading } from "@chakra-ui/react"
 <Heading>I'm a Heading</Heading>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the heading component.
 
 <ExampleTabs name="heading-with-sizes" />
 
-### Highlight
+### Highlight {/* #highlight */}
 
 Compose the `Heading` component with the `Highlight` component to highlight
 text.
 
 <ExampleTabs name="heading-with-highlight" />
 
-### As another element
+### As another element {/* #as-another-element */}
 
 Use the `as` prop to render the heading as another HTML element.
 
 <ExampleTabs name="heading-with-as-prop" />
 
-### Weights
+### Weights {/* #weights */}
 
 Use the `fontWeight` prop to change the weight of the heading component.
 
 <ExampleTabs name="heading-with-weights" />
 
-### Composition
+### Composition {/* #composition */}
 
 Use the `Heading` component to compose other components.
 
 <ExampleTabs name="heading-with-composition" />
 
-## Customization
+## Customization {/* #customization */}
 
 :::info
 
@@ -65,7 +65,7 @@ npx @chakra-ui/cli typegen
 To override the `fontSize`, we recommend using the `textStyle` prop since it
 considers the line height and letter spacing as well.
 
-### Changing default styles
+### Changing default styles {/* #changing-default-styles */}
 
 Here's an example of customizing the `Heading` component.
 
@@ -86,7 +86,7 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-### Changing heading font globally
+### Changing heading font globally {/* #changing-heading-font-globally */}
 
 To change the default heading font, set the `fonts.heading` token in your theme.
 
@@ -104,7 +104,7 @@ const system = createSystem(defaultConfig, {
 })
 ```
 
-### Adding a new size
+### Adding a new size {/* #adding-a-new-size */}
 
 Update the `variants.size` property to create a custom size.
 
@@ -136,6 +136,6 @@ Then, use the `custom` variant to create a custom size.
 <Heading size="custom">I'm a custom size</Heading>
 ```
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Heading" part="Heading" />

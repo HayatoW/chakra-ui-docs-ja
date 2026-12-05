@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="charts/bar-chart-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -28,9 +28,9 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Bar color
+### Bar color {/* #bar-color */}
 
 Here's an example of coloring the bars based on the data.
 
@@ -46,14 +46,14 @@ Here's an example of coloring the bars based on the data.
 
 <ExampleTabs name="charts/bar-chart-bar-color" />
 
-### Bar Label
+### Bar Label {/* #bar-label */}
 
 Render the `LabelList` component from `recharts` to display the label of the
 bar.
 
 <ExampleTabs name="charts/bar-chart-with-bar-label" />
 
-### Formatter
+### Formatter {/* #formatter */}
 
 Use the formatter provided from the `useChart` hook to format the value axis.
 
@@ -69,14 +69,14 @@ Use the formatter provided from the `useChart` hook to format the value axis.
 
 <ExampleTabs name="charts/bar-chart-with-formatter" />
 
-### No Gap
+### No Gap {/* #no-gap */}
 
 To remove the gap between the bars, set the `barCategoryGap` prop to `0` on the
 `BarChart` component.
 
 <ExampleTabs name="charts/bar-chart-with-no-gap" />
 
-### Fill With Value
+### Fill With Value {/* #fill-with-value */}
 
 Compose the `LabelList` and `shape` prop to render bars upward or downward based
 on the value.
@@ -97,21 +97,21 @@ on the value.
 
 <ExampleTabs name="charts/bar-chart-fill-with-value" />
 
-### Horizontal
+### Horizontal {/* #horizontal */}
 
 Pass the `layout="vertical"` prop to the `BarChart` component to render the bars
 horizontally.
 
 <ExampleTabs name="charts/bar-chart-horizontal" />
 
-### Rounded
+### Rounded {/* #rounded */}
 
 Pass the `radius` prop to the `Bar` component to render the bars with rounded
 corners.
 
 <ExampleTabs name="charts/bar-chart-rounded" />
 
-### Range
+### Range {/* #range */}
 
 Passing an array of values to the `dataKey` prop will render a range bar that
 indicates the lower and upper bounds of the values.
@@ -127,68 +127,68 @@ const chart = useChart({
 
 <ExampleTabs name="charts/bar-chart-range" />
 
-### Multiple
+### Multiple {/* #multiple */}
 
 Render multiple `Bar` components to create a bar chart with multiple series.
 
 <ExampleTabs name="charts/bar-chart-multiple" />
 
-### Legend Position
+### Legend Position {/* #legend-position */}
 
 Pass the `layout` prop to the `Legend` component from `recharts` to configure
 the position of the legend.
 
 <ExampleTabs name="charts/bar-chart-legend-position" />
 
-### Percent
+### Percent {/* #percent */}
 
 Set the `stackOffset` prop to `expand` on the `BarChart` component to render the
 bars with value normalized to 100%.
 
 <ExampleTabs name="charts/bar-chart-percent" />
 
-### Stacked
+### Stacked {/* #stacked */}
 
 Render multiple `Bar` components and set their `stackId` prop to the same value
 to stack them.
 
 <ExampleTabs name="charts/bar-chart-stacked" />
 
-### Stacked Mix
+### Stacked Mix {/* #stacked-mix */}
 
 Render multiple `Bar` components with different `stackId` props to create a bar
 chart with some series stacked and some not.
 
 <ExampleTabs name="charts/bar-chart-stacked-mix" />
 
-### Reference Lines
+### Reference Lines {/* #reference-lines */}
 
 Use the `ReferenceLine` component from `recharts` to make reference to a
 specific value on the chart.
 
 <ExampleTabs name="charts/bar-chart-with-reference-lines" />
 
-### Histogram
+### Histogram {/* #histogram */}
 
 For those mathematics wiz, you can compose the barchart to create a histogram.
 
 <ExampleTabs name="charts/bar-chart-histogram" />
 
-### Avatar Ticks
+### Avatar Ticks {/* #avatar-ticks */}
 
 Here's an example of rendering images as the `XAxis` tick by leveraging svg
 `foreignObject`.
 
 <ExampleTabs name="charts/bar-chart-with-avatar-ticks" />
 
-### Candlestick
+### Candlestick {/* #candlestick */}
 
 Combine the bar chart with the `ErrorBar` and `Bar` components to create a
 candlestick chart.
 
 <ExampleTabs name="charts/bar-chart-candlestick" />
 
-### Composition
+### Composition {/* #composition */}
 
 Here's an example of composing the `BarChart`, `Card` and `SegmentGroup`
 components.

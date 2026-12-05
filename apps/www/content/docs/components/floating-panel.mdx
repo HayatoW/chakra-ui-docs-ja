@@ -12,7 +12,7 @@ links:
 
 <ExampleTabs name="floating-panel-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { FloatingPanel } from "@chakra-ui/react"
@@ -39,11 +39,11 @@ import { FloatingPanel } from "@chakra-ui/react"
 </FloatingPanel.Root>
 ```
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
 The `FloatingPanel` component provides shortcuts for common use cases.
 
-### FloatingPanelResizeTriggers
+### FloatingPanelResizeTriggers {/* #floatingpanelresizetriggers */}
 
 The `FloatingPanel.ResizeTriggers` renders a `FloatingPanel.ResizeTrigger` for
 each resize axis.
@@ -74,15 +74,15 @@ Pass the `axes` prop to render only specific handles:
 <FloatingPanel.ResizeTriggers axes={["s", "e", "se"]} />
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Controlled Open
+### Controlled Open {/* #controlled-open */}
 
 Use the `open` and `onOpenChange` props to control the visibility of the panel.
 
 <ExampleTabs name="floating-panel-controlled-open" />
 
-### Store
+### Store {/* #store */}
 
 An alternative way to control the floating panel is to use the `RootProvider`
 component and the `useFloatingPanel` store hook.
@@ -93,7 +93,7 @@ This way you can access the panel state and methods from outside the panel.
 
 <ExampleTabs name="floating-panel-with-store" />
 
-### Stages
+### Stages {/* #stages */}
 
 Use the `stage` prop on `FloatingPanel.StageTrigger` to add buttons and
 minimize, maximum and restore the panel stage. Here are the available stages:
@@ -108,14 +108,14 @@ minimize, maximum and restore the panel stage. Here are the available stages:
 
 <ExampleTabs name="floating-panel-stages" />
 
-### Multiple
+### Multiple {/* #multiple */}
 
 Render multiple `FloatingPanel.Root` instances to show several panels at once.
 Each root manages its own open state, position, and size independently.
 
 <ExampleTabs name="floating-panel-multiple" />
 
-### Overlay
+### Overlay {/* #overlay */}
 
 Use the [`createOverlay`](/docs/components/overlay-manager) function to open a
 floating panel programmatically from anywhere in your app. Render the overlay's
@@ -123,82 +123,82 @@ floating panel programmatically from anywhere in your app. Render the overlay's
 
 <ExampleTabs name="floating-panel-with-overlay" />
 
-### Context
+### Context {/* #context */}
 
 Use `useFloatingPanelContext` inside the panel to call `minimize`, `maximize`,
 `restore`, `setPosition`, and `setSize` programmatically.
 
 <ExampleTabs name="floating-panel-context" />
 
-### Disable Drag
+### Disable Drag {/* #disable-drag */}
 
 Set `draggable={false}` to prevent the panel from being moved by the user.
 
 <ExampleTabs name="floating-panel-disable-drag" />
 
-### Disable Resize
+### Disable Resize {/* #disable-resize */}
 
 Set `resizable={false}` to prevent the panel from being resized by the user.
 
 <ExampleTabs name="floating-panel-disable-resize" />
 
-### Resize Axes
+### Resize Axes {/* #resize-axes */}
 
 Pass the `axes` prop to `FloatingPanel.ResizeTriggers` to limit which resize
 handles are rendered.
 
 <ExampleTabs name="floating-panel-resize-axes" />
 
-### Min/Max
+### Min/Max {/* #minmax */}
 
 Use the `minSize` and `maxSize` props to constrain how small or large the panel
 can be resized.
 
 <ExampleTabs name="floating-panel-min-max" />
 
-### Anchor Position
+### Anchor Position {/* #anchor-position */}
 
 Use the `getAnchorPosition` prop to position the panel relative to the trigger
 element when it opens.
 
 <ExampleTabs name="floating-panel-anchor-position" />
 
-### Boundary
+### Boundary {/* #boundary */}
 
 Use `getBoundaryEl` with `allowOverflow={false}` to confine the panel within a
 specific container.
 
 <ExampleTabs name="floating-panel-boundary" />
 
-### Position
+### Position {/* #position */}
 
 Use the `position` and `onPositionChange` props to control the panel's position
 programmatically.
 
 <ExampleTabs name="floating-panel-controlled-position" />
 
-### Size
+### Size {/* #size */}
 
 Use the `size` and `onSizeChange` props to control the panel's dimensions
 programmatically.
 
 <ExampleTabs name="floating-panel-controlled-size" />
 
-### Prevent Overflow
+### Prevent Overflow {/* #prevent-overflow */}
 
 Set `allowOverflow={false}` to prevent the panel from being dragged beyond the
 viewport edges.
 
 <ExampleTabs name="floating-panel-prevent-overflow" />
 
-### RTL
+### RTL {/* #rtl */}
 
 Set the `dir="rtl"` prop to support right-to-left layouts.
 
 <ExampleTabs name="floating-panel-rtl" />
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="FloatingPanel" part="Root" />

@@ -6,7 +6,7 @@ description: A guide for installing and using Chakra UI in an Iframe
 Iframes are useful for isolating styles and logic in a separate context. For
 example, you might want to showcase a Chakra component in dedicated sandbox.
 
-## Template
+## Template {/* #template */}
 
 Use the following template to get started quickly
 
@@ -20,13 +20,13 @@ Use the following template to get started quickly
 
 :::
 
-## Installation
+## Installation {/* #installation */}
 
 > The minimum node version required is Node.20.x
 
 :::steps
 
-### Install dependencies
+### Install dependencies {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react @emotion/cache react-frame-component
@@ -37,7 +37,7 @@ The additional packages used are:
 - `react-frame-component` used to create an iframe easily
 - `@emotion/cache` used to create a custom insertion point for styles
 
-### Add snippets
+### Add snippets {/* #add-snippets */}
 
 Snippets are pre-built components that you can use to build your UI faster.
 Using the `@chakra-ui/cli` you can add snippets to your project.
@@ -46,7 +46,7 @@ Using the `@chakra-ui/cli` you can add snippets to your project.
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig
+### Update tsconfig {/* #update-tsconfig */}
 
 If you're using TypeScript, you need to update the `compilerOptions` in the
 tsconfig file to include the following options:
@@ -64,7 +64,7 @@ tsconfig file to include the following options:
 }
 ```
 
-### Setup Iframe
+### Setup Iframe {/* #setup-iframe */}
 
 Create a `components/ui/iframe-provider.tsx` file to setup the iframe using the
 `react-frame-component` package.
@@ -117,7 +117,7 @@ export const IframeProvider = (props: React.PropsWithChildren) => {
 }
 ```
 
-### Setup provider
+### Setup provider {/* #setup-provider */}
 
 Wrap your application with the `Provider` component generated in the
 `components/ui/provider` component at the root of your application.
@@ -142,7 +142,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 )
 ```
 
-### Use the IframeProvider
+### Use the IframeProvider {/* #use-the-iframeprovider */}
 
 At any component in your application, wrap it with the `IframeProvider`
 component to render it inside the iframe.
@@ -171,7 +171,7 @@ export default App
 
 :::
 
-## Customization
+## Customization {/* #customization */}
 
 If you created a custom theme using the `createSystem` function, ensure it's
 passed to the `IframeProvider` and `Provider` components to ensure it's used

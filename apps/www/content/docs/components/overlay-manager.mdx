@@ -3,7 +3,7 @@ title: Overlay Manager
 description: Used for programmatically controlling overlay components
 ---
 
-## Usage
+## Usage {/* #usage */}
 
 The `createOverlay` function creates a new overlay component that can be
 programmatically controlled.
@@ -44,27 +44,27 @@ Then render the `Viewport` component to see the overlay.
 <dialog.Viewport />
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Dialog
+### Dialog {/* #dialog */}
 
 Here's an example of a dialog component that can be programmatically controlled.
 
 <ExampleTabs name="overlay-basic" />
 
-### Drawer
+### Drawer {/* #drawer */}
 
 Here's an example of a drawer component that can be programmatically controlled.
 
 <ExampleTabs name="overlay-with-drawer" />
 
-### Update
+### Update {/* #update */}
 
 Use the `.update` method to update the props of an overlay.
 
 <ExampleTabs name="overlay-with-update" />
 
-### Return Value
+### Return Value {/* #return-value */}
 
 Awaiting the result of the `.open()` method returns the value passed to the
 `.close()` method.
@@ -78,7 +78,7 @@ animation to complete before opening a new overlay.
 
 <ExampleTabs name="overlay-with-return-value" />
 
-### Open Dialog from Menu Item
+### Open Dialog from Menu Item {/* #open-dialog-from-menu-item */}
 
 Use the overlay manager to manage dialogs that can be opened from menu items.
 The `.open()` method can be called to open the dialog.
@@ -88,7 +88,7 @@ The `.open()` method can be called to open the dialog.
 
 <ExampleTabs name="overlay-with-menu-item" />
 
-### Programmatic Closing
+### Programmatic Closing {/* #programmatic-closing */}
 
 You can close an overlay from within the component itself by calling the
 injected `onOpenChange` prop with `{ open: false }`.
@@ -111,9 +111,9 @@ const dialog = createOverlay<DialogProps>((props) => {
 
 <ExampleTabs name="overlay-with-form" />
 
-## API
+## API {/* #api */}
 
-### Props
+### Props {/* #props */}
 
 Props that are injected into the overlay component by the `createOverlay`
 function:
@@ -122,42 +122,42 @@ function:
 - `onOpenChange`: Callback fired when the overlay's open state changes
 - `onExitComplete`: Callback fired when the overlay's exit animation completes
 
-### Methods
+### Methods {/* #methods */}
 
-### `Viewport`
+### `Viewport` {/* #viewport */}
 
 The root component that renders all active overlays.
 
-### `open(id, props)`
+### `open(id, props)` {/* #openid-props */}
 
 Opens a new overlay with the given id and props. Returns a promise that resolves
 with any value.
 
-### `close(id, value)`
+### `close(id, value)` {/* #closeid-value */}
 
 Closes the overlay with the given id and returns a promise that resolves when
 closed.
 
-### `update(id, props)`
+### `update(id, props)` {/* #updateid-props */}
 
 Updates the props of the overlay with the given id.
 
-### `remove(id)`
+### `remove(id)` {/* #removeid */}
 
 Removes the overlay with the given id.
 
-### `removeAll()`
+### `removeAll()` {/* #removeall */}
 
 Removes all overlays.
 
-### `get(id)`
+### `get(id)` {/* #getid */}
 
 Gets the props of the overlay with the given id.
 
-### `getSnapshot()`
+### `getSnapshot()` {/* #getsnapshot */}
 
 Gets the current snapshot of the overlays.
 
-### `waitForExit(id)`
+### `waitForExit(id)` {/* #waitforexitid */}
 
 Waits for the exit animation to complete for the overlay with the given id.

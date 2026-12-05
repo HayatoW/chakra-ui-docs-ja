@@ -9,7 +9,7 @@ Optimizing bundle size is crucial for performance in production applications.
 Chakra UI provides several strategies to help you reduce your bundle size by
 importing only the components and styles you need.
 
-## Focus Areas
+## Focus Areas {/* #focus-areas */}
 
 There are two key sources of large bundle sizes in Chakra UI applications:
 
@@ -22,7 +22,7 @@ There are two key sources of large bundle sizes in Chakra UI applications:
 By importing only the components and recipes you need, you can significantly
 reduce the bundle size of your application.
 
-## Modular Component Imports
+## Modular Component Imports {/* #modular-component-imports */}
 
 Instead of importing all Chakra UI components from the main package, you can
 import only the specific components you need. This approach ensures that unused
@@ -44,7 +44,7 @@ import { Input } from "@chakra-ui/react/input"
 import { Modal } from "@chakra-ui/react/modal"
 ```
 
-## Modular Recipe Imports
+## Modular Recipe Imports {/* #modular-recipe-imports */}
 
 Instead of using the default theme in Chakra UI via `defaultSystem`, consider
 creating your own slice of the theme that imports only the recipes you need.
@@ -78,7 +78,7 @@ const system = createSystem(defaultBaseConfig, {
 > [ejecting the theme](/docs/get-started/cli#chakra-eject) using the CLI. This
 > gives you full control over the theme tokens and recipes.
 
-## Dynamic Component Imports
+## Dynamic Component Imports {/* #dynamic-component-imports */}
 
 If you notice that a component is not immediately needed (like modals or complex
 forms), consider dynamic imports:
@@ -101,7 +101,7 @@ function App() {
 }
 ```
 
-## Conclusion
+## Conclusion {/* #conclusion */}
 
 With these optimizations, be sure to measure the impact of your optimizations
 rather than just blindly applying them.

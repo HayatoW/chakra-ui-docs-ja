@@ -14,7 +14,7 @@ To implement color mode in your components, you can use:
 - **`_dark` overrides**: Manually specify dark mode styles for each color
   property.
 
-## Setup
+## Setup {/* #setup */}
 
 If you haven't already, you can add the `next-themes` library to your project
 via the CLI.
@@ -31,7 +31,7 @@ The generated snippets consists of the following:
 - `useColorModeValue`: returns the correct value based on the current color mode
 - `ColorModeButton`: can be used to toggle the color mode
 
-## Usage
+## Usage {/* #usage */}
 
 Wrap your app with the `ColorModeProvider` and use the `useColorMode` hook to
 access and toggle the color mode.
@@ -49,7 +49,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### Adding the dark mode toggle
+### Adding the dark mode toggle {/* #adding-the-dark-mode-toggle */}
 
 Use the `ColorModeButton` component to toggle the color mode.
 
@@ -66,7 +66,7 @@ export default function Page({ children }: { children: React.ReactNode }) {
 }
 ```
 
-### Styling dark mode
+### Styling dark mode {/* #styling-dark-mode */}
 
 Use the `_dark` condition to style components for dark mode.
 
@@ -84,7 +84,7 @@ or
 </Box>
 ```
 
-## Using semantic tokens
+## Using semantic tokens {/* #using-semantic-tokens */}
 
 To reduce the amount of code you need to write, use semantic tokens to style
 components for dark mode. This ensures the light and dark mode styles are
@@ -100,9 +100,9 @@ for dark mode. Learn more about
 </Box>
 ```
 
-## Forcing dark mode
+## Forcing dark mode {/* #forcing-dark-mode */}
 
-### Element specific dark mode
+### Element specific dark mode {/* #element-specific-dark-mode */}
 
 To force dark mode, set the `dark` className on any parent element, or the root
 element of your application.
@@ -125,7 +125,7 @@ The same applied to forcing light mode, use the `light` className.
 </Box>
 ```
 
-### Page specific dark mode
+### Page specific dark mode {/* #page-specific-dark-mode */}
 
 Use the `ColorModeProvider` component to set the dark mode for a page.
 

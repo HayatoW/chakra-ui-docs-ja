@@ -3,7 +3,7 @@ title: Semantic Tokens
 description: Leveraging semantic tokens for design decisions in your app.
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Semantic tokens are tokens that are designed to be used in a specific context. A
 semantic token consists of the following properties:
@@ -11,7 +11,7 @@ semantic token consists of the following properties:
 - `value`: The value of the token or a reference to an existing token.
 - `description`: An optional description of what the token can be used for.
 
-## Defining Semantic Tokens
+## Defining Semantic Tokens {/* #defining-semantic-tokens */}
 
 In most cases, the value of a semantic token references to an existing token.
 
@@ -38,7 +38,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-## Using Semantic Tokens
+## Using Semantic Tokens {/* #using-semantic-tokens */}
 
 After defining semantic tokens, run the Chakra CLI to generate theme typings.
 See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen
@@ -54,7 +54,7 @@ This provides autocompletion for your tokens in the editor
 <Box color="danger">Hello World</Box>
 ```
 
-## Conditional Token
+## Conditional Token {/* #conditional-token */}
 
 Semantic tokens can also be changed based on the conditions like light and dark
 modes.
@@ -90,7 +90,7 @@ The conditions used in semantic tokens must be an at-rule or parent selector
 
 :::
 
-## Semantic Token Nesting
+## Semantic Token Nesting {/* #semantic-token-nesting */}
 
 Semantic tokens can be nested to create a hierarchy of tokens. This is useful
 when you want to group tokens together.
@@ -130,7 +130,7 @@ This allows the use of the `bg` token in the following ways:
 </Box>
 ```
 
-## Using in Recipes
+## Using in Recipes {/* #using-in-recipes */}
 
 Semantic tokens are available in recipe definitions. Reference them by name.
 

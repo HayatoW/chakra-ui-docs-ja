@@ -58,7 +58,7 @@ export const PropTable = async (props: PropTableProps) => {
           {properties.length === 0 && (
             <Table.Row>
               <Table.Cell colSpan={3}>
-                <Text>No props to display</Text>
+                <Text>表示する props はありません</Text>
               </Table.Cell>
             </Table.Row>
           )}

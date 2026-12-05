@@ -14,7 +14,7 @@ In general, we recommend using [Vitest](https://vitest.dev/) over
 
 :::
 
-## Setup
+## Setup {/* #setup */}
 
 Before writing tests, ensure your project has the necessary dependencies:
 
@@ -22,7 +22,7 @@ Before writing tests, ensure your project has the necessary dependencies:
 npm install --save-dev vitest jsdom @testing-library/dom @testing-library/jest-dom @testing-library/react @testing-library/user-event
 ```
 
-## Configuration
+## Configuration {/* #configuration */}
 
 Create the `vite.config.ts` file to configure Vitest.
 
@@ -42,7 +42,7 @@ export default defineConfig({
 Setting `globals: true` will automatically import the Vitest globals and removes
 the need to import `expect`, `test`, `describe`, etc.
 
-## Setup Test File
+## Setup Test File {/* #setup-test-file */}
 
 Create the `setup-test.ts` file to configure the testing environment and mock
 unimplemented APIs.
@@ -111,7 +111,7 @@ Object.defineProperty(window, "navigator", {
 Object.assign(global, { window, document: window.document })
 ```
 
-## Custom Render
+## Custom Render {/* #custom-render */}
 
 First, you need to create a custom render function to wrap your component in the
 ChakraProvider.
@@ -130,7 +130,7 @@ export function render(ui: React.ReactNode) {
 }
 ```
 
-## Testing Components
+## Testing Components {/* #testing-components */}
 
 Now, you can use the `render` function to test your components.
 

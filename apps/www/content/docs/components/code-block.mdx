@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="code-block-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```js
 import { CodeBlock } from "@chakra-ui/react"
@@ -34,7 +34,7 @@ import { CodeBlock } from "@chakra-ui/react"
 </CodeBlock.AdapterProvider>
 ```
 
-## Adapters
+## Adapters {/* #adapters */}
 
 The CodeBlock component works for [Shiki](https://shiki.style/) and
 [Highlight.js](https://highlightjs.org/) highlighting engines.
@@ -47,7 +47,7 @@ To setup the code block component, you need to:
 - Provide the adapter to the `CodeBlock.AdapterProvider` at the top level.
 - Render the `CodeBlock.Root` component within the `CodeBlock.AdapterProvider`.
 
-### Shiki
+### Shiki {/* #shiki */}
 
 Install the `shiki` package.
 
@@ -77,7 +77,7 @@ const shikiAdapter = createShikiAdapter<HighlighterGeneric<any, any>>({
 </CodeBlock.AdapterProvider>
 ```
 
-### Highlight.js
+### Highlight.js {/* #highlightjs */}
 
 Install the `highlight.js` package.
 
@@ -109,42 +109,42 @@ const highlightJsAdapter = createHighlightJsAdapter<typeof hljs>({
 })
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the code block component.
 
 <ExampleTabs name="code-block-with-sizes" />
 
-### Title
+### Title {/* #title */}
 
 Render the `CodeBlock.Title` component within the `CodeBlock.Header` component
 to add a title to the code block component.
 
 <ExampleTabs name="code-block-with-title" />
 
-### Copy button
+### Copy button {/* #copy-button */}
 
 Use the `copyButton` prop to add a copy button to the code block component.
 
 <ExampleTabs name="code-block-with-copy-button" />
 
-### Line numbers
+### Line numbers {/* #line-numbers */}
 
 Line numbers make it easier to reference specific lines of code. Pass the
 `meta.showLineNumbers` prop to show line numbers in the code block component.
 
 <ExampleTabs name="code-block-with-line-numbers" />
 
-### Line highlighting
+### Line highlighting {/* #line-highlighting */}
 
 Pass the `meta.highlightLines` prop to the `CodeBlock.Root` component to
 highlight specific lines of code. The prop accepts an array of line numbers.
 
 <ExampleTabs name="code-block-with-line-highlight" />
 
-### Line focus
+### Line focus {/* #line-focus */}
 
 Pass the `meta.focusedLineNumbers` prop to the `CodeBlock.Root` component to
 focus specific lines of code. The prop accepts an array of line numbers. The
@@ -152,7 +152,7 @@ line numbers.
 
 <ExampleTabs name="code-block-with-line-focus" />
 
-### Diff
+### Diff {/* #diff */}
 
 Diffs are useful for highlighting source code changes. Use the
 `meta.addedLineNumbers` and `meta.removedLineNumbers` props to add line numbers
@@ -162,34 +162,34 @@ to the code block component.
 
 <ExampleTabs name="code-block-with-diff" />
 
-### Max lines
+### Max lines {/* #max-lines */}
 
 Use the `meta.maxLines` prop to limit the number of lines in the code block
 component. By default, the code block component will expand to fit the content.
 
 <ExampleTabs name="code-block-with-max-lines" />
 
-### Language switcher
+### Language switcher {/* #language-switcher */}
 
 Here's an example that re-creates an API endpoint request component by composing
 the `CodeBlock` and `Select` components.
 
 <ExampleTabs name="code-block-with-language-switcher" />
 
-### Floating copy button
+### Floating copy button {/* #floating-copy-button */}
 
 Here's an example that adds a floating copy button to the code block component.
 
 <ExampleTabs name="code-block-with-floating-copy-button" />
 
-### Tabs
+### Tabs {/* #tabs */}
 
 Here's an example that composes the `CodeBlock` component with the `Tabs`
 component to create a code block with tabs.
 
 <ExampleTabs name="code-block-with-tabs" />
 
-### Tabs sync
+### Tabs sync {/* #tabs-sync */}
 
 Here's an example that automatically syncs all code blocks that share the same
 storage key. Useful for package manager or framework specific code blocks in a
@@ -197,20 +197,20 @@ documentation site.
 
 <ExampleTabs name="code-block-with-tabs-sync" />
 
-### Themes
+### Themes {/* #themes */}
 
 Use the `meta.colorScheme` prop to add a theme to the code block component. In
 this example, the colorScheme is set to color mode from the `useColorMode` hook.
 
 <ExampleTabs name="code-block-with-themes" />
 
-### Wrap overflow
+### Wrap overflow {/* #wrap-overflow */}
 
 Use the `meta.wordWrap` prop to wrap the code block component.
 
 <ExampleTabs name="code-block-with-word-wrap" />
 
-### Line numbers with word wrap
+### Line numbers with word wrap {/* #line-numbers-with-word-wrap */}
 
 You can combine line numbers with word wrapping by setting both
 `meta.showLineNumbers` and `meta.wordWrap` to `true`. The line numbers will
@@ -218,19 +218,19 @@ properly align with wrapped text.
 
 <ExampleTabs name="code-block-with-line-numbers-word-wrap" />
 
-### Highlight.js
+### Highlight.js {/* #highlightjs-1 */}
 
 Here's an example that uses highlight.js to highlight the code block.
 
 <ExampleTabs name="code-block-with-highlight-js" />
 
-### Plain text
+### Plain text {/* #plain-text */}
 
 The code block falls back to a plain text by default. To create a plain text
 code block, remove the use of `CodeBlock.AdapterProvider`.
 
 <ExampleTabs name="code-block-plain-text" />
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Code" part="Code" />

@@ -46,7 +46,7 @@ export const Toc = (props: Props) => {
 
   return (
     <Box as="nav" fontSize="sm">
-      <Text fontWeight="semibold">On this page</Text>
+      <Text fontWeight="semibold">このページの内容</Text>
       <Stack mt="3">
         {items.map((item, index) => (
           <TocLink

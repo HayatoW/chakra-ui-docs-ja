@@ -14,6 +14,7 @@ import { LuArrowUpRight } from "react-icons/lu"
 import { titleCase } from "scule"
 import { LLMSCopyWidget } from "./llms-copy-widget"
 import { ResourceIcon } from "./resource-icon"
+import { UnofficialNotice } from "./unofficial-notice"
 import { Docs } from ".velite"
 
 interface PageHeaderProps {
@@ -25,6 +26,7 @@ export const PageHeader = (props: PageHeaderProps) => {
   const { title, description, links } = data
   return (
     <Stack gap="4" pb="4" position="relative">
+      <UnofficialNotice slug={data.slug} alignSelf="flex-start" />
       <Heading as="h1" size="3xl" letterSpacing="tight">
         {title}
       </Heading>
@@ -54,7 +56,7 @@ export const PageHeader = (props: PageHeaderProps) => {
 
       <McpNotice mt="3" mb="4" alignSelf="flex-start" />
 
-      <Box pos="absolute" top="0" right="0" hideBelow="sm">
+      <Box pos="absolute" top="14" right="0" hideBelow="sm">
         <LLMSCopyWidget data={data} />
       </Box>
     </Stack>
@@ -71,12 +73,13 @@ const McpNotice = (props: StackProps) => (
     colorPalette="orange"
     {...props}
   >
-    <Badge variant="solid">AI Tip</Badge>
+    <Badge variant="solid">AI ヒント</Badge>
     <Span textStyle="sm" pe="3">
-      Want to skip the docs? Use our{" "}
+      ドキュメントを読む時間を省きたいときは{" "}
       <Link asChild variant="underline" fontWeight="medium">
         <NextLink href="/docs/get-started/ai/skills">Agent Skills</NextLink>
-      </Link>
+      </Link>{" "}
+      を使ってください
     </Span>
   </HStack>
 )

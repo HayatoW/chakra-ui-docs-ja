@@ -5,7 +5,7 @@ description: Used to conditional render part of the view based on a condition.
 
 <ExampleTabs name="show-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 The `Show` component renders its children when the `when` value is truthy,
 otherwise it renders the `fallback` prop.
@@ -20,22 +20,22 @@ import { Show } from "@chakra-ui/react"
 </Show>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Fallback
+### Fallback {/* #fallback */}
 
 Use the `fallback` prop to render a fallback component when the array is empty
 or undefined.
 
 <ExampleTabs name="show-with-fallback" />
 
-### Render Prop
+### Render Prop {/* #render-prop */}
 
 Use the `children` render prop to narrow the type of the `when` value and remove
 `undefined` | `null`
 
 <ExampleTabs name="show-with-render-prop" />
 
-## Props
+## Props {/* #props */}
 
 <PropTable component="Show" part="Show" />

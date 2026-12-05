@@ -10,7 +10,7 @@ project specific knowledge. The three skills below are built specifically for
 Chakra UI v3. They activate automatically based on what you ask, so you never
 have to name them explicitly.
 
-## Installation
+## Installation {/* #installation */}
 
 Install all three skills at once, or pick only the ones you need.
 
@@ -29,12 +29,12 @@ configuration or registration is needed.
 
 ---
 
-## chakra-ui-builder
+## chakra-ui-builder {/* #chakra-ui-builder */}
 
 The primary skill. Covers building UI components, setting up Chakra UI in new
 and existing projects, theming, and charts.
 
-### When it activates
+### When it activates {/* #when-it-activates */}
 
 The builder skill activates whenever you ask Claude to build or create something
 with Chakra UI, however casually phrased:
@@ -47,7 +47,7 @@ with Chakra UI, however casually phrased:
 - _"show me a line chart"_
 - _"build a sidebar"_
 
-### What it does
+### What it does {/* #what-it-does */}
 
 **Component building:** Produces complete, runnable components with correct
 imports, proper use of Chakra primitives (`Stack`, `Field.Root`, `SimpleGrid`,
@@ -72,7 +72,7 @@ non-obvious, the skill consults a decision tree covering all ~114 Chakra
 components with head-to-head comparisons (e.g. `Select` vs `Combobox` vs
 `NativeSelect`, `Dialog` vs `Drawer`, `Tooltip` vs `HoverCard` vs `Popover`).
 
-### Output format
+### Output format {/* #output-format */}
 
 Every response includes:
 
@@ -84,13 +84,13 @@ Every response includes:
 
 ---
 
-## chakra-ui-migrate
+## chakra-ui-migrate {/* #chakra-ui-migrate */}
 
 Guides migration from Chakra UI v2 to v3. Covers package changes, the automated
 codemod, provider setup, color mode, prop renames, and compound component
 rewrites.
 
-### When it activates
+### When it activates {/* #when-it-activates-1 */}
 
 - _"migrate my project to Chakra v3"_
 - _"isDisabled isn't working after upgrading"_
@@ -100,7 +100,7 @@ rewrites.
 - Converting v2 patterns: `extendTheme`, `ColorModeScript`, `useColorModeValue`,
   `styleConfig`, `isDisabled`, `colorScheme`
 
-### What it does
+### What it does {/* #what-it-does-1 */}
 
 **Step-by-step migration:** Audits the project, runs `@chakra-ui/codemod`, and
 walks through every breaking change in order: packages, provider setup, color
@@ -132,11 +132,11 @@ generated `components/ui/toaster` snippet.
 
 ---
 
-## chakra-ui-refactor
+## chakra-ui-refactor {/* #chakra-ui-refactor */}
 
 Reviews existing code for issues and/or converts it to Chakra UI v3 patterns.
 
-### When it activates
+### When it activates {/* #when-it-activates-2 */}
 
 - _"review my card component"_
 - _"is this correct?"_
@@ -146,7 +146,7 @@ Reviews existing code for issues and/or converts it to Chakra UI v3 patterns.
 - _"clean this up"_
 - _"chakra-ify this"_
 
-### What it does
+### What it does {/* #what-it-does-2 */}
 
 **Shared analysis:** Before producing any output, the skill analyses the code
 across six dimensions:
@@ -175,7 +175,7 @@ across six dimensions:
 
 ---
 
-## Framework and version notes
+## Framework and version notes {/* #framework-and-version-notes */}
 
 All three skills default to **Chakra UI v3** patterns. They check `package.json`
 at the start of each session and fall back to v2 only if the project is
@@ -186,7 +186,7 @@ and adjust generated code accordingly, including where to place the
 `<Provider>`, whether to add `"use client"` directives, and which import paths
 to use.
 
-## Resources
+## Resources {/* #resources */}
 
 - [Installation guide](/docs/get-started/installation)
 - [Migration guide](/docs/get-started/migration)

@@ -117,8 +117,8 @@ export const ExampleTabs = (props: Props) => {
       lazyMount
     >
       <Tabs.List mb="4" width="full">
-        <Tabs.Trigger value="preview">Preview</Tabs.Trigger>
-        <Tabs.Trigger value="code">Code</Tabs.Trigger>
+        <Tabs.Trigger value="preview">プレビュー</Tabs.Trigger>
+        <Tabs.Trigger value="code">コード</Tabs.Trigger>
         {scope === "examples" && (
           <HStack flex="1" justifyContent="flex-end">
             <StackblitzButton exampleId={name} />

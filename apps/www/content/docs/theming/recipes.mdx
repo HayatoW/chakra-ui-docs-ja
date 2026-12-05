@@ -3,7 +3,7 @@ title: Recipes
 description: Writing multi-variant styles with recipes in Chakra.
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Chakra provides a way to write CSS-in-JS with better performance, developer
 experience, and composability. One of its key features is the ability to create
@@ -17,7 +17,7 @@ A recipe consists of these properties:
 - `compoundVariants`: The different combinations of variants for the component
 - `defaultVariants`: The default variant values for the component
 
-## Defining the recipe
+## Defining the recipe {/* #defining-the-recipe */}
 
 Use the `defineRecipe` identity function to create a recipe.
 
@@ -41,7 +41,7 @@ export const buttonRecipe = defineRecipe({
 })
 ```
 
-## Using the recipe
+## Using the recipe {/* #using-the-recipe */}
 
 There are two ways to use the recipe in a component:
 
@@ -55,7 +55,7 @@ react hooks like `useContext` and `useInsertionEffect` under the hood.
 
 :::
 
-### Directly in component
+### Directly in component {/* #directly-in-component */}
 
 Use the `useRecipe` hook to get the recipe for a component. Then, call the
 recipe with its variant props to get the styles.
@@ -76,7 +76,7 @@ export const Button = (props) => {
 }
 ```
 
-#### splitVariantProps
+#### splitVariantProps {/* #splitvariantprops */}
 
 Notice how the `variant` and `size` props were destructured from the props to be
 passed to the recipe. A smarter approach would be to automatically split the
@@ -100,7 +100,7 @@ export const Button = (props) => {
 }
 ```
 
-#### TypeScript
+#### TypeScript {/* #typescript */}
 
 To infer the recipe variant prop types, use the `RecipeVariantProps` type
 helper.
@@ -114,7 +114,7 @@ type ButtonVariantProps = RecipeVariantProps<typeof buttonRecipe>
 export interface ButtonProps extends React.PropsWithChildren<ButtonVariantProps> {}
 ```
 
-### Creating a component
+### Creating a component {/* #creating-a-component */}
 
 Use the `chakra` function to create a component from a recipe.
 
@@ -143,7 +143,7 @@ const App = () => {
 }
 ```
 
-## Default Variants
+## Default Variants {/* #default-variants */}
 
 The `defaultVariants` property is used to set the default variant values for the
 recipe. This is useful when you want to apply a variant by default.
@@ -174,7 +174,7 @@ const Button = chakra("button", {
 })
 ```
 
-## Compound Variants
+## Compound Variants {/* #compound-variants */}
 
 Use the `compoundVariants` property to define a set of variants that are applied
 based on a combination of other variants.
@@ -219,7 +219,7 @@ When you use the `size="small"` and `variant="outline"` variants together, the
 </Button>
 ```
 
-### Caveat
+### Caveat {/* #caveat */}
 
 Due to the design constraints, using `compoundVariants` with responsive values
 doesn't work.
@@ -235,7 +235,7 @@ This means a code like this will not work:
 For this cases, we recommend rendering multiple versions of the component with
 different breakpoints, then hide/show as needed.
 
-## Using Semantic Tokens
+## Using Semantic Tokens {/* #using-semantic-tokens */}
 
 Semantic tokens from your theme are available in recipes. Reference them by
 name.
@@ -262,7 +262,7 @@ export const buttonRecipe = defineRecipe({
 
 Common tokens: `bg`, `fg`, `border`, `colorPalette.*`
 
-## Theme Usage
+## Theme Usage {/* #theme-usage */}
 
 To use the recipe in a reusable manner, move it to the system theme and add it
 to `theme.recipes` property.
@@ -282,7 +282,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### TypeScript
+### TypeScript {/* #typescript-1 */}
 
 Use the CLI to generate types for the recipe, then import them in your
 component. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to
@@ -303,7 +303,7 @@ type ButtonVariantProps = RecipeVariantProps<typeof buttonRecipe>
 export interface ButtonProps extends React.PropsWithChildren<ButtonVariantProps> {}
 ```
 
-### Update code
+### Update code {/* #update-code */}
 
 If you use the recipe directly in your component, update the `useRecipe` to use
 the `key` property to get the recipe from the theme.

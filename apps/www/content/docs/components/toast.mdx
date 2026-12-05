@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="toaster-basic" />
 
-## Setup
+## Setup {/* #setup */}
 
 If you don't already have the snippet, run the following command to add the
 `toaster` snippet
@@ -21,7 +21,7 @@ npx @chakra-ui/cli snippet add toaster
 
 The snippet includes a closed component composition for the `Toast` component.
 
-## Usage
+## Usage {/* #usage */}
 
 ```jsx
 import { Toaster, toaster } from "@/components/ui/toaster"
@@ -42,15 +42,15 @@ toaster.create({
 })
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Closable Toast
+### Closable Toast {/* #closable-toast */}
 
 Set the `closable` prop to `true` to create a closable toast.
 
 <ExampleTabs name="toaster-closable" />
 
-### External Close
+### External Close {/* #external-close */}
 
 Use the `toaster.dismiss` method to close a toast.
 
@@ -59,13 +59,13 @@ Use the `toaster.dismiss` method to close a toast.
 
 <ExampleTabs name="toaster-with-external-close" />
 
-### Types
+### Types {/* #types */}
 
 Here's an example of each type of toast.
 
 <ExampleTabs name="toaster-with-status" />
 
-### With Action
+### With Action {/* #with-action */}
 
 Use the `action` and `actionLabel` prop to add an action to the toast.
 
@@ -73,13 +73,13 @@ Use the `action` and `actionLabel` prop to add an action to the toast.
 
 <ExampleTabs name="toaster-with-action" />
 
-### Persistent Toast
+### Persistent Toast {/* #persistent-toast */}
 
 Set the `type` prop to `"loading"` to create a persistent toast.
 
 <ExampleTabs name="toaster-persistent" />
 
-### Promise
+### Promise {/* #promise */}
 
 Use the `toaster.promise` to create a toast that resolves when the promise is
 resolved.
@@ -89,19 +89,19 @@ of the promise.
 
 <ExampleTabs name="toaster-with-promise" />
 
-### Update
+### Update {/* #update */}
 
 Use `toaster.update(...)` to modify a visible toast.
 
 <ExampleTabs name="toaster-with-update" />
 
-### Custom Duration
+### Custom Duration {/* #custom-duration */}
 
 Use the `duration` prop to set the duration of the toast.
 
 <ExampleTabs name="toaster-with-duration" />
 
-### Pause and Play
+### Pause and Play {/* #pause-and-play */}
 
 Use the `pause` and `resume` methods on the `toaster` object to pause and play
 the toast.
@@ -111,14 +111,14 @@ timeout using the remaining duration.
 
 <ExampleTabs name="toaster-pause-and-play" />
 
-### Lifecycle
+### Lifecycle {/* #lifecycle */}
 
 Use the `onStatusChange` prop on the `toaster` function to listen for changes to
 the toast's status.
 
 <ExampleTabs name="toaster-lifecycle" />
 
-### Maximum Visible Toasts
+### Maximum Visible Toasts {/* #maximum-visible-toasts */}
 
 Set the `max` prop on the `createToaster` function to define the maximum number
 of toasts that can be rendered at any one time. Any extra toasts will be queued
@@ -130,7 +130,7 @@ const toaster = createToaster({
 })
 ```
 
-### Placement
+### Placement {/* #placement */}
 
 Toasts can be displayed on all four corners of a page. We recommend picking one
 desired position and configure it in the `createToaster` function.
@@ -141,7 +141,7 @@ const toaster = createToaster({
 })
 ```
 
-### Overlapping Toasts
+### Overlapping Toasts {/* #overlapping-toasts */}
 
 By default, toasts are stacked on top of each other. To make the toasts overlap
 each other, set the `overlap` prop to `true` in the `createToaster` function.
@@ -153,7 +153,7 @@ const toaster = createToaster({
 })
 ```
 
-### Page Idle Behavior
+### Page Idle Behavior {/* #page-idle-behavior */}
 
 Pause toast timers when the page is idle/hidden.
 
@@ -163,7 +163,7 @@ const toaster = createToaster({
 })
 ```
 
-### Offset
+### Offset {/* #offset */}
 
 Set the `offsets` prop in the `createToaster` function to offset the toasts from
 the edges of the screen.
@@ -183,28 +183,28 @@ const toaster = createToaster({
 })
 ```
 
-## Props
+## Props {/* #props */}
 
-### Toaster
+### Toaster {/* #toaster */}
 
 <PropTable component="Toaster" part="Toaster" />
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Toast" part="Root" />
 
-### Title
+### Title {/* #title */}
 
 <PropTable component="Toast" part="Title" />
 
-### Description
+### Description {/* #description */}
 
 <PropTable component="Toast" part="Description" />
 
-### ActionTrigger
+### ActionTrigger {/* #actiontrigger */}
 
 <PropTable component="Toast" part="ActionTrigger" />
 
-### CloseTrigger
+### CloseTrigger {/* #closetrigger */}
 
 <PropTable component="Toast" part="CloseTrigger" />

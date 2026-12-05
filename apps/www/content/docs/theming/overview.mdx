@@ -3,7 +3,7 @@ title: Overview
 description: A guide for configuring the Chakra UI theming system.
 ---
 
-## Architecture
+## Architecture {/* #architecture */}
 
 The Chakra UI theming system is built around the API of
 [Panda CSS](https://panda-css.com/).
@@ -42,7 +42,7 @@ export default function App() {
 }
 ```
 
-## Config
+## Config {/* #config */}
 
 The Chakra UI system is configured using the `defineConfig` function. This
 function accepts a configuration object that allows you to customize the styling
@@ -51,7 +51,7 @@ system's behavior.
 After a config is defined, it is passed to the `createSystem` function to create
 the styling engine.
 
-### cssVarsRoot
+### cssVarsRoot {/* #cssvarsroot */}
 
 `cssVarsRoot` is the root element where the token CSS variables will be applied.
 
@@ -63,7 +63,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### cssVarsPrefix
+### cssVarsPrefix {/* #cssvarsprefix */}
 
 `cssVarsPrefix` is the prefix used for the token CSS variables.
 
@@ -75,7 +75,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### globalCss
+### globalCss {/* #globalcss */}
 
 `globalCss` is used to apply global styles to the system.
 
@@ -92,7 +92,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### preflight
+### preflight {/* #preflight */}
 
 `preflight` is used to apply css reset styles to the system.
 
@@ -118,7 +118,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### theme
+### theme {/* #theme */}
 
 Use the `theme` config property to define the system theme. This property
 accepts the following properties:
@@ -164,7 +164,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### conditions
+### conditions {/* #conditions */}
 
 Use the `conditions` config property to define custom selectors and media query
 conditions for use in the system.
@@ -188,7 +188,7 @@ Sample usage:
 </Box>
 ```
 
-### strictTokens
+### strictTokens {/* #stricttokens */}
 
 Use the `strictTokens` config property to enforce the usage of only design
 tokens. This will throw a TS error if you try to use a token that is not defined
@@ -214,7 +214,7 @@ If you use TypeScript with `strictTokens`, run the
 [CLI `typegen` command](/docs/get-started/cli#chakra-typegen) in local
 development and CI/CD so token typings stay in sync with your theme.
 
-## TypeScript
+## TypeScript {/* #typescript */}
 
 When you configure the system (colors, space, fonts, etc.), the CLI generates
 type definitions to keep your theme in sync with `@chakra-ui/react`. This
@@ -227,7 +227,7 @@ in postinstall, CI, and monorepos.
 npx @chakra-ui/cli typegen ./theme.ts
 ```
 
-## System
+## System {/* #system */}
 
 After a config is defined, it is passed to the `createSystem` function to create
 the styling engine. The returned `system` is framework-agnostic JavaScript
@@ -239,7 +239,7 @@ const system = createSystem(defaultConfig, config)
 
 The system includes the following properties:
 
-### token
+### token {/* #token */}
 
 The token function is used to get a raw token value, or css variable.
 
@@ -280,7 +280,7 @@ system.token.var("colors.danger")
 // => "var(--chakra-colors-danger)"
 ```
 
-### tokens
+### tokens {/* #tokens */}
 
 ```tsx
 const system = createSystem(defaultConfig, config)
@@ -298,7 +298,7 @@ system.tokens.flatMap
 // => Map { "colors.red.200": "var(--chakra-colors-red-200)" }
 ```
 
-### css
+### css {/* #css */}
 
 The `css` function is used to convert chakra style objects to CSS style object
 that can be passed to `emotion` or `styled-components` or any other styling
@@ -315,7 +315,7 @@ system.css({
 // => { color: "var(--chakra-colors-red-200)", background: "var(--chakra-colors-blue-200)" }
 ```
 
-### cva
+### cva {/* #cva */}
 
 The `cva` function is used to create component recipes. It returns a function
 that, when called with a set of props, returns a style object.
@@ -341,7 +341,7 @@ button({ variant: "outline" })
 // => { color: "blue.500", bg: "transparent", border: "1px solid" }
 ```
 
-### sva
+### sva {/* #sva */}
 
 The `sva` function is used to create component slot recipes. It returns a
 function that, when called with a set of props, returns a style object for each
@@ -372,7 +372,7 @@ alert({ status: "info" })
 // => { title: { color: "blue.500" }, description: { color: "blue.500" }, icon: { color: "blue.500" } }
 ```
 
-### isValidProperty
+### isValidProperty {/* #isvalidproperty */}
 
 The `isValidProperty` function is used to check if a property is valid.
 
@@ -389,7 +389,7 @@ system.isValidProperty("invalid")
 // => false
 ```
 
-### splitCssProps
+### splitCssProps {/* #splitcssprops */}
 
 The `splitCssProps` function is used to split the props into css props and
 non-css props.
@@ -405,7 +405,7 @@ system.splitCssProps({
 // => [{ color: "red.200", bg: "blue.200" }, { "aria-label": "Hello World" }]
 ```
 
-### breakpoints
+### breakpoints {/* #breakpoints */}
 
 The `breakpoints` property is used to query breakpoints.
 
@@ -425,12 +425,12 @@ system.breakpoints.keys()
 // => ["sm", "md", "lg", "xl"]
 ```
 
-## Tokens
+## Tokens {/* #tokens-1 */}
 
 To learn more about tokens, please refer to the [tokens](/docs/theming/tokens)
 section.
 
-## Recipes
+## Recipes {/* #recipes */}
 
 To learn more about recipes, please refer to the
 [recipes](/docs/theming/recipes) section.

@@ -1,3 +1,11 @@
+> [!NOTE] このリポジトリは
+> [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui)
+> を取り込み、ドキュメントサイト（`apps/www`）の docs とガイドを日本語に翻訳した**非公式**のリポジトリです。原文の著作権は Chakra
+> Systems Inc. にあり、[MIT License](./LICENSE)
+> のもとで公開されています。最新かつ正確な情報は
+> [chakra-ui.com](https://chakra-ui.com) を参照してください。翻訳の方針は
+> [TRANSLATING.ja.md](./TRANSLATING.ja.md) にあります。
+
 <p align="center">
   <a href="https://github.com/chakra-ui/chakra-ui">
     <picture>

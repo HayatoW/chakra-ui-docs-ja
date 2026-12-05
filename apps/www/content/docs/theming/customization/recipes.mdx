@@ -10,9 +10,9 @@ how to properly customize the styling engine, and get type safety.
 
 :::
 
-## Recipes
+## Recipes {/* #recipes */}
 
-### Extending variants
+### Extending variants {/* #extending-variants */}
 
 Use the `defineRecipe` function to define a recipe override.
 
@@ -48,7 +48,7 @@ Then you can use the new size variant in your components.
 <Button size="xl">Click me</Button>
 ```
 
-### Adding new variant
+### Adding new variant {/* #adding-new-variant */}
 
 Use the `defineRecipe` function to define a new recipe variant.
 
@@ -82,7 +82,7 @@ Then you can use the new variant in your components.
 <Button raised>Click me</Button>
 ```
 
-### Custom recipe
+### Custom recipe {/* #custom-recipe */}
 
 Use the `defineRecipe` function to define a custom recipe all together.
 
@@ -123,7 +123,7 @@ const Title = (props) => {
 }
 ```
 
-## TypeScript
+## TypeScript {/* #typescript */}
 
 Chakra can generate TypeScript types from your theme file. That output reflects
 your **entire** system—tokens, conditions, recipes, and utilities—not only the
@@ -147,12 +147,12 @@ Use the path to the file where you call `createSystem` (often `./theme.ts`). The
 [CLI reference](/docs/get-started/cli#chakra-typegen) explains watch mode,
 `postinstall` / CI, and monorepo setups.
 
-## Slot Recipes
+## Slot Recipes {/* #slot-recipes */}
 
 To effectively override an existing slot recipe, we recommend connecting to its
 anatomy. Slot recipes are added to the `theme.slotRecipes` object.
 
-### Extending variants
+### Extending variants {/* #extending-variants-1 */}
 
 Here's an example of how to extend the `Alert` slot recipe to create an `xl`
 size.
@@ -192,7 +192,7 @@ Then you can use the new size variant in your components.
 <Alert size="xl" title="..." />
 ```
 
-### Adding new variant
+### Adding new variant {/* #adding-new-variant-1 */}
 
 Here's an example of how to extend the `Alert` slot recipe to add a new variant
 called `shape`.
@@ -228,7 +228,7 @@ Then you can use the new variant in your components.
 <Alert shape="rounded" title="..." />
 ```
 
-### Custom recipe
+### Custom recipe {/* #custom-recipe-1 */}
 
 Here's an example of how to define a custom slot recipe called `Navbar`.
 

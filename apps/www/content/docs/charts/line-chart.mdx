@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="charts/line-chart-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Chart, useChart } from "@chakra-ui/charts"
@@ -28,9 +28,9 @@ import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 </Chart.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Axes Label
+### Axes Label {/* #axes-label */}
 
 To add labels to the x and y axes, use the `Label` component from `recharts`.
 
@@ -41,7 +41,7 @@ To add labels to the x and y axes, use the `Label` component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-axes-label" />
 
-### No Dots
+### No Dots {/* #no-dots */}
 
 Set `dot` and `activeDot` to `false` to hide the dots completely.
 
@@ -51,7 +51,7 @@ Set `dot` and `activeDot` to `false` to hide the dots completely.
 
 <ExampleTabs name="charts/line-chart-no-dots" />
 
-### Point Labels
+### Point Labels {/* #point-labels */}
 
 Render the `LabelList` component from `recharts` inside the `Line` component to
 show labels at each data point.
@@ -64,7 +64,7 @@ show labels at each data point.
 
 <ExampleTabs name="charts/line-chart-with-point-label" />
 
-### Gradient
+### Gradient {/* #gradient */}
 
 Use the `Chart.Gradient` component to create a gradient. Ensure the `id` is
 unique and used in the `stroke` prop of the `Line` component.
@@ -78,7 +78,7 @@ unique and used in the `stroke` prop of the `Line` component.
 
 <ExampleTabs name="charts/line-chart-with-gradient" />
 
-### Dashed
+### Dashed {/* #dashed */}
 
 Set the `strokeDasharray` prop in the `series` object to create a dashed line.
 
@@ -97,13 +97,13 @@ const chart = useChart({
 
 <ExampleTabs name="charts/line-chart-with-dashed" />
 
-### Multiple
+### Multiple {/* #multiple */}
 
 Here's an example of a line chart with multiple series.
 
 <ExampleTabs name="charts/line-chart-multiple" />
 
-### Legend Interaction
+### Legend Interaction {/* #legend-interaction */}
 
 Adding interactivity to the chart legends make it come to life. To enable this
 feature, set the `interaction` prop to `"hover"` or `"click"` in the
@@ -115,7 +115,7 @@ feature, set the `interaction` prop to `"hover"` or `"click"` in the
 
 <ExampleTabs name="charts/line-chart-legend-interaction" />
 
-### Start and End Tick
+### Start and End Tick {/* #start-and-end-tick */}
 
 By default, the chart shows the label for each tick. To show just the start and
 end ticks, pass the `ticks` prop to the `XAxis` component from `recharts`.
@@ -132,7 +132,7 @@ end ticks, pass the `ticks` prop to the `XAxis` component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-start-end-tick" />
 
-### Value Formatter
+### Value Formatter {/* #value-formatter */}
 
 To format the value axis ticks, pass the `tickFormatter` prop to the `YAxis`
 component from `recharts`.
@@ -149,7 +149,7 @@ component from `recharts`.
 
 <ExampleTabs name="charts/line-chart-value-formatter" />
 
-### Biaxial
+### Biaxial {/* #biaxial */}
 
 Use the `yAxisId` prop in the `series` object and `YAxis` component to create a
 chart with two y-axes.
@@ -161,7 +161,7 @@ chart with two y-axes.
 
 <ExampleTabs name="charts/line-chart-biaxial" />
 
-### Custom Tooltip
+### Custom Tooltip {/* #custom-tooltip */}
 
 In event you need to customize the tooltip entirely, replace the `Chart.Tooltip`
 component with your own. The basic signature of a custom tooltip looks like:
@@ -177,7 +177,7 @@ function CustomTooltip(props: TooltipProps<string, string>) {
 
 <ExampleTabs name="charts/line-chart-custom-tooltip" />
 
-### Series Label
+### Series Label {/* #series-label */}
 
 To add a custom label to the series, set the `label` prop in the `series`
 object.
@@ -197,7 +197,7 @@ const chart = useChart({
 
 <ExampleTabs name="charts/line-chart-with-series-label" />
 
-### Reference Point
+### Reference Point {/* #reference-point */}
 
 Use the reference components from `recharts` to highlight a specific data point.
 
@@ -208,7 +208,7 @@ Use the reference components from `recharts` to highlight a specific data point.
 
 <ExampleTabs name="charts/line-chart-with-reference-point" />
 
-### Value Domain
+### Value Domain {/* #value-domain */}
 
 Pass the `domain` prop to the `YAxis` component to set the domain (upper and
 lower bounds) of the value axis.
@@ -219,7 +219,7 @@ lower bounds) of the value axis.
 
 <ExampleTabs name="charts/line-chart-with-value-domain" />
 
-### Connect Nulls
+### Connect Nulls {/* #connect-nulls */}
 
 To connect the null values, set the `connectNulls` prop to `true` in the `Line`
 component.
@@ -230,14 +230,14 @@ component.
 
 <ExampleTabs name="charts/line-chart-with-nulls" />
 
-### Composition
+### Composition {/* #composition */}
 
 Here's an example of composing the `Card`, `State` and `Chart` components
 together to create a stunning visualization.
 
 <ExampleTabs name="charts/line-chart-composition" />
 
-### Line Types
+### Line Types {/* #line-types */}
 
 Recharts provides flexible support for various kinds of line charts.
 

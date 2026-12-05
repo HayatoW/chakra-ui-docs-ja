@@ -8,11 +8,11 @@ links:
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-basic" />
 
-## Getting Started
+## Getting Started {/* #getting-started */}
 
 ::::steps
 
-### Add the snippet
+### Add the snippet {/* #add-the-snippet */}
 
 The rich text editor is exposed as a snippet that can be added to your project.
 
@@ -20,7 +20,7 @@ The rich text editor is exposed as a snippet that can be added to your project.
 npx @chakra-ui/cli snippet add rich-text-editor
 ```
 
-### Tiptap StarterKit
+### Tiptap StarterKit {/* #tiptap-starterkit */}
 
 To get started with the core editor features, install the
 [Tiptap StarterKit](https://tiptap.dev/docs/editor/extensions/functionality/starterkit).
@@ -29,7 +29,7 @@ To get started with the core editor features, install the
 npm i @tiptap/starter-kit
 ```
 
-### Additional extensions
+### Additional extensions {/* #additional-extensions */}
 
 Tiptap provides a rich set of additional extensions for adding additional
 features to the editor. The most commonly used additional extensions you can
@@ -46,7 +46,7 @@ npm i @tiptap/extension-subscript @tiptap/extension-superscript @tiptap/extensio
 
 ::::
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Control, RichTextEditor } from "@/components/ui/rich-text-editor"
@@ -66,16 +66,16 @@ import { useEditor } from "@tiptap/react"
 </RichTextEditor.Root>
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Toggle Edit Mode
+### Toggle Edit Mode {/* #toggle-edit-mode */}
 
 In the `useEditor` hook, assign the `editable` property to control the editor's
 mode. When set to `false`, the editor will be in view-only mode.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-mode" />
 
-### Controlled
+### Controlled {/* #controlled */}
 
 In the `useEditor` hook, set the `content` and `onUpdate` properties to control
 the editor's content programmatically.
@@ -93,7 +93,7 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-controlled" />
 
-### Placeholder
+### Placeholder {/* #placeholder */}
 
 To add a placeholder to the editor, use the
 [@tiptap/extension-placeholder](https://www.npmjs.com/package/@tiptap/extension-placeholder)
@@ -112,7 +112,7 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-placeholder" />
 
-### Character Count
+### Character Count {/* #character-count */}
 
 To display live character and word counts, use the
 [@tiptap/extensions/character-count](https://www.npmjs.com/package/@tiptap/extensions/character-count)
@@ -133,14 +133,14 @@ const editor = useEditor({
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-character-count" />
 
-### Live Preview
+### Live Preview {/* #live-preview */}
 
 Use the editor's `getHTML()` method to retrieve content and display it in a
 read-only panel.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-preview" />
 
-### Text Highlight
+### Text Highlight {/* #text-highlight */}
 
 To add text highlighting, use the
 [@tiptap/extension-highlight](https://www.npmjs.com/package/@tiptap/extension-highlight)
@@ -149,14 +149,14 @@ cycle through highlight colors via the `<Control.Highlight />` component.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-highlight" />
 
-### Bubble Menu
+### Bubble Menu {/* #bubble-menu */}
 
 Use the `BubbleMenu` component from Tiptap with any existing controls. The menu
 will appear above any text selection, providing contextual formatting options.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-bubble-menu" />
 
-### Autosave
+### Autosave {/* #autosave */}
 
 Implement an autosave feature by using the editor's `onUpdate` method. This
 allows you to handle content changes and save them to a server, local storage,
@@ -164,7 +164,7 @@ or any other persistence layer.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-autosave" />
 
-### Task List
+### Task List {/* #task-list */}
 
 To add interactive task lists, use the
 [@tiptap/extension-task-item](https://www.npmjs.com/package/@tiptap/extension-task-item)
@@ -174,7 +174,7 @@ extensions and configure the `nested` property.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-task" />
 
-### Code Blocks
+### Code Blocks {/* #code-blocks */}
 
 Add syntax-highlighted code blocks using
 [@tiptap/extension-code-block-lowlight](https://www.npmjs.com/package/@tiptap/extension-code-block-lowlight)
@@ -182,7 +182,7 @@ and `lowlight` to highlight your favorite languages.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-code" />
 
-### Drag Handle
+### Drag Handle {/* #drag-handle */}
 
 To add drag-and-drop reordering, use the
 [@tiptap/extension-drag-handle-react](https://www.npmjs.com/package/@tiptap/extension-drag-handle-react).
@@ -191,7 +191,7 @@ reorder content.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-drag-handle" />
 
-### Images
+### Images {/* #images */}
 
 To add images, use the
 [@tiptap/extension-image](https://www.npmjs.com/package/@tiptap/extension-image)
@@ -200,7 +200,7 @@ media service.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-image" />
 
-### Hashtags
+### Hashtags {/* #hashtags */}
 
 To support hashtags in the editor, create a custom
 [Tiptap node](https://tiptap.dev/docs/editor/extensions/nodes). This allows
@@ -208,7 +208,7 @@ hashtags to be parsed, rendered, and handled as structured inline content.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-hashtags" />
 
-### Mentions
+### Mentions {/* #mentions */}
 
 Here's an example of how to add mentions to the editor by creating a custom
 Tiptap extension that triggers on `@` and renders a suggestion menu using the
@@ -216,7 +216,7 @@ provided menu components.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-mentions" />
 
-### Emojis
+### Emojis {/* #emojis */}
 
 Enhance your editor with emoji suggestions by using Tiptap's
 [Emoji extension](https://www.npmjs.com/package/@tiptap/extension-emoji). Emojis
@@ -224,14 +224,14 @@ can be triggered by typing `:` or using common emoticons like `:)` or `<3`.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-emoji" />
 
-### Slash Commands
+### Slash Commands {/* #slash-commands */}
 
 Enable slash commands in your editor by creating a Tiptap extension that
 triggers on `/`.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-with-slash-commands" />
 
-### Composition
+### Composition {/* #composition */}
 
 A real-world Google Docs–like layout demonstrating a full-page editor with a
 collapsible document outline, sticky toolbar, floating link menus, and
@@ -239,9 +239,9 @@ integrated controls for headings, lists, links, images, and text formatting.
 
 <ExampleTabs name="rich-text-editor/rich-text-editor-composition" />
 
-## Guides
+## Guides {/* #guides */}
 
-### Adding controls
+### Adding controls {/* #adding-controls */}
 
 `RichTextEditor` ships with a set of built-in controls that can be composed
 inside `RichTextEditor.ControlGroup`.
@@ -258,7 +258,7 @@ import { Control } from "@/components/ui/rich-text-editor"
 </RichTextEditor.ControlGroup>
 ```
 
-### Customizing Content Padding
+### Customizing Content Padding {/* #customizing-content-padding */}
 
 The editor uses CSS custom properties for content padding:
 
@@ -275,7 +275,7 @@ The editor uses CSS custom properties for content padding:
 </RichTextEditor.Root>
 ```
 
-### Custom Controls
+### Custom Controls {/* #custom-controls */}
 
 The `RichTextEditor` provides three factory functions for creating custom
 controls that integrate seamlessly with the editor: `createBooleanControl`,

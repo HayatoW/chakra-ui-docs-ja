@@ -12,7 +12,7 @@ Chakra UI v3 documentation available to large language models.
 
 :::
 
-## Codemod (Recommended)
+## Codemod (Recommended) {/* #codemod-recommended */}
 
 The codemod automates the migration from Chakra UI v2 to v3. It handles
 component renames, prop changes, import updates, and compound component
@@ -24,13 +24,13 @@ npx @chakra-ui/codemod upgrade
 
 Use `--dry` to preview changes without modifying files.
 
-## Manual Steps
+## Manual Steps {/* #manual-steps */}
 
 > The minimum node version required is Node.20.x
 
 :::steps
 
-### Update Packages
+### Update Packages {/* #update-packages */}
 
 Remove the unused packages: `@emotion/styled` and `framer-motion`. These
 packages are no longer required in Chakra UI.
@@ -54,7 +54,7 @@ charge.
 npx @chakra-ui/cli snippet add
 ```
 
-### Refactor Custom Theme
+### Refactor Custom Theme {/* #refactor-custom-theme */}
 
 Move your custom theme to a dedicated `theme.js` or `theme.ts` file. Use
 `createSystem` and `defaultConfig` to configure your theme.
@@ -92,7 +92,7 @@ export const system = createSystem(defaultConfig, {
 > All token values need to be wrapped in an object with a **value** key. Learn
 > more about tokens [here](/docs/theming/tokens).
 
-### Update ChakraProvider
+### Update ChakraProvider {/* #update-chakraprovider */}
 
 Update the ChakraProvider import from `@chakra-ui/react` to the one from the
 snippets. Next, rename the `theme` prop to `value` to match the new system-based
@@ -143,7 +143,7 @@ The Provider component compose the `ChakraProvider` from Chakra and
 
 :::
 
-## Improvements
+## Improvements {/* #improvements */}
 
 - **Performance:** Improved reconciliation performance by `4x` and re-render
   performance by `1.6x`
@@ -172,9 +172,9 @@ The Provider component compose the `ChakraProvider` from Chakra and
 - **Polymorphism:** Loosened the `as` prop typings in favor of using the
   `asChild` prop. This pattern was inspired by Radix Primitives and Ark UI.
 
-## Removed Features
+## Removed Features {/* #removed-features */}
 
-### Color Mode
+### Color Mode {/* #color-mode */}
 
 - `ColorModeProvider` and `useColorMode` have been removed in favor of
   `next-themes`
@@ -189,7 +189,7 @@ quickly using `next-themes`
 
 :::
 
-### Hooks
+### Hooks {/* #hooks */}
 
 We removed the hooks package in favor of using dedicated, robust libraries like
 `react-use` and `usehooks-ts`
@@ -212,12 +212,12 @@ useBreakpoint("md")
 useBreakpoint({ fallback: "md" })
 ```
 
-### Style Config
+### Style Config {/* #style-config */}
 
 We removed the `styleConfig` and `multiStyleConfig` concept in favor of recipes
 and slot recipes. This pattern was inspired by Panda CSS.
 
-### Next.js package
+### Next.js package {/* #nextjs-package */}
 
 We've removed the `@chakra-ui/next-js` package in favor of using the `asChild`
 prop for better flexibility.
@@ -240,7 +240,7 @@ component
 </Link>
 ```
 
-### Theme Tools
+### Theme Tools {/* #theme-tools */}
 
 We've removed this package in favor using CSS color mix.
 
@@ -266,7 +266,7 @@ defineStyle({
 })
 ```
 
-### forwardRef
+### forwardRef {/* #forwardref */}
 
 Due to the simplification of the `as` prop, we no longer provide a custom
 `forwardRef`. Prefer to use `forwardRef` from React directly.
@@ -294,7 +294,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 )
 ```
 
-### Icons
+### Icons {/* #icons */}
 
 Removed `@chakra-ui/icons` package. Use `react-icons` (Lucide icons recommended)
 or `lucide-react` instead. Install with `npm install react-icons`.
@@ -328,7 +328,7 @@ Common icon mappings: `AddIcon` → `LuPlus`, `CloseIcon` → `LuX`, `CheckIcon`
 `InfoIcon` → `LuInfo`, `ExternalLinkIcon` → `LuExternalLink`, `StarIcon` →
 `LuStar`
 
-### Custom SVG Icons
+### Custom SVG Icons {/* #custom-svg-icons */}
 
 In v2, `<Icon>` rendered an `<svg>` wrapper and you passed SVG children (like
 `<path>`) directly. In v3, when using custom SVGs, use the `asChild` prop so the
@@ -339,7 +339,7 @@ Before:
 ```tsx
 import { Icon } from "@chakra-ui/react"
 
-<Icon viewBox="0 0 24 24" color="red.500" boxSize={6}>
+;<Icon viewBox="0 0 24 24" color="red.500" boxSize={6}>
   <path d="M12 2L2 22h20L12 2z" fill="currentColor" />
 </Icon>
 ```
@@ -349,7 +349,7 @@ After:
 ```tsx
 import { Icon } from "@chakra-ui/react"
 
-<Icon color="red.500" size="md" asChild>
+;<Icon color="red.500" size="md" asChild>
   <svg viewBox="0 0 24 24">
     <path d="M12 2L2 22h20L12 2z" fill="currentColor" />
   </svg>
@@ -371,7 +371,7 @@ const TriangleIcon = createIcon({
 <TriangleIcon size="lg" color="red.500" />
 ```
 
-### Storybook Addon
+### Storybook Addon {/* #storybook-addon */}
 
 We're removed the storybook addon in favor of using `@storybook/addon-themes`
 and `withThemeByClassName` helper.
@@ -401,7 +401,7 @@ const preview: Preview = {
 export default preview
 ```
 
-### Removed Components
+### Removed Components {/* #removed-components */}
 
 - **StackItem**: You don't need this anymore. Use `Box` instead.
 - **FocusLock**: We no longer ship a focus lock component. Install and use
@@ -411,7 +411,7 @@ export default preview
   - Set `leastDestructiveRef` prop to the `initialFocusEl` to the `Dialog.Root`
     component
 
-### CircularProgress
+### CircularProgress {/* #circularprogress */}
 
 - Renamed to `ProgressCircle` and now uses compound components
 - `isIndeterminate` becomes `value={null}`
@@ -451,7 +451,7 @@ For indeterminate progress:
 </ProgressCircle.Root>
 ```
 
-### StackDivider
+### StackDivider {/* #stackdivider */}
 
 - No longer available as a separate component
 - Use explicit `Separator` components between stack items
@@ -469,9 +469,9 @@ Before:
 After:
 
 ```tsx
-import { Separator, VStack, Box } from "@chakra-ui/react";
+import { Box, Separator, VStack } from "@chakra-ui/react"
 
-<VStack gap={4}>
+;<VStack gap={4}>
   <Box>Item 1</Box>
   <Separator borderColor="gray.200" />
   <Box>Item 2</Box>
@@ -480,9 +480,9 @@ import { Separator, VStack, Box } from "@chakra-ui/react";
 </VStack>
 ```
 
-## Prop Changes
+## Prop Changes {/* #prop-changes */}
 
-### Boolean Props
+### Boolean Props {/* #boolean-props */}
 
 Changed naming convention for boolean properties from `is<X>` to `<x>`
 
@@ -492,7 +492,7 @@ Changed naming convention for boolean properties from `is<X>` to `<x>`
 - `isInvalid` -> `invalid`
 - `isRequired` -> `required`
 
-### ColorScheme Prop
+### ColorScheme Prop {/* #colorscheme-prop */}
 
 The `colorScheme` prop has been changed to `colorPalette`
 
@@ -565,7 +565,7 @@ export const system = createSystem(defaultConfig, {
 
 > Read more about it [here](/guides/theming-custom-colors).
 
-### Gradient Props
+### Gradient Props {/* #gradient-props */}
 
 Gradient style prop simplified to `gradient` and `gradientFrom` and `gradientTo`
 props. This reduces the runtime performance cost of parsing the gradient string,
@@ -583,7 +583,7 @@ and allows for better type inference.
 <Box bgGradient="to-r" gradientFrom="red.200" gradientTo="pink.500" />
 ```
 
-### Color Palette
+### Color Palette {/* #color-palette */}
 
 - Default color palette is now `gray` for all components but you can configure
   this in your theme.
@@ -632,7 +632,7 @@ and allows for better type inference.
   }
   ```
 
-### Style Props
+### Style Props {/* #style-props */}
 
 Changed the naming convention for some style props
 
@@ -667,7 +667,7 @@ Changed the naming convention for some style props
 
 We removed the `apply` prop in favor of `textStyle` or `layerStyles`
 
-### Nested Styles
+### Nested Styles {/* #nested-styles */}
 
 We have changed the way you write nested styles in Chakra UI components.
 
@@ -704,9 +704,9 @@ This was done for two reasons:
 - **Better typings:** This makes it easier to type nested style props are
   strongly typed
 
-## Component Changes
+## Component Changes {/* #component-changes */}
 
-### ChakraProvider
+### ChakraProvider {/* #chakraprovider */}
 
 - Removed `theme` prop in favor of passing the `system` prop instead. Import the
   `defaultSystem` module instead of `theme`
@@ -735,7 +735,7 @@ const system = createSystem(defaultConfig, { preflight: false })
 - Removed support for configuring toast options. Pass it to the `createToaster`
   function in `components/ui/toaster.tsx` file instead.
 
-### Modal
+### Modal {/* #modal */}
 
 Renamed to `Dialog` and uses compound components with an explicit
 `Dialog.Positioner` and `Portal` wrapper.
@@ -769,7 +769,7 @@ Renamed to `Dialog` and uses compound components with an explicit
 **Removed Props:** `allowPinchZoom`, `lockFocusAcrossFrames`,
 `preserveScrollBarGap`, `returnFocusOnClose`, `useInert`, `portalProps`
 
-### Avatar
+### Avatar {/* #avatar */}
 
 Now uses a declarative composition pattern with separate `Avatar.Image` and
 `Avatar.Fallback` parts.
@@ -848,7 +848,7 @@ const Demo = () => (
 )
 ```
 
-### Breadcrumb
+### Breadcrumb {/* #breadcrumb */}
 
 Now uses compound components with explicit separators between items and a
 required `Breadcrumb.List` wrapper.
@@ -907,12 +907,12 @@ const Demo = () => (
 )
 ```
 
-### Portal
+### Portal {/* #portal */}
 
 - Remove `appendToParentPortal` prop in favor of using the `containerRef`
 - Remove `PortalManager` component
 
-### Progress
+### Progress {/* #progress */}
 
 - Now uses compound components with `Progress.Root`, `Progress.Track`, and
   `Progress.Range`
@@ -936,12 +936,12 @@ After:
 </Progress.Root>
 ```
 
-### Stack
+### Stack {/* #stack */}
 
 - Changed `spacing` to `gap`
 - Removed `StackItem` in favor of using the `Box` component directly
 
-### Select
+### Select {/* #select */}
 
 Now called `NativeSelect` and exposes all parts now.
 
@@ -984,7 +984,7 @@ After:
 </NativeSelect.Indicator>
 ```
 
-### Collapse
+### Collapse {/* #collapse */}
 
 - Rename `Collapse` to `Collapsible` namespace
 - Rename `in` to `open`
@@ -1007,7 +1007,7 @@ After
 </Collapsible.Root>
 ```
 
-### Image
+### Image {/* #image */}
 
 Now renders a native `img` without built-in fallback logic. `Img` has been
 consolidated into `Image`.
@@ -1045,7 +1045,7 @@ const Demo = () => (
 
 > For fallback behavior, use the native `onError` event to swap the `src`.
 
-### PinInput
+### PinInput {/* #pininput */}
 
 Now uses compound components. Each input requires an `index` prop and must be
 wrapped in `PinInput.Control`.
@@ -1099,7 +1099,7 @@ const Demo = () => (
 )
 ```
 
-### Popover
+### Popover {/* #popover */}
 
 Now uses compound components with an explicit `Popover.Positioner` wrapper
 around content. `PopoverTrigger` now requires `asChild`.
@@ -1225,7 +1225,7 @@ const Demo = () => (
 )
 ```
 
-### NumberInput
+### NumberInput {/* #numberinput */}
 
 **Component Renaming:**
 
@@ -1290,7 +1290,7 @@ const Demo = () => (
 )
 ```
 
-### Divider
+### Divider {/* #divider */}
 
 Renamed to `Separator` to better align with semantic HTML and ARIA standards.
 The component now uses a `div` element for better layout control.
@@ -1326,7 +1326,7 @@ const Demo = () => (
 )
 ```
 
-### Card
+### Card {/* #card */}
 
 Now uses compound components with dot notation. The migration is straightforward
 — only component names change, all props remain the same.
@@ -1399,7 +1399,7 @@ const Demo = () => (
 )
 ```
 
-### Input, Select, Textarea
+### Input, Select, Textarea {/* #input-select-textarea */}
 
 - Removed `invalid` prop in favor of wrapping the component in a `Field`
   component. This allows for adding a label, error text and asterisk easily.
@@ -1420,7 +1420,7 @@ After
 </Field.Root>
 ```
 
-### Link
+### Link {/* #link */}
 
 - Removed `isExternal` prop in favor of explicitly setting the `target` and
   `rel` props
@@ -1439,7 +1439,7 @@ After
 </Link>
 ```
 
-### List
+### List {/* #list */}
 
 Now uses compound components with dot notation. `OrderedList` and
 `UnorderedList` are no longer separate components — use `List.Root` with the
@@ -1527,7 +1527,7 @@ const Demo = () => (
 )
 ```
 
-### Button
+### Button {/* #button */}
 
 **Prop Changes:**
 
@@ -1562,7 +1562,7 @@ After:
 - `isAttached` → `attached`
 - `isDisabled` → removed (propagate `disabled` to each child instead)
 
-### IconButton
+### IconButton {/* #iconbutton */}
 
 - `icon` → render as `children` directly
 - `isRound` → `borderRadius="full"`
@@ -1582,7 +1582,7 @@ After:
 </IconButton>
 ```
 
-### Spinner
+### Spinner {/* #spinner */}
 
 - Change the `thickness` prop to `borderWidth`
 - Change the `speed` prop to `animationDuration`
@@ -1599,7 +1599,7 @@ After
 <Spinner borderWidth="2px" animationDuration="0.5s" />
 ```
 
-### Dialog, Drawer
+### Dialog, Drawer {/* #dialog-drawer */}
 
 Both `Modal` and `Drawer` now use compound components with an explicit
 `Positioner` and `Portal` wrapper.
@@ -1747,7 +1747,7 @@ const Demo = () => (
 )
 ```
 
-### Editable
+### Editable {/* #editable */}
 
 Now uses compound components with dot notation. Custom controls use declarative
 trigger components instead of the `useEditableControls` prop-getter pattern.
@@ -1855,7 +1855,7 @@ After:
 </Editable.Control>
 ```
 
-### FormControl
+### FormControl {/* #formcontrol */}
 
 Replaced by `Field` for standard form controls and `Fieldset` for grouped
 controls (radio groups, checkbox groups). The `as='fieldset'` pattern is
@@ -1946,7 +1946,7 @@ const Demo = () => (
 )
 ```
 
-### Collapse
+### Collapse {/* #collapse-1 */}
 
 Replace with the `Collapsible` component.
 
@@ -1966,7 +1966,7 @@ After:
 </Collapsible.Root>
 ```
 
-### Fade, ScaleFade, Slide, SlideFade
+### Fade, ScaleFade, Slide, SlideFade {/* #fade-scalefade-slide-slidefade */}
 
 All transition components have been replaced by a unified `Presence` component
 that uses CSS-based animations instead of JavaScript-based transitions.
@@ -2048,7 +2048,7 @@ const Demo = () => (
 | `left`    | `position="fixed"` `left="0"` `insetY="0"`   | `slide-from-left-full`   | `slide-to-left-full`   |
 | `right`   | `position="fixed"` `right="0"` `insetY="0"`  | `slide-from-right-full`  | `slide-to-right-full`  |
 
-### Slider / RangeSlider
+### Slider / RangeSlider {/* #slider--rangeslider */}
 
 `RangeSlider` has been unified with `Slider` — pass an array value for range
 mode. Both now require a `Slider.Control` wrapper and `Slider.HiddenInput`
@@ -2116,7 +2116,7 @@ const Demo = () => (
 )
 ```
 
-### Table
+### Table {/* #table */}
 
 - `TableContainer` is now `Table.ScrollArea`
 - `Td`(now called `Table.Cell`) `isNumeric` is now `textAlign="end"`
@@ -2178,7 +2178,7 @@ After:
 </Table.Root>
 ```
 
-### Tag
+### Tag {/* #tag */}
 
 `TagLeftIcon` and `TagRightIcon` are now `Tag.StartElement` and `Tag.EndElement`
 
@@ -2226,7 +2226,7 @@ After:
 </Tag.Root>
 ```
 
-### Alert
+### Alert {/* #alert */}
 
 Now uses compound components with dot notation. v3 also introduces
 `Alert.Content` as a wrapper for title and description.
@@ -2314,7 +2314,7 @@ After:
 </Alert.Root>
 ```
 
-### Skeleton
+### Skeleton {/* #skeleton */}
 
 - `startColor` and `endColor` props now use CSS variables
 
@@ -2353,7 +2353,7 @@ After:
 </Skeleton>
 ```
 
-### Stepper
+### Stepper {/* #stepper */}
 
 Renamed to `Steps` with compound component pattern. The `useSteps` hook is still
 available but with updated API.
@@ -2430,7 +2430,7 @@ const Demo = () => (
 )
 ```
 
-### Stat
+### Stat {/* #stat */}
 
 Now uses compound components with dot notation.
 
@@ -2484,7 +2484,7 @@ const Demo = () => (
 )
 ```
 
-### Menu
+### Menu {/* #menu */}
 
 - Now uses compound components everywhere
 
@@ -2621,7 +2621,7 @@ After:
 </Menu.Root>
 ```
 
-### Tooltip
+### Tooltip {/* #tooltip */}
 
 Now a **snippet** component imported from `@/components/ui/tooltip` instead of
 `@chakra-ui/react`.
@@ -2665,7 +2665,7 @@ import { Tooltip } from "@/components/ui/tooltip"
 </Tooltip>
 ```
 
-### Accordion
+### Accordion {/* #accordion */}
 
 Now uses compound components with dot notation. All sub-components are
 namespaced under `Accordion`.
@@ -2788,7 +2788,7 @@ After:
 </Accordion.Item>
 ```
 
-### Tabs
+### Tabs {/* #tabs */}
 
 - Component structure has changed and `value` prop is now required on list and
   panels.
@@ -2854,7 +2854,7 @@ After:
 <Tabs.Root lazyMount unmountOnExit />
 ```
 
-### Show and Hide
+### Show and Hide {/* #show-and-hide */}
 
 - `Show` and `Hide` components are removed in favor of `hideFrom` and
   `hideBelow`
@@ -2883,7 +2883,7 @@ After:
 </Box>
 ```
 
-### Checkbox
+### Checkbox {/* #checkbox */}
 
 Refactored to use compound components. The single `<Checkbox>` is now split into
 explicit parts for full control over structure and styling.
@@ -2945,7 +2945,7 @@ const Demo = () => (
 )
 ```
 
-### Radio Group
+### Radio Group {/* #radio-group */}
 
 Refactored to use compound components. `Radio` is now `RadioGroup.Item` with
 explicit sub-components: `ItemHiddenInput`, `ItemIndicator`, `ItemText`.
@@ -3001,7 +3001,7 @@ const Demo = () => (
 )
 ```
 
-### Button Props
+### Button Props {/* #button-props */}
 
 - `isActive` → `data-active` attribute
 - `isDisabled` → `disabled`
@@ -3038,7 +3038,7 @@ const Demo = () => (
 </Button>
 ```
 
-### Input Props
+### Input Props {/* #input-props */}
 
 - `isDisabled` → `disabled`
 - `isInvalid` → `invalid`
@@ -3076,7 +3076,7 @@ const Demo = () => (
 />
 ```
 
-### Checkbox Props
+### Checkbox Props {/* #checkbox-props */}
 
 - `isChecked` → `checked`
 - `isDisabled` → `disabled`
@@ -3088,7 +3088,7 @@ const Demo = () => (
 - `iconSize` → `boxSize` on `Checkbox.Indicator`
 - `isFocusable` → removed
 
-### Modal to Dialog Props
+### Modal to Dialog Props {/* #modal-to-dialog-props */}
 
 - `isOpen` → `open`
 - `onClose` → `onOpenChange` (receives `{ open }`)
@@ -3108,7 +3108,7 @@ const Demo = () => (
 - Removed: `allowPinchZoom`, `lockFocusAcrossFrames`, `preserveScrollBarGap`,
   `returnFocusOnClose`, `useInert`, `portalProps`
 
-### Stack Props
+### Stack Props {/* #stack-props */}
 
 - `spacing` → `gap`
 - `divider` → `separator`

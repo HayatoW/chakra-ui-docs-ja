@@ -3,7 +3,7 @@ title: Slot Recipes
 description: Learn how to style multiple parts components with slot recipes.
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Slot Recipes come in handy when you need to apply style variations to multiple
 parts of a component.
@@ -18,7 +18,7 @@ A slot recipe consists of these properties:
 - `compoundVariants`: The compound variant combination and style overrides for
   each slot.
 
-## Defining the recipe
+## Defining the recipe {/* #defining-the-recipe */}
 
 Use the `defineSlotRecipe` identity function to create a slot recipe.
 
@@ -47,7 +47,7 @@ export const checkboxSlotRecipe = defineSlotRecipe({
 })
 ```
 
-## Using the recipe
+## Using the recipe {/* #using-the-recipe */}
 
 There are two ways to use the recipe in a component:
 
@@ -62,7 +62,7 @@ like `useContext` and `useInsertionEffect` under the hood.
 
 :::
 
-### Directly in component
+### Directly in component {/* #directly-in-component */}
 
 Use the `useSlotRecipe` hook to get the recipe for a component. Then, call the
 recipe with its variant props to get the styles.
@@ -88,7 +88,7 @@ export const Checkbox = (props) => {
 }
 ```
 
-#### splitVariantProps
+#### splitVariantProps {/* #splitvariantprops */}
 
 Notice how the `size` prop was destructured from the props to be passed to the
 recipe. A smarter approach would be to automatically split the recipe props from
@@ -112,7 +112,7 @@ export const Checkbox = (props) => {
 }
 ```
 
-#### TypeScript
+#### TypeScript {/* #typescript */}
 
 To infer the recipe variant prop types, use the `RecipeVariantProps` type
 helper.
@@ -126,7 +126,7 @@ type CheckboxVariantProps = RecipeVariantProps<typeof checkboxSlotRecipe>
 export interface CheckboxProps extends React.PropsWithChildren<CheckboxVariantProps> {}
 ```
 
-### Create compound components
+### Create compound components {/* #create-compound-components */}
 
 Pass the recipe to the `createSlotRecipeContext` function to create a slot
 recipe context.
@@ -190,7 +190,7 @@ const App = () => {
 }
 ```
 
-#### unstyled prop
+#### unstyled prop {/* #unstyled-prop */}
 
 This approach supports the use of the `unstyled` prop to remove the styles
 applied by the recipe.
@@ -202,7 +202,7 @@ applied by the recipe.
 </CheckboxRoot>
 ```
 
-#### TypeScript
+#### TypeScript {/* #typescript-1 */}
 
 To infer the recipe variant prop types, use the `RecipeVariantProps` type
 helper.
@@ -217,7 +217,7 @@ export interface CheckboxProps
   extends React.PropsWithChildren<CheckboxVariantProps>, UnstyledProp {}
 ```
 
-## Compound Variants
+## Compound Variants {/* #compound-variants */}
 
 Use the `compoundVariants` property to define a set of variants that are applied
 based on a combination of other variants.
@@ -251,7 +251,7 @@ export const checkboxRecipe = defineSlotRecipe({
 })
 ```
 
-## Targeting a slot
+## Targeting a slot {/* #targeting-a-slot */}
 
 In some cases, targeting a slot by className might be needed.
 
@@ -275,7 +275,7 @@ export const checkboxRecipe = defineSlotRecipe({
 })
 ```
 
-## Theme Usage
+## Theme Usage {/* #theme-usage */}
 
 To use the recipe in a reusable manner, move it to the system theme and add it
 to `theme.slotRecipes` property.
@@ -298,7 +298,7 @@ const config = defineConfig({
 export default createSystem(defaultConfig, config)
 ```
 
-### TypeScript
+### TypeScript {/* #typescript-2 */}
 
 Use the CLI to generate types for the recipe, then import them in your
 component. See the [CLI docs](/docs/get-started/cli#chakra-typegen) for how to
@@ -317,7 +317,7 @@ export interface CheckboxProps
   extends SlotRecipeProps<"checkbox">, UnstyledProp {}
 ```
 
-### Update code
+### Update code {/* #update-code */}
 
 If you use the recipe directly in your component, update the `useRecipe` to use
 the `key` property to get the recipe from the theme.

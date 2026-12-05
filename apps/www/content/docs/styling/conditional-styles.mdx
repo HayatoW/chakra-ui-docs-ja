@@ -3,7 +3,7 @@ title: Conditional Styles
 description: Learn how to use conditional and responsive styles in Chakra.
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 Chakra allows you to write styles for pseudo states, media queries, and custom
 data attributes with the conditional style props.
@@ -14,7 +14,7 @@ See the list of [built-in conditions](#reference) below.
 
 :::
 
-## Usage
+## Usage {/* #usage */}
 
 For example, here's how to change the background color of a button when it's
 hovered:
@@ -25,7 +25,7 @@ hovered:
 </Box>
 ```
 
-### Nested condition
+### Nested condition {/* #nested-condition */}
 
 Conditional values can be nested to create complex selector rules.
 
@@ -37,7 +37,7 @@ Here's how to change the background color of an element when in focus on hover:
 </Box>
 ```
 
-### At Rules
+### At Rules {/* #at-rules */}
 
 This also works with the supported at-rules (`@media`, `@layer`, `@container`,
 `@supports`, and `@page`):
@@ -54,9 +54,9 @@ This also works with the supported at-rules (`@media`, `@layer`, `@container`,
 </Box>
 ```
 
-## Pseudo Classes
+## Pseudo Classes {/* #pseudo-classes */}
 
-### Hover, Active, Focus, and Disabled
+### Hover, Active, Focus, and Disabled {/* #hover-active-focus-and-disabled */}
 
 Here's an example of how to style the hover, active, focus, and disabled states
 of an element
@@ -72,7 +72,7 @@ of an element
 </chakra.button>
 ```
 
-### First, Last, Odd, Even
+### First, Last, Odd, Even {/* #first-last-odd-even */}
 
 Here's an example of how to style the first, last, odd, and even elements in a
 list
@@ -106,9 +106,9 @@ You can also style even and odd elements using the `_even` and `_odd` modifier
 </table>
 ```
 
-## Pseudo Elements
+## Pseudo Elements {/* #pseudo-elements */}
 
-### Before and After
+### Before and After {/* #before-and-after */}
 
 To style the `::before` and `::after` pseudo elements of an element, use the
 `_before` and `_after` modifiers
@@ -119,7 +119,7 @@ To style the `::before` and `::after` pseudo elements of an element, use the
 </Box>
 ```
 
-### Placeholder
+### Placeholder {/* #placeholder */}
 
 To style the placeholder text of any input or textarea, use the `_placeholder`
 modifier:
@@ -131,7 +131,7 @@ modifier:
 />
 ```
 
-### File Inputs
+### File Inputs {/* #file-inputs */}
 
 To style the file input button, use the `_file` modifier:
 
@@ -142,9 +142,9 @@ To style the file input button, use the `_file` modifier:
 />
 ```
 
-## Media Queries
+## Media Queries {/* #media-queries */}
 
-### Reduced Motion
+### Reduced Motion {/* #reduced-motion */}
 
 Use the `_motionReduce` and `_motionSafe` modifiers to style an element based on
 the user's motion preference:
@@ -153,7 +153,7 @@ the user's motion preference:
 <Box _motionSafe={{ transition: "all 0.3s" }}>Hello</Box>
 ```
 
-### Color Scheme
+### Color Scheme {/* #color-scheme */}
 
 The `prefers-color-scheme` media feature is used to detect if the user has
 requested the system to use a light or dark color theme.
@@ -165,7 +165,7 @@ user's color scheme preference:
 <chakra.div bg={{ base: "white", _osDark: "black" }}>Hello</chakra.div>
 ```
 
-### Color Contrast
+### Color Contrast {/* #color-contrast */}
 
 The `prefers-contrast` media feature is used to detect if the user has requested
 the system use a high or low contrast theme.
@@ -177,7 +177,7 @@ on the user's color contrast preference:
 <Box bg={{ base: "white", _highContrast: "black" }}>Hello</Box>
 ```
 
-### Orientation
+### Orientation {/* #orientation */}
 
 The `orientation` media feature is used to detect if the user has a device in
 portrait or landscape mode.
@@ -191,9 +191,9 @@ user's device orientation:
 </Box>
 ```
 
-## Selectors
+## Selectors {/* #selectors */}
 
-### Arbitrary selectors
+### Arbitrary selectors {/* #arbitrary-selectors */}
 
 For arbitrary, use the `css` prop to write styles for one-off selectors:
 
@@ -211,7 +211,7 @@ Here's another example that targets the child elements of a parent element:
 />
 ```
 
-### Group Selectors
+### Group Selectors {/* #group-selectors */}
 
 To style an element based on its parent element's state or attribute, add the
 `group` class to the parent element, and use any of the `_group*` modifiers on
@@ -226,7 +226,7 @@ the child element.
 This modifier works for every pseudo class modifiers like `_groupHover`,
 `_groupActive`, `_groupFocus`, and `_groupDisabled`, etc.
 
-### Sibling Selectors
+### Sibling Selectors {/* #sibling-selectors */}
 
 To style an element based on its sibling element's state or attribute, add the
 `peer` class to the sibling element, and use any of the `_peer*` modifiers on
@@ -242,9 +242,9 @@ the target element.
 > **Note:** This only works for when the element marked with `peer` is a
 > previous siblings, that is, it comes before the element you want to start.
 
-## Data Attribute
+## Data Attribute {/* #data-attribute */}
 
-### LTR and RTL
+### LTR and RTL {/* #ltr-and-rtl */}
 
 To style an element based on the direction of the text, use the `_ltr` and
 `_rtl` modifiers
@@ -257,7 +257,7 @@ To style an element based on the direction of the text, use the `_ltr` and
 </div>
 ```
 
-### State
+### State {/* #state */}
 
 To style an element based on its `data-{state}` attribute, use the corresponding
 `_{state}` modifier
@@ -277,7 +277,7 @@ This works for common states like `data-active`, `data-disabled`, `data-focus`,
 </Box>
 ```
 
-### Orientation
+### Orientation {/* #orientation-1 */}
 
 To style an element based on its `data-orientation` attribute, use the
 `_horizontal` and `_vertical` modifiers
@@ -292,7 +292,7 @@ To style an element based on its `data-orientation` attribute, use the
 </Box>
 ```
 
-## ARIA Attribute
+## ARIA Attribute {/* #aria-attribute */}
 
 To style an element based on its `aria-{state}=true` attribute, use the
 corresponding `_{state}` prop
@@ -303,13 +303,13 @@ corresponding `_{state}` prop
 </Box>
 ```
 
-## Reference
+## Reference {/* #reference */}
 
 Here's a list of all the condition props you can use in Chakra:
 
 <ConditionalStylesReferenceDoc />
 
-## Customization
+## Customization {/* #customization */}
 
 Chakra lets you create your own conditions, so you're not limited to the ones in
 the default preset. Learn more about customizing conditions

@@ -7,14 +7,14 @@ publishedAt: "2025-02-22"
 collection: theming
 ---
 
-## What's a Detached Theme?
+## What's a Detached Theme? {/* #whats-a-detached-theme */}
 
 When you run `npx @chakra-ui/cli eject`, the CLI copies the entire Chakra theme
 into your project so you can customize it directly. This gives you full control,
 but it also means you're on your own when it comes to keeping up with upstream
 changes.
 
-## Upgrading the Package
+## Upgrading the Package {/* #upgrading-the-package */}
 
 You can safely upgrade `@chakra-ui/react` to the latest version — the package
 will work fine. But your ejected theme stays frozen at the version you copied it
@@ -29,9 +29,9 @@ Here's what that means in practice:
 
 The runtime upgrades, but your theme data stays behind.
 
-## Upgrade Strategies
+## Upgrade Strategies {/* #upgrade-strategies */}
 
-### Minimal Upgrade
+### Minimal Upgrade {/* #minimal-upgrade */}
 
 If you just want to move fast and fix what's broken:
 
@@ -39,7 +39,7 @@ If you just want to move fast and fix what's broken:
 2. Run your app and check for visual regressions
 3. Add missing tokens or recipes only if something isn't rendering correctly
 
-### Full Sync
+### Full Sync {/* #full-sync */}
 
 If you want to stay close to upstream for long-term maintenance:
 
@@ -49,7 +49,7 @@ If you want to stay close to upstream for long-term maintenance:
 3. Cherry-pick the changes you need — new tokens, updated values, new recipes
 4. Run your app and visually verify everything looks right
 
-### Switch to Overrides (Recommended)
+### Switch to Overrides (Recommended) {/* #switch-to-overrides-recommended */}
 
 If your theme has drifted far from upstream, or you'd rather stop syncing
 manually, this is the way to go.
@@ -78,7 +78,7 @@ const system = createSystem(defaultConfig, {
 You inherit upstream changes automatically and only maintain your deltas. This
 is the most maintainable approach and eliminates manual syncing entirely.
 
-## Summary
+## Summary {/* #summary */}
 
 | Question                          | Answer                                                            |
 | --------------------------------- | ----------------------------------------------------------------- |

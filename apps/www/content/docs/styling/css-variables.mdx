@@ -3,15 +3,15 @@ title: CSS Variables
 description: Using token-aware CSS variables in Chakra UI
 ---
 
-## Overview
+## Overview {/* #overview */}
 
 CSS variables have become the defacto way to create shared values on the web.
 It's very useful to avoid prop interpolations, classname regeneration, and
 reduce runtime evaluation of token values.
 
-## Examples
+## Examples {/* #examples */}
 
-### Basic
+### Basic {/* #basic */}
 
 Use the `css` prop to create css variables
 
@@ -22,7 +22,7 @@ Use the `css` prop to create css variables
 </Box>
 ```
 
-### Access tokens
+### Access tokens {/* #access-tokens */}
 
 Use the full token path to access tokens
 
@@ -40,7 +40,7 @@ Here's an example of how to access size tokens
 </Box>
 ```
 
-### Responsive Styles
+### Responsive Styles {/* #responsive-styles */}
 
 Use the responsive syntax to make css variables responsive
 
@@ -51,7 +51,7 @@ Use the responsive syntax to make css variables responsive
 </Box>
 ```
 
-### Color Opacity Modifier
+### Color Opacity Modifier {/* #color-opacity-modifier */}
 
 When accessing color tokens, you can use the opacity modifier to access the
 color with an opacity. The requirement is to use the `{}` syntax.
@@ -62,7 +62,7 @@ color with an opacity. The requirement is to use the `{}` syntax.
 </Box>
 ```
 
-### Virtual Color
+### Virtual Color {/* #virtual-color */}
 
 Variables can point to a virtual color via the `colors.colorPalette.*` value.
 This is useful for creating theme components.

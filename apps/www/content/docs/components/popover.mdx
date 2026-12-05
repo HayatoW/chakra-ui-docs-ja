@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="popover-basic" />
 
-## Usage
+## Usage {/* #usage */}
 
 ```tsx
 import { Popover } from "@chakra-ui/react"
@@ -33,11 +33,11 @@ import { Popover } from "@chakra-ui/react"
 </Popover.Root>
 ```
 
-## Shortcuts
+## Shortcuts {/* #shortcuts */}
 
 The `Popover` provides a shortcuts for common use cases.
 
-### Arrow
+### Arrow {/* #arrow */}
 
 The `Popover.Arrow` renders the `Popover.ArrowTip` component within in by
 default.
@@ -56,15 +56,15 @@ This might be more concise, if you don't need to customize the arrow tip.
 <Popover.Arrow />
 ```
 
-## Examples
+## Examples {/* #examples */}
 
-### Controlled
+### Controlled {/* #controlled */}
 
 Use the `open` and `onOpenChange` to control the visibility of the popover.
 
 <ExampleTabs name="popover-controlled" />
 
-### Multiple Triggers
+### Multiple Triggers {/* #multiple-triggers */}
 
 Don't mount a popover per button. Put `value` on each `Trigger` under one
 `Root`. Click another trigger and the same popover moves to it.
@@ -74,40 +74,40 @@ Track the active trigger with `triggerValue` and `onTriggerValueChange` on
 
 <ExampleTabs name="popover-with-multiple-triggers" />
 
-### Sizes
+### Sizes {/* #sizes */}
 
 Use the `size` prop to change the size of the popover component.
 
 <ExampleTabs name="popover-with-sizes" />
 
-### Lazy Mount
+### Lazy Mount {/* #lazy-mount */}
 
 Use the `lazyMounted` and/or `unmountOnExit` prop to defer the mounting of the
 popover content until it's opened.
 
 <ExampleTabs name="popover-lazy-mounted" />
 
-### Placement
+### Placement {/* #placement */}
 
 Use the `positioning.placement` prop to configure the underlying `floating-ui`
 positioning logic.
 
 <ExampleTabs name="popover-with-placement" />
 
-### Offset
+### Offset {/* #offset */}
 
 Use the `positioning.offset` prop to adjust the position of the popover content.
 
 <ExampleTabs name="popover-with-offset" />
 
-### Same Width
+### Same Width {/* #same-width */}
 
 Use the `positioning.sameWidth` prop to make the popover content the same width
 as the trigger.
 
 <ExampleTabs name="popover-with-same-width" />
 
-### Nested Popover
+### Nested Popover {/* #nested-popover */}
 
 When nesting floating elements like popover, select, menu, inside of the
 popover, avoid portalling them to the document's body.
@@ -124,26 +124,26 @@ popover, avoid portalling them to the document's body.
 
 <ExampleTabs name="popover-nested" />
 
-### Initial Focus
+### Initial Focus {/* #initial-focus */}
 
 Use the `initialFocusEl` prop to set the initial focus of the popover content.
 
 <ExampleTabs name="popover-with-initial-focus" />
 
-### Form
+### Form {/* #form */}
 
 Here's an example of a popover with a form inside.
 
 <ExampleTabs name="popover-with-form" />
 
-### Custom Background
+### Custom Background {/* #custom-background */}
 
 Use the `--popover-bg` CSS variable to change the background color of the
 popover content and its arrow.
 
 <ExampleTabs name="popover-with-custom-bg" />
 
-### Open From Dialog
+### Open From Dialog {/* #open-from-dialog */}
 
 To use the `Popover` within a `Dialog`, you need to avoid portalling the
 `Popover.Positioner` to the document's body.
@@ -173,9 +173,9 @@ If you have set `scrollBehavior="inside"` on the `Dialog`, you need to:
 
 <ExampleTabs name="popover-open-from-dialog" />
 
-## Guide
+## Guide {/* #guide */}
 
-### Accessing popover context
+### Accessing popover context {/* #accessing-popover-context */}
 
 Use `usePopoverContext` to access the popover's state and methods from any
 component inside the popover.
@@ -201,7 +201,7 @@ const MyPopover = () => (
 )
 ```
 
-### Closing programmatically
+### Closing programmatically {/* #closing-programmatically */}
 
 Use `setOpen(false)` from the context to close the popover programmatically.
 
@@ -226,7 +226,7 @@ const MyPopover = () => (
 )
 ```
 
-### Positioning based on ref
+### Positioning based on ref {/* #positioning-based-on-ref */}
 
 Use `positioning.getAnchorRect()` to position the popover based on a custom
 element ref.
@@ -262,17 +262,17 @@ const MyPopover = () => {
 }
 ```
 
-## Props
+## Props {/* #props */}
 
-### Root
+### Root {/* #root */}
 
 <PropTable component="Popover" part="Root" />
 
-### Trigger
+### Trigger {/* #trigger */}
 
 <PropTable component="Popover" part="Trigger" />
 
-## Explorer
+## Explorer {/* #explorer */}
 
 Explore the `Popover` component parts interactively. Click on parts in the
 sidebar to highlight them in the preview.

@@ -3,7 +3,7 @@ title: Using Chakra UI in Next.js (App)
 description: A guide for installing Chakra UI with Next.js app directory
 ---
 
-## Compatibility
+## Compatibility {/* #compatibility */}
 
 Chakra UI works with Next.js 15 and 16.
 
@@ -13,7 +13,7 @@ uses supported React and Emotion versions, this guide applies.
 The templates in this repo may pin an older Next.js major for stability. You can
 upgrade `next` to the latest major in your app.
 
-## Templates
+## Templates {/* #templates */}
 
 Use one of the following templates to get started quickly. The templates are
 configured correctly to use Chakra UI.
@@ -40,19 +40,19 @@ configured correctly to use Chakra UI.
 
 :::
 
-## Installation
+## Installation {/* #installation */}
 
 > The minimum node version required is Node.20.x
 
 :::steps
 
-### Install dependencies
+### Install dependencies {/* #install-dependencies */}
 
 ```bash
 npm i @chakra-ui/react @emotion/react
 ```
 
-### Add snippets
+### Add snippets {/* #add-snippets */}
 
 Snippets are pre-built components that you can use to build your UI faster.
 Using the `@chakra-ui/cli` you can add snippets to your project.
@@ -61,7 +61,7 @@ Using the `@chakra-ui/cli` you can add snippets to your project.
 npx @chakra-ui/cli snippet add
 ```
 
-### Update tsconfig
+### Update tsconfig {/* #update-tsconfig */}
 
 If you're using TypeScript, you need to update the `compilerOptions` in the
 tsconfig file to include the following options:
@@ -83,7 +83,7 @@ tsconfig file to include the following options:
 > If you're using JavaScript, create a `jsconfig.json` file and add the above
 > code to the file.
 
-### Setup provider
+### Setup provider {/* #setup-provider */}
 
 Wrap your application with the `Provider` component generated in the
 `components/ui/provider` component at the root of your application.
@@ -111,7 +111,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
 > Adding the `suppressHydrationWarning` prop to the `html` element is required
 > to prevent the warning about the `next-themes` library.
 
-### Optimize Bundle
+### Optimize Bundle {/* #optimize-bundle */}
 
 We recommend using the `experimental.optimizePackageImports` feature in Next.js
 to optimize your bundle size by loading only the modules that you are actually
@@ -131,7 +131,7 @@ This also helps to resolve warnings like:
 [webpack.cache.PackFileCacheStrategy] Serializing big strings (xxxkiB)
 ```
 
-### Stream through Suspense (optional)
+### Stream through Suspense (optional) {/* #stream-through-suspense-optional */}
 
 Skip this unless you stream UI through `<Suspense>`.
 
@@ -216,7 +216,7 @@ The
 [streaming sandbox](https://github.com/chakra-ui/chakra-ui/tree/main/sandbox/next-app-streaming)
 is a repro you can run cold, not a copy of the layout above.
 
-### Hydration errors (Turbopack)
+### Hydration errors (Turbopack) {/* #hydration-errors-turbopack */}
 
 If the error looks like this:
 
@@ -237,7 +237,7 @@ and `build` scripts:
 
 When this is fixed by the `Next.js` team, we'll update this guide.
 
-### Enjoy!
+### Enjoy! {/* #enjoy */}
 
 With the power of the snippets and the primitive components from Chakra UI, you
 can build your UI faster.
