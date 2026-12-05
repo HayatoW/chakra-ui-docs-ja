@@ -2,7 +2,7 @@ import { Blob } from "@/components/site/blob"
 import { FooterSection } from "@/components/site/footer.section"
 import { HeaderSection } from "@/components/site/header.section"
 import { BlitzIcon } from "@/components/site/icons"
-import { Icon, Stack } from "@chakra-ui/react"
+import { Box, Icon, Stack } from "@chakra-ui/react"
 
 const BlitzIconSection = () => (
   <Icon
@@ -29,7 +29,9 @@ export default function RootLayout({
       <BlitzIconSection />
       <Blob height="1200px" width="1200px" left="30%" top="-20%" />
       <HeaderSection />
-      {children}
+      <Box display="contents" lang="en">
+        {children}
+      </Box>
       <FooterSection />
     </Stack>
   )

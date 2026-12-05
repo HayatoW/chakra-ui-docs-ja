@@ -10,7 +10,7 @@ import { PartnersSection } from "@/components/site/partners.section"
 import { SponsorSection } from "@/components/site/sponsor.section"
 import { StatSection } from "@/components/site/stat.section"
 import { TestimonialSection } from "@/components/site/testimonial.section"
-import { Icon, Stack } from "@chakra-ui/react"
+import { Box, Icon, Stack } from "@chakra-ui/react"
 
 const BlitzIconSection = () => (
   <Icon
@@ -50,15 +50,17 @@ export default function Page() {
       <AmbientLights />
       <BlitzIconSection />
       <HeaderSection />
-      <HeroSection />
-      <PartnersSection />
-      <DesignSystemSection />
-      <StatSection />
-      {/* <Accessibility /> */}
-      <TestimonialSection />
-      <SponsorSection />
-      <FrameworkSection />
-      <ChakraProSection />
+      <Box display="contents" lang="en">
+        <HeroSection />
+        <PartnersSection />
+        <DesignSystemSection />
+        <StatSection />
+        {/* <Accessibility /> */}
+        <TestimonialSection />
+        <SponsorSection />
+        <FrameworkSection />
+        <ChakraProSection />
+      </Box>
       <FooterSection />
     </Stack>
   )
