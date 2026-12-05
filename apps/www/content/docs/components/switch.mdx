@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: Used to capture a binary state
+description: 2 値の状態を受け取るために使います
 links:
   source: components/switch
   storybook: components-switch--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="switch-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Switch } from "@chakra-ui/react"
@@ -28,20 +28,19 @@ import { Switch } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドコンポーネントのコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Switch` component also provides a set of shortcuts for common use cases.
+`Switch` コンポーネントには、よくあるユースケース向けのショートカットも用意されています。
 
 ### SwitchControl {/* #switchcontrol */}
 
-The `Switch.Control` renders the `Switch.Thumb` within it by default.
+`Switch.Control` は、デフォルトでその中に `Switch.Thumb` を描画します。
 
-This works:
+次のように書くこともできますが:
 
 ```tsx
 <Switch.Control>
@@ -49,93 +48,87 @@ This works:
 </Switch.Control>
 ```
 
-This might be more concise, if you don't need to customize the thumb:
+つまみをカスタマイズする必要がなければ、次のように書くほうが簡潔です。
 
 ```tsx
 <Switch.Control />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `Switch.Root` component to change the size of the
-switch component.
+スイッチのサイズを変えるには、`Switch.Root` コンポーネントに `size` prop を渡します。
 
 <ExampleTabs name="switch-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Pass the `variant` prop to the `Switch.Root` component to change the visual
-style of the switch.
+スイッチの見た目のスタイルを変えるには、`Switch.Root` コンポーネントに `variant` prop を渡します。
 
 <ExampleTabs name="switch-with-variants" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Pass the `colorPalette` prop to the `Switch.Root` component to change the color
-scheme of the component.
+コンポーネントの配色を変えるには、`Switch.Root` コンポーネントに `colorPalette` prop を渡します。
 
 <ExampleTabs name="switch-with-colors" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `checked` and `onCheckedChange` prop to control the state of the switch.
+スイッチの状態を制御するには `checked` と `onCheckedChange` prop を使います。
 
 <ExampleTabs name="switch-controlled" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of integrating the switch with `react-hook-form`.
+スイッチを `react-hook-form` と組み合わせる例です。
 
 <ExampleTabs name="switch-with-hook-form" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Pass the `disabled` prop to the `Switch.Root` component to disable the switch.
+スイッチを無効にするには、`Switch.Root` コンポーネントに `disabled` prop を渡します。
 
 <ExampleTabs name="switch-with-disabled" />
 
-### Invalid {/* #invalid */}
+### 不正な状態 {/* #invalid */}
 
-Pass the `invalid` prop to the `Switch.Root` component to indicate an error
-state for the switch.
+スイッチがエラー状態であることを示すには、`Switch.Root` コンポーネントに `invalid` prop を渡します。
 
 <ExampleTabs name="switch-with-invalid" />
 
-### Tooltip {/* #tooltip */}
+### ツールチップ {/* #tooltip */}
 
-Here's an example of how to compose a switch with a tooltip.
+スイッチとツールチップを組み合わせる例です。
 
 <ExampleTabs name="switch-with-tooltip" />
 
-### Track Indicator {/* #track-indicator */}
+### トラックのインジケーター {/* #track-indicator */}
 
-Use the `Switch.Indicator` component to display different indicators based on
-the checked state.
+チェック状態に応じて異なるインジケーターを表示するには `Switch.Indicator` コンポーネントを使います。
 
 <ExampleTabs name="switch-with-track-indicator" />
 
-### Thumb Indicator {/* #thumb-indicator */}
+### つまみのインジケーター {/* #thumb-indicator */}
 
-Use the `Switch.ThumbIndicator` component to add an icon to the switch thumb.
+スイッチのつまみにアイコンを追加するには `Switch.ThumbIndicator` コンポーネントを使います。
 
 <ExampleTabs name="switch-with-thumb-indicator" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Switch for a closed component composition.
+クローズドコンポーネントのコンポジションとして Switch をセットアップする方法です。
 
 <ExampleCode name="switch-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加するには、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add switch
 ```
 
-Here's how to use the it
+使い方は次のとおりです。
 
 ```tsx
 <Switch>Activate Chakra</Switch>
@@ -147,9 +140,8 @@ Here's how to use the it
 
 <PropTable component="Switch" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Switch` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Switch` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="switch-basic" />

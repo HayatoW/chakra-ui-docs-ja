@@ -1,11 +1,11 @@
 ---
 title: Theme
-description: Used to force a part of the tree to light or dark mode.
+description: ツリーの一部をライトモードまたはダークモードに固定するために使います。
 ---
 
 <ExampleTabs name="theme-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Theme } from "@chakra-ui/react"
@@ -17,32 +17,27 @@ import { Theme } from "@chakra-ui/react"
 </Theme>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Nested {/* #nested */}
+### 入れ子 {/* #nested */}
 
-The theme can be nested to apply different appearances to different parts of the
-tree. This is useful for applying a global appearance and then overriding some
-parts of it.
+Theme を入れ子にすると、ツリーの部分ごとに異なる外観を適用できます。全体に外観を適用したうえで、その一部を上書きしたい場合に便利です。
 
-> Good to know: We use native CSS selectors to achieve this.
+> 補足: これはネイティブの CSS セレクターを使って実現しています。
 
 <ExampleTabs name="theme-nested" />
 
-### Portalled {/* #portalled */}
+### ポータル内の要素 {/* #portalled */}
 
-Use the `asChild` prop to force the appearance of portalled elements like the
-popover and modal content.
+`asChild` prop を使うと、ポップオーバーやモーダルのコンテンツなど、ポータルで描画される要素の外観を固定できます。
 
 <ExampleTabs name="theme-with-portalled" />
 
-### Page Specific Color Mode {/* #page-specific-color-mode */}
+### ページ単位のカラーモード {/* #page-specific-color-mode */}
 
-To lock a page to a specific color mode (light or dark), wrap the entire page
-with the `Theme` component.
+ページを特定のカラーモード（ライトまたはダーク）に固定するには、ページ全体を `Theme` コンポーネントで囲みます。
 
-You can also combine it with the `ColorModeProvider` if you use the
-`useColorMode` hook.
+`useColorMode` フックを使っている場合は、`ColorModeProvider` と組み合わせることもできます。
 
 ```tsx
 import { ColorModeProvider } from "@/components/ui/color-mode"

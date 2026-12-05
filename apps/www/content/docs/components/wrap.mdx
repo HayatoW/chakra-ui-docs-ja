@@ -1,18 +1,15 @@
 ---
 title: Wrap
-description:
-  Used to add space between elements and wraps automatically if there isn't
-  enough space.
+description: 要素の間にスペースを追加し、スペースが足りない場合は自動的に折り返すために使います。
 links:
   source: components/wrap
 ---
 
 <ExampleTabs name="wrap-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-By default, `Wrap` applies `display: flex`, `flex-wrap: wrap`, and `gap: 8px` to
-its children.
+デフォルトでは、`Wrap` は子要素に `display: flex`、`flex-wrap: wrap`、`gap: 8px` を適用します。
 
 ```tsx
 import { Wrap, WrapItem } from "@chakra-ui/react"
@@ -25,38 +22,34 @@ import { Wrap, WrapItem } from "@chakra-ui/react"
 </Wrap>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Gap or Spacing {/* #gap-or-spacing */}
+### gap とスペーシング {/* #gap-or-spacing */}
 
-Pass the `gap` prop to apply a consistent spacing between each child, even if it
-wraps.
+`gap` prop を渡すと、折り返した場合も含めて、各子要素の間に一定のスペースを適用できます。
 
 <ExampleTabs name="wrap-with-gap" />
 
-### Alignment {/* #alignment */}
+### 交差軸方向の配置 {/* #alignment */}
 
-Pass the `align` prop to change the alignment of the child along the cross axis.
+交差軸に沿った子要素の配置を変えるには `align` prop を渡します。
 
 <ExampleTabs name="wrap-with-align" />
 
-### Justify {/* #justify */}
+### 主軸方向の配置 {/* #justify */}
 
-Pass the `justify` prop to change the alignment of the child along the main
-axis.
+主軸に沿った子要素の配置を変えるには `justify` prop を渡します。
 
 <ExampleTabs name="wrap-with-justify" />
 
-### Row and Column Gap {/* #row-and-column-gap */}
+### 行と列の間隔 {/* #row-and-column-gap */}
 
-Pass the `rowGap` and `columnGap` props to apply a consistent spacing between
-the rows and columns.
+行と列の間に一定のスペースを適用するには、`rowGap` と `columnGap` props を渡します。
 
 <ExampleTabs name="wrap-with-row-column-gap" />
 
-### Responsive {/* #responsive */}
+### レスポンシブ {/* #responsive */}
 
-Use responsive values for the `gap`, `rowGap`, and `columnGap` props to apply
-responsive spacing between each child.
+`gap`、`rowGap`、`columnGap` props にレスポンシブな値を指定すると、各子要素の間にレスポンシブなスペースを適用できます。
 
 <ExampleTabs name="wrap-responsive" />

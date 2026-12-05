@@ -1,26 +1,25 @@
 ---
 title: Toggle Tip
-description: Looks like a tooltip, but works like a popover.
+description: 見た目はツールチップですが、ポップオーバーのように動作します。
 ---
 
 <ExampleTabs name="toggle-tip-basic" />
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-For ease of use, create a closed component composition for the `ToggleTip`
-component.
+使いやすくするために、`ToggleTip` コンポーネントのクローズドコンポーネントのコンポジションを作成します。
 
 <SnippetCode name="toggle-tip" />
 
-Alternatively, you can add it to your project using the following command.
+または、次のコマンドを使ってプロジェクトに追加することもできます。
 
 ```sh
 npx @chakra-ui/cli snippet add toggle-tip
 ```
 
-The snippet includes a closed component composition for the `Popover` component.
+このスニペットには、`Popover` コンポーネントのクローズドコンポーネントのコンポジションが含まれています。
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { InfoTip, ToggleTip } from "@/components/ui/toggle-tip"
@@ -32,42 +31,37 @@ import { InfoTip, ToggleTip } from "@/components/ui/toggle-tip"
 </ToggleTip>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Info Tip {/* #info-tip */}
+### インフォチップ {/* #info-tip */}
 
-Use the `InfoTip` component to display an info tip. This component renders an
-icon button with an info icon by default.
+インフォチップを表示するには `InfoTip` コンポーネントを使います。このコンポーネントは、デフォルトで情報アイコンの付いたアイコンボタンを描画します。
 
-> Useful for landing pages to display additional information about a feature.
+> ランディングページで、機能に関する補足情報を表示するのに便利です。
 
 <ExampleTabs name="toggle-tip-info-tip" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-The toggle tip supports `xs`, `sm`, `md`, and `lg` size variants. Pass the
-`size` prop to both the component and the button to scale it consistently.
+トグルチップは `xs`、`sm`、`md`、`lg` のサイズバリアントに対応しています。コンポーネントとボタンの両方に `size` prop を渡すと、一貫したサイズに調整できます。
 
 <ExampleTabs name="toggle-tip-sizes" />
 
-### Arrow {/* #arrow */}
+### 矢印 {/* #arrow */}
 
-Set `showArrow` to display a directional arrow pointing from the popover content
-to the trigger element.
+`showArrow` を設定すると、ポップオーバーのコンテンツからトリガー要素を指す矢印を表示します。
 
 <ExampleTabs name="toggle-tip-arrow" />
 
-### Close on Escape {/* #close-on-escape */}
+### Escape キーで閉じる {/* #close-on-escape */}
 
-By default (`true`), pressing the Escape key closes the toggle tip. Set to
-`false` to keep it open on Escape.
+デフォルト（`true`）では、Escape キーを押すとトグルチップが閉じます。`false` に設定すると、Escape キーを押しても開いたままになります。
 
 <ExampleTabs name="toggle-tip-close-on-escape" />
 
-### Close on Interact Outside {/* #close-on-interact-outside */}
+### 外側の操作で閉じる {/* #close-on-interact-outside */}
 
-By default (`true`), clicking outside the toggle tip closes it. Set to `false`
-to allow outside interaction without closing.
+デフォルト（`true`）では、トグルチップの外側をクリックすると閉じます。`false` に設定すると、外側を操作しても閉じなくなります。
 
 <ExampleTabs name="toggle-tip-close-on-interact-outside" />
 
