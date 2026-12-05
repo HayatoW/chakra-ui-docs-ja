@@ -1,13 +1,11 @@
 ---
-title: Composition
-description: Learn how to compose components in Chakra UI.
+title: コンポジション
+description: Chakra UI でコンポーネントを組み合わせる方法を学びます。
 ---
 
-## The `as` Prop {/* #the-as-prop */}
+## `as` prop {/* #the-as-prop */}
 
-Used to change the underlying HTML element that a React component renders. It
-provides a straightforward way to change the underlying element while retaining
-the component's functionality.
+React コンポーネントがレンダリングする HTML 要素を変更するために使います。コンポーネントの機能を保ったまま、基になる要素を簡単に変更できます。
 
 ```jsx
 <Heading as="h3">Hello, world!</Heading>
@@ -15,18 +13,13 @@ the component's functionality.
 
 :::warning
 
-**TypeScript:** The caveat with the `as` prop is that the types of the component
-passed to the `as` prop must be compatible with the component's props. We do not
-infer the underlying component's props from the `as` prop.
+**TypeScript:** `as` prop の注意点として、`as` prop に渡すコンポーネントの型は、元のコンポーネントの props と互換性がある必要があります。`as` prop から基になるコンポーネントの props を推論することはありません。
 
 :::
 
-## The `asChild` Prop {/* #the-aschild-prop */}
+## `asChild` prop {/* #the-aschild-prop */}
 
-Used to compose a component's functionality onto its child element. This
-approach, inspired by
-[Radix UI](https://www.radix-ui.com/primitives/docs/utilities/slot), offers
-maximum flexibility.
+コンポーネントの機能を子要素に合成するために使います。[Radix UI](https://www.radix-ui.com/primitives/docs/utilities/slot) に着想を得たこの方法は、最大限の柔軟性を提供します。
 
 ```jsx
 <Popover.Root>
@@ -36,18 +29,14 @@ maximum flexibility.
 </Popover.Root>
 ```
 
-In this example, the `asChild` prop allows the `Button` to be used as the
-trigger for the popover.
+この例では、`asChild` prop によって `Button` をポップオーバーのトリガーとして使えるようにしています。
 
-## Best Practices {/* #best-practices */}
+## ベストプラクティス {/* #best-practices */}
 
-To avoid common pitfalls when using the `as` and `asChild` props, there are a
-few best practices to consider:
+`as` prop や `asChild` prop を使う際によくある落とし穴を避けるために、いくつかのベストプラクティスがあります。
 
-- **Forward Refs:** Ensure that the underlying component forwards the ref passed
-  to it properly.
-- **Spread Props:** Ensure that the underlying component spreads the props
-  passed to it.
+- **ref の転送:** 基になるコンポーネントが、渡された ref を正しく転送するようにしてください。
+- **props の展開:** 基になるコンポーネントが、渡された props を展開するようにしてください。
 
 ```jsx
 const MyComponent = React.forwardRef((props, ref) => {

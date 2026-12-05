@@ -1,6 +1,6 @@
 ---
 title: Empty State
-description: Used to indicate when a resource is empty or unavailable.
+description: リソースが空であることや利用できないことを示すために使います。
 links:
   source: components/empty-state
   storybook: components-empty-state--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="empty-state-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { EmptyState } from "@chakra-ui/react"
@@ -27,39 +27,37 @@ import { EmptyState } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to set the size of the Empty state.
+Empty State のサイズを設定するには `size` prop を使います。
 
 <ExampleTabs name="empty-state-sizes" />
 
-### Action {/* #action */}
+### アクション {/* #action */}
 
-Here's an example of an empty state with an action button.
+アクションボタン付きの Empty State の例です。
 
 <ExampleTabs name="empty-state-with-action" />
 
-### List {/* #list */}
+### リスト {/* #list */}
 
-Here's an example of an empty state with a list.
+リスト付きの Empty State の例です。
 
 <ExampleTabs name="empty-state-with-list" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Empty State for a closed component composition.
+Empty State をクローズドなコンポーネントコンポジションとしてセットアップする方法です。
 
 <ExampleCode name="empty-state-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add empty-state
@@ -71,9 +69,8 @@ npx @chakra-ui/cli snippet add empty-state
 
 <PropTable component="EmptyState" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Empty State` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Empty State` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="empty-state-basic" />

@@ -1,7 +1,6 @@
 ---
 title: Drawer
-description:
-  Used to render a content that slides in from the side of the screen.
+description: 画面の端からスライドして表示されるコンテンツをレンダリングするために使います。
 links:
   source: components/drawer
   storybook: components-drawer--basic
@@ -11,7 +10,7 @@ links:
 
 <ExampleTabs name="drawer-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Drawer } from "@chakra-ui/react"
@@ -34,91 +33,81 @@ import { Drawer } from "@chakra-ui/react"
 </Drawer.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` props to control the drawer component.
+ドロワーコンポーネントを制御するには `open` と `onOpenChange` props を使います。
 
 <ExampleTabs name="drawer-controlled" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the drawer component.
+ドロワーコンポーネントのサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="drawer-with-sizes" />
 
-### Context {/* #context */}
+### コンテキスト {/* #context */}
 
-Use the `DrawerContext` component to access the drawer state and methods from
-outside the drawer.
+ドロワーの外側からドロワーの状態やメソッドにアクセスするには `DrawerContext` コンポーネントを使います。
 
 <ExampleTabs name="drawer-with-context" />
 
-### Offset {/* #offset */}
+### オフセット {/* #offset */}
 
-Use the `padding` CSS property on `Drawer.Positioner` to adjust the offset of
-the drawer component.
+ドロワーコンポーネントのオフセットを調整するには、`Drawer.Positioner` に CSS の `padding` プロパティを使います。
 
 <ExampleTabs name="drawer-with-offset" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `placement` prop to change the placement of the drawer component.
+ドロワーコンポーネントの配置を変更するには `placement` prop を使います。
 
 <ExampleTabs name="drawer-with-placement" />
 
-### Initial Focus {/* #initial-focus */}
+### 初期フォーカス {/* #initial-focus */}
 
-Use the `initialFocusEl` prop to set the initial focus of the drawer component.
+ドロワーコンポーネントの初期フォーカスを設定するには `initialFocusEl` prop を使います。
 
 <ExampleTabs name="drawer-with-initial-focus" />
 
-Without `initialFocusEl`, focus moves to the first element marked
-`data-autofocus`, falling back to the first tabbable element that is not marked
-`data-no-autofocus`.
+`initialFocusEl` を指定しない場合、フォーカスは `data-autofocus` が付いた最初の要素に移動します。そのような要素がなければ、`data-no-autofocus` が付いていない最初のタブ移動可能な要素に移動します。
 
 ```tsx
 <Input data-autofocus />
 ```
 
-### Custom Container {/* #custom-container */}
+### カスタムコンテナ {/* #custom-container */}
 
-Here's an example of how to render the drawer component in a custom container.
+ドロワーコンポーネントをカスタムコンテナの中にレンダリングする例です。
 
-Consider setting `closeOnInteractOutside` to `false` to prevent the drawer from
-closing when interacting outside the drawer.
+ドロワーの外側を操作したときにドロワーが閉じないように、`closeOnInteractOutside` を `false` に設定することを検討してください。
 
 <ExampleTabs name="drawer-with-custom-container" />
 
-### Header Actions {/* #header-actions */}
+### ヘッダーのアクション {/* #header-actions */}
 
-Here's an example of rendering actions in the header of the drawer component.
+ドロワーコンポーネントのヘッダーにアクションをレンダリングする例です。
 
 <ExampleTabs name="drawer-with-header-actions" />
 
-### Drawer with conditional variants {/* #drawer-with-conditional-variants */}
+### 条件付きバリアントのドロワー {/* #drawer-with-conditional-variants */}
 
-Here is an example of how to change variants based on the different breakpoints.
+ブレークポイントに応じてバリアントを変更する例です。
 
-This example uses the `mdDown` breakpoint to change the drawer's placement on
-smaller screens. This approach is recommended because both conditions are
-translated into CSS media queries, which helps avoid base style merging issues.
+この例では、`mdDown` ブレークポイントを使って、小さい画面でドロワーの配置を変更しています。両方の条件が CSS のメディアクエリに変換されるため、ベーススタイルのマージに関する問題を避けやすく、この方法をおすすめします。
 
-If you really want to use the base condition instead, you’ll also need to define
-corresponding sizes. For example:
-`<Drawer.Root placement={{ base: "bottom", md: "end" }} size={{ base: "xs", md: "md" }}>`
+どうしても base 条件を使いたい場合は、対応するサイズも定義する必要があります。例: `<Drawer.Root placement={{ base: "bottom", md: "end" }} size={{ base: "xs", md: "md" }}>`
 
 <ExampleTabs name="drawer-with-conditional-variants" />
 
-### Non-Modal Drawer {/* #non-modal-drawer */}
+### 非モーダルドロワー {/* #non-modal-drawer */}
 
-We don't recommend using a non-modal drawer due to the accessibility concerns
-they present. In event you need it, here's what you can do:
+非モーダルドロワーにはアクセシビリティ上の懸念があるため、使うことはおすすめしません。どうしても必要な場合は、次のようにします。
 
-- set the `modal` prop to `false`
-- set `pointerEvents` to `none` on the `Drawer.Positioner` component
-- (optional)set the `closeOnInteractOutside` prop to `false`
+- `modal` prop を `false` に設定する
+- `Drawer.Positioner` コンポーネントの `pointerEvents` を `none` に設定する
+- （任意）`closeOnInteractOutside` prop を `false` に設定する
 
 <ExampleTabs name="drawer-non-modal" />
 

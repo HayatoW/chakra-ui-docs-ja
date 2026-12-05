@@ -1,22 +1,17 @@
 ---
 title: Environment Provider
-description: Used to render components in iframes, Shadow DOM, or Electron.
+description: iframe、Shadow DOM、Electron の中でコンポーネントをレンダリングするために使います。
 links:
   storybook: components-environment-provider--basic
   recipe: environment-provider
   ark: https://ark-ui.com/docs/utilities/environment
 ---
 
-We use
-[Zag.js](https://zagjs.com/overview/composition#custom-window-environment)
-internally, which relies on DOM query methods like `document.querySelectorAll`
-and `document.getElementById`. In custom environments like iframes, Shadow DOM,
-or Electron, these methods might not work as expected.
+内部では [Zag.js](https://zagjs.com/overview/composition#custom-window-environment) を使っており、`document.querySelectorAll` や `document.getElementById` などの DOM クエリメソッドに依存しています。iframe、Shadow DOM、Electron のような特殊な環境では、これらのメソッドが期待どおりに動作しないことがあります。
 
-To handle this, Ark UI includes the `EnvironmentProvider`, allowing you to set
-the appropriate root node or document, ensuring correct DOM queries.
+これに対応するため、Ark UI には `EnvironmentProvider` が用意されています。これを使うと適切なルートノードやドキュメントを設定でき、DOM クエリが正しく行われるようになります。
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { EnvironmentProvider } from "@chakra-ui/react"
@@ -26,12 +21,11 @@ import { EnvironmentProvider } from "@chakra-ui/react"
 <EnvironmentProvider>{/* Your App */}</EnvironmentProvider>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
 ### iframe {/* #iframe */}
 
-Here's an example that uses `react-frame-component` to set the
-`EnvironmentProvider`'s value with the iframe environment.
+`react-frame-component` を使って、`EnvironmentProvider` の値に iframe の環境を設定する例です。
 
 ```jsx
 import { EnvironmentProvider } from "@chakra-ui/react"
@@ -52,8 +46,7 @@ export const Demo = () => (
 
 ### Shadow DOM {/* #shadow-dom */}
 
-Here's an example that uses `react-shadow` to set the `EnvironmentProvider`'s
-value with Shadow DOM environment.
+`react-shadow` を使って、`EnvironmentProvider` の値に Shadow DOM の環境を設定する例です。
 
 ```jsx
 import { EnvironmentProvider } from "@chakra-ui/react"
@@ -74,10 +67,9 @@ export const Demo = () => {
 }
 ```
 
-### Accessing Context {/* #accessing-context */}
+### コンテキストへのアクセス {/* #accessing-context */}
 
-Use the `useEnvironmentContext` hook to access the `RootNode`, `Document`, and
-`Window` context.
+`RootNode`、`Document`、`Window` のコンテキストにアクセスするには `useEnvironmentContext` フックを使います。
 
 ```jsx
 import { useEnvironmentContext } from "@chakra-ui/react"

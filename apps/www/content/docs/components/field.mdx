@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Used to add labels, help text, and error messages to form fields.
+description: フォームフィールドにラベル、ヘルプテキスト、エラーメッセージを追加するために使います。
 links:
   source: components/field
   storybook: components-field--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="field-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Field } from "@chakra-ui/react"
@@ -29,96 +29,89 @@ import { Field } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Error Text {/* #error-text */}
+### エラーテキスト {/* #error-text */}
 
-Pass the `invalid` prop to `Field.Root` and use the `Field.ErrorText` to
-indicate that the field is invalid.
+`Field.Root` に `invalid` prop を渡し、`Field.ErrorText` を使ってフィールドが不正な状態であることを示します。
 
 <ExampleTabs name="field-with-error-text" />
 
-### Error Icon {/* #error-icon */}
+### エラーアイコン {/* #error-icon */}
 
-`Field.ErrorIcon` inherits the surrounding text color and defaults to `1em`,
-keeping its size consistent even when `Field.ErrorText` stretches full width.
+`Field.ErrorIcon` は周囲のテキストの色を継承し、デフォルトのサイズは `1em` です。そのため、`Field.ErrorText` が全幅に広がってもサイズが一定に保たれます。
 
 <ExampleTabs name="field-with-error-icon" />
 
-### Helper Text {/* #helper-text */}
+### ヘルパーテキスト {/* #helper-text */}
 
-Use the `Field.HelperText` to add helper text to the field.
+フィールドにヘルパーテキストを追加するには `Field.HelperText` を使います。
 
 <ExampleTabs name="field-with-helper-text" />
 
-### Horizontal {/* #horizontal */}
+### 横並び {/* #horizontal */}
 
-Use the `orientation="horizontal"` prop to align the label and input
-horizontally.
+ラベルと入力欄を横に並べるには `orientation="horizontal"` prop を使います。
 
 <ExampleTabs name="field-horizontal" />
 
-### Disabled {/* #disabled */}
+### 無効 {/* #disabled */}
 
-Use the `disabled` prop to disable the field.
+フィールドを無効にするには `disabled` prop を使います。
 
 <ExampleTabs name="field-with-disabled" />
 
-### Textarea {/* #textarea */}
+### テキストエリア {/* #textarea */}
 
-Here's how to use the field component with a textarea.
+Field コンポーネントをテキストエリアと一緒に使う方法です。
 
 <ExampleTabs name="field-with-textarea" />
 
-### Native Select {/* #native-select */}
+### ネイティブセレクト {/* #native-select */}
 
-Here's how to use the field component with a native select.
+Field コンポーネントをネイティブセレクトと一緒に使う方法です。
 
 <ExampleTabs name="field-with-native-select" />
 
-### Target Control {/* #target-control */}
+### 対象のコントロール {/* #target-control */}
 
-Set the `target` prop on `Field.Root` to the item the label should point to.
+`Field.Root` の `target` prop に、ラベルが指すべき項目を設定します。
 
 <ExampleTabs name="field-with-target-control" />
 
-### Required {/* #required */}
+### 必須 {/* #required */}
 
-Pass the `required` prop to `Field.Root` and use the `Field.RequiredIndicator`
-to indicate that the field is required.
+`Field.Root` に `required` prop を渡し、`Field.RequiredIndicator` を使ってフィールドが必須であることを示します。
 
 <ExampleTabs name="field-with-required" />
 
-### Optional {/* #optional */}
+### 任意 {/* #optional */}
 
-Pass the `fallback` prop to the `Field.RequiredIndicator` to add optional text.
+任意であることを示すテキストを追加するには、`Field.RequiredIndicator` に `fallback` prop を渡します。
 
 <ExampleTabs name="field-with-optional" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Field for a closed component composition.
+Field をクローズドなコンポーネントコンポジションとしてセットアップする方法です。
 
 <ExampleCode name="field-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add field
 ```
 
-## Customization {/* #customization */}
+## カスタマイズ {/* #customization */}
 
-### Customizing slots {/* #customizing-slots */}
+### スロットのカスタマイズ {/* #customizing-slots */}
 
-The Field component has multiple slots that can be customized. Use the
-[Explorer](#explorer) below to see all available slots.
+Field コンポーネントには、カスタマイズできる複数のスロットがあります。利用できるすべてのスロットは、下の[エクスプローラー](#explorer)で確認できます。
 
 ```tsx title="theme.ts"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
@@ -155,9 +148,9 @@ const config = defineConfig({
 export const system = createSystem(defaultConfig, config)
 ```
 
-### Adding new variants {/* #adding-new-variants */}
+### 新しいバリアントの追加 {/* #adding-new-variants */}
 
-Extend the Field recipe to add new layout or style variants:
+Field のレシピを拡張して、新しいレイアウトやスタイルのバリアントを追加します。
 
 ```tsx title="theme.ts"
 const customFieldRecipe = fieldSlotRecipe.extend({
@@ -195,9 +188,7 @@ const customFieldRecipe = fieldSlotRecipe.extend({
 })
 ```
 
-After customizing, run the typegen command to regenerate the types. See the
-[CLI docs](/docs/get-started/cli#chakra-typegen) for how to run typegen in
-postinstall, CI, and monorepos.
+カスタマイズしたら、typegen コマンドを実行して型を再生成します。postinstall、CI、モノレポで typegen を実行する方法については、[CLI のドキュメント](/docs/get-started/cli#chakra-typegen)を参照してください。
 
 ```bash
 npx @chakra-ui/cli typegen ./theme.ts
@@ -209,9 +200,8 @@ npx @chakra-ui/cli typegen ./theme.ts
 
 <PropTable component="Field" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Field` component parts interactively. Click on parts in the sidebar
-to highlight them in the preview.
+`Field` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="field-explorer-demo" />

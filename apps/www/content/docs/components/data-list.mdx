@@ -1,6 +1,6 @@
 ---
 title: DataList
-description: Used to display a list of similar data items.
+description: 同じ種類のデータ項目のリストを表示するために使います。
 links:
   source: components/data-list
   storybook: components-data-list--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="data-list-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { DataList } from "@chakra-ui/react"
@@ -28,54 +28,51 @@ import { DataList } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the datalist component.
+DataList コンポーネントのサイズを変更するには `size` prop を使います。
 
 <ExampleTabs name="data-list-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the variant of the datalist component.
+DataList コンポーネントのバリアントを変更するには `variant` prop を使います。
 
-> Added in `v3.1.x`
+> `v3.1.x` で追加
 
 <ExampleTabs name="data-list-with-variants" />
 
-### Orientation {/* #orientation */}
+### 向き {/* #orientation */}
 
-Use the `orientation` prop to change the orientation of the datalist component.
+DataList コンポーネントの向きを変更するには `orientation` prop を使います。
 
 <ExampleTabs name="data-list-with-orientation" />
 
-### Info Tip {/* #info-tip */}
+### 情報ヒント {/* #info-tip */}
 
-Render the `InfoTip` component within `DataList.Item` to provide additional
-context to the datalist.
+`DataList.Item` の中に `InfoTip` コンポーネントをレンダリングして、DataList に補足情報を加えます。
 
 <ExampleTabs name="data-list-with-info" />
 
-### Separator {/* #separator */}
+### 区切り線 {/* #separator */}
 
-Use the `divideY` prop on the `DataList.Root` to add a separator between items.
+項目の間に区切り線を入れるには、`DataList.Root` に `divideY` prop を使います。
 
 <ExampleTabs name="data-list-with-separator" />
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Data List for a closed component composition.
+DataList をクローズドなコンポーネントコンポジションとしてセットアップする方法です。
 
 <ExampleCode name="data-list-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add data-list
@@ -87,9 +84,8 @@ npx @chakra-ui/cli snippet add data-list
 
 <PropTable component="DataList" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `DataList` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`DataList` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="data-list-basic" />

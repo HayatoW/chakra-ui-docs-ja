@@ -1,7 +1,6 @@
 ---
 title: Command
-description:
-  Used to build searchable command menus, search dialogs, and pickers.
+description: 検索可能なコマンドメニュー、検索ダイアログ、ピッカーを作成するために使います。
 links:
   source: components/command
   storybook: components-command--basic
@@ -10,7 +9,7 @@ links:
 
 <ExampleTabs name="command-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Command, Portal, useCommandCollection } from "@chakra-ui/react"
@@ -50,8 +49,7 @@ import { Command, Portal, useCommandCollection } from "@chakra-ui/react"
 </Command.Provider>
 ```
 
-Items are data. `useCommandCollection` ranks them as you type, and
-`Command.Provider` shares the result with the dialog and the root.
+項目はデータです。入力に合わせて `useCommandCollection` が項目を順位付けし、`Command.Provider` がその結果をダイアログとルートに共有します。
 
 ```tsx
 const command = useCommandCollection({ initialItems: commands })
@@ -68,108 +66,91 @@ const command = useCommandCollection({ initialItems: commands })
 </Command.Provider>
 ```
 
-- Selecting an item runs its `onSelect` and closes the dialog. Set
-  `closeOnSelect: false` on the item, or on `Root`, to keep it open.
-- Holding ⌘, Ctrl, Shift, or Alt while selecting keeps the dialog open, e.g. to
-  open several links in new tabs. `onSelect` receives them as `modifiers`.
-- The dialog clears the query after it closes.
-- `Command.DialogBackdrop` is optional.
-- Set `disabled: true` on an item to show it without letting it run.
-- There's no built-in shortcut to open the dialog. Bind `⌘K` with the tool your
-  app already uses, as in [Hotkeys](#hotkeys).
+- 項目を選択すると、その項目の `onSelect` が実行され、ダイアログが閉じます。開いたままにするには、項目または `Root` に `closeOnSelect: false` を設定します。
+- ⌘、Ctrl、Shift、Alt のいずれかを押しながら選択すると、ダイアログは開いたままになります。たとえば、複数のリンクを新しいタブで開く場合に使えます。`onSelect` はこれらのキーを `modifiers` として受け取ります。
+- ダイアログは閉じたあとにクエリをクリアします。
+- `Command.DialogBackdrop` は任意です。
+- 項目を表示したまま実行できないようにするには、項目に `disabled: true` を設定します。
+- ダイアログを開く組み込みのショートカットはありません。[ホットキー](#hotkeys)のように、アプリですでに使っているツールで `⌘K` を割り当ててください。
 
-Command runs actions and keeps no selected value. For a picker, use
-[Combobox](/docs/components/combobox) or [Listbox](/docs/components/listbox).
+Command はアクションを実行するもので、選択された値は保持しません。ピッカーには [Combobox](/docs/components/combobox) または [Listbox](/docs/components/listbox) を使います。
 
-### Coming from cmdk {/* #coming-from-cmdk */}
+### cmdk からの移行 {/* #coming-from-cmdk */}
 
-In cmdk, items are elements that cmdk filters in the DOM. Here, items are data
-that `useCommandCollection` ranks.
+cmdk では、項目は cmdk が DOM 上で絞り込む要素です。ここでは、項目は `useCommandCollection` が順位付けするデータです。
 
-| cmdk                            | Chakra UI                                          |
-| ------------------------------- | -------------------------------------------------- |
-| `<Command>`                     | `<Command.Root>` with `useCommandCollection`       |
-| `<Command.Dialog>`              | `<Command.Dialog>` + `<Command.DialogContent>`     |
-| `<Command.Input>`               | `<Command.Input>`                                  |
-| `<Command.List>`                | `<Command.List>`                                   |
-| `<Command.Item onSelect={fn}>`  | `{ label, value, onSelect: fn }` in `initialItems` |
-| `<Command.Group heading="...">` | `<Command.ItemGroup>` + `<Command.ItemGroupLabel>` |
-| `<Command.Empty>`               | `<Command.Empty>`                                  |
-| `shouldFilter={false}`          | `filter: null`                                     |
+| cmdk                            | Chakra UI                                            |
+| ------------------------------- | ---------------------------------------------------- |
+| `<Command>`                     | `<Command.Root>` と `useCommandCollection`           |
+| `<Command.Dialog>`              | `<Command.Dialog>` + `<Command.DialogContent>`       |
+| `<Command.Input>`               | `<Command.Input>`                                    |
+| `<Command.List>`                | `<Command.List>`                                     |
+| `<Command.Item onSelect={fn}>`  | `initialItems` 内の `{ label, value, onSelect: fn }` |
+| `<Command.Group heading="...">` | `<Command.ItemGroup>` + `<Command.ItemGroupLabel>`   |
+| `<Command.Empty>`               | `<Command.Empty>`                                    |
+| `shouldFilter={false}`          | `filter: null`                                       |
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Inline {/* #inline */}
+### インライン {/* #inline */}
 
-Render `Command.Root` without a dialog and pass the collection with the
-`command` prop. Add a `Command.Label` to name the search, visually hidden if
-needed. In a dialog, the hidden title from `Command.DialogContent` names it
-instead.
+ダイアログなしで `Command.Root` をレンダリングし、`command` prop でコレクションを渡します。検索に名前を付けるには `Command.Label` を追加し、必要に応じて視覚的に非表示にします。ダイアログの中では、代わりに `Command.DialogContent` の非表示のタイトルが名前になります。
 
 <ExampleTabs name="command-inline" />
 
-### Groups {/* #groups */}
+### グループ {/* #groups */}
 
-Pass `groupBy` to `useCommandCollection`. Items are ranked within each group,
-and the group order stays fixed while you type.
+`useCommandCollection` に `groupBy` を渡します。項目はグループごとに順位付けされ、入力中もグループの順序は固定されたままです。
 
 <ExampleTabs name="command-with-groups" />
 
-### Keywords {/* #keywords */}
+### キーワード {/* #keywords */}
 
-Add `keywords` to an item so other words find it, like "preferences" for
-Settings. Keyword matches rank just below label matches.
+Settings に対する「preferences」のように、別の言葉でも項目が見つかるように、項目に `keywords` を追加します。キーワードでの一致は、ラベルでの一致のすぐ下に順位付けされます。
 
 <ExampleTabs name="command-with-keywords" />
 
-### Highlight Matches {/* #highlight-matches */}
+### 一致箇所のハイライト {/* #highlight-matches */}
 
-Set `highlight` on `ItemText` to bold the matched characters, including fuzzy
-and camelCase matches.
+一致した文字を太字にするには、`ItemText` に `highlight` を設定します。あいまい一致や camelCase での一致も対象になります。
 
 ```tsx
 <Command.ItemText highlight>{item.label}</Command.ItemText>
 ```
 
-### Controlled Search {/* #controlled-search */}
+### 検索の制御 {/* #controlled-search */}
 
-Pass `query` and `onQueryChange` to keep the query in your own state, for
-example to sync it with the URL.
+クエリを独自の状態で保持するには、`query` と `onQueryChange` を渡します。たとえば、クエリを URL と同期する場合に使えます。
 
 <ExampleTabs name="command-controlled-search" />
 
-### Prefix Search {/* #prefix-search */}
+### プレフィックス検索 {/* #prefix-search */}
 
-Type `>`, `@`, or `#` first to search only commands, people, or channels.
-Backspace on an empty input clears the scope.
+最初に `>`、`@`、`#` を入力すると、それぞれコマンド、人、チャンネルだけを検索します。入力欄が空のときに Backspace を押すと、範囲の指定が解除されます。
 
 <ExampleTabs name="command-with-prefix-search" />
 
-### Tabs {/* #tabs */}
+### タブ {/* #tabs */}
 
-Filter the items by the active tab.
+アクティブなタブで項目を絞り込みます。
 
 <ExampleTabs name="command-with-tabs" />
 
-### Async Content {/* #async-content */}
+### 非同期のコンテンツ {/* #async-content */}
 
-Pass `load` to fetch items as you type. Stale requests are cancelled, and
-`Loading` and `Empty` never show at the same time.
+入力に合わせて項目を取得するには `load` を渡します。古いリクエストはキャンセルされ、`Loading` と `Empty` が同時に表示されることはありません。
 
 <ExampleTabs name="command-with-async-content" />
 
-### Load More {/* #load-more */}
+### さらに読み込む {/* #load-more */}
 
-Return `{ items, cursor }` from `load` to page through results. Call
-`command.loadMore()` when the user reaches the end of the list and
-`command.hasMore` is true.
+結果をページ単位で取得するには、`load` から `{ items, cursor }` を返します。ユーザーがリストの末尾に到達し、`command.hasMore` が true のときに `command.loadMore()` を呼び出します。
 
 <ExampleTabs name="command-with-load-more" />
 
-### Bring Your Own Data {/* #bring-your-own-data */}
+### 独自のデータを使う {/* #bring-your-own-data */}
 
-To fetch with your own data layer, such as TanStack Query, control the query and
-pass the results in. Set `filter: null` so server results show as returned.
+TanStack Query のような独自のデータレイヤーで取得するには、クエリを制御して結果を渡します。サーバーの結果を返されたとおりに表示するには、`filter: null` を設定します。
 
 ```tsx
 const [query, setQuery] = useState("")
@@ -190,10 +171,9 @@ const command = useCommandCollection({
 </Command.Root>
 ```
 
-### Nested {/* #nested */}
+### ネスト {/* #nested */}
 
-Give an item a `parent` to put it on that item's page. Nothing else changes in
-the markup.
+項目に `parent` を指定すると、その親の項目のページに配置されます。マークアップはそれ以外に何も変わりません。
 
 ```tsx
 const command = useCommandCollection({
@@ -205,83 +185,73 @@ const command = useCommandCollection({
 })
 ```
 
-- Selecting an item with children opens its page.
-- Escape goes back to the previous page, then closes the dialog.
-- Backspace on an empty input goes up a page.
-- Going back restores the query and highlights the item you came from.
-- `command.pages` is the trail of open pages, for a breadcrumb.
-- With `deepSearch`, a query also matches items in nested pages.
-  `command.getPath(item)` returns where a match lives.
-- To open a page directly, such as from a shortcut, call
-  `command.reset("status")` before opening the dialog. Escape then closes it.
+- 子を持つ項目を選択すると、そのページが開きます。
+- Escape を押すと前のページに戻り、最後にダイアログが閉じます。
+- 入力欄が空のときに Backspace を押すと、1 つ上のページに戻ります。
+- 戻ると、クエリが復元され、移動元の項目がハイライトされます。
+- `command.pages` は開いているページの履歴で、パンくずリストに使えます。
+- `deepSearch` を使うと、クエリはネストしたページ内の項目にも一致します。`command.getPath(item)` は一致した項目の場所を返します。
+- ショートカットからなど、ページを直接開くには、ダイアログを開く前に `command.reset("status")` を呼び出します。この場合、Escape を押すとダイアログが閉じます。
 
 <ExampleTabs name="command-nested" />
 
-### Async Pages {/* #async-pages */}
+### 非同期のページ {/* #async-pages */}
 
-Set `page: true` on an item to open a page that loads its own items. `load`
-receives the current `page` and reloads when it changes.
+独自の項目を読み込むページを開くには、項目に `page: true` を設定します。`load` は現在の `page` を受け取り、それが変わると再読み込みします。
 
 <ExampleTabs name="command-with-async-pages" />
 
-### Input Pages {/* #input-pages */}
+### 入力のページ {/* #input-pages */}
 
-Build a page's items from the query, such as "Rename to …" or "Invite by email".
+「Rename to …」や「Invite by email」のように、クエリからページの項目を組み立てます。
 
 <ExampleTabs name="command-with-input-page" />
 
-### Hotkeys {/* #hotkeys */}
+### ホットキー {/* #hotkeys */}
 
-Register the same items with `useHotkeys` so their shortcuts work while the menu
-is closed. Format them per platform with `useFormatHotkey`.
+メニューが閉じているときもショートカットが動作するように、同じ項目を `useHotkeys` に登録します。`useFormatHotkey` を使うと、プラットフォームごとに表記を整えられます。
 
 <ExampleTabs name="command-with-hotkeys" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-Use `useCommand` with `Command.RootProvider` to work with the command's state
-from outside, such as controlling the dialog from a `⌘K` shortcut.
+`⌘K` ショートカットからダイアログを制御するなど、外側から Command の状態を扱うには、`useCommand` を `Command.RootProvider` と一緒に使います。
 
 <ExampleTabs name="command-with-root-provider" />
 
-### Links {/* #links */}
+### リンク {/* #links */}
 
-Render items as anchors with `asChild`, so links open with a click, a
-middle-click, or Enter. ⌘+Enter or Ctrl+Enter opens the link in a new tab, like
-⌘+click.
+`asChild` を使って項目をアンカーとしてレンダリングすると、クリック、中クリック、Enter でリンクが開くようになります。⌘+クリックと同じように、⌘+Enter または Ctrl+Enter でリンクが新しいタブで開きます。
 
 <ExampleTabs name="command-with-links" />
 
-### Recent Items {/* #recent-items */}
+### 最近の項目 {/* #recent-items */}
 
-Store recently used commands and show them in their own group.
+最近使ったコマンドを保存し、専用のグループに表示します。
 
 <ExampleTabs name="command-with-recent-items" />
 
-### Toggle Items {/* #toggle-items */}
+### 項目の切り替え {/* #toggle-items */}
 
-Set `closeOnSelect={false}` and toggle values in `onSelect` to pick several
-items without closing.
+閉じずに複数の項目を選ぶには、`closeOnSelect={false}` を設定し、`onSelect` で値を切り替えます。
 
 <ExampleTabs name="command-multiple" />
 
-### Footer Actions {/* #footer-actions */}
+### フッターのアクション {/* #footer-actions */}
 
-Show shortcut hints or actions below the list with `Footer`.
+`Footer` を使って、リストの下にショートカットのヒントやアクションを表示します。
 
 <ExampleTabs name="command-with-footer-actions" />
 
-### Empty State {/* #empty-state */}
+### 空の状態 {/* #empty-state */}
 
-Customize what `Empty` shows when nothing matches.
+何も一致しないときに `Empty` が表示する内容をカスタマイズします。
 
 <ExampleTabs name="command-with-empty-state" />
 
-### Virtualized {/* #virtualized */}
+### 仮想化 {/* #virtualized */}
 
-Virtualize the list for large datasets. Pass a deferred copy of the query as
-`filterQuery` so typing stays responsive. Enter still runs the top match for
-what you typed.
+大規模なデータセットではリストを仮想化します。入力の応答性を保つため、クエリの遅延コピーを `filterQuery` として渡します。その場合でも、Enter を押すと入力内容に最も一致する項目が実行されます。
 
 ```tsx
 const [query, setQuery] = useState("")
@@ -295,10 +265,9 @@ const command = useCommandCollection({
 
 <ExampleTabs name="command-virtualized" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-`size` on `Command.Root` sets the density. `size` on `Command.Dialog` sets the
-width.
+`Command.Root` の `size` は密度を、`Command.Dialog` の `size` は幅を設定します。
 
 <ExampleTabs name="command-with-sizes" />
 

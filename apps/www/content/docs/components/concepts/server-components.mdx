@@ -1,30 +1,23 @@
 ---
-title: Server Components
-description: Learn how to use Chakra UI with React Server Components.
+title: サーバーコンポーネント
+description: React Server Components で Chakra UI を使う方法を学びます。
 ---
 
-React Server Components is a new feature in React that allows you to build
-components that render on the server and return UI to the client without
-hydration.
+React Server Components は React の新しい機能で、サーバーでレンダリングされ、ハイドレーションなしでクライアントに UI を返すコンポーネントを作成できます。
 
-Client components are still server-rendered but hydrated on the client. Learn
-more about
-[Server component patterns](https://nextjs.org/docs/app/building-your-application/rendering/composition-patterns)
+クライアントコンポーネントもサーバーでレンダリングされますが、クライアントでハイドレーションされます。詳しくは [Server Component のパターン](https://nextjs.org/docs/app/building-your-application/rendering/composition-patterns)を参照してください。
 
-Chakra UI components are client components because they rely on `useState`,
-`useRef` and `useContext` which are not available in server components.
+Chakra UI のコンポーネントは、サーバーコンポーネントでは使えない `useState`、`useRef`、`useContext` に依存しているため、クライアントコンポーネントです。
 
 :::info
 
-**TLDR:** By default, Chakra UI components can be used with React Server
-Components without adding the 'use client' directive.
+**要約:** デフォルトでは、Chakra UI のコンポーネントは 'use client' ディレクティブを追加しなくても React Server Components で使えます。
 
 :::
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Here's an example of how to use Chakra UI components with React Server
-Components in Next.js
+Next.js で React Server Components と一緒に Chakra UI のコンポーネントを使う例です。
 
 ```jsx [app/page.tsx]
 import { Heading } from "@chakra-ui/react"
@@ -36,10 +29,9 @@ export default async function Page() {
 }
 ```
 
-## Chakra Factory {/* #chakra-factory */}
+## Chakra ファクトリー {/* #chakra-factory */}
 
-When using the `chakra()` factory function, use the `use client` directive and
-move the component to a dedicated file.
+`chakra()` ファクトリー関数を使うときは、`use client` ディレクティブを使い、コンポーネントを専用のファイルに移動します。
 
 ```jsx [blog-post.tsx]
 "use client"
@@ -59,7 +51,7 @@ export const BlogPost = chakra("div", {
 })
 ```
 
-Then import the component in your page server component
+そのうえで、ページのサーバーコンポーネントでそのコンポーネントをインポートします。
 
 ```jsx [blogs/page.tsx]
 import { BlogPost } from "./blog-post"
@@ -70,9 +62,9 @@ export default async function Page() {
 }
 ```
 
-## Hooks {/* #hooks */}
+## フック {/* #hooks */}
 
-When importing hooks from Chakra UI, use the `use client` directive
+Chakra UI からフックをインポートするときは、`use client` ディレクティブを使います。
 
 ```jsx
 "use client"
@@ -87,7 +79,7 @@ export function MyComponent() {
 
 ## Render Props {/* #render-props */}
 
-When using render props, use the `use client` directive
+Render Props を使うときは、`use client` ディレクティブを使います。
 
 ```jsx
 "use client"

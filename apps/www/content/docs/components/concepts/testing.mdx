@@ -1,30 +1,27 @@
 ---
-title: "Testing"
-description:
-  "Best practices for testing React components using Vitest and Jest."
+title: "テスト"
+description: "Vitest と Jest を使って React コンポーネントをテストするためのベストプラクティスです。"
 ---
 
-When writing tests with Vitest or Jest, use the following practices to get the
-best results.
+Vitest や Jest でテストを書くときは、次のプラクティスに従うと最良の結果が得られます。
 
 :::note
 
-In general, we recommend using [Vitest](https://vitest.dev/) over
-[Jest](https://jestjs.io/) but the setup are similar.
+一般的には [Jest](https://jestjs.io/) よりも [Vitest](https://vitest.dev/) をおすすめしますが、セットアップは似ています。
 
 :::
 
-## Setup {/* #setup */}
+## セットアップ {/* #setup */}
 
-Before writing tests, ensure your project has the necessary dependencies:
+テストを書く前に、プロジェクトに必要な依存関係があることを確認してください。
 
 ```sh
 npm install --save-dev vitest jsdom @testing-library/dom @testing-library/jest-dom @testing-library/react @testing-library/user-event
 ```
 
-## Configuration {/* #configuration */}
+## 設定 {/* #configuration */}
 
-Create the `vite.config.ts` file to configure Vitest.
+Vitest を設定するために `vite.config.ts` ファイルを作成します。
 
 ```ts
 import { defineConfig } from "vitest/config"
@@ -39,15 +36,13 @@ export default defineConfig({
 })
 ```
 
-Setting `globals: true` will automatically import the Vitest globals and removes
-the need to import `expect`, `test`, `describe`, etc.
+`globals: true` を設定すると Vitest のグローバルが自動でインポートされ、`expect`、`test`、`describe` などをインポートする必要がなくなります。
 
-## Setup Test File {/* #setup-test-file */}
+## テストのセットアップファイル {/* #setup-test-file */}
 
-Create the `setup-test.ts` file to configure the testing environment and mock
-unimplemented APIs.
+テスト環境を設定し、未実装の API をモックするために `setup-test.ts` ファイルを作成します。
 
-Here's a common example for Chakra v3 projects:
+Chakra v3 のプロジェクトでよく使われる例です。
 
 ```ts
 import "@testing-library/jest-dom/vitest"
@@ -111,10 +106,9 @@ Object.defineProperty(window, "navigator", {
 Object.assign(global, { window, document: window.document })
 ```
 
-## Custom Render {/* #custom-render */}
+## カスタムレンダー {/* #custom-render */}
 
-First, you need to create a custom render function to wrap your component in the
-ChakraProvider.
+まず、コンポーネントを ChakraProvider で囲むためのカスタムのレンダー関数を作成する必要があります。
 
 ```tsx title="test-utils/render.tsx"
 // ./testing/render.tsx
@@ -130,9 +124,9 @@ export function render(ui: React.ReactNode) {
 }
 ```
 
-## Testing Components {/* #testing-components */}
+## コンポーネントのテスト {/* #testing-components */}
 
-Now, you can use the `render` function to test your components.
+これで、`render` 関数を使ってコンポーネントをテストできます。
 
 ```tsx title="testing/render.tsx"
 import { Button } from "@chakra-ui/react"
