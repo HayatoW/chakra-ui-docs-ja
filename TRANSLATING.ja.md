@@ -67,6 +67,7 @@ pnpm tsx scripts/annotate-heading-ids.ts content/docs/path/to/page.mdx
 - 日本語に隣接する強調は `_強調_` ではなく `*強調*` / `**強調**` で書きます（`_`
   は前後が日本語だと強調として解釈されません）。
 - 原文は 80 桁で折り返されています。日本語では文の途中で改行すると余分な空白が入るので、1 つの段落は 1 行で書きます。
+  （`.prettierrc` で、この範囲の MDX は `proseWrap: preserve` にしてあります。）
 
 ## よく使う訳語
 
@@ -126,5 +127,8 @@ pnpm tsx scripts/annotate-heading-ids.ts content/docs/path/to/page.mdx
 
 ```sh
 cd apps/www
+pnpm tsx scripts/check-translation.ts <原文のコミット> [file.mdx ...]
 pnpm build
 ```
+
+`check-translation.ts` は、見出し ID・コードブロック・`<ExampleTabs>` などのタグが原文（指定したコミット）と一致するかを確認します。
