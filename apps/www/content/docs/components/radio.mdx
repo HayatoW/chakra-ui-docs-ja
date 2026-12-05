@@ -1,6 +1,6 @@
 ---
 title: Radio
-description: Used to select one option from several options
+description: 複数の選択肢から 1 つを選ぶために使います。
 links:
   storybook: components-radio--basic
   recipe: radio-group
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="radio-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { RadioGroup } from "@chakra-ui/react"
@@ -27,69 +27,61 @@ import { RadioGroup } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Pass the `value` and `onValueChange` props to the `RadioGroup.Root` component to
-control the selected radio button.
+選択されたラジオボタンを制御するには、`RadioGroup.Root` コンポーネントに `value` と `onValueChange` props を渡します。
 
 <ExampleTabs name="radio-controlled" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Pass the `colorPalette` prop to the `RadioGroup.Root` component to change the
-color scheme of the component.
+コンポーネントの配色を変えるには、`RadioGroup.Root` コンポーネントに `colorPalette` prop を渡します。
 
 <ExampleTabs name="radio-with-colors" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Pass the `size` prop to the `RadioGroup.Root` component to change the size of
-the radio component.
+Radio コンポーネントのサイズを変えるには、`RadioGroup.Root` コンポーネントに `size` prop を渡します。
 
 <ExampleTabs name="radio-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Pass the `variant` prop to the `RadioGroup.Root` component to change the
-appearance of the radio component.
+Radio コンポーネントの見た目を変えるには、`RadioGroup.Root` コンポーネントに `variant` prop を渡します。
 
 <ExampleTabs name="radio-with-variants" />
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Pass the `disabled` prop to the `RadioGroup.Item` component to make the radio
-disabled.
+ラジオを無効にするには、`RadioGroup.Item` コンポーネントに `disabled` prop を渡します。
 
 <ExampleTabs name="radio-disabled" />
 
 ### Hook Form {/* #hook-form */}
 
-Use the `Controller` component from `react-hook-form` to control the radio group
-within a form
+フォーム内でラジオグループを制御するには、`react-hook-form` の `Controller` コンポーネントを使います。
 
 <ExampleTabs name="radio-with-hook-form" />
 
-### Closed Component {/* #closed-component */}
+### クローズドなコンポーネント {/* #closed-component */}
 
-Here's how to setup the Radio for a closed component composition.
+クローズドなコンポーネントコンポジションとして Radio をセットアップする方法です。
 
 <ExampleCode name="radio-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドなコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行します。
 
 ```bash
 npx @chakra-ui/cli snippet add radio
 ```
 
-Here's how to use it:
+使い方は次のとおりです。
 
 ```tsx
 <RadioGroup>

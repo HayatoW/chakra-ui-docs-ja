@@ -1,6 +1,6 @@
 ---
 title: Rating
-description: Used to show reviews and ratings in a visual format.
+description: レビューや評価を視覚的に表示するために使います。
 links:
   storybook: components-rating--basic
   recipe: rating
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="rating-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { RatingGroup } from "@chakra-ui/react"
@@ -29,20 +29,19 @@ import { RatingGroup } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドなコンポーネントコンポジションを使いたい場合は、[下のスニペット](#closed-component)を参照してください。
 
 :::
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Rating` component also provides a set of shortcuts for common use cases.
+`Rating` コンポーネントには、よくある用途向けのショートカットも用意されています。
 
 ### RatingControl {/* #ratingcontrol */}
 
-This component renders the number of rating items specified in the `count` prop.
+このコンポーネントは、`count` prop で指定した数の評価項目をレンダリングします。
 
-This works:
+次のように書けますが、
 
 ```tsx
 <RatingGroup.Control>
@@ -54,96 +53,93 @@ This works:
 </RatingGroup.Control>
 ```
 
-This might be more concise, if you don't need to customize the rating icons:
+評価アイコンをカスタマイズする必要がなければ、次のように書くほうが簡潔です。
 
 ```tsx
 <RatingGroup.Control />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Basic {/* #basic */}
+### 基本 {/* #basic */}
 
 <ExampleTabs name="rating-basic" />
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the rating component.
+Rating コンポーネントのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="rating-with-sizes" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onValueChange` prop to control the rating value.
+評価の値を制御するには `value` と `onValueChange` prop を使います。
 
 <ExampleTabs name="rating-controlled" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the rating is to use the `RootProvider` component
-and the `useRatingGroup` store hook.
+評価を制御する別の方法として、`RootProvider` コンポーネントと `useRatingGroup` ストアフックを使う方法があります。
 
-This way you can access the rating state and methods from outside the component.
+この方法では、コンポーネントの外から評価の状態やメソッドにアクセスできます。
 
 <ExampleTabs name="rating-with-store" />
 
-### ReadOnly {/* #readonly */}
+### 読み取り専用 {/* #readonly */}
 
-Use the `readOnly` prop to make the rating component read-only.
+Rating コンポーネントを読み取り専用にするには `readOnly` prop を使います。
 
 <ExampleTabs name="rating-with-readonly" />
 
 ### Hook Form {/* #hook-form */}
 
-Here's an example of how to use rating with `react-hook-form`.
+Rating を `react-hook-form` と組み合わせて使う例です。
 
 <ExampleTabs name="rating-with-hook-form" />
 
-### Custom Icon {/* #custom-icon */}
+### カスタムアイコン {/* #custom-icon */}
 
-Use the `icon` prop to pass a custom icon to the rating component. This will
-override the default star icon.
+Rating コンポーネントにカスタムアイコンを渡すには `icon` prop を使います。デフォルトの星アイコンが置き換えられます。
 
 <ExampleTabs name="rating-with-custom-icon" />
 
-### Label {/* #label */}
+### ラベル {/* #label */}
 
-Render the `RatingGroup.Label` component to provide a human-readable label for
-the rating component.
+Rating コンポーネントに人が読めるラベルを付けるには、`RatingGroup.Label` コンポーネントをレンダリングします。
 
 <ExampleTabs name="rating-with-label" />
 
-### Half Star {/* #half-star */}
+### 半分の星 {/* #half-star */}
 
-Use the `allowHalf` prop to allow half-star ratings.
+星半分単位の評価を許可するには `allowHalf` prop を使います。
 
 <ExampleTabs name="rating-with-half" />
 
-### Emoji {/* #emoji */}
+### 絵文字 {/* #emoji */}
 
-Compose the rating component with emojis.
+Rating コンポーネントを絵文字と組み合わせます。
 
 <ExampleTabs name="rating-emoji" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color of the rating
+評価の色を変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="rating-with-colors" />
 
-### Testimonial {/* #testimonial */}
+### 利用者の声 {/* #testimonial */}
 
-Use the rating component to show testimonials.
+Rating コンポーネントを使って利用者の声を表示します。
 
 <ExampleTabs name="rating-in-testimonial" />
 
-### Closed Component {/* #closed-component */}
+### クローズドなコンポーネント {/* #closed-component */}
 
-Here's how to setup the Rating for a closed component composition.
+クローズドなコンポーネントコンポジションとして Rating をセットアップする方法です。
 
 <ExampleCode name="rating-closed-component" />
 
-Here's how to use the it
+使い方は次のとおりです。
 
 ```tsx
 <Rating defaultValue={3} size="sm" />

@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Used to display the progress status for a task.
+description: タスクの進捗状況を表示するために使います。
 links:
   source: components/progress
   storybook: components-progress--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="progress-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Progress } from "@chakra-ui/react"
@@ -26,60 +26,59 @@ import { Progress } from "@chakra-ui/react"
 </Progress.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the progress bar.
+プログレスバーのサイズを変えるには `size` prop を使います。
 
 <ExampleTabs name="progress-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the visual style of the progress bar.
+プログレスバーの見た目のスタイルを変えるには `variant` prop を使います。
 
 <ExampleTabs name="progress-with-variants" />
 
-### Colors {/* #colors */}
+### カラー {/* #colors */}
 
-Use the `colorPalette` prop to change the color of the progress bar.
+プログレスバーの色を変えるには `colorPalette` prop を使います。
 
 <ExampleTabs name="progress-with-colors" />
 
-### Inline Label {/* #inline-label */}
+### インラインラベル {/* #inline-label */}
 
-Compose the `Progress.Label` and `Progress.ValueText` components to create an
-inline label for the progress bar.
+`Progress.Label` と `Progress.ValueText` コンポーネントを組み合わせると、プログレスバーのインラインラベルを作れます。
 
 <ExampleTabs name="progress-with-inline-label" />
 
-### Info tip {/* #info-tip */}
+### 情報ツールチップ {/* #info-tip */}
 
-Use the `info` prop to add a tooltip to the progress bar.
+プログレスバーにツールチップを追加するには `info` prop を使います。
 
 <ExampleTabs name="progress-with-label-info" />
 
-### Indeterminate {/* #indeterminate */}
+### 不確定 {/* #indeterminate */}
 
-Set the value to `null` to show an indeterminate progress bar.
+不確定のプログレスバーを表示するには、値を `null` にします。
 
 <ExampleTabs name="progress-indeterminate" />
 
-### Stripes {/* #stripes */}
+### ストライプ {/* #stripes */}
 
-Set the `striped` prop to `true` to add stripes to the progress bar.
+プログレスバーにストライプを追加するには、`striped` prop を `true` にします。
 
 <ExampleTabs name="progress-with-stripes" />
 
-### Animated Stripes {/* #animated-stripes */}
+### アニメーションするストライプ {/* #animated-stripes */}
 
-Set the `animated` prop to `true` to animate the stripes.
+ストライプをアニメーションさせるには、`animated` prop を `true` にします。
 
 <ExampleTabs name="progress-with-animated-stripes" />
 
-### Closed Component {/* #closed-component */}
+### クローズドなコンポーネント {/* #closed-component */}
 
-Here's how to create a closed component using the `Progress` component.
+`Progress` コンポーネントを使ってクローズドなコンポーネントを作る方法です。
 
 <ExampleCode name="progress-closed-component" />
 
@@ -89,9 +88,8 @@ Here's how to create a closed component using the `Progress` component.
 
 <PropTable component="Progress" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Progress` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Progress` コンポーネントのパーツをインタラクティブに確認できます。サイドバーのパーツをクリックすると、プレビュー内の該当箇所がハイライトされます。
 
 <Explorer name="progress-explorer-demo" />

@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Used to navigate through a series of pages.
+description: 一連のページ間を移動するために使います。
 links:
   source: components/pagination
   storybook: components-pagination--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="pagination-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { Pagination } from "@chakra-ui/react"
@@ -25,23 +25,21 @@ import { Pagination } from "@chakra-ui/react"
 </Pagination.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `Pagination` component also provides a set of shortcuts for common use
-cases.
+`Pagination` コンポーネントには、よくある用途向けのショートカットも用意されています。
 
 ### PaginationItems {/* #paginationitems */}
 
-This component renders the number of pages based on the `count` and `pageSize`
-props.
+このコンポーネントは、`count` と `pageSize` props に基づいてページ数分の項目をレンダリングします。
 
-Rendering this:
+次のように書くと、
 
 ```tsx
 <Pagination.Items />
 ```
 
-is shorthand for this:
+次のコードの省略形になります。
 
 ```tsx
 <Pagination.Context>
@@ -57,80 +55,73 @@ is shorthand for this:
 </Pagination.Context>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the pagination.
+ページネーションのサイズを変えるには `size` prop を使います。
 
 :::info
 
-The pagination sizes are mapped to the `Button` component sizes.
+ページネーションのサイズは `Button` コンポーネントのサイズに対応しています。
 
 :::
 
 <ExampleTabs name="pagination-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to control the variant of the pagination items and
-ellipsis.
+ページネーションの項目と省略記号のバリアントを指定するには `variant` prop を使います。
 
-> The variant matches the `Button` component variant.
+> バリアントは `Button` コンポーネントのバリアントと同じです。
 
 <ExampleTabs name="pagination-with-variants" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `page` and `onPageChange` props to control the current page.
+現在のページを制御するには `page` と `onPageChange` props を使います。
 
 <ExampleTabs name="pagination-controlled" />
 
-### Sibling Count {/* #sibling-count */}
+### 隣接ページ数 {/* #sibling-count */}
 
-Use `siblingCount` to control the number of sibling pages to show before and
-after the current page.
+現在のページの前後に表示する隣接ページの数を指定するには `siblingCount` を使います。
 
 <ExampleTabs name="pagination-with-sibling-count" />
 
-### Compact {/* #compact */}
+### コンパクト {/* #compact */}
 
-Use the `Pagination.PageText` to create a compact pagination. This can be useful
-for mobile views.
+`Pagination.PageText` を使うと、コンパクトなページネーションを作れます。モバイル表示で便利です。
 
 <ExampleTabs name="pagination-compact" />
 
-### As Link {/* #as-link */}
+### リンクとして表示 {/* #as-link */}
 
-Here's an example of rendering the pagination as links.
+ページネーションをリンクとしてレンダリングする例です。
 
 <ExampleTabs name="pagination-as-link" />
 
-### Attached {/* #attached */}
+### 連結 {/* #attached */}
 
-Here's an example of composing the pagination with the `Group` component to
-attach the pagination items and triggers.
+ページネーションを `Group` コンポーネントと組み合わせて、ページネーションの項目とトリガーを連結する例です。
 
 <ExampleTabs name="pagination-attached" />
 
-### Count Text {/* #count-text */}
+### 件数テキスト {/* #count-text */}
 
-Pass `format="long"` to the `Pagination.PageText` component to show the count
-text.
+件数のテキストを表示するには、`Pagination.PageText` コンポーネントに `format="long"` を渡します。
 
 <ExampleTabs name="pagination-with-count-text" />
 
-### Custom Page Text {/* #custom-page-text */}
+### ページテキストのカスタマイズ {/* #custom-page-text */}
 
-Pass a function to the `format` prop of `Pagination.PageText` to customize or
-localize the page text.
+ページテキストをカスタマイズしたりローカライズしたりするには、`Pagination.PageText` の `format` prop に関数を渡します。
 
 <ExampleTabs name="pagination-with-custom-format" />
 
-### Data Driven {/* #data-driven */}
+### データ駆動 {/* #data-driven */}
 
-Here's an example of controlling the pagination state and using the state to
-chunk the data.
+ページネーションの状態を制御し、その状態を使ってデータを分割する例です。
 
 <ExampleTabs name="pagination-with-content" />
 

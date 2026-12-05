@@ -1,12 +1,11 @@
 ---
 title: Portal
-description: Used to render an element outside the DOM hierarchy.
+description: 要素を DOM の階層の外にレンダリングするために使います。
 ---
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-The `Portal` uses the `ReactDOM.createPortal` API to render an element at the
-end of `document.body` or specific container.
+`Portal` は `ReactDOM.createPortal` API を使って、要素を `document.body` の末尾、または指定したコンテナにレンダリングします。
 
 ```jsx
 import { Portal } from "@chakra-ui/react"
@@ -18,11 +17,11 @@ import { Portal } from "@chakra-ui/react"
 </Portal>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Custom Container {/* #custom-container */}
+### カスタムコンテナ {/* #custom-container */}
 
-Use the `container` prop to render the portal in a custom container.
+ポータルを任意のコンテナにレンダリングするには `container` prop を使います。
 
 ```jsx
 import { Portal } from "@chakra-ui/react"
@@ -40,10 +39,9 @@ const Demo = () => {
 }
 ```
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Use the `disabled` prop to disable the portal. This will render the children in
-the same DOM hierarchy.
+ポータルを無効にするには `disabled` prop を使います。子要素は同じ DOM 階層にレンダリングされます。
 
 ```jsx
 import { Portal } from "@chakra-ui/react"
@@ -57,11 +55,9 @@ const Demo = () => {
 }
 ```
 
-## Server Rendering {/* #server-rendering */}
+## サーバーレンダリング {/* #server-rendering */}
 
-During SSR, the `Portal` component directly renders its content. If you run into
-any mismatch warnings, we recommended conditionally rendering the `Portal`
-component only on the client-side.
+SSR の間、`Portal` コンポーネントはその内容をそのままレンダリングします。不一致の警告が出る場合は、`Portal` コンポーネントをクライアント側でのみ条件付きでレンダリングすることをおすすめします。
 
 ## Props {/* #props */}
 
