@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: Used to display an svg icon
+description: SVG アイコンを表示するために使用します。
 links:
   source: components/icon
   storybook: components-icon--basic
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="icon-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Icon } from "@chakra-ui/react"
@@ -20,28 +20,26 @@ import { Icon } from "@chakra-ui/react"
 
 :::warning
 
-Chakra doesn't provide any icons out of the box. Use popular icon libraries like
-[react-icons](https://react-icons.github.io/react-icons/) or
-[lucide-react](https://lucide.dev/guide/packages/lucide-react)
+Chakra には標準でアイコンが含まれていません。[react-icons](https://react-icons.github.io/react-icons/) や [lucide-react](https://lucide.dev/guide/packages/lucide-react) などの人気のあるアイコンライブラリを使用してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
 ### React Icons {/* #react-icons */}
 
-Integrate with popular react icon libraries like `react-icons`
+`react-icons` などの人気のある React アイコンライブラリと統合します。
 
 <ExampleTabs name="icon-with-react-icon" />
 
-### Custom svg {/* #custom-svg */}
+### カスタム SVG {/* #custom-svg */}
 
-Use the `asChild` prop to render custom svg icons within the `Icon` component
+`Icon` コンポーネント内でカスタム SVG アイコンを描画するには、`asChild` prop を使用します。
 
 <ExampleTabs name="icon-with-custom-svg" />
 
-### Create Icon {/* #create-icon */}
+### アイコンの作成 {/* #create-icon */}
 
-Use the `createIcon` utility to create custom icons
+カスタムアイコンを作成するには、`createIcon` ユーティリティを使用します。
 
 <ExampleTabs name="icon-with-create-icon" />

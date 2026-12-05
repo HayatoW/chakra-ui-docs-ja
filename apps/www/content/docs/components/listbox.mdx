@@ -1,6 +1,6 @@
 ---
 title: Listbox
-description: Used to display a list of options for selection.
+description: 選択可能なオプションのリストを表示するために使用します。
 links:
   source: components/listbox
   storybook: components-listbox--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="listbox-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Listbox } from "@chakra-ui/react"
@@ -28,146 +28,125 @@ import { Listbox } from "@chakra-ui/react"
 </Listbox.Root>
 ```
 
-To setup the listbox, use `useListCollection` to manage the
-[list collection](https://ark-ui.com/docs/collections/list-collection).
+Listbox をセットアップするには、`useListCollection` を使用して [リストコレクション](https://ark-ui.com/docs/collections/list-collection) を管理します。
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Control the listbox value externally using the `value` and `onValueChange` props
-for custom state management.
+カスタムの状態管理のために、`value` と `onValueChange` prop を使用して Listbox の値を外部から制御します。
 
 <ExampleTabs name="listbox-controlled" />
 
-### With Store {/* #with-store */}
+### ストアとの併用 {/* #with-store */}
 
-An alternative way to control the listbox is to use the `RootProvider` component
-and the `useListbox` store hook.
+Listbox を制御する別の方法として、`RootProvider` コンポーネントと `useListbox` ストアフックを使用できます。
 
-This way you can access the listbox state and methods from outside the listbox.
+この方法では、Listbox の外側から Listbox の状態やメソッドにアクセスできます。
 
-> Use `RootProvider + useListbox` or `Root`, not both.
+> `RootProvider + useListbox` または `Root` のどちらか一方のみを使用し、両方を併用しないでください。
 
 <ExampleTabs name="listbox-with-store" />
 
-### Disabled Item {/* #disabled-item */}
+### アイテムの無効化 {/* #disabled-item */}
 
-Disable specific items in the listbox to indicate unavailable options while
-keeping them visible for context.
+Listbox 内の特定のアイテムを無効化することで、文脈として表示を残したまま選択不可であることを示せます。
 
 <ExampleTabs name="listbox-disabled-item" />
 
-### Grouped {/* #grouped */}
+### グループ化 {/* #grouped */}
 
-Use item groups to organize related options with clear section headers, making
-it easier for users to find specific categories of items.
+アイテムグループを使用すると、関連するオプションを明確なセクションヘッダーで整理でき、ユーザーが特定のカテゴリーのアイテムを見つけやすくなります。
 
 <ExampleTabs name="listbox-grouped" />
 
-### Horizontal {/* #horizontal */}
+### 横並び {/* #horizontal */}
 
-Display listbox items in a horizontal layout with card-based presentation,
-perfect for media galleries or visual selection interfaces.
+Listbox のアイテムをカード形式で横並びレイアウトに表示します。メディアギャラリーやビジュアル選択インターフェースに最適です。
 
 <ExampleTabs name="listbox-horizontal" />
 
-### Multiple Selection {/* #multiple-selection */}
+### 複数選択 {/* #multiple-selection */}
 
-Enable users to select multiple items from the list, useful for scenarios like
-choosing tags, categories, or preferences.
+ユーザーがリストから複数のアイテムを選択できるようにします。タグ、カテゴリー、設定などの選択シーンに便利です。
 
 <ExampleTabs name="listbox-multiselect" />
 
-### Select All {/* #select-all */}
+### すべて選択 {/* #select-all */}
 
-Provide convenient "Select All" and "Select None" controls for multiple
-selection scenarios, with visual indicators showing selection state.
+複数選択シーン向けに、選択状態を示す視覚的なインジケーターを備えた便利な「すべて選択」および「選択解除」コントロールを提供します。
 
 <ExampleTabs name="listbox-select-all" />
 
-### Extended Select {/* #extended-select */}
+### 拡張選択 {/* #extended-select */}
 
-Use extended selection mode to allow users to select multiple items using
-keyboard shortcuts like Cmd/Ctrl for advanced selection patterns.
+拡張選択モードを使用すると、Cmd/Ctrl などのキーボードショートカットを使って複数のアイテムを選択する高度な選択パターンに対応できます。
 
 <ExampleTabs name="listbox-extended-select" />
 
-### With Checkmark {/* #with-checkmark */}
+### チェックマーク付き {/* #with-checkmark */}
 
-Display custom checkmarks for multiple selection scenarios, providing clear
-visual feedback for selected items.
+複数選択シーン向けにカスタムチェックマークを表示し、選択されたアイテムに明確な視覚的フィードバックを提供します。
 
 <ExampleTabs name="listbox-with-checkmark" />
 
-### With Icon {/* #with-icon */}
+### アイコン付き {/* #with-icon */}
 
-Add icons to listbox items to provide visual context and improve recognition of
-different options.
+Listbox のアイテムにアイコンを追加して視覚的な文脈を与え、各オプションの認識性を高めます。
 
 <ExampleTabs name="listbox-with-icon" />
 
-### With Description {/* #with-description */}
+### 説明文付き {/* #with-description */}
 
-Include additional descriptive text for each item to provide more context and
-help users make informed choices.
+各アイテムに追加の説明テキストを含めることで、より多くの文脈を提供し、ユーザーが十分な情報に基づいて選択できるようにします。
 
 <ExampleTabs name="listbox-with-description" />
 
-### With Input {/* #with-input */}
+### 入力欄付き {/* #with-input */}
 
-Combine a search input with the listbox to filter options dynamically, making it
-easy to find specific items in long lists.
+検索入力欄と Listbox を組み合わせてオプションを動的に絞り込むことで、長いリストから特定のアイテムを簡単に見つけられるようにします。
 
 <ExampleTabs name="listbox-with-input" />
 
-### Keyboard Priority {/* #keyboard-priority */}
+### キーボード優先度 {/* #keyboard-priority */}
 
-Set `keyboardPriority="navigate"` on `Listbox.Input` so Home and End move the
-highlighted item instead of the text caret. The default `caret` mode preserves
-native text editing behavior.
+`Listbox.Input` に `keyboardPriority="navigate"` を設定すると、Home キーと End キーでテキストカーソルではなくハイライトされたアイテムが移動します。デフォルトの `caret` モードでは、ネイティブのテキスト編集動作が維持されます。
 
 <ExampleTabs name="listbox-with-keyboard-priority" />
 
-### With Popover {/* #with-popover */}
+### Popover との併用 {/* #with-popover */}
 
-Use the listbox within a popover to create dropdown-like selection menus that
-overlay other content without taking up permanent screen space.
+Popover 内で Listbox を使用すると、画面領域を常時占有せずに他のコンテンツの上に重なるドロップダウン風の選択メニューを作成できます。
 
 <ExampleTabs name="listbox-with-popover" />
 
-### With Dialog {/* #with-dialog */}
+### Dialog との併用 {/* #with-dialog */}
 
-Present the listbox in a modal dialog for focused selection experiences,
-particularly useful for important choices that need user attention.
+集中して選択を行う体験のために、モーダルダイアログ内に Listbox を表示します。ユーザーの注意を引く必要がある重要な選択に特に便利です。
 
 <ExampleTabs name="listbox-with-dialog" />
 
-### Virtualized {/* #virtualized */}
+### 仮想化 {/* #virtualized */}
 
-Handle large datasets efficiently with virtualization, rendering only visible
-items to maintain smooth scrolling performance even with thousands of items.
+仮想化によって大規模なデータセットを効率的に扱い、表示中のアイテムのみを描画することで、数千件のアイテムがあっても滑らかなスクロール性能を維持します。
 
 <ExampleTabs name="listbox-virtualized" />
 
-### Image Explorer {/* #image-explorer */}
+### 画像エクスプローラー {/* #image-explorer */}
 
-Create an interactive gallery where the listbox acts as navigation for
-displaying different images or media content.
+Listbox をナビゲーションとして機能させ、さまざまな画像やメディアコンテンツを表示するインタラクティブなギャラリーを作成します。
 
 <ExampleTabs name="listbox-image-explorer" />
 
-### Transfer List {/* #transfer-list */}
+### トランスファーリスト {/* #transfer-list */}
 
-Create a dual-listbox interface for moving items between available and selected
-states, commonly used for permission management or item selection workflows.
+利用可能状態と選択済み状態の間でアイテムを移動できるデュアル Listbox インターフェースを作成します。権限管理やアイテム選択ワークフローでよく使用されます。
 
 <ExampleTabs name="listbox-transfer-list" />
 
-### Emoji Grid {/* #emoji-grid */}
+### 絵文字グリッド {/* #emoji-grid */}
 
-Display emojis in a grid layout with filtering capability, perfect for emoji
-pickers or icon selection interfaces.
+フィルタリング機能付きのグリッドレイアウトで絵文字を表示します。絵文字ピッカーやアイコン選択インターフェースに最適です。
 
 <ExampleTabs name="listbox-with-emoji-grid" />
 
@@ -209,9 +188,8 @@ pickers or icon selection interfaces.
 
 <PropTable component="Listbox" part="ItemGroupLabel" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Listbox` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Listbox` コンポーネントの各パーツをインタラクティブに確認できます。サイドバーでパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="listbox-explorer-demo" />

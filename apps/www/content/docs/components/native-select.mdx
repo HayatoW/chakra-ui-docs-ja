@@ -1,6 +1,6 @@
 ---
 title: Select (Native)
-description: Used to pick a value from predefined options.
+description: あらかじめ定義された選択肢から値を選ぶために使用します。
 links:
   source: components/native-select
   storybook: components-native-select--basic
@@ -9,7 +9,7 @@ links:
 
 <ExampleTabs name="native-select-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { NativeSelect } from "@chakra-ui/react"
@@ -27,60 +27,55 @@ import { NativeSelect } from "@chakra-ui/react"
 
 :::info
 
-If you prefer a closed component composition, check out the
-[snippet below](#closed-component).
+クローズドコンポーネントのコンポジションを好む場合は、[以下のスニペット](#closed-component) を参照してください。
 
 :::
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Sizes {/* #sizes */}
+### サイズ {/* #sizes */}
 
-Use the `size` prop to change the size of the select component.
+セレクトコンポーネントのサイズを変更するには、`size` prop を使用します。
 
 <ExampleTabs name="native-select-with-sizes" />
 
-### Variants {/* #variants */}
+### バリアント {/* #variants */}
 
-Use the `variant` prop to change the appearance of the select component.
+セレクトコンポーネントの見た目を変更するには、`variant` prop を使用します。
 
 <ExampleTabs name="native-select-with-variants" />
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `value` and `onChange` props to control the select component.
+セレクトコンポーネントを制御するには、`value` と `onChange` prop を使用します。
 
 <ExampleTabs name="native-select-controlled" />
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Pass the `disabled` prop to the `NativeSelect.Root` component to disable the
-select component.
+セレクトコンポーネントを無効にするには、`NativeSelect.Root` コンポーネントに `disabled` prop を渡します。
 
 <ExampleTabs name="native-select-with-disabled" />
 
-### Invalid {/* #invalid */}
+### 無効状態 {/* #invalid */}
 
-Compose the native and `Field` component to set the invalid set and show the
-error text.
+NativeSelect と `Field` コンポーネントを組み合わせて無効状態を設定し、エラーテキストを表示します。
 
 <ExampleTabs name="native-select-with-invalid" />
 
-Alternatively, you can use the `invalid` prop on the `NativeSelect.Root`
-component as well.
+あるいは、`NativeSelect.Root` コンポーネントに直接 `invalid` prop を使用することもできます。
 
 <ExampleTabs name="native-select-with-invalid-root" />
 
 ### Hook Form {/* #hook-form */}
 
-Here is an example of how to use the `NativeSelect` component with
-`react-hook-form`.
+`NativeSelect` コンポーネントを `react-hook-form` と一緒に使用する例です。
 
 <ExampleTabs name="native-select-with-hook-form" />
 
 ### Ref {/* #ref */}
 
-Here's how to access the underlying element reference
+内部の要素参照にアクセスする方法は次のとおりです。
 
 ```tsx
 import { NativeSelect } from "@chakra-ui/react"
@@ -99,14 +94,13 @@ const Demo = () => {
 }
 ```
 
-### Closed Component {/* #closed-component */}
+### クローズドコンポーネント {/* #closed-component */}
 
-Here's how to setup the Native Select for a closed component composition.
+クローズドコンポーネントのコンポジション向けに Native Select をセットアップする方法は次のとおりです。
 
 <ExampleCode name="native-select-closed-component" />
 
-If you want to automatically add the closed component to your project, run the
-command:
+クローズドコンポーネントをプロジェクトに自動で追加したい場合は、次のコマンドを実行してください:
 
 ```bash
 npx @chakra-ui/cli snippet add native-select
@@ -118,9 +112,8 @@ npx @chakra-ui/cli snippet add native-select
 
 <PropTable component="NativeSelect" part="Root" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Select (Native)` component parts interactively. Click on parts in
-the sidebar to highlight them in the preview.
+`Select (Native)` コンポーネントの各パーツをインタラクティブに確認できます。サイドバーでパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="native-select-basic" />

@@ -1,8 +1,6 @@
 ---
 title: Floating Panel
-description:
-  Used to render a draggable, resizable panel that floats above the page
-  content.
+description: ページコンテンツの上に浮かぶ、ドラッグやリサイズが可能なパネルを描画するために使用します。
 links:
   source: components/floating-panel
   storybook: components-floatingpanel--basic
@@ -12,7 +10,7 @@ links:
 
 <ExampleTabs name="floating-panel-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```tsx
 import { FloatingPanel } from "@chakra-ui/react"
@@ -39,23 +37,21 @@ import { FloatingPanel } from "@chakra-ui/react"
 </FloatingPanel.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `FloatingPanel` component provides shortcuts for common use cases.
+`FloatingPanel` コンポーネントは、一般的なユースケース向けのショートカットを提供しています。
 
 ### FloatingPanelResizeTriggers {/* #floatingpanelresizetriggers */}
 
-The `FloatingPanel.ResizeTriggers` renders a `FloatingPanel.ResizeTrigger` for
-each resize axis.
+`FloatingPanel.ResizeTriggers` は、各リサイズ軸に対応する `FloatingPanel.ResizeTrigger` を描画します。
 
-Writing this:
+次の記述は:
 
 ```tsx
 <FloatingPanel.ResizeTriggers />
 ```
 
-is shorthand for the following if you don't need to customize individual
-handles:
+個別のハンドルをカスタマイズする必要がない場合、以下の省略形として使えます:
 
 ```tsx
 <FloatingPanel.ResizeTrigger axis="n" />
@@ -68,39 +64,37 @@ handles:
 <FloatingPanel.ResizeTrigger axis="sw" />
 ```
 
-Pass the `axes` prop to render only specific handles:
+特定のハンドルのみを描画するには、`axes` prop を渡します:
 
 ```tsx
 <FloatingPanel.ResizeTriggers axes={["s", "e", "se"]} />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled Open {/* #controlled-open */}
+### 開閉の制御 {/* #controlled-open */}
 
-Use the `open` and `onOpenChange` props to control the visibility of the panel.
+パネルの表示状態を制御するには、`open` と `onOpenChange` prop を使用します。
 
 <ExampleTabs name="floating-panel-controlled-open" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-An alternative way to control the floating panel is to use the `RootProvider`
-component and the `useFloatingPanel` store hook.
+フローティングパネルを制御する別の方法として、`RootProvider` コンポーネントと `useFloatingPanel` ストアフックを使用できます。
 
-This way you can access the panel state and methods from outside the panel.
+この方法では、パネルの外側からパネルの状態やメソッドにアクセスできます。
 
-> Use `RootProvider + useFloatingPanel` or `Root`, not both.
+> `RootProvider + useFloatingPanel` または `Root` のどちらか一方のみを使用し、両方を併用しないでください。
 
 <ExampleTabs name="floating-panel-with-store" />
 
-### Stages {/* #stages */}
+### ステージ {/* #stages */}
 
-Use the `stage` prop on `FloatingPanel.StageTrigger` to add buttons and
-minimize, maximum and restore the panel stage. Here are the available stages:
+`FloatingPanel.StageTrigger` に `stage` prop を指定すると、パネルの最小化、最大化、復元を行うボタンを追加できます。利用可能なステージは次のとおりです:
 
-- **`default`** — restore the panel to its normal size and position
-- **`minimized`** — collapse the panel to a compact height (header only)
-- **`maximized`** — expand the panel to fill the available boundary
+- **`default`** — パネルを通常のサイズと位置に復元します
+- **`minimized`** — パネルをコンパクトな高さ（ヘッダーのみ）に折りたたみます
+- **`maximized`** — パネルを利用可能な境界いっぱいに拡大します
 
 ```tsx
 <FloatingPanel.StageTrigger stage="minimized" />
@@ -108,92 +102,81 @@ minimize, maximum and restore the panel stage. Here are the available stages:
 
 <ExampleTabs name="floating-panel-stages" />
 
-### Multiple {/* #multiple */}
+### 複数表示 {/* #multiple */}
 
-Render multiple `FloatingPanel.Root` instances to show several panels at once.
-Each root manages its own open state, position, and size independently.
+複数のパネルを同時に表示するには、複数の `FloatingPanel.Root` インスタンスを描画します。各ルートは開閉状態、位置、サイズをそれぞれ独立して管理します。
 
 <ExampleTabs name="floating-panel-multiple" />
 
-### Overlay {/* #overlay */}
+### オーバーレイ {/* #overlay */}
 
-Use the [`createOverlay`](/docs/components/overlay-manager) function to open a
-floating panel programmatically from anywhere in your app. Render the overlay's
-`Viewport` component and call `.open()` to show the panel.
+[`createOverlay`](/docs/components/overlay-manager) 関数を使用すると、アプリ内のどこからでもプログラムでフローティングパネルを開けます。オーバーレイの `Viewport` コンポーネントを描画し、`.open()` を呼び出してパネルを表示します。
 
 <ExampleTabs name="floating-panel-with-overlay" />
 
-### Context {/* #context */}
+### コンテキスト {/* #context */}
 
-Use `useFloatingPanelContext` inside the panel to call `minimize`, `maximize`,
-`restore`, `setPosition`, and `setSize` programmatically.
+パネル内で `useFloatingPanelContext` を使用すると、`minimize`、`maximize`、`restore`、`setPosition`、`setSize` をプログラムから呼び出せます。
 
 <ExampleTabs name="floating-panel-context" />
 
-### Disable Drag {/* #disable-drag */}
+### ドラッグの無効化 {/* #disable-drag */}
 
-Set `draggable={false}` to prevent the panel from being moved by the user.
+ユーザーによるパネルの移動を防ぐには、`draggable={false}` を設定します。
 
 <ExampleTabs name="floating-panel-disable-drag" />
 
-### Disable Resize {/* #disable-resize */}
+### リサイズの無効化 {/* #disable-resize */}
 
-Set `resizable={false}` to prevent the panel from being resized by the user.
+ユーザーによるパネルのリサイズを防ぐには、`resizable={false}` を設定します。
 
 <ExampleTabs name="floating-panel-disable-resize" />
 
-### Resize Axes {/* #resize-axes */}
+### リサイズ軸 {/* #resize-axes */}
 
-Pass the `axes` prop to `FloatingPanel.ResizeTriggers` to limit which resize
-handles are rendered.
+描画するリサイズハンドルを制限するには、`FloatingPanel.ResizeTriggers` に `axes` prop を渡します。
 
 <ExampleTabs name="floating-panel-resize-axes" />
 
-### Min/Max {/* #minmax */}
+### 最小・最大サイズ {/* #minmax */}
 
-Use the `minSize` and `maxSize` props to constrain how small or large the panel
-can be resized.
+パネルをリサイズできる最小・最大サイズを制限するには、`minSize` と `maxSize` prop を使用します。
 
 <ExampleTabs name="floating-panel-min-max" />
 
-### Anchor Position {/* #anchor-position */}
+### アンカー位置 {/* #anchor-position */}
 
-Use the `getAnchorPosition` prop to position the panel relative to the trigger
-element when it opens.
+パネルを開いたときにトリガー要素を基準として配置するには、`getAnchorPosition` prop を使用します。
 
 <ExampleTabs name="floating-panel-anchor-position" />
 
-### Boundary {/* #boundary */}
+### 境界 {/* #boundary */}
 
-Use `getBoundaryEl` with `allowOverflow={false}` to confine the panel within a
-specific container.
+パネルを特定のコンテナー内に収めるには、`getBoundaryEl` と `allowOverflow={false}` を併用します。
 
 <ExampleTabs name="floating-panel-boundary" />
 
-### Position {/* #position */}
+### 位置 {/* #position */}
 
-Use the `position` and `onPositionChange` props to control the panel's position
-programmatically.
+パネルの位置をプログラムで制御するには、`position` と `onPositionChange` prop を使用します。
 
 <ExampleTabs name="floating-panel-controlled-position" />
 
-### Size {/* #size */}
+### サイズ {/* #size */}
 
-Use the `size` and `onSizeChange` props to control the panel's dimensions
-programmatically.
+パネルのサイズをプログラムで制御するには、`size` と `onSizeChange` prop を使用します。
 
 <ExampleTabs name="floating-panel-controlled-size" />
 
-### Prevent Overflow {/* #prevent-overflow */}
+### オーバーフローの防止 {/* #prevent-overflow */}
 
-Set `allowOverflow={false}` to prevent the panel from being dragged beyond the
-viewport edges.
+パネルがビューポートの端を越えてドラッグされないようにするには、`allowOverflow={false}` を設定します。
 
 <ExampleTabs name="floating-panel-prevent-overflow" />
 
 ### RTL {/* #rtl */}
 
-Set the `dir="rtl"` prop to support right-to-left layouts.
+右から左へのレイアウトをサポートするには、`dir="rtl"` prop を設定します。
 
 <ExampleTabs name="floating-panel-rtl" />
 

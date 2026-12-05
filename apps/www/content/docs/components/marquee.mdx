@@ -1,8 +1,6 @@
 ---
 title: Marquee
-description:
-  Create a continuous scrolling display of logos, images, or text horizontally
-  or vertically.
+description: ロゴ、画像、テキストなどを横方向または縦方向に連続スクロール表示するために使用します。
 links:
   source: components/marquee
   storybook: components-marquee--auto-fill
@@ -12,7 +10,7 @@ links:
 
 <ExampleTabs name="marquee-auto-fill" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```js
 import { Marquee } from "@chakra-ui/react"
@@ -28,47 +26,41 @@ import { Marquee } from "@chakra-ui/react"
 </Marquee.Root>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Reversed {/* #reversed */}
+### 反転 {/* #reversed */}
 
-Use the reverse prop on the `Marquee.Root` component to reverse the direction of
-the marquee.
+マーキーの方向を反転するには、`Marquee.Root` コンポーネントの `reverse` prop を使用します。
 
 <ExampleTabs name="marquee-reverse-direction" />
 
-### Vertical Animation {/* #vertical-animation */}
+### 縦方向のアニメーション {/* #vertical-animation */}
 
-To animate content along the Y axis, use the `side` prop and set it to `bottom`.
+コンテンツを Y 軸に沿ってアニメーションさせるには、`side` prop を `bottom` に設定します。
 
 <ExampleTabs name="marquee-vertical-animation" />
 
-### Speed {/* #speed */}
+### 速度 {/* #speed */}
 
-Use the `speed` prop to control the animation speed in pixels per second.
+アニメーション速度（ピクセル毎秒）を制御するには、`speed` prop を使用します。
 
 <ExampleTabs name="marquee-with-speed" />
 
-### Pause On Interaction {/* #pause-on-interaction */}
+### インタラクション時に一時停止 {/* #pause-on-interaction */}
 
-Use the `pauseOnInteraction` prop to pause the animation when the user hovers or
-focuses the marquee.
+ユーザーがマーキーにホバーまたはフォーカスしたときにアニメーションを一時停止するには、`pauseOnInteraction` prop を使用します。
 
 <ExampleTabs name="marquee-pause-interactions" />
 
-### Store {/* #store */}
+### ストア {/* #store */}
 
-Use the `Marquee.RootProvider` and `useMarquee` hook to provide the marquee
-instance to the component and control the animation state programmatically.
+`Marquee.RootProvider` と `useMarquee` フックを使用すると、マーキーのインスタンスをコンポーネントに提供し、アニメーション状態をプログラムから制御できます。
 
 <ExampleTabs name="marquee-with-store" />
 
-### Finite Loops {/* #finite-loops */}
+### 有限ループ {/* #finite-loops */}
 
-To loop the marquee a finite number of times, set the `loopCount` prop on
-`Marquee.Root`. Alternatively, use the `onLoopComplete` and `onComplete`
-callbacks to track the number of completed loops or when the animation fully
-finishes.
+マーキーを有限回数だけループさせるには、`Marquee.Root` に `loopCount` prop を設定します。また、`onLoopComplete` と `onComplete` コールバックを使用して、完了したループ回数やアニメーションの完全終了を追跡することもできます。
 
 ```tsx
 <Marquee.Root
@@ -86,57 +78,53 @@ finishes.
 
 <ExampleTabs name="marquee-finite-loop" />
 
-### Edge Gradient {/* #edge-gradient */}
+### 端のグラデーション {/* #edge-gradient */}
 
-Render the `Marquee.Edge` component to apply an edge fade.
+端のフェードを適用するには、`Marquee.Edge` コンポーネントを描画します。
 
 <ExampleTabs name="marquee-edge-gradient" />
 
-### Multiple {/* #multiple */}
+### 複数表示 {/* #multiple */}
 
-Here's an example of how to render alternating marquee components.
+交互に動く複数のマーキーコンポーネントを描画する例です。
 
 <ExampleTabs name="marquee-multiple" />
 
-### Diagonal {/* #diagonal */}
+### 斜め方向 {/* #diagonal */}
 
-Here's an example of how to animate content diagonally using the marquee
-component.
+Marquee コンポーネントを使ってコンテンツを斜めにアニメーションさせる例です。
 
 <ExampleTabs name="marquee-diagonal" />
 
-### News Ticker {/* #news-ticker */}
+### ニュースティッカー {/* #news-ticker */}
 
-Here's an example of how to implement a news ticker with the marquee component.
+Marquee コンポーネントでニュースティッカーを実装する例です。
 
 <ExampleTabs name="marquee-news-ticker" />
 
-### Image Gallery {/* #image-gallery */}
+### 画像ギャラリー {/* #image-gallery */}
 
-Here's an example of a 3D perspective image gallery with multiple vertical
-marquees scrolling in alternating directions.
+複数の縦方向マーキーが交互の方向にスクロールする、3D パースペクティブ画像ギャラリーの例です。
 
 <ExampleTabs name="marquee-image-gallery" />
 
-### Testimonials {/* #testimonials */}
+### お客様の声 {/* #testimonials */}
 
-You can display testimonials with the marquee component.
+Marquee コンポーネントを使ってお客様の声を表示できます。
 
 <ExampleTabs name="marquee-with-testimonials" />
 
-### RTL Support {/* #rtl-support */}
+### RTL サポート {/* #rtl-support */}
 
-The marquee component supports RTL (right-to-left) layouts. Wrap the component
-with `LocaleProvider` to enable RTL mode.
+Marquee コンポーネントは RTL（右から左）レイアウトをサポートしています。RTL モードを有効にするには、コンポーネントを `LocaleProvider` でラップします。
 
 <ExampleTabs name="marquee-rtl" />
 
-## Guide {/* #guide */}
+## ガイド {/* #guide */}
 
-### CSS Variables {/* #css-variables */}
+### CSS 変数 {/* #css-variables */}
 
-The marquee component exposes CSS variables that can be used to customize its
-behavior and appearance.
+Marquee コンポーネントは、動作や見た目をカスタマイズするために使用できる CSS 変数を公開しています。
 
 ```tsx
 <Marquee.Root
@@ -152,13 +140,13 @@ behavior and appearance.
 </Marquee.Root>
 ```
 
-| Variable               | Description                         | Default     |
-| ---------------------- | ----------------------------------- | ----------- |
-| `--marquee-duration`   | Animation duration                  | Computed    |
-| `--marquee-delay`      | Animation delay before starting     | `0s`        |
-| `--marquee-loop-count` | Number of animation iterations      | `infinite`  |
-| `--marquee-edge-color` | Color for the edge gradient overlay | `colors.bg` |
-| `--marquee-edge-size`  | Size of the edge gradient           | `20%`       |
+| 変数                   | 説明                               | デフォルト  |
+| ---------------------- | ---------------------------------- | ----------- |
+| `--marquee-duration`   | アニメーションの継続時間           | 計算値      |
+| `--marquee-delay`      | 開始前のアニメーション遅延         | `0s`        |
+| `--marquee-loop-count` | アニメーションの繰り返し回数       | `infinite`  |
+| `--marquee-edge-color` | 端のグラデーションオーバーレイの色 | `colors.bg` |
+| `--marquee-edge-size`  | 端のグラデーションのサイズ         | `20%`       |
 
 ## Props {/* #props */}
 

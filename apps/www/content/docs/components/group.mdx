@@ -1,6 +1,6 @@
 ---
 title: Group
-description: Used to group and attach elements together
+description: 要素をグループ化して連結するために使用します。
 links:
   source: components/group
   storybook: components-group--basic
@@ -8,7 +8,7 @@ links:
 
 <ExampleTabs name="group-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { Group } from "@chakra-ui/react"
@@ -21,22 +21,21 @@ import { Group } from "@chakra-ui/react"
 </Group>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
 ### Button {/* #button */}
 
-Here's an example of using the `Group` component to group buttons together.
+`Group` コンポーネントを使ってボタンをグループ化する例です。
 
 <ExampleTabs name="group-with-button" />
 
-### Attached {/* #attached */}
+### 連結 {/* #attached */}
 
-Use the `attached` prop to attach the children together.
+子要素同士を連結するには、`attached` prop を使用します。
 
 <ExampleTabs name="group-with-attached" />
 
-**Note:** When composing custom components and attaching them to a `Group`,
-ensure you forward props.
+**注意:** カスタムコンポーネントを組み合わせて `Group` に連結する場合は、props を転送するようにしてください。
 
 ```tsx {10} /{...props}/
 export const Demo = () => {
@@ -57,9 +56,9 @@ function FocusButton(props: ButtonProps) {
 }
 ```
 
-### Grow {/* #grow */}
+### 伸縮 {/* #grow */}
 
-Use the `grow` prop to make the children grow to fill the available space.
+子要素が利用可能なスペースいっぱいに広がるようにするには、`grow` prop を使用します。
 
 <ExampleTabs name="group-with-grow" />
 

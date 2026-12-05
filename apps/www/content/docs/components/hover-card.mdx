@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: Used to display content when hovering over an element
+description: 要素にホバーしたときにコンテンツを表示するために使用します。
 links:
   source: components/hover-card
   storybook: components-hover-card--basic
@@ -10,7 +10,7 @@ links:
 
 <ExampleTabs name="hover-card-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
 ```jsx
 import { HoverCard } from "@chakra-ui/react"
@@ -29,16 +29,15 @@ import { HoverCard } from "@chakra-ui/react"
 </HoverCard.Root>
 ```
 
-## Shortcuts {/* #shortcuts */}
+## ショートカット {/* #shortcuts */}
 
-The `HoverCard` provides a shortcuts for common use cases.
+`HoverCard` は、一般的なユースケース向けのショートカットを提供しています。
 
 ### Arrow {/* #arrow */}
 
-The `HoverCard.Arrow` renders the `HoverCard.ArrowTip` component within in by
-default.
+`HoverCard.Arrow` は、デフォルトで内部に `HoverCard.ArrowTip` コンポーネントを描画します。
 
-This works:
+次のように記述できます:
 
 ```jsx
 <HoverCard.Arrow>
@@ -46,50 +45,47 @@ This works:
 </HoverCard.Arrow>
 ```
 
-This might be more concise, if you don't need to customize the arrow tip.
+矢印の先端をカスタマイズする必要がない場合は、次のほうが簡潔です:
 
 ```jsx
 <HoverCard.Arrow />
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Controlled {/* #controlled */}
+### 制御 {/* #controlled */}
 
-Use the `open` and `onOpenChange` to control the visibility of the hover card.
+ホバーカードの表示状態を制御するには、`open` と `onOpenChange` を使用します。
 
 <ExampleTabs name="hover-card-controlled" />
 
-### Multiple Triggers {/* #multiple-triggers */}
+### 複数のトリガー {/* #multiple-triggers */}
 
-Don't mount a hover card per link. Put `value` on each `Trigger` under one
-`Root`. Hover another trigger and the same card moves to it.
+リンクごとにホバーカードをマウントしないでください。1 つの `Root` の配下で各 `Trigger` に `value` を設定します。別のトリガーにホバーすると、同じカードがそのトリガーへ移動します。
 
 <ExampleTabs name="hover-card-with-multiple-triggers" />
 
-### Delays {/* #delays */}
+### 遅延 {/* #delays */}
 
-Control the open and close delays using the `openDelay` and `closeDelay` props.
+開閉の遅延は、`openDelay` と `closeDelay` prop で制御します。
 
 <ExampleTabs name="hover-card-with-delay" />
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `positioning.placement` prop to configure the underlying `floating-ui`
-positioning logic.
+内部の `floating-ui` の配置ロジックを設定するには、`positioning.placement` prop を使用します。
 
 <ExampleTabs name="hover-card-with-placement" />
 
-### Disabled {/* #disabled */}
+### 無効化 {/* #disabled */}
 
-Use the `disabled` prop to prevent opening the hover card on interaction.
+インタラクション時にホバーカードが開かないようにするには、`disabled` prop を使用します。
 
 <ExampleTabs name="hover-card-with-disabled" />
 
-### Open From Dialog {/* #open-from-dialog */}
+### Dialog から開く {/* #open-from-dialog */}
 
-To use the `HoverCard` within a `Dialog`, you need to avoid portalling the
-`HoverCard.Positioner` to the document's body.
+`Dialog` 内で `HoverCard` を使用する場合は、`HoverCard.Positioner` をドキュメントの body にポータルしないようにする必要があります。
 
 ```diff
 -<Portal>
@@ -101,13 +97,11 @@ To use the `HoverCard` within a `Dialog`, you need to avoid portalling the
 -</Portal>
 ```
 
-## Accessibility {/* #accessibility */}
+## アクセシビリティ {/* #accessibility */}
 
-HoverCard should be used solely for supplementary information that is not
-essential for understanding the context.
+HoverCard は、文脈を理解するうえで必須ではない補足情報のみに使用してください。
 
-It is inaccessible to screen readers and cannot be activated via keyboard, so
-avoid placing crucial content within it.
+スクリーンリーダーからはアクセスできず、キーボードでも起動できないため、重要なコンテンツは含めないでください。
 
 ## Props {/* #props */}
 
@@ -119,9 +113,8 @@ avoid placing crucial content within it.
 
 <PropTable component="HoverCard" part="Trigger" />
 
-## Explorer {/* #explorer */}
+## エクスプローラー {/* #explorer */}
 
-Explore the `Hover Card` component parts interactively. Click on parts in the
-sidebar to highlight them in the preview.
+`Hover Card` コンポーネントの各パーツをインタラクティブに確認できます。サイドバーでパーツをクリックすると、プレビュー内でハイライトされます。
 
 <Explorer name="hover-card-explorer-demo" />

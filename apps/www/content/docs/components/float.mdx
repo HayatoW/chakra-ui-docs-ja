@@ -1,6 +1,6 @@
 ---
 title: Float
-description: Used to anchor an element to the edge of a container.
+description: 要素をコンテナーの端に固定するために使用します。
 links:
   source: components/float
   storybook: components-float--basic
@@ -8,9 +8,9 @@ links:
 
 <ExampleTabs name="float-basic" />
 
-## Usage {/* #usage */}
+## 使い方 {/* #usage */}
 
-Float requires a parent element with `position: relative` style applied.
+Float を使用するには、親要素に `position: relative` スタイルが適用されている必要があります。
 
 ```jsx
 import { Box, Float } from "@chakra-ui/react"
@@ -24,36 +24,35 @@ import { Box, Float } from "@chakra-ui/react"
 </Box>
 ```
 
-## Examples {/* #examples */}
+## 例 {/* #examples */}
 
-### Placement {/* #placement */}
+### 配置 {/* #placement */}
 
-Use the `placement` prop to position the element along the edges of the
-container.
+コンテナーの端に沿って要素を配置するには、`placement` prop を使用します。
 
 <ExampleTabs name="float-with-placements" />
 
-### Offset X {/* #offset-x */}
+### X 軸オフセット {/* #offset-x */}
 
-Use the `offsetX` prop to offset the element along the x-axis.
+X 軸に沿って要素をオフセットするには、`offsetX` prop を使用します。
 
 <ExampleTabs name="float-with-offset-x" />
 
-### Offset Y {/* #offset-y */}
+### Y 軸オフセット {/* #offset-y */}
 
-Use the `offsetY` prop to offset the element along the y-axis.
+Y 軸に沿って要素をオフセットするには、`offsetY` prop を使用します。
 
 <ExampleTabs name="float-with-offset-y" />
 
-### Offset {/* #offset */}
+### オフセット {/* #offset */}
 
-Use the `offset` prop to offset the element along both axes.
+両軸に沿って要素をオフセットするには、`offset` prop を使用します。
 
 <ExampleTabs name="float-with-offset" />
 
 ### Avatar {/* #avatar */}
 
-Here's an example of composing a `Float` component with an `Avatar` component.
+`Float` コンポーネントと `Avatar` コンポーネントを組み合わせた例です。
 
 <ExampleTabs name="float-with-avatar" />
 
