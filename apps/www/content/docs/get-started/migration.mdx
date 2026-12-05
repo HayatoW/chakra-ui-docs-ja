@@ -1,65 +1,57 @@
 ---
-title: Migration to v3
-description: How to migrate to Chakra UI v3.x from v2.x
+title: 移行
+description: Chakra UI v2.x から v3.x へ移行する方法
 ---
 
 <FeaturedVideo />
 
 :::warning
 
-We recommend using the [LLMs.txt](/docs/get-started/llms) files to make the
-Chakra UI v3 documentation available to large language models.
+[LLMs.txt](/docs/get-started/llms) ファイルを使って、Chakra UI v3 のドキュメントを大規模言語モデルから利用できるようにすることをおすすめします。
 
 :::
 
-## Codemod (Recommended) {/* #codemod-recommended */}
+## Codemod（推奨） {/* #codemod-recommended */}
 
-The codemod automates the migration from Chakra UI v2 to v3. It handles
-component renames, prop changes, import updates, and compound component
-restructuring. Start here before migrating manually.
+Codemod は、Chakra UI v2 から v3 への移行を自動化します。コンポーネント名の変更、props の変更、インポートの更新、複合コンポーネントの構造の変更に対応しています。手動で移行する前に、まずここから始めてください。
 
 ```bash
 npx @chakra-ui/codemod upgrade
 ```
 
-Use `--dry` to preview changes without modifying files.
+ファイルを変更せずに変更内容をプレビューするには、`--dry` を使います。
 
-## Manual Steps {/* #manual-steps */}
+## 手動での手順 {/* #manual-steps */}
 
-> The minimum node version required is Node.20.x
+> 必要な Node の最小バージョンは Node.20.x です
 
 :::steps
 
-### Update Packages {/* #update-packages */}
+### パッケージを更新する {/* #update-packages */}
 
-Remove the unused packages: `@emotion/styled` and `framer-motion`. These
-packages are no longer required in Chakra UI.
+使われなくなったパッケージ `@emotion/styled` と `framer-motion` を削除します。これらのパッケージは Chakra UI では不要になりました。
 
 ```bash
 npm uninstall @emotion/styled framer-motion
 ```
 
-Install updated versions of the packages: `@chakra-ui/react` and
-`@emotion/react`.
+更新されたバージョンのパッケージ `@chakra-ui/react` と `@emotion/react` をインストールします。
 
 ```bash
 npm install @chakra-ui/react@latest @emotion/react@latest
 ```
 
-Next, install component snippets using the CLI snippets. Snippets provide
-pre-built compositions of Chakra components to save you time and put you in
-charge.
+次に、CLI の snippets コマンドでコンポーネントのスニペットをインストールします。スニペットは Chakra のコンポーネントを組み合わせた構築済みのコンポジションで、時間を節約しながら、コードを自分で管理できるようにします。
 
 ```bash
 npx @chakra-ui/cli snippet add
 ```
 
-### Refactor Custom Theme {/* #refactor-custom-theme */}
+### カスタムテーマをリファクタリングする {/* #refactor-custom-theme */}
 
-Move your custom theme to a dedicated `theme.js` or `theme.ts` file. Use
-`createSystem` and `defaultConfig` to configure your theme.
+カスタムテーマを専用の `theme.js` または `theme.ts` ファイルに移動します。テーマの設定には `createSystem` と `defaultConfig` を使います。
 
-**Before**
+**変更前**
 
 ```ts
 import { extendTheme } from "@chakra-ui/react"
@@ -72,7 +64,7 @@ export const theme = extendTheme({
 })
 ```
 
-**After**
+**変更後**
 
 ```ts {3}
 import { createSystem, defaultConfig } from "@chakra-ui/react"
@@ -89,16 +81,13 @@ export const system = createSystem(defaultConfig, {
 })
 ```
 
-> All token values need to be wrapped in an object with a **value** key. Learn
-> more about tokens [here](/docs/theming/tokens).
+> すべてのトークンの値は **value** キーを持つオブジェクトで囲む必要があります。トークンについて詳しくは[こちら](/docs/theming/tokens)を参照してください。
 
-### Update ChakraProvider {/* #update-chakraprovider */}
+### ChakraProvider を更新する {/* #update-chakraprovider */}
 
-Update the ChakraProvider import from `@chakra-ui/react` to the one from the
-snippets. Next, rename the `theme` prop to `value` to match the new system-based
-theming approach.
+ChakraProvider のインポートを `@chakra-ui/react` のものからスニペットのものに変更します。次に、新しいシステムベースのテーマ設定に合わせて、`theme` prop の名前を `value` に変更します。
 
-**Before**
+**変更前**
 
 ```tsx
 import { ChakraProvider } from "@chakra-ui/react"
@@ -110,7 +99,7 @@ export const App = ({ Component }) => (
 )
 ```
 
-**After**
+**変更後**
 
 ```tsx {1,3}
 import { Provider } from "@/components/ui/provider"
@@ -136,20 +125,17 @@ export function Provider(props) {
 }
 ```
 
-> If you have a custom theme, replace `defaultSystem` with the custom `system`
+> カスタムテーマがある場合は、`defaultSystem` をカスタムの `system` に置き換えてください
 
-The Provider component compose the `ChakraProvider` from Chakra and
-`ThemeProvider` from `next-themes`
+Provider コンポーネントは、Chakra の `ChakraProvider` と `next-themes` の `ThemeProvider` を組み合わせたものです。
 
 :::
 
-## Improvements {/* #improvements */}
+## 改善点 {/* #improvements */}
 
-- **Performance:** Improved reconciliation performance by `4x` and re-render
-  performance by `1.6x`
+- **パフォーマンス:** reconciliation のパフォーマンスが `4x`、再レンダリングのパフォーマンスが `1.6x` 向上しました
 
-- **Namespaced imports:** Import components using the dot notation for more
-  concise imports
+- **名前空間付きのインポート:** ドット記法でコンポーネントをインポートでき、インポートをより簡潔に書けます
 
   ```tsx
   import { Accordion } from "@chakra-ui/react"
@@ -166,43 +152,33 @@ The Provider component compose the `ChakraProvider` from Chakra and
   }
   ```
 
-- **TypeScript:** Improved IntelliSense and type inference for style props and
-  tokens.
+- **TypeScript:** スタイル props とトークンの IntelliSense と型推論が改善されました。
 
-- **Polymorphism:** Loosened the `as` prop typings in favor of using the
-  `asChild` prop. This pattern was inspired by Radix Primitives and Ark UI.
+- **ポリモーフィズム:** `as` prop の型付けを緩め、代わりに `asChild` prop を使う方式にしました。このパターンは Radix Primitives と Ark UI から着想を得ています。
 
-## Removed Features {/* #removed-features */}
+## 削除された機能 {/* #removed-features */}
 
-### Color Mode {/* #color-mode */}
+### カラーモード {/* #color-mode */}
 
-- `ColorModeProvider` and `useColorMode` have been removed in favor of
-  `next-themes`
-- `LightMode`, `DarkMode` and `ColorModeScript` components have been removed.
-  You now have to use `className="light"` or `className="dark"` to force themes.
-- `useColorModeValue` has been removed in favor of `useTheme` from `next-themes`
+- `ColorModeProvider` と `useColorMode` は削除され、代わりに `next-themes` を使うようになりました
+- `LightMode`、`DarkMode`、`ColorModeScript` コンポーネントは削除されました。テーマを強制するには、`className="light"` または `className="dark"` を使う必要があります。
+- `useColorModeValue` は削除され、代わりに `next-themes` の `useTheme` を使うようになりました
 
 :::note
 
-We provide snippets for color mode via the CLI to help you set up color mode
-quickly using `next-themes`
+`next-themes` を使ってカラーモードをすばやくセットアップできるように、CLI でカラーモード用のスニペットを提供しています
 
 :::
 
-### Hooks {/* #hooks */}
+### フック {/* #hooks */}
 
-We removed the hooks package in favor of using dedicated, robust libraries like
-`react-use` and `usehooks-ts`
+hooks パッケージは削除しました。代わりに、`react-use` や `usehooks-ts` のような専用の堅牢なライブラリを使ってください
 
-The only hooks that made it from v2 are `useBreakpoint`, `useBreakpointValue`,
-`useCallbackRef`, `useConst`, `useControllableProp`, `useControllableState`,
-`useDisclosure`, `useMediaQuery`, `usePrevious`, `useSafeLayoutEffect` and
-`useUpdateEffect`.
+v2 から引き継がれたフックは、`useBreakpoint`、`useBreakpointValue`、`useCallbackRef`、`useConst`、`useControllableProp`、`useControllableState`、`useDisclosure`、`useMediaQuery`、`usePrevious`、`useSafeLayoutEffect`、`useUpdateEffect` だけです。
 
-`useLatestRef` is now `useLiveRef`.
+`useLatestRef` は `useLiveRef` になりました。
 
-`useBreakpoint` no longer accepts the fallback breakpoint as a string argument.
-Pass it as an option instead.
+`useBreakpoint` は、フォールバックのブレークポイントを文字列の引数として受け取らなくなりました。代わりにオプションとして渡してください。
 
 ```tsx
 // v2
@@ -212,18 +188,15 @@ useBreakpoint("md")
 useBreakpoint({ fallback: "md" })
 ```
 
-### Style Config {/* #style-config */}
+### スタイル設定 {/* #style-config */}
 
-We removed the `styleConfig` and `multiStyleConfig` concept in favor of recipes
-and slot recipes. This pattern was inspired by Panda CSS.
+`styleConfig` と `multiStyleConfig` の概念は削除し、代わりにレシピとスロットレシピを使うようにしました。このパターンは Panda CSS から着想を得ています。
 
-### Next.js package {/* #nextjs-package */}
+### Next.js パッケージ {/* #nextjs-package */}
 
-We've removed the `@chakra-ui/next-js` package in favor of using the `asChild`
-prop for better flexibility.
+柔軟性を高めるため、`@chakra-ui/next-js` パッケージは削除し、代わりに `asChild` prop を使うようにしました。
 
-To style the Next.js image component, use the `asChild` prop on the `Box`
-component.
+Next.js の画像コンポーネントにスタイルを付けるには、`Box` コンポーネントで `asChild` prop を使います。
 
 ```jsx
 <Box asChild>
@@ -231,8 +204,7 @@ component.
 </Box>
 ```
 
-To style the Next.js link component, use the `asChild` prop on the `Link`
-component
+Next.js のリンクコンポーネントにスタイルを付けるには、`Link` コンポーネントで `asChild` prop を使います
 
 ```jsx
 <Link isExternal asChild>
@@ -240,13 +212,13 @@ component
 </Link>
 ```
 
-### Theme Tools {/* #theme-tools */}
+### テーマツール {/* #theme-tools */}
 
-We've removed this package in favor using CSS color mix.
+このパッケージは削除し、代わりに CSS の color-mix を使うようにしました。
 
-**Before**
+**変更前**
 
-We used JS to resolve the colors and then apply the transparency
+以前は JS で色を解決してから透明度を適用していました
 
 ```jsx
 defineStyle({
@@ -255,9 +227,9 @@ defineStyle({
 })
 ```
 
-**After**
+**変更後**
 
-We now use CSS color-mix
+現在は CSS の color-mix を使います
 
 ```jsx
 defineStyle({
@@ -268,10 +240,9 @@ defineStyle({
 
 ### forwardRef {/* #forwardref */}
 
-Due to the simplification of the `as` prop, we no longer provide a custom
-`forwardRef`. Prefer to use `forwardRef` from React directly.
+`as` prop を簡素化したため、独自の `forwardRef` は提供しなくなりました。React の `forwardRef` を直接使ってください。
 
-Before:
+変更前:
 
 ```tsx {3}
 import { Button as ChakraButton, forwardRef } from "@chakra-ui/react"
@@ -281,7 +252,7 @@ const Button = forwardRef<ButtonProps, "button">(function Button(props, ref) {
 })
 ```
 
-After:
+変更後:
 
 ```tsx {2, 4}
 import { Button as ChakraButton } from "@chakra-ui/react"
@@ -294,15 +265,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 )
 ```
 
-### Icons {/* #icons */}
+### アイコン {/* #icons */}
 
-Removed `@chakra-ui/icons` package. Use `react-icons` (Lucide icons recommended)
-or `lucide-react` instead. Install with `npm install react-icons`.
+`@chakra-ui/icons` パッケージは削除されました。代わりに `react-icons`（Lucide アイコンを推奨）または `lucide-react` を使ってください。インストールするには `npm install react-icons` を実行します。
 
-- **Icons without props** → use the react-icon directly
-- **Icons with Chakra style props** → wrap in `Icon` from `@chakra-ui/react`
+- **props のないアイコン** → react-icon を直接使います
+- **Chakra のスタイル props を持つアイコン** → `@chakra-ui/react` の `Icon` で囲みます
 
-Before:
+変更前:
 
 ```tsx
 import { AddIcon, CheckIcon } from "@chakra-ui/icons"
@@ -311,7 +281,7 @@ import { AddIcon, CheckIcon } from "@chakra-ui/icons"
 <CheckIcon boxSize={6} color="green.500" />
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Icon } from "@chakra-ui/react"
@@ -321,20 +291,13 @@ import { LuCheck, LuPlus } from "react-icons/lu"
 <Icon as={LuCheck} boxSize={6} color="green.500" />
 ```
 
-Common icon mappings: `AddIcon` → `LuPlus`, `CloseIcon` → `LuX`, `CheckIcon` →
-`LuCheck`, `EditIcon` → `LuPencil`, `DeleteIcon` → `LuTrash2`, `SearchIcon` →
-`LuSearch`, `ChevronDownIcon` → `LuChevronDown`, `ArrowForwardIcon` →
-`LuArrowRight`, `HamburgerIcon` → `LuMenu`, `WarningIcon` → `LuAlertTriangle`,
-`InfoIcon` → `LuInfo`, `ExternalLinkIcon` → `LuExternalLink`, `StarIcon` →
-`LuStar`
+よく使うアイコンの対応: `AddIcon` → `LuPlus`、`CloseIcon` → `LuX`、`CheckIcon` → `LuCheck`、`EditIcon` → `LuPencil`、`DeleteIcon` → `LuTrash2`、`SearchIcon` → `LuSearch`、`ChevronDownIcon` → `LuChevronDown`、`ArrowForwardIcon` → `LuArrowRight`、`HamburgerIcon` → `LuMenu`、`WarningIcon` → `LuAlertTriangle`、`InfoIcon` → `LuInfo`、`ExternalLinkIcon` → `LuExternalLink`、`StarIcon` → `LuStar`
 
-### Custom SVG Icons {/* #custom-svg-icons */}
+### カスタム SVG アイコン {/* #custom-svg-icons */}
 
-In v2, `<Icon>` rendered an `<svg>` wrapper and you passed SVG children (like
-`<path>`) directly. In v3, when using custom SVGs, use the `asChild` prop so the
-`Icon` merges its styles onto your `<svg>` element.
+v2 では、`<Icon>` が `<svg>` のラッパーをレンダリングし、SVG の子要素（`<path>` など）を直接渡していました。v3 でカスタム SVG を使う場合は、`asChild` prop を使って、`Icon` のスタイルを自分の `<svg>` 要素にマージします。
 
-Before:
+変更前:
 
 ```tsx
 import { Icon } from "@chakra-ui/react"
@@ -344,7 +307,7 @@ import { Icon } from "@chakra-ui/react"
 </Icon>
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Icon } from "@chakra-ui/react"
@@ -356,7 +319,7 @@ import { Icon } from "@chakra-ui/react"
 </Icon>
 ```
 
-Alternatively, use `createIcon` to define reusable custom icons:
+または、`createIcon` を使って再利用できるカスタムアイコンを定義します:
 
 ```tsx
 import { createIcon } from "@chakra-ui/react"
@@ -371,10 +334,9 @@ const TriangleIcon = createIcon({
 <TriangleIcon size="lg" color="red.500" />
 ```
 
-### Storybook Addon {/* #storybook-addon */}
+### Storybook アドオン {/* #storybook-addon */}
 
-We're removed the storybook addon in favor of using `@storybook/addon-themes`
-and `withThemeByClassName` helper.
+Storybook アドオンは削除し、代わりに `@storybook/addon-themes` と `withThemeByClassName` ヘルパーを使うようにしました。
 
 ```tsx
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react"
@@ -401,24 +363,22 @@ const preview: Preview = {
 export default preview
 ```
 
-### Removed Components {/* #removed-components */}
+### 削除されたコンポーネント {/* #removed-components */}
 
-- **StackItem**: You don't need this anymore. Use `Box` instead.
-- **FocusLock**: We no longer ship a focus lock component. Install and use
-  `react-focus-lock` directly.
+- **StackItem**: もう必要ありません。代わりに `Box` を使ってください。
+- **FocusLock**: フォーカスロックのコンポーネントは提供しなくなりました。`react-focus-lock` をインストールして直接使ってください。
 - **AlertDialog**
-  - Replace with the `Dialog` component and set `role=alertdialog`
-  - Set `leastDestructiveRef` prop to the `initialFocusEl` to the `Dialog.Root`
-    component
+  - `Dialog` コンポーネントに置き換え、`role=alertdialog` を設定します
+  - `leastDestructiveRef` prop を `Dialog.Root` コンポーネントの `initialFocusEl` に設定します
 
 ### CircularProgress {/* #circularprogress */}
 
-- Renamed to `ProgressCircle` and now uses compound components
-- `isIndeterminate` becomes `value={null}`
-- `thickness` prop becomes `--thickness` CSS variable
-- `color` prop becomes `stroke` prop on `ProgressCircle.Range`
+- `ProgressCircle` に名前が変わり、複合コンポーネントを使うようになりました
+- `isIndeterminate` は `value={null}` になります
+- `thickness` prop は CSS 変数 `--thickness` になります
+- `color` prop は `ProgressCircle.Range` の `stroke` prop になります
 
-Before:
+変更前:
 
 ```tsx
 <CircularProgress
@@ -429,7 +389,7 @@ Before:
 />
 ```
 
-After:
+変更後:
 
 ```tsx
 <ProgressCircle.Root value={75}>
@@ -440,7 +400,7 @@ After:
 </ProgressCircle.Root>
 ```
 
-For indeterminate progress:
+進捗が不確定の場合:
 
 ```tsx
 <ProgressCircle.Root value={null}>
@@ -453,10 +413,10 @@ For indeterminate progress:
 
 ### StackDivider {/* #stackdivider */}
 
-- No longer available as a separate component
-- Use explicit `Separator` components between stack items
+- 独立したコンポーネントとしては提供されなくなりました
+- スタックの項目の間に `Separator` コンポーネントを明示的に置いてください
 
-Before:
+変更前:
 
 ```tsx
 <VStack divider={<StackDivider borderColor="gray.200" />} spacing={4}>
@@ -466,7 +426,7 @@ Before:
 </VStack>
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Box, Separator, VStack } from "@chakra-ui/react"
@@ -480,11 +440,11 @@ import { Box, Separator, VStack } from "@chakra-ui/react"
 </VStack>
 ```
 
-## Prop Changes {/* #prop-changes */}
+## props の変更 {/* #prop-changes */}
 
-### Boolean Props {/* #boolean-props */}
+### 真偽値の props {/* #boolean-props */}
 
-Changed naming convention for boolean properties from `is<X>` to `<x>`
+真偽値のプロパティの命名規則を `is<X>` から `<x>` に変更しました
 
 - `isOpen` -> `open`
 - `defaultIsOpen` -> `defaultOpen`
@@ -492,28 +452,28 @@ Changed naming convention for boolean properties from `is<X>` to `<x>`
 - `isInvalid` -> `invalid`
 - `isRequired` -> `required`
 
-### ColorScheme Prop {/* #colorscheme-prop */}
+### ColorScheme prop {/* #colorscheme-prop */}
 
-The `colorScheme` prop has been changed to `colorPalette`
+`colorScheme` prop は `colorPalette` に変更されました
 
-**Before**
+**変更前**
 
-- You could only use `colorScheme` in a component's theme
-- `colorScheme` clashes with the native `colorScheme` prop in HTML elements
+- `colorScheme` はコンポーネントのテーマの中でしか使えませんでした
+- `colorScheme` が HTML 要素のネイティブの `colorScheme` prop と衝突していました
 
 ```tsx
 <Button colorScheme="blue">Click me</Button>
 ```
 
-**After**
+**変更後**
 
-- You can now use `colorPalette` anywhere
+- `colorPalette` をどこでも使えるようになりました
 
 ```tsx
 <Button colorPalette="blue">Click me</Button>
 ```
 
-Usage in any component, you can do something like:
+任意のコンポーネントで、次のように使えます:
 
 ```tsx
 <Box colorPalette="red">
@@ -522,12 +482,10 @@ Usage in any component, you can do something like:
 </Box>
 ```
 
-If you are using custom colors, you must define two things to make
-`colorPalette` work:
+カスタムカラーを使う場合、`colorPalette` を機能させるには次の 2 つを定義する必要があります:
 
-- **tokens**: For the 50-950 color palette
-- **semanticTokens**: For the `solid`, `contrast`, `fg`, `muted`, `subtle`,
-  `emphasized`, and `focusRing` color keys
+- **tokens**: 50 から 950 までのカラーパレット用
+- **semanticTokens**: `solid`、`contrast`、`fg`、`muted`、`subtle`、`emphasized`、`focusRing` のカラーキー用
 
 ```tsx title="theme.ts" /brand: {/ /tokens: {/ /semanticTokens: {/
 import { createSystem, defaultConfig } from "@chakra-ui/react"
@@ -563,35 +521,31 @@ export const system = createSystem(defaultConfig, {
 })
 ```
 
-> Read more about it [here](/guides/theming-custom-colors).
+> 詳しくは[こちら](/guides/theming-custom-colors)を参照してください。
 
-### Gradient Props {/* #gradient-props */}
+### グラデーションの props {/* #gradient-props */}
 
-Gradient style prop simplified to `gradient` and `gradientFrom` and `gradientTo`
-props. This reduces the runtime performance cost of parsing the gradient string,
-and allows for better type inference.
+グラデーションのスタイル prop は、`gradient`、`gradientFrom`、`gradientTo` の props に簡素化されました。これにより、グラデーション文字列を解析する実行時のパフォーマンスコストが減り、型推論もよくなります。
 
-**Before**
+**変更前**
 
 ```tsx
 <Box bgGradient="linear(to-r, red.200, pink.500)" />
 ```
 
-**After**
+**変更後**
 
 ```tsx
 <Box bgGradient="to-r" gradientFrom="red.200" gradientTo="pink.500" />
 ```
 
-### Color Palette {/* #color-palette */}
+### カラーパレット {/* #color-palette */}
 
-- Default color palette is now `gray` for all components but you can configure
-  this in your theme.
+- すべてのコンポーネントのデフォルトのカラーパレットが `gray` になりました。ただし、テーマで設定することもできます。
 
-- Default theme color palette size has been increased to 11 shades to allow more
-  color variations.
+- より多くの色のバリエーションを使えるように、デフォルトのテーマのカラーパレットのサイズを 11 段階に増やしました。
 
-  **Before**
+  **変更前**
 
   ```tsx
   const colors = {
@@ -611,7 +565,7 @@ and allows for better type inference.
   }
   ```
 
-  **After**
+  **変更後**
 
   ```tsx
   const colors = {
@@ -632,9 +586,9 @@ and allows for better type inference.
   }
   ```
 
-### Style Props {/* #style-props */}
+### スタイル props {/* #style-props */}
 
-Changed the naming convention for some style props
+一部のスタイル props の命名規則を変更しました
 
 - `noOfLines` -> `lineClamp`
 - `truncated` -> `truncate`
@@ -643,7 +597,7 @@ Changed the naming convention for some style props
 - `_mediaDark` -> `_osDark`
 - `_mediaLight` -> `_osLight`
 
-**Examples:**
+**例:**
 
 ```tsx
 // Before
@@ -665,16 +619,15 @@ Changed the naming convention for some style props
 </Text>
 ```
 
-We removed the `apply` prop in favor of `textStyle` or `layerStyles`
+`apply` prop は削除し、代わりに `textStyle` または `layerStyles` を使うようにしました
 
-### Nested Styles {/* #nested-styles */}
+### ネストしたスタイル {/* #nested-styles */}
 
-We have changed the way you write nested styles in Chakra UI components.
+Chakra UI のコンポーネントでネストしたスタイルを書く方法を変更しました。
 
-**Before**
+**変更前**
 
-Write nested styles using the `sx` or `__css` prop, and you sometimes don't get
-auto-completion for nested styles.
+ネストしたスタイルは `sx` または `__css` prop で書いていましたが、ネストしたスタイルで自動補完が効かないことがありました。
 
 ```tsx
 <Box
@@ -684,10 +637,9 @@ auto-completion for nested styles.
 />
 ```
 
-**After**
+**変更後**
 
-Write nested styles using the `css` prop. All nested selectors **require** the
-use of the ampersand `&` prefix
+ネストしたスタイルは `css` prop で書きます。ネストしたセレクターには、すべてアンパサンド `&` のプレフィックスが **必須** です
 
 ```tsx
 <Box
@@ -697,24 +649,20 @@ use of the ampersand `&` prefix
 />
 ```
 
-This was done for two reasons:
+これには 2 つの理由があります:
 
-- **Faster style processing:** Before we had to check if a style key is a style
-  prop or a selector which is quite expensive overall.
-- **Better typings:** This makes it easier to type nested style props are
-  strongly typed
+- **スタイル処理の高速化:** 以前は、スタイルのキーがスタイル prop なのかセレクターなのかを確認する必要があり、全体として非常にコストがかかっていました。
+- **型付けの改善:** ネストしたスタイル props に強い型を付けやすくなりました
 
-## Component Changes {/* #component-changes */}
+## コンポーネントの変更 {/* #component-changes */}
 
 ### ChakraProvider {/* #chakraprovider */}
 
-- Removed `theme` prop in favor of passing the `system` prop instead. Import the
-  `defaultSystem` module instead of `theme`
+- `theme` prop を削除し、代わりに `system` prop を渡すようにしました。`theme` の代わりに `defaultSystem` モジュールをインポートしてください
 
-- Removed `resetCss` prop in favor of passing `preflight: false` to the
-  `createSystem` function
+- `resetCss` prop を削除し、代わりに `createSystem` 関数に `preflight: false` を渡すようにしました
 
-Before
+変更前
 
 ```tsx
 <ChakraProvider resetCss={false}>
@@ -722,7 +670,7 @@ Before
 </ChakraProvider>
 ```
 
-After
+変更後
 
 ```tsx
 const system = createSystem(defaultConfig, { preflight: false })
@@ -732,28 +680,26 @@ const system = createSystem(defaultConfig, { preflight: false })
 </Provider>
 ```
 
-- Removed support for configuring toast options. Pass it to the `createToaster`
-  function in `components/ui/toaster.tsx` file instead.
+- トーストのオプションを設定する機能を削除しました。代わりに、`components/ui/toaster.tsx` ファイルの `createToaster` 関数に渡してください。
 
 ### Modal {/* #modal */}
 
-Renamed to `Dialog` and uses compound components with an explicit
-`Dialog.Positioner` and `Portal` wrapper.
+`Dialog` に名前が変わり、明示的な `Dialog.Positioner` と `Portal` のラッパーを伴う複合コンポーネントを使うようになりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Modal` → `Dialog.Root`
 - `ModalOverlay` → `Dialog.Backdrop`
-- `ModalContent` → `Dialog.Content` (wrap in `Dialog.Positioner`)
+- `ModalContent` → `Dialog.Content`（`Dialog.Positioner` で囲みます）
 - `ModalHeader` → `Dialog.Header`
 - `ModalBody` → `Dialog.Body`
 - `ModalFooter` → `Dialog.Footer`
 - `ModalCloseButton` → `Dialog.CloseTrigger`
 
-**Prop Changes:**
+**props の変更:**
 
 - `isOpen` → `open`
-- `onClose` → `onOpenChange` (receives `{ open }`)
+- `onClose` → `onOpenChange`（`{ open }` を受け取ります）
 - `isCentered` → `placement="center"`
 - `closeOnOverlayClick` → `closeOnInteractOutside`
 - `closeOnEsc` → `closeOnEscape`
@@ -764,40 +710,38 @@ Renamed to `Dialog` and uses compound components with an explicit
 - `initialFocusRef` → `initialFocusEl={() => ref.current}`
 - `finalFocusRef` → `finalFocusEl={() => ref.current}`
 
-**Size Mapping:** Sizes `2xl` through `6xl` are mapped to `xl` in v3.
+**サイズの対応:** サイズ `2xl` から `6xl` は、v3 では `xl` に対応付けられます。
 
-**Removed Props:** `allowPinchZoom`, `lockFocusAcrossFrames`,
-`preserveScrollBarGap`, `returnFocusOnClose`, `useInert`, `portalProps`
+**削除された props:** `allowPinchZoom`、`lockFocusAcrossFrames`、`preserveScrollBarGap`、`returnFocusOnClose`、`useInert`、`portalProps`
 
 ### Avatar {/* #avatar */}
 
-Now uses a declarative composition pattern with separate `Avatar.Image` and
-`Avatar.Fallback` parts.
+個別の `Avatar.Image` と `Avatar.Fallback` パーツを使う、宣言的なコンポジションパターンを使うようになりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Avatar` → `Avatar.Root`
-- `AvatarBadge` → removed (use `Float` + `Circle` instead)
-- `AvatarGroup` → `AvatarGroup` (unchanged, but `max` prop removed)
+- `AvatarBadge` → 削除（代わりに `Float` + `Circle` を使います）
+- `AvatarGroup` → `AvatarGroup`（変更なし。ただし `max` prop は削除）
 
-**Props moved to `Avatar.Image`:**
+**`Avatar.Image` に移動した props:**
 
 - `src`, `srcSet`, `sizes`, `loading`, `referrerPolicy`, `crossOrigin`
 
-**Props moved to `Avatar.Fallback`:**
+**`Avatar.Fallback` に移動した props:**
 
-- `name` — generates initials automatically
-- `icon` — render as children instead
+- `name` — イニシャルを自動的に生成します
+- `icon` — 代わりに children としてレンダリングします
 - `iconLabel` → `aria-label`
 
-**Props removed:**
+**削除された props:**
 
-- `ignoreFallback` — no longer needed
-- `showBorder` — use `border` and `borderColor` style props instead
-- `AvatarGroup` `max` — removed, handle in userland
-- `AvatarGroup` `spacing` → `spaceX`
+- `ignoreFallback` — 不要になりました
+- `showBorder` — 代わりに `border` と `borderColor` のスタイル props を使います
+- `AvatarGroup` の `max` — 削除されました。ユーザー側のコードで対応してください
+- `AvatarGroup` の `spacing` → `spaceX`
 
-Before:
+変更前:
 
 ```tsx
 import { Avatar, AvatarBadge, AvatarGroup } from "@chakra-ui/react"
@@ -815,7 +759,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Avatar, AvatarGroup, Circle, Float } from "@chakra-ui/react"
@@ -850,27 +794,25 @@ const Demo = () => (
 
 ### Breadcrumb {/* #breadcrumb */}
 
-Now uses compound components with explicit separators between items and a
-required `Breadcrumb.List` wrapper.
+項目の間に明示的なセパレーターを置き、`Breadcrumb.List` ラッパーを必須とする複合コンポーネントを使うようになりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Breadcrumb` → `Breadcrumb.Root`
 - `BreadcrumbItem` → `Breadcrumb.Item`
 - `BreadcrumbLink` → `Breadcrumb.Link`
-- `BreadcrumbLink` with `isCurrentPage` → `Breadcrumb.CurrentLink`
+- `isCurrentPage` を指定した `BreadcrumbLink` → `Breadcrumb.CurrentLink`
 - `BreadcrumbSeparator` → `Breadcrumb.Separator`
 
-**Prop Changes:**
+**props の変更:**
 
-- `separator` prop → removed, use explicit `<Breadcrumb.Separator />` between
-  items
-- `spacing` → `gap` (moved to `Breadcrumb.List`)
-- `isCurrentPage` on `BreadcrumbItem` → use `Breadcrumb.CurrentLink` instead
-- `isLastChild` → removed (not needed with explicit separators)
-- `listProps` → spread directly on `Breadcrumb.List`
+- `separator` prop → 削除。代わりに項目の間に明示的に `<Breadcrumb.Separator />` を置きます
+- `spacing` → `gap`（`Breadcrumb.List` に移動）
+- `BreadcrumbItem` の `isCurrentPage` → 代わりに `Breadcrumb.CurrentLink` を使います
+- `isLastChild` → 削除（明示的なセパレーターでは不要）
+- `listProps` → `Breadcrumb.List` に直接スプレッドします
 
-Before:
+変更前:
 
 ```tsx
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from "@chakra-ui/react"
@@ -887,7 +829,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Breadcrumb } from "@chakra-ui/react"
@@ -909,24 +851,23 @@ const Demo = () => (
 
 ### Portal {/* #portal */}
 
-- Remove `appendToParentPortal` prop in favor of using the `containerRef`
-- Remove `PortalManager` component
+- `appendToParentPortal` prop を削除し、代わりに `containerRef` を使うようにしました
+- `PortalManager` コンポーネントを削除しました
 
 ### Progress {/* #progress */}
 
-- Now uses compound components with `Progress.Root`, `Progress.Track`, and
-  `Progress.Range`
-- `hasStripe` prop renamed to `striped`
-- `isAnimated` prop renamed to `animated`
-- `colorScheme` prop renamed to `colorPalette`
+- `Progress.Root`、`Progress.Track`、`Progress.Range` を使う複合コンポーネントになりました
+- `hasStripe` prop は `striped` に名前が変わりました
+- `isAnimated` prop は `animated` に名前が変わりました
+- `colorScheme` prop は `colorPalette` に名前が変わりました
 
-Before:
+変更前:
 
 ```tsx
 <Progress hasStripe isAnimated value={75} colorScheme="blue" />
 ```
 
-After:
+変更後:
 
 ```tsx
 <Progress.Root striped animated value={75} colorPalette="blue">
@@ -938,14 +879,14 @@ After:
 
 ### Stack {/* #stack */}
 
-- Changed `spacing` to `gap`
-- Removed `StackItem` in favor of using the `Box` component directly
+- `spacing` を `gap` に変更しました
+- `StackItem` を削除し、代わりに `Box` コンポーネントを直接使うようにしました
 
 ### Select {/* #select */}
 
-Now called `NativeSelect` and exposes all parts now.
+`NativeSelect` という名前になり、すべてのパーツを公開するようになりました。
 
-Before:
+変更前:
 
 ```tsx
 <Select placeholder="Select option">
@@ -955,7 +896,7 @@ Before:
 </Select>
 ```
 
-After:
+変更後:
 
 ```tsx
 <NativeSelect.Root size="sm" width="240px">
@@ -968,15 +909,15 @@ After:
 </NativeSelect.Root>
 ```
 
-Changing the icon
+アイコンを変更する場合
 
-Before:
+変更前:
 
 ```tsx
 <Select icon={<MdArrowDropDown />} placeholder="Woohoo! A new icon" />
 ```
 
-After:
+変更後:
 
 ```tsx
 <NativeSelect.Indicator>
@@ -986,12 +927,11 @@ After:
 
 ### Collapse {/* #collapse */}
 
-- Rename `Collapse` to `Collapsible` namespace
-- Rename `in` to `open`
-- `animateOpacity` has been removed, use keyframes animations `expand-height`
-  and `collapse-height` instead
+- `Collapse` を `Collapsible` 名前空間に名前変更します
+- `in` を `open` に名前変更します
+- `animateOpacity` は削除されました。代わりにキーフレームアニメーション `expand-height` と `collapse-height` を使います
 
-Before
+変更前
 
 ```tsx
 <Collapse in={isOpen} animateOpacity>
@@ -999,7 +939,7 @@ Before
 </Collapse>
 ```
 
-After
+変更後
 
 ```tsx
 <Collapsible.Root open={isOpen}>
@@ -1009,16 +949,15 @@ After
 
 ### Image {/* #image */}
 
-Now renders a native `img` without built-in fallback logic. `Img` has been
-consolidated into `Image`.
+組み込みのフォールバック処理を持たない、ネイティブの `img` をレンダリングするようになりました。`Img` は `Image` に統合されました。
 
 - `Img` → `Image`
 - `fit` → `objectFit`
 - `align` → `objectPosition`
-- `fallbackSrc`, `fallback`, `ignoreFallback`, `fallbackStrategy` → removed
-- `useImage` hook → removed
+- `fallbackSrc`、`fallback`、`ignoreFallback`、`fallbackStrategy` → 削除
+- `useImage` フック → 削除
 
-Before:
+変更前:
 
 ```tsx
 import { Img } from "@chakra-ui/react"
@@ -1033,7 +972,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Image } from "@chakra-ui/react"
@@ -1043,28 +982,27 @@ const Demo = () => (
 )
 ```
 
-> For fallback behavior, use the native `onError` event to swap the `src`.
+> フォールバックの動作が必要な場合は、ネイティブの `onError` イベントを使って `src` を切り替えます。
 
 ### PinInput {/* #pininput */}
 
-Now uses compound components. Each input requires an `index` prop and must be
-wrapped in `PinInput.Control`.
+複合コンポーネントを使うようになりました。各入力には `index` prop が必要で、`PinInput.Control` で囲む必要があります。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `PinInput` → `PinInput.Root`
-- `PinInputField` → `PinInput.Input` (requires `index` prop)
+- `PinInputField` → `PinInput.Input`（`index` prop が必要）
 
-**Prop Changes:**
+**props の変更:**
 
-- `value` / `defaultValue` → now `string[]` instead of `string`
-- `onChange` → `onValueChange` (receives `{ value, valueAsString }`)
-- `onComplete` → `onValueComplete` (receives `{ value, valueAsString }`)
+- `value` / `defaultValue` → `string` ではなく `string[]` になりました
+- `onChange` → `onValueChange`（`{ value, valueAsString }` を受け取ります）
+- `onComplete` → `onValueComplete`（`{ value, valueAsString }` を受け取ります）
 - `isDisabled` → `disabled`
 - `isInvalid` → `invalid`
-- `manageFocus` → removed
+- `manageFocus` → 削除
 
-Before:
+変更前:
 
 ```tsx
 import { PinInput, PinInputField } from "@chakra-ui/react"
@@ -1078,7 +1016,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { PinInput } from "@chakra-ui/react"
@@ -1101,14 +1039,13 @@ const Demo = () => (
 
 ### Popover {/* #popover */}
 
-Now uses compound components with an explicit `Popover.Positioner` wrapper
-around content. `PopoverTrigger` now requires `asChild`.
+コンテンツを囲む明示的な `Popover.Positioner` ラッパーを伴う複合コンポーネントを使うようになりました。`PopoverTrigger` には `asChild` が必要になりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Popover` → `Popover.Root`
-- `PopoverTrigger` → `Popover.Trigger` (add `asChild`)
-- `PopoverContent` → `Popover.Content` (wrap in `Popover.Positioner`)
+- `PopoverTrigger` → `Popover.Trigger`（`asChild` を追加）
+- `PopoverContent` → `Popover.Content`（`Popover.Positioner` で囲みます）
 - `PopoverHeader` → `Popover.Title`
 - `PopoverBody` → `Popover.Body`
 - `PopoverFooter` → `Popover.Footer`
@@ -1116,25 +1053,23 @@ around content. `PopoverTrigger` now requires `asChild`.
 - `PopoverCloseButton` → `Popover.CloseTrigger`
 - `PopoverAnchor` → `Popover.Anchor`
 
-**Prop Changes:**
+**props の変更:**
 
 - `isOpen` → `open`
 - `defaultIsOpen` → `defaultOpen`
-- `onClose` / `onOpen` → `onOpenChange` (receives `{ open }`)
+- `onClose` / `onOpen` → `onOpenChange`（`{ open }` を受け取ります）
 - `closeOnBlur` → `closeOnInteractOutside`
 - `closeOnEsc` → `closeOnEscape`
 - `isLazy` → `lazyMount`
 - `lazyBehavior="unmount"` → `unmountOnExit`
 - `initialFocusRef` → `initialFocusEl={() => ref.current}`
-- `trigger="hover"` → use `HoverCard` component instead
-- Positioning props (`placement`, `gutter`, `flip`, `offset`, `matchWidth`,
-  `strategy`) → grouped into `positioning` object
+- `trigger="hover"` → 代わりに `HoverCard` コンポーネントを使います
+- 位置指定の props（`placement`、`gutter`、`flip`、`offset`、`matchWidth`、`strategy`） → `positioning` オブジェクトにまとめられました
 - `matchWidth` → `positioning.sameWidth`
 
-**Removed Props:** `computePositionOnMount`, `returnFocusOnClose`,
-`arrowShadowColor`, `modifiers`
+**削除された props:** `computePositionOnMount`、`returnFocusOnClose`、`arrowShadowColor`、`modifiers`
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1162,7 +1097,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Popover } from "@chakra-ui/react"
@@ -1188,11 +1123,11 @@ const Demo = () => (
 )
 ```
 
-**Hover Trigger → HoverCard:**
+**ホバートリガー → HoverCard:**
 
-If you used `trigger="hover"`, migrate to the `HoverCard` component:
+`trigger="hover"` を使っていた場合は、`HoverCard` コンポーネントに移行します:
 
-Before:
+変更前:
 
 ```tsx
 <Popover trigger="hover" openDelay={500}>
@@ -1205,7 +1140,7 @@ Before:
 </Popover>
 ```
 
-After:
+変更後:
 
 ```tsx
 import { HoverCard } from "@chakra-ui/react"
@@ -1227,7 +1162,7 @@ const Demo = () => (
 
 ### NumberInput {/* #numberinput */}
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `NumberInput` → `NumberInput.Root`
 - `NumberInputField` → `NumberInput.Input`
@@ -1235,20 +1170,19 @@ const Demo = () => (
 - `NumberIncrementStepper` → `NumberInput.IncrementTrigger`
 - `NumberDecrementStepper` → `NumberInput.DecrementTrigger`
 
-**Prop Changes:**
+**props の変更:**
 
 - `isDisabled` → `disabled`
 - `isInvalid` → `invalid`
 - `isReadOnly` → `readOnly`
 - `isRequired` → `required`
-- `onChange` → `onValueChange` (receives `{ value, valueAsNumber }`)
+- `onChange` → `onValueChange`（`{ value, valueAsNumber }` を受け取ります）
 - `onInvalid` → `onValueInvalid`
-- `keepWithinRange` → `allowOverflow` (inverted: `false` → `true`)
-- `focusBorderColor` / `errorBorderColor` → use `--focus-color` /
-  `--error-color` CSS variables
-- `parse` and `format` → removed, use `formatOptions` instead
+- `keepWithinRange` → `allowOverflow`（反転: `false` → `true`）
+- `focusBorderColor` / `errorBorderColor` → CSS 変数 `--focus-color` / `--error-color` を使います
+- `parse` と `format` → 削除。代わりに `formatOptions` を使います
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1274,7 +1208,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { NumberInput } from "@chakra-ui/react"
@@ -1292,15 +1226,14 @@ const Demo = () => (
 
 ### Divider {/* #divider */}
 
-Renamed to `Separator` to better align with semantic HTML and ARIA standards.
-The component now uses a `div` element for better layout control.
+セマンティックな HTML と ARIA の標準に合わせるため、`Separator` に名前が変わりました。レイアウトを制御しやすくするため、コンポーネントは `div` 要素を使うようになりました。
 
 - `Divider` → `Separator`
-- Relies on `borderTopWidth` and `borderInlineStartWidth` for styling
-- To change thickness, set the `--divider-border-width` CSS variable
-- All props (`orientation`, `variant`, styling) remain the same
+- スタイルは `borderTopWidth` と `borderInlineStartWidth` で指定します
+- 太さを変えるには、CSS 変数 `--divider-border-width` を設定します
+- すべての props（`orientation`、`variant`、スタイル）は変わりません
 
-Before:
+変更前:
 
 ```tsx
 import { Divider } from "@chakra-ui/react"
@@ -1313,7 +1246,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Separator } from "@chakra-ui/react"
@@ -1328,20 +1261,18 @@ const Demo = () => (
 
 ### Card {/* #card */}
 
-Now uses compound components with dot notation. The migration is straightforward
-— only component names change, all props remain the same.
+ドット記法の複合コンポーネントを使うようになりました。移行は簡単で、変わるのはコンポーネント名だけです。props はすべてそのままです。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Card` → `Card.Root`
 - `CardHeader` → `Card.Header`
 - `CardBody` → `Card.Body`
 - `CardFooter` → `Card.Footer`
 
-v3 also introduces `Card.Title` and `Card.Description` as new semantic
-components for better structure.
+v3 では、構造をわかりやすくするための新しいセマンティックなコンポーネントとして、`Card.Title` と `Card.Description` も追加されました。
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1374,7 +1305,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Button, Card, Heading, Text } from "@chakra-ui/react"
@@ -1401,16 +1332,15 @@ const Demo = () => (
 
 ### Input, Select, Textarea {/* #input-select-textarea */}
 
-- Removed `invalid` prop in favor of wrapping the component in a `Field`
-  component. This allows for adding a label, error text and asterisk easily.
+- `invalid` prop を削除し、代わりにコンポーネントを `Field` コンポーネントで囲むようにしました。これにより、ラベル、エラーテキスト、アスタリスクを簡単に追加できます。
 
-Before
+変更前
 
 ```tsx
 <Input invalid />
 ```
 
-After
+変更後
 
 ```tsx
 <Field.Root invalid>
@@ -1422,16 +1352,15 @@ After
 
 ### Link {/* #link */}
 
-- Removed `isExternal` prop in favor of explicitly setting the `target` and
-  `rel` props
+- `isExternal` prop を削除し、代わりに `target` と `rel` props を明示的に設定するようにしました
 
-Before
+変更前
 
 ```tsx
 <Link isExternal>Click me</Link>
 ```
 
-After
+変更後
 
 ```tsx
 <Link target="_blank" rel="noopener noreferrer">
@@ -1441,11 +1370,9 @@ After
 
 ### List {/* #list */}
 
-Now uses compound components with dot notation. `OrderedList` and
-`UnorderedList` are no longer separate components — use `List.Root` with the
-`as` prop instead.
+ドット記法の複合コンポーネントを使うようになりました。`OrderedList` と `UnorderedList` は独立したコンポーネントではなくなりました。代わりに `List.Root` で `as` prop を使います。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `List` → `List.Root`
 - `OrderedList` → `List.Root as="ol"`
@@ -1453,13 +1380,13 @@ Now uses compound components with dot notation. `OrderedList` and
 - `ListItem` → `List.Item`
 - `ListIcon` → `List.Indicator`
 
-**Prop Changes:**
+**props の変更:**
 
 - `spacing` → `gap`
 - `styleType` → `listStyleType`
 - `stylePosition` → `listStylePosition`
 
-Before:
+変更前:
 
 ```tsx
 import { ListIcon, ListItem, UnorderedList } from "@chakra-ui/react"
@@ -1479,7 +1406,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { List } from "@chakra-ui/react"
@@ -1499,9 +1426,9 @@ const Demo = () => (
 )
 ```
 
-For ordered lists:
+番号付きリストの場合:
 
-Before:
+変更前:
 
 ```tsx
 import { ListItem, OrderedList } from "@chakra-ui/react"
@@ -1514,7 +1441,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { List } from "@chakra-ui/react"
@@ -1529,18 +1456,18 @@ const Demo = () => (
 
 ### Button {/* #button */}
 
-**Prop Changes:**
+**props の変更:**
 
-- `isActive` → `data-active` attribute
+- `isActive` → `data-active` 属性
 - `isDisabled` → `disabled`
 - `isLoading` → `loading`
 - `colorScheme` → `colorPalette`
-- `leftIcon` / `rightIcon` → render icons as children directly
+- `leftIcon` / `rightIcon` → アイコンを children として直接レンダリングします
 - `iconSpacing` → `gap`
-- `variant="unstyled"` → `unstyled` boolean prop
+- `variant="unstyled"` → 真偽値の `unstyled` prop
 - `variant="link"` → `variant="plain"`
 
-Before:
+変更前:
 
 ```tsx
 <Button colorScheme="blue" isLoading leftIcon={<Download />} iconSpacing={2}>
@@ -1548,7 +1475,7 @@ Before:
 </Button>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Button colorPalette="blue" loading gap={2}>
@@ -1557,24 +1484,24 @@ After:
 </Button>
 ```
 
-**ButtonGroup Changes:**
+**ButtonGroup の変更:**
 
 - `isAttached` → `attached`
-- `isDisabled` → removed (propagate `disabled` to each child instead)
+- `isDisabled` → 削除（代わりに各子要素に `disabled` を渡します）
 
 ### IconButton {/* #iconbutton */}
 
-- `icon` → render as `children` directly
+- `icon` → `children` として直接レンダリングします
 - `isRound` → `borderRadius="full"`
 - `isDisabled` → `disabled`
 
-Before:
+変更前:
 
 ```tsx
 <IconButton icon={<SearchIcon />} isRounded isDisabled aria-label="Search" />
 ```
 
-After:
+変更後:
 
 ```tsx
 <IconButton borderRadius="full" disabled aria-label="Search">
@@ -1584,16 +1511,16 @@ After:
 
 ### Spinner {/* #spinner */}
 
-- Change the `thickness` prop to `borderWidth`
-- Change the `speed` prop to `animationDuration`
+- `thickness` prop を `borderWidth` に変更します
+- `speed` prop を `animationDuration` に変更します
 
-Before
+変更前
 
 ```tsx
 <Spinner thickness="2px" speed="0.5s" />
 ```
 
-After
+変更後
 
 ```tsx
 <Spinner borderWidth="2px" animationDuration="0.5s" />
@@ -1601,13 +1528,12 @@ After
 
 ### Dialog, Drawer {/* #dialog-drawer */}
 
-Both `Modal` and `Drawer` now use compound components with an explicit
-`Positioner` and `Portal` wrapper.
+`Modal` と `Drawer` はどちらも、明示的な `Positioner` と `Portal` のラッパーを伴う複合コンポーネントを使うようになりました。
 
-**Prop Changes (shared by Dialog and Drawer):**
+**props の変更（Dialog と Drawer で共通）:**
 
 - `isOpen` → `open`
-- `onClose` → `onOpenChange` (receives `{ open }`)
+- `onClose` → `onOpenChange`（`{ open }` を受け取ります）
 - `blockScrollOnMount` → `preventScroll`
 - `closeOnEsc` → `closeOnEscape`
 - `closeOnOverlayClick` → `closeOnInteractOutside`
@@ -1616,23 +1542,22 @@ Both `Modal` and `Drawer` now use compound components with an explicit
 - `onCloseComplete` → `onExitComplete`
 - `initialFocusRef` → `initialFocusEl={() => ref.current}`
 - `finalFocusRef` → `finalFocusEl={() => ref.current}`
-- `isCentered` → `placement="center"` (Dialog only)
-- Sizes `2xl`–`6xl` → mapped to `xl`
+- `isCentered` → `placement="center"`（Dialog のみ）
+- サイズ `2xl`–`6xl` → `xl` に対応付け
 
-**Drawer-specific Changes:**
+**Drawer 固有の変更:**
 
-- `placement="left"` → `placement="start"` (RTL-aware)
-- `placement="right"` → `placement="end"` (RTL-aware)
-- `isFullHeight` → add `height="100%"` to `Drawer.Content`
+- `placement="left"` → `placement="start"`（RTL 対応）
+- `placement="right"` → `placement="end"`（RTL 対応）
+- `isFullHeight` → `Drawer.Content` に `height="100%"` を追加します
 - `DrawerOverlay` → `Drawer.Backdrop`
 - `DrawerContent` → `Drawer.Positioner` + `Drawer.Content`
 
-**Removed Props:** `allowPinchZoom`, `lockFocusAcrossFrames`,
-`preserveScrollBarGap`, `returnFocusOnClose`, `useInert`, `portalProps`
+**削除された props:** `allowPinchZoom`、`lockFocusAcrossFrames`、`preserveScrollBarGap`、`returnFocusOnClose`、`useInert`、`portalProps`
 
-**Dialog Example:**
+**Dialog の例:**
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1660,7 +1585,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Dialog, Portal } from "@chakra-ui/react"
@@ -1689,9 +1614,9 @@ const Demo = () => (
 )
 ```
 
-**Drawer Example:**
+**Drawer の例:**
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1719,7 +1644,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Drawer, Portal } from "@chakra-ui/react"
@@ -1749,10 +1674,9 @@ const Demo = () => (
 
 ### Editable {/* #editable */}
 
-Now uses compound components with dot notation. Custom controls use declarative
-trigger components instead of the `useEditableControls` prop-getter pattern.
+ドット記法の複合コンポーネントを使うようになりました。カスタムコントロールは、`useEditableControls` の prop-getter パターンではなく、宣言的なトリガーコンポーネントを使います。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Editable` → `Editable.Root`
 - `EditablePreview` → `Editable.Preview`
@@ -1760,20 +1684,19 @@ trigger components instead of the `useEditableControls` prop-getter pattern.
 - `EditableTextarea` → `Editable.Textarea`
 - `useEditableControls` → `useEditableContext`
 
-**Prop Changes:**
+**props の変更:**
 
 - `isDisabled` → `disabled`
-- `onChange` → `onValueChange` (receives `{ value }` object)
+- `onChange` → `onValueChange`（`{ value }` オブジェクトを受け取ります）
 - `onSubmit` → `onValueCommit`
 - `onCancel` → `onValueRevert`
 - `startWithEditView` → `defaultEdit`
 - `selectAllOnFocus` → `selectOnFocus`
 - `submitOnBlur={false}` → `submitMode="enter"`
-- `finalFocusRef` → `finalFocusEl` (function returning element)
-- `isPreviewFocusable={false}` → add `tabIndex={undefined}` to
-  `Editable.Preview`
+- `finalFocusRef` → `finalFocusEl`（要素を返す関数）
+- `isPreviewFocusable={false}` → `Editable.Preview` に `tabIndex={undefined}` を追加します
 
-Before:
+変更前:
 
 ```tsx
 import { Editable, EditableInput, EditablePreview } from "@chakra-ui/react"
@@ -1793,7 +1716,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Editable } from "@chakra-ui/react"
@@ -1813,12 +1736,11 @@ const Demo = () => (
 )
 ```
 
-**Custom Controls:**
+**カスタムコントロール:**
 
-The `useEditableControls` prop-getter pattern is replaced by declarative trigger
-components.
+`useEditableControls` の prop-getter パターンは、宣言的なトリガーコンポーネントに置き換えられました。
 
-Before:
+変更前:
 
 ```tsx
 function EditableControls() {
@@ -1833,7 +1755,7 @@ function EditableControls() {
 }
 ```
 
-After:
+変更後:
 
 ```tsx
 <Editable.Control>
@@ -1857,32 +1779,30 @@ After:
 
 ### FormControl {/* #formcontrol */}
 
-Replaced by `Field` for standard form controls and `Fieldset` for grouped
-controls (radio groups, checkbox groups). The `as='fieldset'` pattern is
-replaced with a dedicated `Fieldset` component.
+標準のフォームコントロールには `Field`、グループ化したコントロール（ラジオグループ、チェックボックスグループ）には `Fieldset` を使うように置き換えられました。`as='fieldset'` のパターンは、専用の `Fieldset` コンポーネントに置き換えられました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `FormControl` → `Field.Root`
 - `FormLabel` → `Field.Label`
 - `FormHelperText` → `Field.HelperText`
 - `FormErrorMessage` → `Field.ErrorText`
 
-For fieldset usage:
+fieldset として使う場合:
 
 - `FormControl as='fieldset'` → `Fieldset.Root`
 - `FormLabel as='legend'` → `Fieldset.Legend`
 - `FormHelperText` → `Fieldset.HelperText`
 - `FormErrorMessage` → `Fieldset.ErrorText`
 
-**Prop Changes:**
+**props の変更:**
 
 - `isInvalid` → `invalid`
 - `isRequired` → `required`
 - `isDisabled` → `disabled`
 - `isReadOnly` → `readOnly`
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -1901,7 +1821,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Field } from "@chakra-ui/react"
@@ -1915,12 +1835,11 @@ const Demo = () => (
 )
 ```
 
-> `Field.ErrorText` only renders when `invalid` is `true`, so no conditional
-> logic is needed.
+> `Field.ErrorText` は `invalid` が `true` のときだけレンダリングされるので、条件分岐のロジックは不要です。
 
-**Fieldset Usage:**
+**Fieldset の使い方:**
 
-Before:
+変更前:
 
 ```tsx
 import { FormControl, FormHelperText, FormLabel } from "@chakra-ui/react"
@@ -1933,7 +1852,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Fieldset } from "@chakra-ui/react"
@@ -1948,9 +1867,9 @@ const Demo = () => (
 
 ### Collapse {/* #collapse-1 */}
 
-Replace with the `Collapsible` component.
+`Collapsible` コンポーネントに置き換えます。
 
-Before:
+変更前:
 
 ```tsx
 <Collapse in={isOpen} animateOpacity>
@@ -1958,7 +1877,7 @@ Before:
 </Collapse>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Collapsible.Root open={isOpen}>
@@ -1968,28 +1887,23 @@ After:
 
 ### Fade, ScaleFade, Slide, SlideFade {/* #fade-scalefade-slide-slidefade */}
 
-All transition components have been replaced by a unified `Presence` component
-that uses CSS-based animations instead of JavaScript-based transitions.
+すべてのトランジションコンポーネントは、JavaScript ベースのトランジションではなく CSS ベースのアニメーションを使う、統一された `Presence` コンポーネントに置き換えられました。
 
-**Component Mapping:**
+**コンポーネントの対応:**
 
-- `Fade` → `Presence` with
-  `animationName={{ _open: "fade-in", _closed: "fade-out" }}`
-- `ScaleFade` → `Presence` with
-  `animationStyle={{ _open: "scale-fade-in", _closed: "scale-fade-out" }}`
-- `SlideFade` → `Presence` with
-  `animationName={{ _open: "slide-from-bottom, fade-in", _closed: "slide-to-bottom, fade-out" }}`
-- `Slide` → `Presence` with direction-specific positioning and animation
+- `Fade` → `animationName={{ _open: "fade-in", _closed: "fade-out" }}` を指定した `Presence`
+- `ScaleFade` → `animationStyle={{ _open: "scale-fade-in", _closed: "scale-fade-out" }}` を指定した `Presence`
+- `SlideFade` → `animationName={{ _open: "slide-from-bottom, fade-in", _closed: "slide-to-bottom, fade-out" }}` を指定した `Presence`
+- `Slide` → 方向に応じた位置指定とアニメーションを指定した `Presence`
 
-**Prop Changes:**
+**props の変更:**
 
 - `in` → `present`
-- `initialScale` → removed (scale is fixed in CSS keyframes)
-- `offsetX` / `offsetY` → removed (offset is fixed in CSS keyframes)
-- `direction` → replaced by positioning props and direction-specific animation
-  names
+- `initialScale` → 削除（スケールは CSS のキーフレームで固定）
+- `offsetX` / `offsetY` → 削除（オフセットは CSS のキーフレームで固定）
+- `direction` → 位置指定の props と、方向ごとのアニメーション名に置き換え
 
-Before:
+変更前:
 
 ```tsx
 import { Fade, Slide } from "@chakra-ui/react"
@@ -2007,7 +1921,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Presence } from "@chakra-ui/react"
@@ -2039,38 +1953,36 @@ const Demo = () => (
 )
 ```
 
-**Slide Direction Mapping:**
+**Slide の方向の対応:**
 
-| Direction | Positioning                                  | Open Animation           | Close Animation        |
-| --------- | -------------------------------------------- | ------------------------ | ---------------------- |
-| `top`     | `position="fixed"` `top="0"` `insetX="0"`    | `slide-from-top-full`    | `slide-to-top-full`    |
-| `bottom`  | `position="fixed"` `bottom="0"` `insetX="0"` | `slide-from-bottom-full` | `slide-to-bottom-full` |
-| `left`    | `position="fixed"` `left="0"` `insetY="0"`   | `slide-from-left-full`   | `slide-to-left-full`   |
-| `right`   | `position="fixed"` `right="0"` `insetY="0"`  | `slide-from-right-full`  | `slide-to-right-full`  |
+| 方向     | 位置指定                                     | 開くアニメーション       | 閉じるアニメーション   |
+| -------- | -------------------------------------------- | ------------------------ | ---------------------- |
+| `top`    | `position="fixed"` `top="0"` `insetX="0"`    | `slide-from-top-full`    | `slide-to-top-full`    |
+| `bottom` | `position="fixed"` `bottom="0"` `insetX="0"` | `slide-from-bottom-full` | `slide-to-bottom-full` |
+| `left`   | `position="fixed"` `left="0"` `insetY="0"`   | `slide-from-left-full`   | `slide-to-left-full`   |
+| `right`  | `position="fixed"` `right="0"` `insetY="0"`  | `slide-from-right-full`  | `slide-to-right-full`  |
 
 ### Slider / RangeSlider {/* #slider--rangeslider */}
 
-`RangeSlider` has been unified with `Slider` — pass an array value for range
-mode. Both now require a `Slider.Control` wrapper and `Slider.HiddenInput`
-inside each thumb.
+`RangeSlider` は `Slider` に統合されました。範囲モードにするには配列の値を渡します。どちらも `Slider.Control` ラッパーと、各つまみの中の `Slider.HiddenInput` が必要になりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Slider` / `RangeSlider` → `Slider.Root`
 - `SliderTrack` / `RangeSliderTrack` → `Slider.Track`
 - `SliderFilledTrack` / `RangeSliderFilledTrack` → `Slider.Range`
 - `SliderThumb` / `RangeSliderThumb` → `Slider.Thumb`
 
-**Prop Changes:**
+**props の変更:**
 
-- `onChange` → `onValueChange` (receives `{ value }`)
-- `onChangeEnd` → `onValueChangeEnd` (receives `{ value }`)
-- `onChangeStart` → removed
+- `onChange` → `onValueChange`（`{ value }` を受け取ります）
+- `onChangeEnd` → `onValueChangeEnd`（`{ value }` を受け取ります）
+- `onChangeStart` → 削除
 - `colorScheme` → `colorPalette`
-- `isReversed` / `reversed` → removed (use `dir="rtl"`)
-- `focusThumbOnChange` → removed
+- `isReversed` / `reversed` → 削除（`dir="rtl"` を使います）
+- `focusThumbOnChange` → 削除
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -2091,7 +2003,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Slider } from "@chakra-ui/react"
@@ -2118,13 +2030,13 @@ const Demo = () => (
 
 ### Table {/* #table */}
 
-- `TableContainer` is now `Table.ScrollArea`
-- `Td`(now called `Table.Cell`) `isNumeric` is now `textAlign="end"`
-- `Th` is now `Table.ColumnHeader`
+- `TableContainer` は `Table.ScrollArea` になりました
+- `Td`（`Table.Cell` に名前が変わりました）の `isNumeric` は `textAlign="end"` になりました
+- `Th` は `Table.ColumnHeader` になりました
 
-The compound component have been renamed slightly.
+複合コンポーネントの名前が少し変わりました。
 
-Before:
+変更前:
 
 ```tsx
 <Table variant="simple">
@@ -2155,7 +2067,7 @@ Before:
 </Table>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Table.Root size="sm">
@@ -2180,9 +2092,9 @@ After:
 
 ### Tag {/* #tag */}
 
-`TagLeftIcon` and `TagRightIcon` are now `Tag.StartElement` and `Tag.EndElement`
+`TagLeftIcon` と `TagRightIcon` は `Tag.StartElement` と `Tag.EndElement` になりました
 
-Before:
+変更前:
 
 ```tsx
 <Tag>
@@ -2192,7 +2104,7 @@ Before:
 </Tag>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Tag.Root>
@@ -2206,9 +2118,9 @@ After:
 </Tag.Root>
 ```
 
-- `TagCloseButton` is now `Tag.CloseTrigger`
+- `TagCloseButton` は `Tag.CloseTrigger` になりました
 
-Before:
+変更前:
 
 ```tsx
 <Tag>
@@ -2217,7 +2129,7 @@ Before:
 </Tag>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Tag.Root>
@@ -2228,21 +2140,20 @@ After:
 
 ### Alert {/* #alert */}
 
-Now uses compound components with dot notation. v3 also introduces
-`Alert.Content` as a wrapper for title and description.
+ドット記法の複合コンポーネントを使うようになりました。v3 では、タイトルと説明のラッパーとして `Alert.Content` も追加されました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Alert` → `Alert.Root`
 - `AlertIcon` → `Alert.Indicator`
 - `AlertTitle` → `Alert.Title`
 - `AlertDescription` → `Alert.Description`
 
-**Prop Changes:**
+**props の変更:**
 
-- Removed `addRole` prop (role is handled automatically in v3)
+- `addRole` prop を削除しました（v3 ではロールが自動的に処理されます）
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -2261,7 +2172,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Alert } from "@chakra-ui/react"
@@ -2279,19 +2190,16 @@ const Demo = () => (
 )
 ```
 
-**Variant Changes:**
+**バリアントの変更:**
 
-The `left-accent` and `top-accent` variants have been removed. Replicate them
-using border style props on `Alert.Root`:
+`left-accent` と `top-accent` のバリアントは削除されました。`Alert.Root` でボーダーのスタイル props を使って再現します:
 
-- `left-accent` → `variant="subtle"` + `borderStartWidth="3px"` +
-  `borderStartColor="colorPalette.solid"`
-- `top-accent` → `variant="subtle"` + `borderTopWidth="3px"` +
-  `borderTopColor="colorPalette.solid"`
+- `left-accent` → `variant="subtle"` + `borderStartWidth="3px"` + `borderStartColor="colorPalette.solid"`
+- `top-accent` → `variant="subtle"` + `borderTopWidth="3px"` + `borderTopColor="colorPalette.solid"`
 
-New variants `surface` and `outline` have been added.
+新しいバリアント `surface` と `outline` が追加されました。
 
-Before:
+変更前:
 
 ```tsx
 <Alert status="success" variant="left-accent">
@@ -2300,7 +2208,7 @@ Before:
 </Alert>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Alert.Root
@@ -2316,15 +2224,15 @@ After:
 
 ### Skeleton {/* #skeleton */}
 
-- `startColor` and `endColor` props now use CSS variables
+- `startColor` と `endColor` props は CSS 変数を使うようになりました
 
-Before:
+変更前:
 
 ```tsx
 <Skeleton startColor="pink.500" endColor="orange.500" />
 ```
 
-After:
+変更後:
 
 ```tsx
 <Skeleton
@@ -2335,9 +2243,9 @@ After:
 />
 ```
 
-- `isLoaded` prop is now `loading`
+- `isLoaded` prop は `loading` になりました
 
-Before:
+変更前:
 
 ```tsx
 <Skeleton isLoaded>
@@ -2345,7 +2253,7 @@ Before:
 </Skeleton>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Skeleton loading={false}>
@@ -2355,10 +2263,9 @@ After:
 
 ### Stepper {/* #stepper */}
 
-Renamed to `Steps` with compound component pattern. The `useSteps` hook is still
-available but with updated API.
+複合コンポーネントパターンの `Steps` に名前が変わりました。`useSteps` フックは引き続き使えますが、API が更新されています。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Stepper` → `Steps.Root`
 - `Step` → `Steps.Item`
@@ -2368,18 +2275,17 @@ available but with updated API.
 - `StepDescription` → `Steps.Description`
 - `StepSeparator` → `Steps.Separator`
 
-**Prop Changes:**
+**props の変更:**
 
 - `index` → `step`
-- Children must be wrapped in `Steps.List`
+- children は `Steps.List` で囲む必要があります
 
-**Hook Changes:**
+**フックの変更:**
 
 - `useSteps({ index })` → `useSteps({ defaultStep })`
-- When using `useSteps`, use `Steps.RootProvider` with `value={stepsApi}`
-  instead of `Steps.Root`
+- `useSteps` を使う場合は、`Steps.Root` の代わりに `value={stepsApi}` を指定した `Steps.RootProvider` を使います
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -2408,7 +2314,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Steps } from "@chakra-ui/react"
@@ -2432,9 +2338,9 @@ const Demo = () => (
 
 ### Stat {/* #stat */}
 
-Now uses compound components with dot notation.
+ドット記法の複合コンポーネントを使うようになりました。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Stat` → `Stat.Root`
 - `StatLabel` → `Stat.Label`
@@ -2442,9 +2348,9 @@ Now uses compound components with dot notation.
 - `StatHelpText` → `Stat.HelpText`
 - `StatArrow type="increase"` → `Stat.UpIndicator`
 - `StatArrow type="decrease"` → `Stat.DownIndicator`
-- `StatGroup` → `Stat.Root` (nest `Stat.Root` children inside)
+- `StatGroup` → `Stat.Root`（中に子の `Stat.Root` をネストします）
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -2467,7 +2373,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Stat } from "@chakra-ui/react"
@@ -2486,9 +2392,9 @@ const Demo = () => (
 
 ### Menu {/* #menu */}
 
-- Now uses compound components everywhere
+- どこでも複合コンポーネントを使うようになりました
 
-Before:
+変更前:
 
 ```tsx
 <Menu>
@@ -2502,7 +2408,7 @@ Before:
 </Menu>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Menu.Root>
@@ -2523,9 +2429,9 @@ After:
 </Menu.Root>
 ```
 
-- Accesing internal state is now done via `Menu.Context` no longer render prop.
+- 内部状態へのアクセスは、render prop ではなく `Menu.Context` で行うようになりました。
 
-Before:
+変更前:
 
 ```tsx
 <Menu>
@@ -2543,7 +2449,7 @@ Before:
 </Menu>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Menu.Root>
@@ -2570,13 +2476,11 @@ After:
 </Menu.Root>
 ```
 
-- `isLazy` prop on `Menu` is split into `lazyMount` and `unmountOnExit` on
-  `Menu.Root`
+- `Menu` の `isLazy` prop は、`Menu.Root` の `lazyMount` と `unmountOnExit` に分かれました
 
-- `MenuOptionGroup` is now split into `Menu.RadioItemGroup` and
-  `Menu.CheckboxItemGroup` to handle the states separately.
+- `MenuOptionGroup` は、状態を個別に扱うため、`Menu.RadioItemGroup` と `Menu.CheckboxItemGroup` に分かれました。
 
-Before:
+変更前:
 
 ```tsx
 <Menu>
@@ -2596,7 +2500,7 @@ Before:
 </Menu>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Menu.Root>
@@ -2623,24 +2527,21 @@ After:
 
 ### Tooltip {/* #tooltip */}
 
-Now a **snippet** component imported from `@/components/ui/tooltip` instead of
-`@chakra-ui/react`.
+`@chakra-ui/react` ではなく `@/components/ui/tooltip` からインポートする **スニペット** コンポーネントになりました。
 
-**Prop Changes:**
+**props の変更:**
 
 - `label` → `content`
 - `hasArrow` → `showArrow`
 - `closeOnEsc` → `closeOnEscape`
 - `closeOnMouseDown` → `closeOnPointerDown`
-- `onOpen` / `onClose` → `onOpenChange` (receives `{ open }`)
-- `shouldWrapChildren` → wrap children in `<span>` manually
-- `placement`, `gutter`, `offset`, `arrowPadding` → grouped into `positioning`
-  object
+- `onOpen` / `onClose` → `onOpenChange`（`{ open }` を受け取ります）
+- `shouldWrapChildren` → children を手動で `<span>` で囲みます
+- `placement`、`gutter`、`offset`、`arrowPadding` → `positioning` オブジェクトにまとめられました
 
-**Removed Props:** `modifiers`, `motionProps`, `portalProps`, `arrowSize`,
-`arrowShadowColor`
+**削除された props:** `modifiers`、`motionProps`、`portalProps`、`arrowSize`、`arrowShadowColor`
 
-Before:
+変更前:
 
 ```tsx
 import { Tooltip } from "@chakra-ui/react"
@@ -2650,7 +2551,7 @@ import { Tooltip } from "@chakra-ui/react"
 </Tooltip>
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Tooltip } from "@/components/ui/tooltip"
@@ -2667,26 +2568,25 @@ import { Tooltip } from "@/components/ui/tooltip"
 
 ### Accordion {/* #accordion */}
 
-Now uses compound components with dot notation. All sub-components are
-namespaced under `Accordion`.
+ドット記法の複合コンポーネントを使うようになりました。すべてのサブコンポーネントは `Accordion` の名前空間の下にまとめられています。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `Accordion` → `Accordion.Root`
-- `AccordionItem` → `Accordion.Item` (now **requires** a `value` prop)
+- `AccordionItem` → `Accordion.Item`（`value` prop が **必須** になりました）
 - `AccordionButton` → `Accordion.ItemTrigger`
 - `AccordionIcon` → `Accordion.ItemIndicator`
 - `AccordionPanel` → `Accordion.ItemContent` + `Accordion.ItemBody`
 
-**Prop Changes:**
+**props の変更:**
 
 - `allowMultiple` → `multiple`
 - `allowToggle` → `collapsible`
-- `defaultIndex` → `defaultValue` (now an array of strings)
-- `index` → `value` (now an array of strings)
+- `defaultIndex` → `defaultValue`（文字列の配列になりました）
+- `index` → `value`（文字列の配列になりました）
 - `onChange` → `onValueChange`
 
-Before:
+変更前:
 
 ```tsx
 import {
@@ -2715,7 +2615,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Accordion, Box } from "@chakra-ui/react"
@@ -2741,14 +2641,11 @@ const Demo = () => (
 )
 ```
 
-**Render Props → Context:**
+**render props → コンテキスト:**
 
-The `AccordionItem` render prop pattern (`{({ isExpanded }) => ...}`) has been
-replaced. Use the `Accordion.ItemContext` component or the
-`useAccordionItemContext` hook instead. The `isExpanded` property is now
-`expanded`.
+`AccordionItem` の render prop パターン（`{({ isExpanded }) => ...}`）は置き換えられました。代わりに `Accordion.ItemContext` コンポーネントか `useAccordionItemContext` フックを使います。`isExpanded` プロパティは `expanded` になりました。
 
-Before:
+変更前:
 
 ```tsx
 <AccordionItem>
@@ -2766,7 +2663,7 @@ Before:
 </AccordionItem>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Accordion.Item value="section-1">
@@ -2790,10 +2687,9 @@ After:
 
 ### Tabs {/* #tabs */}
 
-- Component structure has changed and `value` prop is now required on list and
-  panels.
+- コンポーネントの構造が変わり、リストとパネルで `value` prop が必須になりました。
 
-Before:
+変更前:
 
 ```tsx
 <Tabs>
@@ -2810,7 +2706,7 @@ Before:
 </Tabs>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Tabs.Root>
@@ -2825,41 +2721,39 @@ After:
 </Tabs.Root>
 ```
 
-- `defaultIndex`, `index` and `onChange` is now `defaultValue`, `value` and
-  `onValueChange` respectively
+- `defaultIndex`、`index`、`onChange` は、それぞれ `defaultValue`、`value`、`onValueChange` になりました
 
-Before:
+変更前:
 
 ```tsx
 <Tabs defaultIndex={0} index={0} onChange={(index) => {}} />
 ```
 
-After:
+変更後:
 
 ```tsx
 <Tabs defaultValue={0} value={0} onValueChange={({ value }) => {}} />
 ```
 
-- `isLazy` prop on `Tabs` is now `lazyMount` and `unmountOnExit` on `Tabs.Root`
+- `Tabs` の `isLazy` prop は、`Tabs.Root` の `lazyMount` と `unmountOnExit` になりました
 
-Before:
+変更前:
 
 ```tsx
 <Tabs isLazy />
 ```
 
-After:
+変更後:
 
 ```tsx
 <Tabs.Root lazyMount unmountOnExit />
 ```
 
-### Show and Hide {/* #show-and-hide */}
+### Show と Hide {/* #show-and-hide */}
 
-- `Show` and `Hide` components are removed in favor of `hideFrom` and
-  `hideBelow`
+- `Show` と `Hide` コンポーネントは削除され、代わりに `hideFrom` と `hideBelow` を使うようになりました
 
-Before:
+変更前:
 
 ```tsx
 <Show below="md">
@@ -2871,7 +2765,7 @@ Before:
 </Hide>
 ```
 
-After:
+変更後:
 
 ```tsx
 <Box hideBelow="md">
@@ -2885,10 +2779,9 @@ After:
 
 ### Checkbox {/* #checkbox */}
 
-Refactored to use compound components. The single `<Checkbox>` is now split into
-explicit parts for full control over structure and styling.
+複合コンポーネントを使うようにリファクタリングされました。単一の `<Checkbox>` は、構造とスタイルを完全に制御できるように、明示的なパーツに分割されました。
 
-**Prop Changes:**
+**props の変更:**
 
 - `isChecked` → `checked`
 - `isDisabled` → `disabled`
@@ -2897,18 +2790,18 @@ explicit parts for full control over structure and styling.
 - `isIndeterminate` → `checked="indeterminate"`
 - `onChange` → `onCheckedChange`
 - `colorScheme` → `colorPalette`
-- `icon` → render as children of `Checkbox.Control`
-- `iconColor` → `color` on `Checkbox.Indicator`
-- `iconSize` → `boxSize` on `Checkbox.Indicator`
-- `isFocusable` → removed
+- `icon` → `Checkbox.Control` の children としてレンダリングします
+- `iconColor` → `Checkbox.Indicator` の `color`
+- `iconSize` → `Checkbox.Indicator` の `boxSize`
+- `isFocusable` → 削除
 
 **CheckboxGroup:**
 
 - `isDisabled` → `disabled`
 - `onChange` → `onValueChange`
-- `isNative` → removed
+- `isNative` → 削除
 
-Before:
+変更前:
 
 ```tsx
 import { Checkbox } from "@chakra-ui/react"
@@ -2925,7 +2818,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { Checkbox } from "@chakra-ui/react"
@@ -2947,27 +2840,26 @@ const Demo = () => (
 
 ### Radio Group {/* #radio-group */}
 
-Refactored to use compound components. `Radio` is now `RadioGroup.Item` with
-explicit sub-components: `ItemHiddenInput`, `ItemIndicator`, `ItemText`.
+複合コンポーネントを使うようにリファクタリングされました。`Radio` は `RadioGroup.Item` になり、明示的なサブコンポーネント `ItemHiddenInput`、`ItemIndicator`、`ItemText` を持ちます。
 
-**Component Renaming:**
+**コンポーネント名の変更:**
 
 - `RadioGroup` → `RadioGroup.Root`
-- `Radio` → `RadioGroup.Item` (with required sub-components)
+- `Radio` → `RadioGroup.Item`（必須のサブコンポーネントを伴います）
 
-**RadioGroup Prop Changes:**
+**RadioGroup の props の変更:**
 
-- `onChange` → `onValueChange` (receives `{ value }` object)
+- `onChange` → `onValueChange`（`{ value }` オブジェクトを受け取ります）
 - `colorScheme` → `colorPalette`
 
-**Radio Prop Changes:**
+**Radio の props の変更:**
 
 - `isDisabled` → `disabled`
-- `isInvalid`, `isChecked`, `defaultChecked` → removed (controlled from Root)
-- `colorScheme` → removed from items (set `colorPalette` on Root instead)
-- `inputProps` → spread into `RadioGroup.ItemHiddenInput`
+- `isInvalid`、`isChecked`、`defaultChecked` → 削除（Root から制御します）
+- `colorScheme` → 項目からは削除（代わりに Root で `colorPalette` を設定します）
+- `inputProps` → `RadioGroup.ItemHiddenInput` にスプレッドします
 
-Before:
+変更前:
 
 ```tsx
 import { Radio, RadioGroup } from "@chakra-ui/react"
@@ -2980,7 +2872,7 @@ const Demo = () => (
 )
 ```
 
-After:
+変更後:
 
 ```tsx
 import { RadioGroup } from "@chakra-ui/react"
@@ -3001,16 +2893,16 @@ const Demo = () => (
 )
 ```
 
-### Button Props {/* #button-props */}
+### Button の props {/* #button-props */}
 
-- `isActive` → `data-active` attribute
+- `isActive` → `data-active` 属性
 - `isDisabled` → `disabled`
 - `isLoading` → `loading`
-- `leftIcon` and `rightIcon` → passed as children
-- `iconSpacing` → removed (use gap in flex layout)
+- `leftIcon` と `rightIcon` → children として渡します
+- `iconSpacing` → 削除（flex レイアウトの gap を使います）
 - `colorScheme` → `colorPalette`
 
-**Example:**
+**例:**
 
 ```tsx
 // Before
@@ -3038,17 +2930,17 @@ const Demo = () => (
 </Button>
 ```
 
-### Input Props {/* #input-props */}
+### Input の props {/* #input-props */}
 
 - `isDisabled` → `disabled`
 - `isInvalid` → `invalid`
 - `isReadOnly` → `readOnly`
 - `isRequired` → `required`
 - `colorScheme` → `colorPalette`
-- `focusBorderColor` → use CSS variables
-- `errorBorderColor` → use CSS variables
+- `focusBorderColor` → CSS 変数を使います
+- `errorBorderColor` → CSS 変数を使います
 
-**Example:**
+**例:**
 
 ```tsx
 // Before
@@ -3076,7 +2968,7 @@ const Demo = () => (
 />
 ```
 
-### Checkbox Props {/* #checkbox-props */}
+### Checkbox の props {/* #checkbox-props */}
 
 - `isChecked` → `checked`
 - `isDisabled` → `disabled`
@@ -3084,14 +2976,14 @@ const Demo = () => (
 - `isIndeterminate` → `checked="indeterminate"`
 - `onChange` → `onCheckedChange`
 - `colorScheme` → `colorPalette`
-- `iconColor` → `color` on `Checkbox.Indicator`
-- `iconSize` → `boxSize` on `Checkbox.Indicator`
-- `isFocusable` → removed
+- `iconColor` → `Checkbox.Indicator` の `color`
+- `iconSize` → `Checkbox.Indicator` の `boxSize`
+- `isFocusable` → 削除
 
-### Modal to Dialog Props {/* #modal-to-dialog-props */}
+### Modal から Dialog への props {/* #modal-to-dialog-props */}
 
 - `isOpen` → `open`
-- `onClose` → `onOpenChange` (receives `{ open }`)
+- `onClose` → `onOpenChange`（`{ open }` を受け取ります）
 - `isCentered` → `placement="center"`
 - `closeOnOverlayClick` → `closeOnInteractOutside`
 - `closeOnEsc` → `closeOnEscape`
@@ -3099,22 +2991,21 @@ const Demo = () => (
 - `onOverlayClick` → `onInteractOutside`
 - `onEsc` → `onEscapeKeyDown`
 - `onCloseComplete` → `onExitComplete`
-- `initialFocusRef` → `initialFocusEl` (function returning element)
-- `finalFocusRef` → `finalFocusEl` (function returning element)
-- `scrollBehavior` → unchanged
-- `motionPreset` → unchanged
-- `trapFocus` → unchanged
-- Sizes `2xl`–`6xl` → mapped to `xl`
-- Removed: `allowPinchZoom`, `lockFocusAcrossFrames`, `preserveScrollBarGap`,
-  `returnFocusOnClose`, `useInert`, `portalProps`
+- `initialFocusRef` → `initialFocusEl`（要素を返す関数）
+- `finalFocusRef` → `finalFocusEl`（要素を返す関数）
+- `scrollBehavior` → 変更なし
+- `motionPreset` → 変更なし
+- `trapFocus` → 変更なし
+- サイズ `2xl`–`6xl` → `xl` に対応付け
+- 削除: `allowPinchZoom`、`lockFocusAcrossFrames`、`preserveScrollBarGap`、`returnFocusOnClose`、`useInert`、`portalProps`
 
-### Stack Props {/* #stack-props */}
+### Stack の props {/* #stack-props */}
 
 - `spacing` → `gap`
 - `divider` → `separator`
-- Other props remain the same
+- その他の props は変わりません
 
-**Example:**
+**例:**
 
 ```tsx
 // Before
